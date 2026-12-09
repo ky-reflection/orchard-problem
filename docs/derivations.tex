@@ -1054,7 +1054,7 @@ at most $2(j-1)<n-j+1$, so it stays in $H$. Also $H\subseteq A-A$,
 since its translations all have nonempty intersection with $A$.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}\label{prop:on-cubic}
 If $n\ge17$ distinct points lie on the smooth real locus of one
 irreducible cubic, then $L_3(P)\le\F(n)$. For $n\ge23$, equality implies
 that $P$ is an entire finite subgroup coset closed under the ternary
@@ -1178,11 +1178,11 @@ containing all the points when $n\ge17$.
 
 \section{A bound with points outside the cubic}
 
-\begin{proposition}
+\begin{proposition}\label{prop:off-cubic}
 Let $P$ have exactly $m$ points on the smooth real locus of a fixed
 irreducible cubic, and $k\ge1$ other points. Put
-$K=k+3+\lceil k/6\rceil$. If $m\ge12K$, then
-$L_3(P)\le\F(m+k)-1$. In particular, $m\ge14k+48$ suffices.
+$K=k+3+\lceil k/5\rceil$. If $m\ge10K$, then
+$L_3(P)\le\F(m+k)-1$. In particular, $m\ge12k+40$ suffices.
 \end{proposition}
 
 \begin{proof}
@@ -1199,20 +1199,20 @@ completion is outside $A$. Since $6\F(n)\ge n(n-3)+2$, we have
 \[
 D\le m^2-6L_3(A)\le(k+3)m+2k^2-2\le Km.
 \]
-For the last inequality, $m\ge12K\ge12k$, so $2k^2/m\le k/6$.
+For the last inequality, $m\ge10K\ge10k$, so $2k^2/m\le k/5$.
 
-Apply the translation gap with $j=3K$, since $m\ge12K$ gives
+Apply the translation gap with $j=3K$, since $m\ge10K$ gives
 $j(m-j)>2Km$. Choose $a$ with $d_a\le K$ and set $C=A\cap(a+H)$.
 Write $u=|C|$, $s=m-u$, and $r=|H|-u$. An outside point has
-$d_b\ge m-4K+1$, so $s\le Km/(m-4K+1)<3K/2$.
+$d_b\ge m-4K+1$, so $s\le Km/(m-4K+1)<5K/3$.
 
-We have $u\ge7m/8$ and $u-s\ge3m/4$. If $3a\notin H$, then
+We have $u\ge5m/6$ and $u-s\ge2m/3$. If $3a\notin H$, then
 $D\ge u(u-s)>Km$, so $3a\in H$. Pairs with one entry in $C$ and one
-outside give $D\ge2s(u-s)\ge3ms/2$, hence $s\le2K/3$ and $u\ge17m/18$.
+outside give $D\ge2s(u-s)\ge4ms/3$, hence $s\le3K/4$ and $u\ge37m/40$.
 Averaging over $H$ gives $ur/(u+r)\le3K$, so $r\le u/2$, and the
 missing completions give $D\ge r(u-r)$. First this implies
-$r\le2Km/u\le36K/17\le9K/4$. Then $u-r\ge m-35K/12\ge109m/144$,
-so $r\le144K/109<3K/2$.
+$r\le2Km/u\le80K/37$. Then $u-r\ge m-3K\ge7m/10$,
+so $r\le10K/7$.
 
 For $r>0$, removing the $r$ holes from the complete coset costs at
 least $r(u-r-4)/2$ lines with one hole and two points of $C$. Thus
@@ -1220,6 +1220,7 @@ least $r(u-r-4)/2$ lines with one hole and two points of $C$. Thus
 L_3(C)-\F(u)\le \F(u+r)-\F(u)-r(u-r-4)/2
  \le 1+r(-u+4r+9)/6<0.
 \]
+The strict inequality uses $u\ge37K/4>40K/7+15$ for $K\ge5$.
 For $r=0$ we already have $L_3(C)\le\F(u)$.
 
 A line through two points of $C$ and one of the $s$ points of
@@ -1232,7 +1233,9 @@ With $h=k+s$, we obtain
 L_3(P)\le\F(u)+k(6+r)+\binom h2
  \le\F(u)+h(6+r)+\binom h2.
 \]
-Finally, $h\le5K/3$ and $u\ge34K/3\ge21+3r+h$, as $K\ge5$. Hence
+Since $k\le K-4$, we have $h\le7K/4-4$. For $K\ge6$,
+$u-(21+3r+h)\ge45K/14-17\ge0$. For $K=5$, we have $k=1$,
+$h\le4$, $r\le7$, and $u\ge47$, so the same inequality holds. Hence
 \[
 \left\lfloor\frac{h(2u+h-3)}6\right\rfloor
  \ge h(6+r)+\binom h2+h,
@@ -1240,6 +1243,1243 @@ Finally, $h\le5K/3$ and $u\ge34K/3\ge21+3r+h$, as $K\ge5$. Hence
 while the left side is at most $\F(u+h)-\F(u)$. Since $h\ge1$,
 the upper bound for $L_3(P)$ is strictly below $\F(m+k)$.
 \end{proof}
+
+\begin{proposition}\label{prop:near-cubic-parity}
+Let $P$ have $n$ points, with exactly $m=n-k$ on the smooth
+real locus of an irreducible cubic and $k\ge1$ outside it.
+If $n\ge9k+36$, then $L_3(P)<\F(n)$.
+\end{proposition}
+
+\begin{proof}
+Suppose instead $L_3(P)\ge\F(n)$. For $p\in P$ let $e_p$ be
+the number of partners whose line with $p$ has a number of points
+different from three. The sum of the $e_p$ is at most $2(n-1)$
+by pair counting, and $e_p\equiv n-1\pmod2$. In fact
+$3\F(n)\ge n(n-3)/2+1$ since the remainder after dividing
+$n(n-3)/2$ by three is at most two. Write $e_p=\eta+\epsilon_p$,
+where $\eta=1$ for even $n$ and $\eta=0$ for odd $n$. Then the
+$\epsilon_p$ are nonnegative and their sum is at most $n-2$
+for even $n$ and $2n-2$ for odd $n$.
+
+Let $A$ be the $m$ points on the smooth locus, and use the
+group and notation $D,d_a,\delta$ of Lemma~\ref{lem:translation-gap}.
+For $a\in A$, a failed completion with a distinct $b\in A$
+either uses a partner already counted by $e_a$ or gives
+a three-point line of $P$ with third point outside $A$.
+Each of the $k$ outside points supplies at most one such
+partner. The diagonal $b=a$ costs at most one more.
+Thus $d_a\le k+1+\eta+\epsilon_a$. Put $t=k+3$.
+In particular
+\[
+ D\le mt+2k-2 < m(t+1/4).
+\]
+For a difference $g$ write $b=k+1+\eta$. Summing
+$\delta(g)\le d_a+d_c$ over all ordered pairs $a,c$ of
+difference $g$ gives
+\[
+ (m-\delta(g))(\delta(g)-2b)
+ \le 2\sum_p\epsilon_p,
+\]
+since each point occurs at most once in either position.
+
+For $2k+8\le\delta(g)\le m-6$ the left side has minimum
+at an endpoint. If $n$ is even, that minimum is
+$4(m-2k-8)>2(n-2)$. If $n$ is odd, it is
+$6(m-2k-8)>4(n-1)$. Both comparisons use $m\ge8k+36$.
+Hence the translations with $\delta\le2k+7$ form a subgroup
+$H$, since $\delta$ is subadditive and $2(2k+7)<m-5$.
+It is finite since each such translation takes some point
+of $A$ to another. Every difference outside $H$ has
+$\delta\ge m-5$.
+
+Choose $a\in A$ with $d_a\le t$, possible by the bound on $D$.
+Put $B=A\cap(a+H)$, $u=|B|$ and $s=m-u$. Every point
+outside $a+H$ has discrepancy $d_c\ge m-5-t=m-k-8$.
+Thus $s\le3t/2$, since
+$2(mt+2k-2)\le3t(m-k-8)$. This gives $s\le m/4$.
+If $3a\notin H$, the completion of any pair of $B$ lies
+outside $a+H$. For each first entry, at most $s$ second
+entries complete to a point of $A$, so
+$D\ge(m-s)(m-2s)\ge3m^2/8$, contradicting the bound on $D$.
+Therefore $C=a+H$ is a closed coset.
+
+For any $c\in A\setminus B$, completing its pair with a
+point of $B$ also lands outside $C$. Thus $D\ge2s(m-2s)$.
+First $m-2s\ge m/2$ gives $s\le t$. Then $m\ge8t+12$
+gives $m-2s\ge3m/4$, so $3s\le2t$. In particular
+$u\ge22t/3+12$ and $u\ge11m/12$.
+
+Let $r=|C|-u$. Averaging the loss $|B\setminus(B+g)|$
+over $g\in H$ gives $ur/(u+r)$, and each loss is at most
+$2k+7=2t+1$. Since $2t+1\le9t/4\le27u/88$, we get
+$61r\le27u$, hence $9r\le4u$. Each missing point of $C$
+is the completion of at least $u-r$ ordered pairs of $B$,
+by intersecting two $u$-element subsets of $C$. Consequently
+\[
+ \frac59 ur\le r(u-r)\le D
+ < \frac{12}{11}u(t+1/4).
+\]
+This gives $r<2t+1$, so $r\le2t$.
+
+There are $\ell=k+s$ points of $P$ outside $B$, and
+\[
+ u\ge 2(\ell+r)+18
+\]
+by $u\ge22t/3+12$, $\ell\le5t/3-3$ and $r\le2t$.
+Write $c=u+r$ for the size of the full coset. Every point
+in $C$ is on at least $(c-6)/2$ three-point lines, since
+its ordinary degree is at most five by the size of the
+kernel of doubling. Removing $r$ points therefore loses
+at least $r(c-6)/2-\binom r2=r(u-5)/2$ three-point lines.
+Each of the $\ell$ new points gains at most $6+r$ lines
+with two retained points: at most six tangents by the
+polar-conic bound and at most one chord through each removed
+point. The lines with at least two new points contribute
+at most $\binom\ell2$. Consequently
+\[
+ L_3(P)-\F(c)\le -r(u-5)/2+\ell(6+r)+\binom\ell2.
+\]
+The remainder of either $n(n-3)$ or $c(c-3)$ upon division
+by six is at most four. As $n=u+\ell$, subtracting the
+displayed bound from $\F(n)-\F(c)$ and multiplying by six
+gives a lower bound of
+\[
+ (2\ell+r)u-2\ell^2-r^2-6\ell r-36\ell-12r-4.
+\]
+Using $u\ge2(\ell+r)+18$ gives $2\ell^2+r^2+6r-4>0$
+unless $(\ell,r)=(1,0)$. In that case $u\ge42$ and the
+original expression is $2u-42>0$. Thus $L_3(P)<\F(n)$
+in every case, contrary to the assumption.
+\end{proof}
+
+\section{An explicit threshold for arbitrary configurations}
+
+\begin{proposition}\label{prop:global-threshold}
+For every $n\ge N=5{,}666$, the maximum number of three-point
+lines determined by $n$ distinct points of the real plane is $\F(n)$.
+\end{proposition}
+
+\begin{proof}
+The cubic cosets of Green--Tao~\cite[Proposition 2.6]{GT} give the
+lower bound. Suppose that $L_3(P)>\F(n)$. Write $t_i$ for the number
+of lines containing exactly $i$ points of $P$. Counting point pairs gives
+\begin{equation}\label{eq:threshold-pair-budget}
+ t_2+\sum_{i\ge4}\binom{i}{2}t_i=\binom{n}{2}-3L_3(P)\le n-4.
+\end{equation}
+Indeed, $n(n-3)/2$ is an integer, and rounding its quotient by
+three down loses at most two from the integer before division.
+Since $L_3(P)\ge\lfloor n(n-3)/6\rfloor+2$, the bound follows.
+\paragraph{Partner bounds for a pencil.}
+Fix $p\in P$. A line through $p$ with $w$ other points uses
+$d=\binom{w+1}{2}$ pairs from the budget
+\eqref{eq:threshold-pair-budget} if $w\ne2$, and uses $d=0$ if
+$w=2$. In both cases $5(w-2)\le d$ and $w^2\le2d+4$.
+For $w\ne2$, the first inequality is equivalent to
+$(w-4)(w-5)\ge0$ for integer $w$, and the second follows from
+$w^2\le w(w+1)$. The lines through $p$ spend disjoint pairs.
+
+If there are $j$ distinct lines through $p$, summing the linear
+bound gives $5(n-1-2j)\le n-4$. In particular, $j\ge15$ as
+soon as $n\ge36$, so every dual line has at least fifteen vertices.
+For any four or fewer of the pencil lines, the sum of their squared
+partner counts is at most $2(n-4)+16=2n+8$. Cauchy--Schwarz
+therefore bounds their total number of partners by $\sqrt{8n+32}$.
+
+In the dual arrangement call an edge bad when an endpoint has degree
+other than six or an adjacent face is not a triangle. Let $M_s$ count
+dual faces with $s$ sides. Green--Tao's Euler identity
+\cite[(3.5)]{GT} gives
+$t_2=3+\sum_{i\ge4}(i-3)t_i+\sum_{s\ge4}(s-3)M_s$.
+
+Use Green--Tao's definition from the proof of Proposition 5.1 that an
+edge is really good if every path of length two from either endpoint
+uses only good edges. To mark all the edges that fail this condition,
+it is enough to mark each bad edge and follow up to two adjacent good
+edges from it. We bound the number of marked edges and the number of
+intervals they form along the dual lines separately.
+
+At a degree-six vertex $w$ incident to a bad edge, let $H(w)$ consist
+of all edges incident to $w$ and all edges incident to neighbors of
+$w$ reached along good edges. If $r$ of the six edges at $w$ are good,
+the initial edge count is at most $6+5r$. The six edges at $w$ form three intervals, one
+on each dual line through $w$. Each good neighbor contributes at
+most two new intervals, since its third interval extends the line
+back to $w$. Two cyclically consecutive good edges bound a triangular
+face. The edge between their two neighbors is in both new intervals
+on its supporting line, so these intervals merge. Among the six
+cyclic positions at least $\max(0,2r-6)$ adjacent pairs are good.
+These merges are independent: the graph of consecutive good neighbors
+is a forest because at least one of the six positions is bad, and
+splitting each neighbor into its two interval vertices cannot create
+a cycle. The shared edges are distinct, so
+$|H(w)|\le6+5r-\max(0,2r-6)\le27$, and $H(w)$ uses at most
+$3+2r-\max(0,2r-6)\le9$ intervals.
+
+Now mark around each vertex $v$ of degree $2i\ne6$. Mark its star, the
+stars of its $c$ degree-six neighbors, and the stars of their good
+neighbors not already among those first neighbors. This marks $H(w)$
+for each degree-six neighbor $w$ of $v$. Write $f$ for the number of
+nontriangular corners at $v$, and $f'$ for those having an exceptional
+neighbor on at least one side. Opposite rays give $i$ intervals for the
+star of $v$. The neighbors are distinct since every supporting line
+contains at least fifteen vertices. A degree-six neighbor adds at most two
+intervals and five edges, since its radial edge and interval join
+the star of $v$.
+
+Let $A_v$ count triangular corners at $v$ with degree-six neighbors
+on both sides. Each gives a shared third edge of the two neighbors'
+stars and merges their intervals on that edge's line. At a neighbor
+the two possible third edges lie on different lines, distinct from
+its radial line, so these merges are independent. There are
+$A_v\ge2c-2i-f+f'$ such corners. The first stars thus use at most
+$i+2c-A_v$ intervals and $2i+5c-A_v$ edges.
+
+At a degree-six neighbor $w$, let $f_w$ count the triangular faces
+alongside its radial edge to $v$. Each blocks one of the two end
+positions in the chain of five other edges at $w$: the third side goes
+to an already marked first neighbor or to a vertex of degree other
+than six. Thus the good edges to new neighbors occupy a chain of
+length $k_w=5-f_w$. For each of the $A_v$ triangles, designate the
+outer end of this shortened chain at both degree-six neighbors
+along the third side of the triangle. Write $a_w$ for the number
+of designated ends at $w$, so $\sum_w a_w=2A_v$. An end is occupied
+when it is good and leads to a new neighbor.
+
+Let $j_w$ count occupied positions, $h_w$ count consecutive occupied
+pairs, and $e_w$ count occupied designated ends. Dropping the
+unoccupied designated ends shortens the chain by $a_w-e_w$.
+The adjacency bound for a chain gives
+\[
+ 2j_w-h_w\le k_w+1-a_w+e_w,\qquad
+ 5j_w-h_w\le 4k_w+1-4a_w+4e_w.
+\]
+For the edge inequality, also use $j_w\le k_w-a_w+e_w$.
+
+If a side $wu$ opposite $v$ in one of the $A_v$ triangles has an
+occupied designated end at either endpoint, the next face across
+$wu$ is triangular, with a degree-six third vertex $z$. Its star
+attaches to the first stars on both $wz$ and $uz$, even if only one
+of these edges is good. Add these stars before the others. Their
+number $B_v$ is at most $A_v$ and at most $E=\sum_w e_w$. Each adds
+at most one interval and four edges.
+
+The remaining stars at $w$ now cost at most
+$2(j_w-e_w)-h_w$ intervals and $5(j_w-e_w)-h_w$ edges.
+Indeed $k_w\ge3$, so the designated ends are nonconsecutive and
+every counted adjacent pair still uses a remaining star.
+At a remaining neighbor, its radial edge back to $w$ and the
+possible third edges of the two adjacent triangles use three
+distinct lines. The third edges flank the radial edge at that
+degree-six vertex. Thus each attachment and merge uses a distinct
+interval of a remaining star, also when the other star is already
+present. The edge deductions use distinct edges for the same
+reason. Summing these bounds over $w$ is valid if a star occurs in
+more than one of the chains.
+
+Using $B_v\le E$, $4B_v-E\le3A_v$, and
+$\sum_w f_w\ge2c-2f+f'$ (a corner counted in $f'$ loses at most
+one degree-six incidence), the entire mark at $v$ costs at most
+\[
+ \begin{aligned}
+ i+8c-3A_v-\sum_w f_w &\le7i+5f-4f'\quad\text{intervals},\\
+ 2i+26c-6A_v-4\sum_w f_w &\le14i+6c+14f-10f'\quad\text{edges}.
+ \end{aligned}
+\]
+
+Now mark the nontriangular faces. A degree-six corner is active
+if none of its neighbors is exceptional. At another degree-six
+corner $H(w)$ is already marked by an exceptional neighbor.
+For a face with $s$ sides, let $c$ count active corners, $h_0$
+count the other degree-six corners and $k=s-c-h_0$ count
+exceptional corners. Let $A$ count sides with an active corner,
+and let $J$ count sides with just one. Thus $2A=2c+J$.
+
+First consider the cost of a single face. Its active corner
+stars cost at most $3c-A$ intervals and $6c-A$ edges when each
+of the $A$ boundary sides is used to join the stars at its ends.
+These joins use distinct lines at each corner. To bound the
+intervals globally, we will count all the corner stars together
+instead, then compare with this single-face charge.
+
+At an active corner $w$, the four positions outside the face
+form a chain. Write $e_w$ for the number of good ends, $j_w$ for
+the number of good positions, and $h_w$ for the number of
+consecutive good pairs. Let $z_w$ count the ends where both the
+end position and the middle position next to it are bad.
+Then
+\[
+ 2j_w-h_w\le3+e_w-z_w,\qquad 5j_w-h_w\le9+4e_w-z_w.
+\]
+For the first inequality, if both middle positions are good,
+then $z_w=0$ and $h_w=1+e_w$. If exactly one is good, the slack
+$3+e_w-(2j_w-h_w)$ is one precisely when the end next to the
+bad middle position is bad. If neither is good, the slack is
+$3-e_w\ge z_w$. The second inequality follows from the first
+and $j_w\le2+e_w$.
+
+For any side with a good exterior end edge at an active corner,
+add the exterior triangle's third star first. Both radial edges
+attach to corner stars, giving at most one interval and four
+edges. Count $B$ such sides and put $E=\sum_w e_w$ and
+$Z=\sum_w z_w$. As in the vertex count, removing the
+nonconsecutive end positions retains every adjacent-pair
+deduction. Thus the remaining good neighbors cost at most
+$3c-E-Z$ intervals and $9c-E-Z$ edges.
+
+Consider a side with two active corners and a triangle on the
+other side. Its exterior apex is degree six, since an active
+corner has no exceptional neighbors. If both exterior end
+edges are good, the side contributes one to $E-B$. Otherwise
+a bad end is next to a bad middle position: a good middle
+position would give both triangular faces alongside the end
+edge, and the end has degree-six endpoints. That end counts
+towards $Z$. The sides use distinct ends. If $D_F$ counts sides
+of the face having two active ends and another nontriangular
+face opposite, it follows that $E-B+Z\ge c-J/2-D_F$.
+Including its hypothetical base charge, the single-face interval
+cost is therefore at most $4c+D_F$. The edge cost is at most
+\[
+ 15c-A+4B-E-Z\le15c+2A-(E-B+Z)\le16c+3J/2+D_F.
+\]
+
+For the global base interval count, add each distinct active
+corner star once, and join only along distinct sides with
+two active ends. On a supporting line the joins between these
+stars form paths or a full cycle. A full cycle marks the
+whole line and contributes zero intervals. Let $D$ count
+the distinct sides with two active ends shared by two
+nontriangular faces, so $\sum_F D_F=2D$. For an active vertex
+incident to $l\ge1$ nontriangular faces, the separate counts
+used $l-1$ duplicate stars. Write $M$ for the sum of these
+duplicate counts over the active vertices. At each such vertex,
+$l-1$ is at least half the number of adjacent pairs of
+nontriangular faces: there are none when $l=1$, and at most
+$l$ when $l\ge2$. A side counted by $D$ meets one such pair
+at each end, so $M\ge D$.
+
+Compared with the single-face charges for the base stars,
+the global charge saves $3M$ for duplicate stars, loses $D$
+for duplicate joins, and loses $\sum_F J$ for joins to inactive
+corners. The total interval cost of the faces is at most
+\[
+ \sum_F(4c+D_F)+D-3M+\sum_F J
+ \le\sum_F(4c+J).
+\]
+For edges, also use the joins along distinct mixed sides,
+since each mixed side is already present in the inactive star.
+Let $D_J$ count the mixed sides shared by two nontriangular faces.
+The star deduplication saves $6M$ edges, and there are $D+D_J$
+repeated side deductions to return. There are at least $2D+D_J$
+incidences of adjacent nontriangular faces at active corners, so
+$6M\ge3(2D+D_J)$. Including the single-face edge charges, the
+faces add at most $\sum_F(16c+3J/2)$ edges, bounded by
+$\sum_F(16c+3h_0)$.
+
+We can save six more intervals per degree-four vertex.
+For this count a fully marked line contributes zero intervals,
+since it has no transition from marked to unmarked. Start by
+joining the central intervals across every edge between
+exceptional vertices. On a supporting line these joins form
+paths, or a single cycle if all the vertices are exceptional.
+In the cycle case the whole line is marked, so every edge of
+that cycle can also be deducted. We credit one half of each
+central join to either endpoint.
+
+Next suppose a degree-four vertex $v$ has a degree-six neighbor $w$ also
+adjacent to an exceptional vertex $u$ off the line $vw$.
+If neither neighbor of $v$ on $vw$ is exceptional, the central
+interval of $v$ on that line was unused in the central joins.
+Merge it into the $u$ mark on $vw$, which contains the star of
+$w$. This attaches an unused central interval to a noncentral
+one. We can take one such attachment on each qualifying
+supporting line at $v$.
+
+There are also joins between noncentral intervals. For a
+triangle with two exceptional corners $v,u$ and a degree-six
+corner $w$, use the third supporting line through $w$, distinct
+from $wv,wu$. Both exceptional marks contain the star at $w$.
+On a fixed line $\ell$, form the graph of these joins between
+noncentral intervals of the individual marks. A degree-four
+center can occur in at most two joins on $\ell$: its two
+supporting lines meet $\ell$ once each. At a fixed intersection
+$w$, its ray can be paired with only one other ray on the same
+side of $\ell$ in this construction.
+
+Every graph component containing a higher-degree center has a
+spanning tree with at least as many edges as degree-four nodes.
+A component containing only degree-four centers has no cycle.
+Indeed, if a center $v$ has two joins on $\ell$ at $w,w'$, its
+partner $u$ in the triangle at $w$ lies on $vw'$. The edges
+$uv$ and $vw'$ are consecutive on that line, and the other arc
+from $u$ to $w'$ has other vertices, so $u$ is not adjacent to
+$w'$. Its only other supporting line is $uw$, which meets
+$\ell$ at $w$. Hence this partner cannot have a second join on
+$\ell$. It follows that the noncentral joins can pay one half
+per degree-four incidence. Moreover, a degree-four leaf joined
+to a higher-degree center can be paid in full: retain its edge
+and remove the leaf before applying the count to the rest of
+the graph.
+
+We use one more source of noncentral joins. Suppose a degree-four
+vertex $v$ has four degree-six neighbors $w_1,w_2,w_3,w_4$ in
+cyclic order, with triangular faces both around $v$ and across
+their opposite sides. If the outer triangle at $w_1w_2$ has
+exceptional third corner $u$, so does the outer triangle at
+$w_3w_4$, with the same $u$. In fact the exterior edge at $w_1$
+extends $w_1w_4$, and the one at $w_2$ extends $w_2w_3$.
+The opposite triangle uses the same intersection of these two
+lines. Thus the $v$ and $u$ marks share intervals on the two
+opposite sides. On any one line a requesting $v$ is a leaf for
+these joins: the side is determined by the intersections of
+the line with the two supports through $v$. There are no
+triangle joins of the previous kind at a requesting $v$,
+since all of its neighbors have degree six. Retain these leaf
+edges first. Each pays one half to either requesting endpoint.
+In fact a requesting $v$ can take the full credit for
+each of its two joins. If $u$ has degree four, the two sectors
+at $u$ outside the triangles on $w_1w_2$ and $w_3w_4$ would
+need the sides $w_1w_3$ and $w_2w_4$ to be triangular.
+Neither side is an edge: the pairs lie on the two supports
+through $v$, which separates each pair, and there are other
+vertices on the opposite arcs. Thus $u$ does not request the
+same joins. These leaf joins do not consume any credit from
+the triangle joins.
+
+For the remaining interval accounting, start with $7i+5f-f'$
+at each exceptional vertex, reserving the other $3f'$ for local
+savings. This still needs to pay one interval for each
+nontriangular corner not counted in $f'$, in addition to the
+budget of $4f$. At such a corner, the two neighboring corners
+on the face have degree six and are inactive. Charge one half
+to each along the corresponding side.
+
+Two cases allow further joins. First, let a degree-four vertex
+$v$ have a unique exceptional neighbor $u$, with triangular
+faces on both sides of $vu$. For either third corner $w$, on $uw$
+attach the noncentral interval of the $v$ mark to the central
+interval of the $u$ mark. This interval at $v$ is unused by the
+triangle joins: the join at $w$ uses the third line through $w$.
+If the other triangle at $vu$ is present, its third corner
+lies opposite $w$ on the other support through $v$, so it
+does not give a triangle join on $uw$ either. The center $u$
+has higher degree, so neither target interval has an earlier
+attachment of its own.
+
+Second, for a requester $v$ with an exceptional exterior apex
+$u$ at two opposite sides, use both of the other side lines,
+those meeting at $u$. The noncentral intervals of the $v$ mark
+attach to the central intervals of the $u$ mark there. These
+lines are distinct from the ones used for the opposite-side
+joins. The $v$ mark has no triangle joins and cannot be the
+target of an opposite-side join since all its inner faces are
+triangular. If $u$ is degree four, it has four regular neighbors
+and a nontriangular inner face, so it has no central attachment
+of its own. In both cases each further join uses a fresh
+noncentral interval as a leaf; earlier joins to that interval
+are themselves only attachments of leaves.
+
+Here are the interval savings for a degree-four vertex $v$.
+\begin{itemize}
+\item With three or four exceptional neighbors, the local
+bound saves at least six from $14+5f-f'$. For $c=0$ it is two,
+and for $c=1$ the estimate $\sum_w f_w\ge2-2f+f'$ gives
+at most $8+2f-f'$.
+\item With two adjacent exceptional neighbors the local
+bound is $11+5f-f'$. More precisely the savings from
+$14+5f-f'$ are at least $3+3f'$, by
+$A_v\ge1-f+f'$ and $\sum_w f_w\ge4-2f+f'$.
+If $f'>0$ this suffices. Otherwise both exceptional neighbors
+have higher degree, since their edges to $v$ have triangles
+on both sides. Give $v$ both full central credits and one
+more from its two triangles with a regular and an exceptional
+neighbor.
+\item With two opposite exceptional neighbors, the local
+bound is at most $14+2f-f'$. For $f\ge2$ it saves six.
+For $f=1$, one exceptional neighbor has triangles on both
+sides of the edge to $v$, so it has higher degree. The central
+credits total at least $3/2$ and the three triangle credits
+total at least $3/2$, in addition to the local saving of three.
+For $f=0$, both exceptional neighbors have higher degree.
+The four triangle joins are leaves at $v$: at each regular
+neighbor their supports differ, and joins through the two
+opposite regular neighbors use different lines. Thus two
+central and four triangle credits pay six.
+\item With exactly one exceptional neighbor $u$, if both
+corners along $vu$ are nontriangular the local saving $3f'$
+suffices. If just one is nontriangular, take $3f'$, the
+central half-credit, the triangle half-credit and an
+attachment through the regular corner of that triangle.
+For the sixth interval, charge one to the regular corner
+adjacent to $v$ on the nontriangular face, along its side
+to $v$. This side has no other charge at that regular
+corner: $v$ has an exceptional neighbor and this corner
+at $v$ was counted in $f'$.
+If both faces along $vu$ are triangles, $u$ has higher
+degree and gives the full central credit. The two triangle
+joins pay in full at their leaves. One central attachment
+from $v$ and both further attachments to the central
+intervals at $u$ give six in total.
+\item With no exceptional neighbors, if a nontriangular face
+meets $v$, choose one such face and request three intervals
+from each adjacent corner. Otherwise, if a face across a side
+of an inner triangle is nontriangular, choose one such side
+and request three intervals from each endpoint in that face.
+These charged corners belong to $h_0$, since each is adjacent
+to $v$.
+\item Otherwise the inner and outer faces are triangles.
+If an outer apex is exceptional, the two central attachments,
+two opposite-side joins and two further joins onto the apex's
+central intervals pay six. If all outer apices are regular,
+the first stars cost six and the outer stars at most two,
+since opposite triangles have the same apex. At each first
+neighbor, if its middle edge is good, the two end edges are
+good too, by the two outside triangles. The middle star then
+attaches on all three of its lines. If the middle edge is
+bad there is no middle star to add. The total of at most
+eight saves six.
+\end{itemize}
+
+The $4h_0$ allowance pays the $J$ lost joins and the charges at
+inactive degree-six corners, with the following additional joins.
+Along a side to an exceptional endpoint, the charge is either
+one for the single nontriangular-sector case above, or at
+most $7/2$ for a boundary request and its half-credit for the
+vertex budget. A side to an active corner only charges one,
+since an exceptional apex would make that endpoint inactive.
+A side to an inactive regular corner can charge three from
+an opposite apex. With no request the total is at most two.
+With only one request, an excess is possible only when
+a boundary request is charged $7/2$ and the other side
+is charged one. That other charge is either from the
+single-nontriangular-sector case or for a lost mixed join.
+In the first case both exceptional marks contain the corner
+star, so join them on the third line through the corner.
+The boundary requester has a fresh noncentral interval
+there, just as in the two-request cases below.
+
+For a lost mixed join next to a boundary request, keep the
+join if the active-active path on that support has no
+previously kept mixed join. This connects the path to the
+existing mark. At most two such requests can occur at
+the two ends of a path. The one retained join pays the
+half-interval excess at either end. These joins use active
+corner-star intervals, separate from the earlier joins
+between exceptional patches.
+
+If both sides have requests, there are three possibilities.
+\begin{itemize}
+\item Two boundary requests exceed the allowance by at most
+three. Join the two marks on the third support through the
+corner, then attach each boundary center on its line to the
+corner to the other mark.
+\item A boundary request and an apex request exceed it by at
+most $5/2$. Join the marks on the side facing the apex, then
+attach each center on its line to the corner to the other
+mark. These are three different supports.
+\item Two apex requests exceed it by two. Their centers lie
+opposite each other on the third support through the corner,
+and the central intervals overlap there. Join them. Also join
+the noncentral intervals on the outgoing side of the face,
+for a fixed cyclic orientation of its boundary.
+\end{itemize}
+Each boundary requester chooses only one face. Its two
+neighboring corners cannot share an arrangement line, since
+their chord lies inside the nontriangular face. Its noncentral
+joins therefore use at most one fresh leaf per supporting
+line. Its central attachments likewise use different lines.
+An apex requester chooses one face side and its two corner
+lines are distinct. In the two-apex case it uses at most
+one noncentral join per support: at the initial endpoint of
+its chosen side the outgoing support is that side, and at
+the terminal endpoint it is the next side. The noncentral
+two-apex joins are therefore disjoint per line. Any other
+face join there has a boundary leaf, so the forest deductions
+are independent. The central intervals of apex requesters
+are also unused in the earlier joins. They have no exceptional
+neighbors and have only triangular inner faces, so they
+cannot be the higher-degree or nontriangular-inner-face
+targets of the further joins above.
+
+The faces together with the vertex charges cost at most
+$4s$ intervals per nontriangular face, after the $6t_2$
+savings described above.
+
+We also save fourteen edges per degree-four vertex from
+its allowance of $52+14f$. At a regular vertex $w$ with
+$b\ge2$ exceptional neighbors, all their patches contain its star.
+An edge to an exceptional vertex saves at least $b-1$ copies.
+An edge to a regular vertex contributes half this saving at either
+endpoint, since its total duplicate count is at least the larger
+of the two contributions before halving. Thus $w$ supplies at
+least $(b-1)(3+b/2)\ge4(b-1)$ edge savings.
+
+With three or more exceptional neighbors, $c\le1$ and the local
+bound $28+6c+14f-10f'$ already saves at least eighteen.
+With two adjacent exceptional neighbors, we have $c=2$ and
+$A_v\ge1-f+f'$, sharpening the edge bound by six and again
+saving at least eighteen. With two opposite exceptional neighbors
+the local saving is $12+10f'$. If $f'=0$, all four corners are
+triangles, since each corner meets an exceptional neighbor.
+Both regular neighbors are adjacent to both exceptional neighbors
+of $v$. Request two edges at each regular neighbor.
+With exactly one exceptional neighbor, the local saving is
+$6+10f'$. If $f'=0$, the two triangles along that edge share
+regular corners with a higher-degree center, as in the interval
+count. Request four edges at each of those corners.
+
+If $v$ has four regular neighbors and requested interval savings
+from a nontriangular face, request seven edges at each of the same
+two corners. An inactive regular corner has thirteen edges to
+spare in the $16c+3h_0$ face bound after the $14k$ vertex charges,
+since the mixed-side term uses at most three of its sixteen edges.
+It receives at most one request along each of its two sides.
+A boundary requester is the exceptional endpoint of that side,
+whereas an apex requester needs both endpoints regular. With
+two requests, the face pays thirteen and each requesting patch
+pays the remaining half from the shared star at the corner.
+
+Otherwise all the inner and outer faces are triangles. The first
+stars use at most twenty edges. If an outer apex is exceptional,
+the opposite triangle shares that apex, leaving at most one
+regular apex star to add, at cost at most four. The four possible
+middle stars cost at most twenty. The local count is then at most
+forty-four, and each first neighbor is adjacent to the exceptional
+apex as well as to $v$. Request two edges at each. If both outer
+apices are regular, their stars add at most four edges in total,
+since four edges of each apex star are already marked. Each
+good middle star shares its radial edge and two edges to the
+outer stars, so adds at most three. The total is at most thirty-six.
+
+At a regular $w$ the requests on its duplicate star budget are
+of size four, two, or one half. Each exceptional neighbor makes
+at most one request at $w$, since a face requester chooses just
+one face or side. If any request is of size four, the higher-degree
+neighbor associated with it makes no request. Hence the total is
+at most $4(b-1)$. If there are only requests of size two or one
+half, the total is at most $2b\le4(b-1)$ for $b\ge2$. Every request
+on this budget occurs at a corner with at least two exceptional
+neighbors. This proves the edge savings.
+
+Write $m_p$ for the number of marked edges on $p^*$ and $r_p$ for
+the number of transitions from marked to unmarked. A fully marked
+line contributes zero intervals. With $xn=\sum_{i\ge5}\binom i2t_i$,
+the Euler identity gives
+\begin{equation}\label{eq:threshold-bad-edge-count}
+ \begin{aligned}
+ \sum_p r_p&\le24t_2+\sum_{i\ge4}(48-9i)t_i-48
+ \le n(24-237x/10)-144,\\
+ \sum_p m_p&\le102t_2+\sum_{i\ge4}(192-38i)t_i-192
+ \le n(102-509x/5)-600.
+ \end{aligned}
+\end{equation}
+The first upper bound follows from
+$8t_2+7\sum_{i\ge4}it_i+4\sum_{s\ge4}sM_s$ using $s\le4(s-3)$.
+The second uses $38t_2+26\sum_{i\ge4}it_i+16\sum_{s\ge4}sM_s$.
+The coefficients at $i=4$ are bounded by $24\binom42$ and
+$102\binom42$. For $i\ge5$ they are bounded by
+$(3/10)\binom i2$ and $(1/5)\binom i2$, respectively.
+
+Let $q_p$ be the total number of partners at vertices incident only
+to marked edges on $p^*$. A marked interval with $j$ edges has
+$j-1$ such vertices. The same count $m_p-r_p$ holds when the line
+is fully marked. Every exceptional vertex is internal on each
+of its supporting lines. Its correction to the two partners
+of a regular vertex is $i-3$ on each of its $i$ lines. Thus
+\[
+ \sum_p(q_p+2r_p)=2\sum_p m_p-2t_2+\sum_{i\ge4}i(i-3)t_i
+ \le n(202-998x/5)-1192.
+\]
+Here the coefficient at $i=4$ is $84\le202\binom42$, and for $i\ge5$
+it is $2(192-38i)+i(i-3)\le(12/5)\binom i2$.
+Put $\bar r=24-237x/10-144/n$, so $\sum_p r_p\le n\bar r$.
+
+Let $U$ count the points on lines containing at least five points of $P$.
+These lines contain at most $xn/2$ points, counted with multiplicity,
+because $v\le\binom v2/2$ for $v\ge5$. The Euler identity also gives
+$t_2\ge\sum_{v\ge4}(v-3)t_v$. As
+$v\le 5(\binom v2+v-3)/12$ for $v\ge5$, the pair budget implies
+$U\le5n/12$.
+
+Take a segment of $p^*$ with
+at least four consecutive really good edges and with at least four
+edges outside it. The width-five triangular strip in the proof of
+Green--Tao~\cite[Proposition 5.1]{GT} has lines dual to points
+$p_{-2},\ldots,p_2$, $q_{-m},\ldots,q_{-1}$, and $r_1,\ldots,r_m$,
+with $p_0=p$ and $m\ge8$. The triples $p_i,q_{-j},r_{j-i}$ are collinear
+for all indices in range. The central intersections on $p^*$ are
+consecutive and include the vertices of the segment. They are distinct
+because the $m$ indices fit within the cycle of $p^*$ by the four
+outside edges. Similarly the five intersections indexed by $i$ on
+$q_{-3}^*$ are consecutive, so they are distinct on a line with at
+least fifteen vertices. In particular the five $p_i$ are distinct.
+By \cite[Lemma 4.4]{GT}, the strip points lie on a cubic curve through $p$.
+
+If a strip cubic has an irreducible conic $\sigma$ with $p\notin\sigma$,
+the strip curve is $\sigma\cup\ell$ for a line $\ell$ through $p$.
+For every $j$ but at most one, $q_{-j}$ and $r_j$ both lie on $\sigma$.
+Indeed the distinct lines of the triples $p,q_{-j},r_j$ meet $\ell$
+only in $p$ except when the triple line is $\ell$ itself. For each
+$i\in\{-2,-1,0,1,2\}$, there is a $j$ for which both $j$ and $j-i$
+are in range and avoid the exceptional index, since $m\ge8$.
+The line $q_{-j}r_{j-i}$ then forces $p_i\in\ell$, as it has already
+met $\sigma$ in its two distinct points. Hence $\ell$ contains five
+distinct points of $P$. Consequently, if $p$ lies on no line with at
+least five points of $P$, every nonlinear component of the strip
+cubic contains $p$.
+
+Whenever a strip cubic has an irreducible conic, its line factor
+$\ell$ contains at least five points of $P$. The preceding
+argument covers $p$ outside the conic. If $p$ lies on the conic
+and also on $\ell$, any central triple on a line other than
+$\ell$ would put three points on the conic. Thus if $p$ lies on
+the conic it is off $\ell$. Each central triple then has a partner
+on $\ell$, since it cannot have three points on the conic.
+The distinct central lines meet $\ell$ at distinct points, so
+there are at least $m\ge8$ points on $\ell$ in this case.
+
+We will find a fixed irreducible nonlinear curve containing $a$ points.
+Let $s_0=n-U$. The required bound is $a\ge(s_0-88)/14$, or $a\ge381$
+in the case where $54r_p+q_p\ge1210$ for every $p$.
+Since each marked edge belongs to a marked star, every counted
+interval contains at least two edges. Thus $m_p\ge2r_p$ and
+$q_p\ge m_p-r_p\ge r_p$.
+
+If some $p$ has $m_p\le3$, then there is at most one marked interval
+on $p^*$. Use the strip of its unmarked block after trimming at most
+four vertices to leave four edges outside the strip. If the entire
+line is unmarked, take all but four edges. This gives a single cubic
+covering all but at most $\sqrt{8n+32}+8$ points: use the
+shared pencil budget for the at most four marked vertices and
+allow eight points for trimming. For $n\ge266$, we have
+\[
+ (n-80)^2-16(8n+32)=(n-266)(n-22)+36>0,
+\]
+so $\sqrt{8n+32}+20<n/4$. The line components contain at most
+$U+12$ points. After removing them, more than $n-U-n/4\ge n/3$
+points remain on nonlinear components. A cubic has at most one
+nonlinear component, which therefore contains more than $n/3$ points.
+
+In the remaining case every $p$ has at least four marked edges.
+Each unmarked block already leaves four edges outside it, so no
+trimming is needed. For each block with at most three edges take a
+homogeneous cubic through $p$ and the at most eight partners at its
+vertices. Use the strip cubic for every longer block. The resulting
+cubics cover all but at most $q_p$ points as long as a block exists.
+There are at most $r_p$ nonlinear components. If there are $t$
+such components and $L$ line components, then $L+2t\le3r_p$,
+and the line components cover at most $U+4L$ points.
+
+For any union of $k$ distinct nonlinear components, let $v$ be
+its number of points of $P$. For a point outside the union and on
+no line with at least five points of $P$, the strip cubics contain
+none of the components. Each long block meets the union in at most
+$9k$ points, and each short block costs at most eight partners.
+All other partners cost at most $q_p$, including the fully marked
+case. There are at least $s_0-v$ eligible outside points. Thus
+\begin{equation}\label{eq:threshold-union-charge}
+ v(s_0-v)+\sum_{p\ \mathrm{on\ the\ union}}(9kr_p+q_p)
+ \le\sum_p(9kr_p+q_p).
+\end{equation}
+
+In each of the next three cases, use all the blocks of the chosen
+pivot to build the cover. A line meeting any of the three small
+charge bounds has an unmarked edge, since a fully marked line has
+$q_p=n-1$. If $18r_p+q_p\le284$, then $r_p\le14$ and
+$q_p+4L\le284-6r_p-8t\le284-14t$. Removing the line components
+therefore retains at least $s_0-284+14t\ge t(s_0-88)/14$ points.
+Some nonlinear component has the required size.
+
+Otherwise $18r_p+q_p\ge285$ everywhere. Suppose all the
+components of a cover have fewer than $(s_0-88)/14$ points.
+The union of any two then has $v\le s_0/7$.
+Using \eqref{eq:threshold-union-charge} and the minimum charge
+of 285 gives
+\[
+ v(s_0+285-v)\le n(586-2894x/5).
+\]
+If $v\ge 11s_0/100$, the left side is at least
+$(979/10^4)s_0^2+(3135/100)s_0$, by monotonicity of
+$v(s_0+285-v)$ for $v\le s_0/7$.
+After division by $n$, the lower bound is at least
+\[
+ (5547/10)(1-x/2)^2+(627/20)(1-x/2)\ge11721/20-(4563/8)x>586-2894x/5
+\]
+for $0\le x\le1$. Thus the two component sizes sum to at most
+$11s_0/100+9$ after adding back their common points.
+
+If some $p$ has $36r_p+q_p\le665$, then $r_p\le17$ and removing
+the line components retains at least $s_0-665+32t$ points.
+For $t=1$ this exceeds $(s_0-88)/14$. For $2\le t\le17$, the
+sum of the component sizes is at most $t(11s_0/100+9)/2$
+by the pair bound. But
+\[
+ s_0-665+32t > t(11s_0/100+9)/2,
+\]
+using $s_0\ge7n/12$ and $t\le17$. This again forces the required
+component. In these comparisons the positive number of retained
+points rules out $t=0$.
+
+In the remaining case $36r_p+q_p\ge666$, so
+$27r_p+q_p\ge504$ by $37(27r_p+q_p)\ge28(36r_p+q_p)$.
+If all components of a cover have fewer than $(s_0-88)/14$ points,
+then for the union of any three, $v\le3s_0/14$ and
+\[
+ v(s_0+504-v)\le n(802-7921x/10).
+\]
+For $v\ge151s_0/1000$, the left side divided by $n$ is at least
+\[
+ (7263/10)(1-x/2)^2+76(1-x/2)\ge8023/10-(7643/10)x>802-7921x/10.
+\]
+Indeed, evaluating the increasing product at $151s_0/1000$
+gives
+\[
+ (128199/10^6)s_0^2+(76104/1000)s_0,
+ \qquad 128199N/10^6\ge7263/10.
+\]
+Adding back at most nine points per pairwise intersection bounds
+the three component sizes together by $151s_0/1000+27$.
+
+If some $p$ has $36r_p+q_p\le702$, then $r_p\le18$ and the
+cover retains at least $s_0-702+32t$ points after removing the
+line components. For $t=1,2$ this exceeds $t(s_0-88)/14$.
+For $3\le t\le18$, summing the triple bounds gives at most
+$t(151s_0/1000+27)/3$ points, less than $s_0-702+32t$.
+The last comparison follows from $s_0\ge7n/12$, first at
+$t=18$ and then for smaller $t$. Thus there is a component
+of the required size in this case as well.
+
+In the remaining case $36r_p+q_p\ge703$, so $27r_p+q_p\ge532$.
+A union of three components of sizes less than $(s_0-88)/14$
+now satisfies
+\[
+ v(s_0+532-v)\le n(802-7921x/10)-4792.
+\]
+We claim that $v<(299s_0-10xn)/2000+7/4$. To see this, put $X=xn$.
+At $z=(299s_0-10X)/2000$ the increasing product
+$v(s_0+532-v)$ has value $z(s_0+532-z)$. Multiplying by $4\cdot10^6$,
+this value is at least
+\[
+ 508599s_0^2+318136000s_0-14120nX-10640000X.
+\]
+Here we used $s_0\le n$ and $X\le n$ in the negative terms.
+For $x\le1/2$, use $s_0^2\ge n(n-X)$; for $x\ge1/2$, use
+$s_0^2\ge n(n-7X/8)$, from $(1-x/2)^2\ge1-7x/8$ on that
+interval. After dividing by $n$ and using $s_0\ge n-X/2$, the
+resulting two lower bounds on $4\cdot10^6 z(s_0+532-z)/n$ are
+\[
+ 318136000-169708000x+
+ \begin{cases}
+ n(508599-522719x),&x\le1/2,\\
+ n(508599-(3673153/8)x),&x\ge1/2 .
+ \end{cases}
+\]
+In each case the coefficient of $n$ is nonnegative. For $n\ge5683$,
+substitute $5683$ and compare at the endpoints of each interval.
+For $5666\le n\le5682$, if $v\ge z+7/4$, then
+\[
+ v(s_0+532-v)-z(s_0+532-z)
+ =(v-z)(s_0+532-v-z)\ge (7/4)(5s_0/8+532),
+\]
+since $v\le3s_0/14$ and $z\le299s_0/2000$.
+Use $s_0/n\ge1-x/2$ in this gain. Substituting $5666$ into
+the affine lower bounds and retaining the gain and the $4792$
+rebate contradicts the upper bound in both rich-share intervals.
+
+If the three components are all cubic, they share the
+chosen pivot. Outside the pivot their pairwise intersections have
+size at most eight, and the pivot adds two to the excess of the
+size sum over the union. If at least one is a conic, pairwise
+intersections add at most $9+6+6=21$. Thus the individual sizes sum
+to at most $(299s_0-10X)/2000+111/4$.
+
+If some $p$ has $36r_p+q_p\le733$, then $r_p\le19$ and the
+cover retains at least $s_0-733+32t$ points after removing
+line components. For $t=1,2$ it exceeds $t(s_0-88)/14$.
+For $3\le t\le19$, the three-component bounds give a
+total of at most $t\bigl((299s_0-10X)/2000+111/4\bigr)/3$.
+The retained points exceed this total even at $t=19$, since
+$319s_0+190X\ge319n>1804500$, and therefore also for
+smaller $t$. This forces a component of the required size.
+
+It remains to consider the case where $36r_p+q_p\ge734$.
+In the next two cover arguments, assign each covered point
+off the line factors to one nonlinear component containing it.
+For any group of components, its assigned sets are disjoint.
+Their total size is therefore at most the union size, without
+adding back any intersections.
+
+Suppose the components of a cover each have fewer than
+$(s_0-88)/14$ points. We use the following two applications of
+\eqref{eq:threshold-union-charge}. The values $J,D,C$ give the
+upper bound $v(s_0+C-v)\le n(J-Dx)$ for a group of $k$ components.
+\[
+ \begin{array}{c|rrr|rr}
+ k & J & D & C & \alpha & \beta\\ \hline
+ 4&1018&5027/5&734&192/1000&5/1000\\
+ 5&1234&12187/10&966&2318/10000&7/1000
+ \end{array}
+\]
+The second row applies when $45r_p+q_p\ge966$ everywhere.
+For each row we claim $v<\alpha s_0-\beta X$.
+In fact, put $z=\alpha s_0-\beta X$. If $v\ge z$, then
+$v(s_0+C-v)\ge z(s_0+C-z)$ since $v\le k s_0/14$.
+Expanding and using $s_0\le n$ and $X\le n$ in the negative
+terms gives
+\[
+ \frac{z(s_0+C-z)}{n}\ge
+ n\bigl(\alpha(1-\alpha)(1-x/2)^2-\beta(1-2\alpha+\beta)x\bigr)
+   +C\alpha(1-x/2)-C\beta x .
+\]
+Use $(1-x/2)^2\ge1-x$ for $x\le1/2$ and
+$(1-x/2)^2\ge1-7x/8$ for $x\ge1/2$. In either interval the
+resulting coefficient of $n$ is nonnegative. For $n\ge5682$ substitute $5682$ into these lower bounds.
+At both endpoints of each interval the bounds exceed $J-Dx$.
+For $N\le n<5682$ the global charge retains a constant
+rebate of $6088$ in the four-component bound and $7384$ in
+the five-component bound. These rebates are at least $n$
+and $6n/5$, respectively. Compare the endpoint lower bounds
+at $n=N$ with $J-1-Dx$ in the first row and $J-6/5-Dx$ in the
+second. The lower bounds exceed both comparisons.
+
+If some pivot has $45r_p+q_p\le965$, then $r_p\le20$.
+The bound on $q_p$ leaves an unmarked edge. Its cover retains at least $s_0-965+41t$ points off the
+line factors. For $t<4$ this exceeds $t(s_0-88)/14$.
+For $4\le t\le20$, summing the bounds on the assigned sets
+over groups of four bounds the retained count by
+$t(192s_0-5X)/4000$. The lower bound exceeds this upper bound
+at $t=20$, since $160s_0+100X\ge160n>580000$,
+and hence for all smaller $t$. Thus a component reaches
+$(s_0-88)/14$.
+
+Otherwise $45r_p+q_p\ge966$, and the five-component bound
+applies. If some pivot has $54r_p+q_p\le1198$, then $r_p\le21$
+and again there is an unmarked edge. The cover retains at least $s_0-1198+50t$ points.
+For $t<5$ this exceeds $t(s_0-88)/14$. For $5\le t\le21$,
+the bounds on groups of five give an upper bound of
+$t(2318s_0-70X)/50000$. The retained count exceeds this
+at $t=21$, since $1322s_0+1470X\ge1322n>7400000$,
+and hence for all smaller $t$. This again gives the
+required component.
+
+Otherwise $54r_p+q_p\ge1199$ everywhere. If $r_p\le21$,
+subtract at most $21$ times the difference in the coefficients
+of $r_p$. If $r_p\ge22$, use $q_p\ge r_p$. This gives
+$45r_p+q_p\ge1010$, $42r_p+q_p\ge946$, and $9r_p+q_p\ge220$.
+For $n\ge5682$ choose a pivot $p$ with
+$114r_p+q_p\le2890-2854x-17320/n$ by the global charge bounds.
+For $n<5682$ let $I_p$ be the number of other points $z$ for
+which $p$ is on no long-strip cubic of $z^*$. Each $z$ misses
+at most $q_z+8r_z$ partners in its long-strip cover. Counting
+in the opposite order gives
+$\sum_p I_p\le\sum_z(q_z+8r_z)\le346n$. Choose a pivot $p$ with
+\[
+ 114r_p+q_p+(I_p-346)/384\le2890-2854x-17320/n.
+\]
+Since $17320/n\ge 2+346/384$ in this range, it follows that
+\[
+ 114r_p+q_p+I_p/384\le2888-2854x.
+\]
+
+Write $r=r_p$. In every case $r\le25$ by $q_p\ge r$,
+and $p^*$ has an unmarked edge. Write $j$ for its number
+of short blocks. There is a long block, since otherwise
+$n-1\le q_p+8j\le2891+200$. Retain the cubics of the long
+blocks. They cover $p$ and have total degree at most $3(r-j)$.
+If $W$ points are uncovered, put $W_0=\max(0,W-8j)$ so
+that $W_0\le q_p$.
+
+Let $L$ be the number of line components and $d$ the total degree
+of the nonlinear components, so $L+d\le3(r-j)$. Let $T$ be the
+covered points on none of the line components, and let $S$ be
+the points of $T$ on no line with at least five points of $P$.
+Write $\chi=1$ if the cover contains a conic and zero otherwise.
+In the first case there is at least one rich line factor by the
+long-strip argument. Thus defining $S$ charges at most $4(L-\chi)$
+points on the line factors of size at most four. For $T$, the
+excesses $(v-4)_+$ on line factors have squares bounded by
+$2\binom v2$ for $v\ge5$. Their sum is at most
+$\sqrt{2Lxn}\le L+xn/2$. Put $P_0=n-W_0-xn/2$. Then
+\[
+ |S|\ge P_0-8j-4(L-\chi),\qquad |T|\ge P_0-8j-5L.
+\]
+When $n\ge5682$, use $H=5689$ and $c=291$ for $n\ge5689$,
+or $H=5682$ and $c=287$ for $n<5689$. With
+$A=2890-114r-2854x$, we have $W_0\le A-17320/n$ and
+$W_0/n\le(A-3+300x)/H$. For $x\ge1/100$ the latter follows
+from $W_0\le A$ and $n\ge H$. For $x<1/100$ we have $A\ge6$
+and
+\[
+ n^2(A-3)-H(nA-17320)
+  =(n-H)((A-3)n-3H)+H(17320-3H)\ge0,
+\]
+giving $W_0/n\le(A-3)/H$. It follows that
+$P_0/n\ge(b-cx)/H$ with $b=H-2887+114r$.
+If $5682\le n<5689$ and $X=0$, integrality improves
+$q_p$ to at most $2886-114r$, so we can increase $b$ by one.
+
+When $n<5682$, put $b_*=n-2888+114r$. The weighted pivot
+bound gives $P_0\ge b_*+I_p/384$, using $2854x\ge X/2$.
+In all cases the lower bounds and $8j+4L\le12r$ imply $|S|\ge2507$.
+If $r\le5$ or $d\le4$, there are at most five nonlinear components
+and one contains at least 381 points. We may assume $r\ge6$ and
+$d\ge5$.
+
+Suppose each nonlinear component contains at most 380 points.
+There are at least five such components since $|T|\ge2507$.
+For any five cubic components, \eqref{eq:threshold-union-charge}
+and $45r_p+q_p\ge1010$ give
+\[
+ v(s_0+1010-v)\le n(1234-12187x/10)-7384.
+\]
+Since $v\le1900$ and $s_0\ge7n/12$, if $v\ge1299$ the left
+side is at least $1299(s_0-289)$. This exceeds the right side
+by $U\le xn/2$ and $65n>1299\cdot289-7384$. Thus $v\le1298$.
+All five cubic components contain the chosen pivot, since
+each is an entire long-strip cubic. After removing the pivot
+each pair intersects in at most eight points. Thus the sum of
+the five sizes is at most $1298+10\cdot8+4=1382$.
+
+If a group of five includes a conic, their total degree is
+at most 14, so each long block costs at most 42 partners in
+the proof of \eqref{eq:threshold-union-charge}, and we have
+$42r_p+q_p\ge946$ in the present case.
+Consequently
+\[
+ v(s_0+946-v)\le n(1162-5738x/5)-6952.
+\]
+For $1220\le v\le1900$, the left side is at least
+$1220(s_0-274)$, which exceeds the right side by $U\le xn/2$
+and $58n>1220\cdot274-6952$. Thus $v\le1219$ and the sum of
+the five sizes is at most $1219+90=1309$, by pairwise intersections.
+In either case the sum is at most 1382.
+
+Assign each $q\in T$ to one nonlinear component containing $q$.
+Fix $p\in S$ and count partners $q\in T$ whose assigned component
+does not contain $p$. The degree of these components is at most
+$d-2$, since $p$ lies on a nonlinear component. None of them can
+be a component of a strip cubic through $p$, by the conic argument
+and because an irreducible cubic uses the entire degree.
+Thus B\'ezout gives at most $3(d-2)$ such partners per long block.
+If the cover contains no conic, then $p$ lies on a component of
+degree three and the bound improves to $3(d-3)$. In that case
+$d\ge6$, so both bounds also cover the at most eight partners
+in any short block. The remaining partners cost at most $q_p$.
+
+The ordered pairs excluded from this count have $p$ on the
+component assigned to $q$. Write $276-\delta$ for the fifth
+largest component size. The sum of the five largest sizes is
+at most 1382, so by integrality $\delta\ge0$. The largest
+four exceed $276-\delta$ by a combined total of at most
+$2+5\delta$. Each of the four is assigned at most 380 points.
+The contribution is at most
+\[
+ (276-\delta)|T|+(2+5\delta)\cdot380\le276|T|+760,
+\]
+since $|T|\ge2507$. Combining the counts gives
+\[
+ (|S|-276)|T|\le760+
+ n\bigl((9r-9j-8)\bar r+202-998x/5-1192/n-3\bar r(L+\epsilon)\bigr),
+\]
+where $\epsilon=1-\chi$. The coefficient of $r_p$ in
+$3(d-2-\epsilon)r_p+q_p$ after separating $q_p+2r_p$ is
+nonnegative, so we can use $d\le3(r-j)-L$.
+
+The difference between $P_0(P_0-276)$ and $(|S|-276)|T|$ is
+$(P_0-|S|)P_0+(|S|-276)(P_0-|T|)$. Since $0\le P_0\le n$
+and $276\le|S|\le n$, this is at most
+$n(16j+9L-4\chi)-1380L$ using the two coverage bounds.
+The net line and short-block adjustment after division by $n$
+is therefore at most
+\[
+ (9-3\bar r)L-3\bar r\epsilon-4\chi
+ +(16-9\bar r)j-1380L/n.
+\]
+At $x=0$ we have $9-3\bar r\le-629/10$ and $16-9\bar r\le0$.
+If $\chi=1$ then $L\ge1$, and the adjustment is at most
+$-669/10-1380/n$. When $\chi=0$, it is at most
+$-72+432/n\le-716/10-1380/n$. At $x=1$ the adjustment is
+at most $16j+9L\le27r$, since $\bar r\ge0$ and $L+3j\le3r$.
+We obtain
+\[
+ \begin{aligned}
+ P_0(P_0-276)&\le nB(x)-K,\\
+ B(x)&=(9r-8)(24-237x/10)+202-998x/5\\
+     &\qquad -(669/10)(1-x)+(27r+1)x,\\
+ K&=144(9r-8)+1192+1380-760 .
+ \end{aligned}
+\]
+If $X=0$, a conic cannot occur in the long-strip cover, since
+its line factor contains at least five points of $P$. In that
+case we can decrease $B(0)$ by $47/10$.
+
+\paragraph{The weighted pivot range $N\le n<5682$.}
+Let $c_3$ be the number of irreducible cubic components of
+the chosen cover. They all contain $p$, and
+$d\le2(r-j)+c_3$ since each long block supplies at most one
+nonlinear component. Let $z\in S$ be distinct from $p$ and have
+a long-strip cubic containing $p$. For the nonlinear components
+that do not contain $z$, count the intersections with this
+particular strip. The cubic components in this count all
+contain $p$, so all their copies of $p$ beyond the first can
+be deducted. If $c_z$ cubic components contain $z$, this
+saves at least $\max(0,c_3-c_z-1)$ partners on the block.
+The total degree $d_z$ of components containing $z$ satisfies
+$d_z\ge\max(2+\epsilon,3c_z)$, so this block also saves
+$3(d_z-2-\epsilon)$ against the previous per-block allowance.
+Together these savings are at least $c_3-2$.
+
+For each such $z$ there is at least one long block. The degree
+slack $3(r-j)-L-d\ge0$ saves at least three times that slack
+in the charge for $z$. Since $d\le2(r-j)+c_3$, the saving
+including the repeated pivot is at least $r-j-L-2$.
+This applies to at least $|S|-I_p-1$ points.
+Put $G_I=(r-3)(b_*-I_p-5)$. If $j=0$ and $L\le\chi$,
+then $r-j-L-2\ge r-3$, and $|S|\ge b_*-4$.
+The saving is at least $G_I$, also when $G_I$ is negative.
+Otherwise at the zero-rich endpoint of the line-and-short-block
+adjustment there is a loss of at least an extra $(629/10)n$:
+either $j\ge1$, or at least one additional line factor
+contributes the coefficient at most $-629/10$.
+This exceeds $G_I$, since $G_I\le22n$. At the other endpoint
+the existing upper bound still applies. Interpolating the
+adjustment for the fixed cover subtracts
+$G_I(1-x)\ge G_I-22X$ from the upper bound on $P_0(P_0-276)$.
+The zero-rich bonus still applies.
+
+The factor $2b_*-276$ exceeds $384(r-3)$ for
+$6\le r\le25$ and $n\ge N$. Therefore
+\[
+ P_0(P_0-276)+G_I
+ \ge b_*(b_*-276)+(r-3)(b_*-5).
+\]
+Indeed the extra $I_p/384$ in the lower bound on $P_0$
+increases its product by at least $(r-3)I_p$,
+which pays for the $I_p$ term in $G_I$.
+Write $\sigma=47/10$ when $X=0$ and zero otherwise.
+The required strict inequality is now
+\[
+ b_*(b_*-276)-nB(x)+K+\sigma n+(r-3)(b_*-5)-22X>0.
+\]
+The left side increases with $X$ within the positive-rich
+case, since the coefficient of $X$ in $10nB(x)$ is
+$579-1863r$. It is enough to use $X=0$ and $X=10$ in the
+respective cases. For each endpoint the left side increases
+with $n$ on $n\ge N$. At $n=N$, multiplying by ten gives
+a quadratic in $\Delta=24-r$. In both cases its constant
+term and its value at $\Delta=-1$ are positive, and its
+quadratic coefficient is positive and exceeds the negative
+of its linear coefficient. Thus it is positive for all
+integers $\Delta\ge-1$.
+
+\paragraph{The original pivot range $n\ge5682$.}
+Put $z=(b-cx)/H$. Since $P_0/n\ge z>276/H$,
+\[
+ \frac{P_0(P_0-276)+K}{n}\ge nz^2-276z+K/n
+ \ge Hz^2-276z+K/H.
+\]
+The last difference is $(n-H)(z^2-K/(nH))\ge0$ because
+$b-cx\ge3190$ and $K\le33060$. Dropping the nonnegative term
+$c^2x^2$, it is enough for a contradiction to have
+\begin{equation}\label{eq:threshold-largest-component}
+ F(x)=b(b-276)-c(2b-276)x-HB(x)+K>0.
+\end{equation}
+For every case let $\Delta=24-r$, an integer at least $-1$.
+\begin{itemize}
+\item If $n\ge5689$, ten times $F(0)$ is
+$46481-36720\Delta+129960\Delta^2$.
+At $x=1$ the product term is
+$(b-c)(b-276-c)-c^2\ge3190\cdot2900-c^2$,
+while $B(1)\le744$. Both endpoints are positive.
+\item If $n<5689$ and $X=0$, use the increase of one in $b$
+and the decrease of $47/10$ in $B(0)$. Ten times $F(0)$ is
+$24792-38160\Delta+129960\Delta^2$.
+\item If $n<5689$ and $X>0$, then $X\ge10$ because a rich line
+contributes at least $\binom52$ pairs. Thus $x\ge10/5689$.
+At $x=10/5689$, multiplying $F$ by $10\cdot5689$ gives
+\[
+ 206177912-303433380\Delta+739342440\Delta^2.
+\]
+At $x=1$ the same uniform lower bound for the product applies.
+\end{itemize}
+The quadratics are positive at $\Delta=-1,0$ and for every
+integer $\Delta\ge1$. Affine interpolation in the indicated
+intervals proves that some component has at least 381 points.
+
+Fix the resulting component. All outside points are eligible for
+the count below if it is a cubic. For a conic, use the outside
+points lying on no line of size at least five. For an eligible
+outside point, a strip cubic cannot contain the fixed component.
+If an eligible outside point had $m_p\le3$, the single-strip bound
+and B\'ezout would give $a\le\sqrt{8n+32}+17<n/3$. In the case where
+any short mark existed, the fixed component has $a>n/3$. Thus
+every eligible outside point can use its long blocks without
+trimming. If its dual line is fully marked, all partners are
+counted by $q_p$.
+
+If the component is a cubic, B\'ezout charges at most nine
+partners per long block, and a short block charges at most
+eight. Summing over eligible outside points gives
+\[
+ a(n-a)\le\sum_{p\ \mathrm{outside}}(9r_p+q_p)
+ \le n(370-731x/2)-2200.
+\]
+If $a\ge(s_0-88)/14$ and $a\le6n/7$, then
+\[
+ 196a(n-a)-(s_0-88)(14n-s_0+88)
+ =(14a-s_0+88)(14n-s_0+88-14a)\ge0.
+\]
+The factored lower bound gives
+$a(n-a)/n\ge (13n/196)(1-x/2)-1144/196$.
+For $n\ge5667$ this exceeds $370-731x/2$ at both endpoints
+of the interval $0\le x\le1$. For $n=5666$ it exceeds
+$370-731x/2-2200/n$ at both endpoints. This contradicts
+the outside-pair bound in both ranges.
+
+In the remaining branch $a\ge381$ and each of the $a$ points
+of the component has charge $9r_p+q_p\ge220$. Subtracting their
+charges from the sum over all points yields $a(n+220-a)\le370n$.
+If $a\le6n/7$, then
+\[
+ a(n+220-a)-381(n+220-381)=(a-381)(n+220-a-381)\ge0.
+\]
+But $381(n+220-381)>370n$ for $n\ge N$. Hence in either branch
+$a>6n/7$, so $n-a\le431$. There are $m\ge a-1$ smooth points on
+the cubic and $k=n-m\le432$ other points. Apply
+Proposition~\ref{prop:on-cubic} if $k=0$ and
+Proposition~\ref{prop:near-cubic-parity} otherwise, since $N\ge9\cdot432+36$.
+
+If the component is a conic, put $k_0=n-a$. A three-point line
+meeting the conic uses two pairs crossing between the conic and
+its complement. A line wholly in the complement uses three pairs
+there. Thus $6L_3(P)\le3ak_0+k_0(k_0-1)$ and the assumed target
+gives $a(a-k_0)\le3n-k_0-2$. In either branch $a\ge36$, so
+$a-k_0>n/12$ would violate this inequality. Hence $24a\le13n$,
+which gives $14a\le13s_0$ since $s_0\ge7n/12$.
+
+B\'ezout charges at most six partners per long block, and a
+short block costs at most eight. The conic bound is therefore
+\[
+ a(s_0-a)\le\sum_{p\ \mathrm{eligible\ outside}}(8r_p+q_p)
+ \le n(346-1709x/5).
+\]
+If $a\ge(s_0-88)/14$, then
+\[
+ 196a(s_0-a)-(s_0-88)(13s_0+88)
+ =(14a-s_0+88)(13s_0+88-14a)\ge0.
+\]
+As $s_0/n\ge1-x/2$ and $13n/196\ge375$, we get
+\[
+ a(s_0-a)/n\ge 375(1-x/2)^2-6
+ \ge375(399/400-19x/20)-6>346-1709x/5.
+\]
+The last comparison holds at both endpoints. If instead
+$a<(s_0-88)/14$, then $a\ge381$ and
+$a(s_0-a)/n> (381\cdot13/14)(1-x/2)>346-1709x/5$ on the same
+interval. Both contradict the conic bound.
+\end{proof}
+
+The file \texttt{orchard\_threshold.lean} in \texttt{research} checks
+the arithmetic inequalities from the geometric hypotheses.
 
 \section{Extensions of two classical configurations}
 

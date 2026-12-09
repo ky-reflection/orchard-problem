@@ -11,6 +11,16 @@ Run the verification commands below from the repository root. The historical res
 
 Some exploratory probes require SciPy or the cited external `orchard-15` code. The release verifier uses the pinned Python environment above. [Historical research log](REPRODUCE.txt)
 
+## Lean Check for the Global Threshold
+
+Use an existing Lean toolchain with the standard library. From the repository root, run the following command, tested with Lean 4.34.1.
+
+```sh
+lean research/orchard_threshold.lean
+```
+
+The file proves the integer inequalities for the vertex, face, and pair budgets, the internal marked-vertex, pivot, point-assignment, and line-component bounds, the successive low-charge cover bounds, the bounds on unions of two through five components, the long-strip cover inequality, the weighted pivot bounds, cancellation of the incoming-miss term, and endpoint inequalities, and the final cubic and conic estimates at the global threshold of 5,666. The file also checks the arithmetic of the near-cubic exclusion criterion `n >= 9k + 36`, where `k` counts the points outside the smooth real locus of the cubic. The statements take the geometric incidence counts, strip-cover bounds, and cleared denominators as hypotheses. The manuscript gives those reductions. [Lean proof](../research/orchard_threshold.lean) · [Mathematical derivations](derivations.tex)
+
 ## Python Environment Setup
 
 Create a fresh virtual environment with `uv` from the repository root and install the pinned requirements.
@@ -29,6 +39,7 @@ Each check in [scripts/verify.py](../scripts/verify.py) either inspects archived
 
 | Invocation | Mode | What it checks |
 | --- | --- | --- |
+| `python scripts/verify.py` | Exact arithmetic | Checks the numerical inequalities at the endpoint of the global orchard threshold in the manuscript |
 | `python scripts/verify.py` | Archived coverage check | Reads archived coverage and verdicts for 17, 19, and 20 points without repeating their full upstream enumerations |
 | `python scripts/verify.py` | Live exact recomputation | Recounts exact projective lines for the 19-point 52-line and 20-point 57-line constructions and rechecks a polynomial identity used at 20 points and 59 lines |
 | `--replay-18` | Live C++20 enumeration | Builds the C++20 checker and replays all seven supports (65,842,560 axis-order pairs per target) for both 47-line and 48-line targets at 18 points |

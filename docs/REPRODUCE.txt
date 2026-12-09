@@ -237,8 +237,8 @@ reduced by the affine label symmetries gives identical matching
 counts after weighting by orbit size.
 
 The unrestricted values at 17, 18 and 19 are 40, 46 and 52. At 20 the
-current bounds are 57 through 58. A general threshold for unrestricted
-configurations remains pending.
+current bounds are 57 through 58. The explicit global threshold added
+later is in derivations.tex. The release verifier checks its arithmetic.
 
 Coordinate orders and diagonal directions
 
