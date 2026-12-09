@@ -1,0 +1,5830 @@
+{
+  "certificates": [
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "order": 0,
+      "rows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        8,
+        4,
+        3,
+        6,
+        5,
+        7
+      ],
+      "order": 626,
+      "rows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        7
+      ],
+      "order": 181441,
+      "rows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        6,
+        7
+      ],
+      "order": 362884,
+      "rows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        6,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        8,
+        2,
+        1,
+        4,
+        3,
+        5,
+        6,
+        7
+      ],
+      "order": 398904,
+      "rows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        6,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        5,
+        7,
+        8
+      ],
+      "order": 544326,
+      "rows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        5,
+        7,
+        8
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        5
+      ],
+      "order": 725769,
+      "rows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        5,
+        8,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        8,
+        5,
+        7
+      ],
+      "order": 725770,
+      "rows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        5,
+        8,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        8,
+        7,
+        5
+      ],
+      "order": 1088651,
+      "rows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        5
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        8,
+        5,
+        7
+      ],
+      "order": 1270090,
+      "rows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        8,
+        5,
+        7
+      ],
+      "sign_refutations": {
+        "-1": "9333ed7991ce05056bffb79c1143d6b89f8f33cf559b042b78fcabae9a8d661b",
+        "1": "663ea3a969cfda919ef3b9495515231c9610b96e2badc6c33200a709455ecb1c"
+      },
+      "status": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        8,
+        6,
+        5,
+        7
+      ],
+      "order": 1270100,
+      "rows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        8,
+        5,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        8,
+        6,
+        7,
+        5
+      ],
+      "order": 1451541,
+      "rows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        8,
+        7,
+        5
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        8,
+        5,
+        6,
+        7
+      ],
+      "order": 1632978,
+      "rows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        8,
+        5,
+        6,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        3,
+        6,
+        8,
+        4,
+        5,
+        7
+      ],
+      "order": 1814466,
+      "rows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        8,
+        6,
+        5,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        4,
+        5,
+        6,
+        7
+      ],
+      "order": 2177376,
+      "rows": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        4,
+        5,
+        6,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        4,
+        6,
+        5,
+        7
+      ],
+      "order": 2358818,
+      "rows": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        4,
+        6,
+        5,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        4,
+        6,
+        7,
+        5
+      ],
+      "order": 2358819,
+      "rows": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        4,
+        6,
+        5,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        6,
+        4,
+        5,
+        7
+      ],
+      "order": 2358828,
+      "rows": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        4,
+        6,
+        5,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        8,
+        3,
+        4,
+        6,
+        5,
+        7
+      ],
+      "order": 2359322,
+      "rows": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        4,
+        6,
+        5,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        4,
+        6,
+        7,
+        5
+      ],
+      "order": 2540259,
+      "rows": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        4,
+        6,
+        7,
+        5
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        4,
+        3,
+        5,
+        6,
+        7,
+        8
+      ],
+      "order": 2721720,
+      "rows": [
+        0,
+        1,
+        2,
+        4,
+        3,
+        5,
+        6,
+        7,
+        8
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        4,
+        3,
+        5,
+        6,
+        8,
+        7
+      ],
+      "order": 2903161,
+      "rows": [
+        0,
+        1,
+        2,
+        4,
+        3,
+        5,
+        6,
+        8,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        4,
+        3,
+        5,
+        8,
+        6,
+        7
+      ],
+      "order": 3084604,
+      "rows": [
+        0,
+        1,
+        2,
+        4,
+        3,
+        5,
+        8,
+        6,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        4,
+        3,
+        8,
+        5,
+        6,
+        7
+      ],
+      "order": 3084618,
+      "rows": [
+        0,
+        1,
+        2,
+        4,
+        3,
+        5,
+        8,
+        6,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        3,
+        8,
+        6,
+        7
+      ],
+      "order": 3084628,
+      "rows": [
+        0,
+        1,
+        2,
+        4,
+        3,
+        5,
+        8,
+        6,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        4,
+        2,
+        3,
+        5,
+        8,
+        6,
+        7
+      ],
+      "order": 3085924,
+      "rows": [
+        0,
+        1,
+        2,
+        4,
+        3,
+        5,
+        8,
+        6,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        4,
+        6,
+        3,
+        7,
+        5,
+        8
+      ],
+      "order": 3628970,
+      "rows": [
+        0,
+        1,
+        2,
+        4,
+        3,
+        6,
+        7,
+        5,
+        8
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        3,
+        8,
+        7
+      ],
+      "order": 3810391,
+      "rows": [
+        0,
+        1,
+        2,
+        4,
+        3,
+        6,
+        7,
+        8,
+        5
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        4,
+        6,
+        8,
+        3,
+        7,
+        5
+      ],
+      "order": 4173307,
+      "rows": [
+        0,
+        1,
+        2,
+        4,
+        3,
+        6,
+        8,
+        7,
+        5
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        8,
+        3,
+        6,
+        7
+      ],
+      "order": 4354722,
+      "rows": [
+        0,
+        1,
+        2,
+        4,
+        3,
+        8,
+        5,
+        6,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        4,
+        8,
+        3,
+        5,
+        6,
+        7
+      ],
+      "order": 4354776,
+      "rows": [
+        0,
+        1,
+        2,
+        4,
+        3,
+        8,
+        5,
+        6,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        4,
+        6,
+        8,
+        3,
+        5,
+        7
+      ],
+      "order": 4536186,
+      "rows": [
+        0,
+        1,
+        2,
+        4,
+        3,
+        8,
+        6,
+        5,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        4,
+        8,
+        3,
+        6,
+        5,
+        7
+      ],
+      "order": 4536218,
+      "rows": [
+        0,
+        1,
+        2,
+        4,
+        3,
+        8,
+        6,
+        5,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        3,
+        8,
+        6,
+        7
+      ],
+      "order": 5261908,
+      "rows": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        3,
+        8,
+        6,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        4,
+        2,
+        3,
+        8,
+        5,
+        1,
+        6,
+        7
+      ],
+      "order": 5277822,
+      "rows": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        3,
+        8,
+        6,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        4,
+        6,
+        5,
+        3,
+        7,
+        8
+      ],
+      "order": 5443374,
+      "rows": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        3,
+        7,
+        8
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        4,
+        6,
+        8,
+        5,
+        3,
+        7
+      ],
+      "order": 6169148,
+      "rows": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        8,
+        3,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        4,
+        8,
+        5,
+        3,
+        6,
+        7
+      ],
+      "order": 6532062,
+      "rows": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        8,
+        3,
+        6,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        4,
+        6,
+        3,
+        5,
+        7,
+        8
+      ],
+      "order": 7076328,
+      "rows": [
+        0,
+        1,
+        2,
+        4,
+        6,
+        3,
+        5,
+        7,
+        8
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        4,
+        6,
+        5,
+        3,
+        8,
+        7
+      ],
+      "order": 7257775,
+      "rows": [
+        0,
+        1,
+        2,
+        4,
+        6,
+        3,
+        5,
+        8,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        4,
+        6,
+        3,
+        8,
+        5,
+        7
+      ],
+      "order": 7802092,
+      "rows": [
+        0,
+        1,
+        2,
+        4,
+        6,
+        3,
+        8,
+        5,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        4,
+        6,
+        7,
+        8,
+        3,
+        5
+      ],
+      "order": 7802104,
+      "rows": [
+        0,
+        1,
+        2,
+        4,
+        6,
+        3,
+        8,
+        5,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        4,
+        6,
+        8,
+        3,
+        5,
+        7
+      ],
+      "order": 7802106,
+      "rows": [
+        0,
+        1,
+        2,
+        4,
+        6,
+        3,
+        8,
+        5,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        4,
+        6,
+        3,
+        8,
+        7,
+        5
+      ],
+      "order": 7983533,
+      "rows": [
+        0,
+        1,
+        2,
+        4,
+        6,
+        3,
+        8,
+        7,
+        5
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        4,
+        6,
+        7,
+        8,
+        3,
+        5
+      ],
+      "order": 8890744,
+      "rows": [
+        0,
+        1,
+        2,
+        4,
+        6,
+        5,
+        8,
+        3,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        6,
+        4,
+        8,
+        7,
+        3,
+        5
+      ],
+      "order": 9253846,
+      "rows": [
+        0,
+        1,
+        2,
+        4,
+        6,
+        7,
+        3,
+        5,
+        8
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        4,
+        6,
+        8,
+        5,
+        3,
+        7
+      ],
+      "order": 9979388,
+      "rows": [
+        0,
+        1,
+        2,
+        4,
+        6,
+        7,
+        8,
+        3,
+        5
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        4,
+        6,
+        8,
+        3,
+        5,
+        7
+      ],
+      "order": 10342266,
+      "rows": [
+        0,
+        1,
+        2,
+        4,
+        6,
+        8,
+        3,
+        5,
+        7
+      ],
+      "sign_refutations": {
+        "-1": "d75a598090cf7faf1ac878b398c15b30cf30961a3637ca06c33836400ab6e64c",
+        "1": "546593203afde67af1fa9e6449c3d9af64054dfbc864aded08a490917b005326"
+      },
+      "status": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        4,
+        8,
+        6,
+        3,
+        5,
+        7
+      ],
+      "order": 10342308,
+      "rows": [
+        0,
+        1,
+        2,
+        4,
+        6,
+        8,
+        3,
+        5,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        4,
+        8,
+        3,
+        6,
+        7,
+        5
+      ],
+      "order": 10523739,
+      "rows": [
+        0,
+        1,
+        2,
+        4,
+        6,
+        8,
+        3,
+        7,
+        5
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        6,
+        4,
+        8,
+        2,
+        3,
+        7,
+        5
+      ],
+      "order": 10526737,
+      "rows": [
+        0,
+        1,
+        2,
+        4,
+        6,
+        8,
+        3,
+        7,
+        5
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        4,
+        8,
+        5,
+        6,
+        3,
+        7
+      ],
+      "order": 10705184,
+      "rows": [
+        0,
+        1,
+        2,
+        4,
+        6,
+        8,
+        5,
+        3,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        4,
+        8,
+        3,
+        5,
+        6,
+        7
+      ],
+      "order": 11430936,
+      "rows": [
+        0,
+        1,
+        2,
+        4,
+        8,
+        3,
+        5,
+        6,
+        7
+      ],
+      "sign_refutations": {
+        "-1": "964a908009fbf6758df5d00e56cb259b545b7c52fda6cf7714b3452fc1790881",
+        "1": "065fdf583cc377a5fd6ec9c19124fa0eb243d30052dedd93251168bfa663894a"
+      },
+      "status": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        4,
+        8,
+        6,
+        3,
+        5,
+        7
+      ],
+      "order": 12519588,
+      "rows": [
+        0,
+        1,
+        2,
+        4,
+        8,
+        6,
+        3,
+        5,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        6,
+        4,
+        8,
+        2,
+        3,
+        7,
+        5
+      ],
+      "order": 12704017,
+      "rows": [
+        0,
+        1,
+        2,
+        4,
+        8,
+        6,
+        3,
+        7,
+        5
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        4,
+        8,
+        6,
+        5,
+        3,
+        7
+      ],
+      "order": 12882470,
+      "rows": [
+        0,
+        1,
+        2,
+        4,
+        8,
+        6,
+        5,
+        3,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        6,
+        2,
+        4,
+        8,
+        1,
+        7,
+        3,
+        5
+      ],
+      "order": 13271380,
+      "rows": [
+        0,
+        1,
+        2,
+        4,
+        8,
+        6,
+        7,
+        3,
+        5
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        8,
+        3,
+        4,
+        6,
+        5,
+        7
+      ],
+      "order": 13608602,
+      "rows": [
+        0,
+        1,
+        2,
+        8,
+        3,
+        4,
+        6,
+        5,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        8,
+        3,
+        6,
+        4,
+        5,
+        7
+      ],
+      "order": 13608612,
+      "rows": [
+        0,
+        1,
+        2,
+        8,
+        3,
+        4,
+        6,
+        5,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        2,
+        8,
+        6,
+        4,
+        3,
+        5,
+        7
+      ],
+      "order": 14697318,
+      "rows": [
+        0,
+        1,
+        2,
+        8,
+        4,
+        6,
+        3,
+        5,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        8,
+        2,
+        3,
+        4,
+        6,
+        5,
+        7
+      ],
+      "order": 15789602,
+      "rows": [
+        0,
+        1,
+        8,
+        2,
+        3,
+        4,
+        6,
+        5,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        8,
+        2,
+        3,
+        6,
+        4,
+        5,
+        7
+      ],
+      "order": 15789612,
+      "rows": [
+        0,
+        1,
+        8,
+        2,
+        3,
+        4,
+        6,
+        5,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        8,
+        2,
+        4,
+        6,
+        3,
+        7,
+        5
+      ],
+      "order": 16333957,
+      "rows": [
+        0,
+        1,
+        8,
+        2,
+        4,
+        3,
+        6,
+        7,
+        5
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        8,
+        2,
+        4,
+        6,
+        5,
+        3,
+        7
+      ],
+      "order": 16515398,
+      "rows": [
+        0,
+        1,
+        8,
+        2,
+        4,
+        5,
+        6,
+        3,
+        7
+      ],
+      "sign_refutations": {
+        "-1": "dee23532d94015e7a649dbe2d7a48f91c9968fdd8b50e99f5e9f437fe15358fa",
+        "1": "7f41197e38299e41f06d53d5866783cad78fc8cbe4bc5c7a162ad43593995c9f"
+      },
+      "status": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        8,
+        2,
+        4,
+        6,
+        3,
+        5,
+        7
+      ],
+      "order": 16878276,
+      "rows": [
+        0,
+        1,
+        8,
+        2,
+        4,
+        6,
+        3,
+        5,
+        7
+      ],
+      "sign_refutations": {
+        "-1": "eb3e147546862c4089c8d8f28d00ea0af4d9e82b4453dcd9f5ea07ea6c031fb3",
+        "1": "e3766f820cce3ded75e44b3792cdea96b95f59378a7b890ddae7b42448e9b1d0"
+      },
+      "status": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        8,
+        2,
+        6,
+        4,
+        3,
+        5,
+        7
+      ],
+      "order": 16878318,
+      "rows": [
+        0,
+        1,
+        8,
+        2,
+        4,
+        6,
+        3,
+        5,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        8,
+        1,
+        2,
+        4,
+        6,
+        3,
+        5,
+        7
+      ],
+      "order": 16909236,
+      "rows": [
+        0,
+        1,
+        8,
+        2,
+        4,
+        6,
+        3,
+        5,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        6,
+        4,
+        2,
+        7,
+        5,
+        3,
+        0,
+        1,
+        8
+      ],
+      "order": 17046694,
+      "rows": [
+        0,
+        1,
+        8,
+        2,
+        4,
+        6,
+        3,
+        5,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        8,
+        2,
+        4,
+        6,
+        7,
+        3,
+        5
+      ],
+      "order": 17059720,
+      "rows": [
+        0,
+        1,
+        8,
+        2,
+        4,
+        6,
+        3,
+        7,
+        5
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        8,
+        2,
+        4,
+        6,
+        5,
+        3,
+        7
+      ],
+      "order": 17241158,
+      "rows": [
+        0,
+        1,
+        8,
+        2,
+        4,
+        6,
+        5,
+        3,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        8,
+        2,
+        6,
+        4,
+        5,
+        3,
+        7
+      ],
+      "order": 17241200,
+      "rows": [
+        0,
+        1,
+        8,
+        2,
+        4,
+        6,
+        5,
+        3,
+        7
+      ],
+      "sign_refutations": {
+        "-1": "9831b41d1637b0e0a6113655b263d68e1c2474d29696be4f208ae5ea7755e105",
+        "1": "dea94f4def492e6a81c683d15805a27156e466df76623f85d55dd0ce577edcd5"
+      },
+      "status": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        1,
+        8,
+        2,
+        4,
+        6,
+        5,
+        7,
+        3
+      ],
+      "order": 17422599,
+      "rows": [
+        0,
+        1,
+        8,
+        2,
+        4,
+        6,
+        5,
+        7,
+        3
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "order": 17967600,
+      "rows": [
+        0,
+        2,
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        1,
+        3,
+        4,
+        5,
+        6,
+        8,
+        7
+      ],
+      "order": 18149041,
+      "rows": [
+        0,
+        2,
+        1,
+        3,
+        4,
+        5,
+        6,
+        8,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        1,
+        3,
+        4,
+        6,
+        5,
+        7,
+        8
+      ],
+      "order": 18330486,
+      "rows": [
+        0,
+        2,
+        1,
+        3,
+        4,
+        6,
+        5,
+        7,
+        8
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        1,
+        3,
+        4,
+        6,
+        7,
+        8,
+        5
+      ],
+      "order": 18511929,
+      "rows": [
+        0,
+        2,
+        1,
+        3,
+        4,
+        6,
+        5,
+        8,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        1,
+        3,
+        4,
+        6,
+        8,
+        5,
+        7
+      ],
+      "order": 18511930,
+      "rows": [
+        0,
+        2,
+        1,
+        3,
+        4,
+        6,
+        5,
+        8,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        1,
+        3,
+        4,
+        6,
+        8,
+        7,
+        5
+      ],
+      "order": 18874811,
+      "rows": [
+        0,
+        2,
+        1,
+        3,
+        4,
+        6,
+        7,
+        8,
+        5
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        1,
+        3,
+        4,
+        6,
+        8,
+        5,
+        7
+      ],
+      "order": 19056250,
+      "rows": [
+        0,
+        2,
+        1,
+        3,
+        4,
+        6,
+        8,
+        5,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        3,
+        1,
+        4,
+        6,
+        8,
+        5,
+        7
+      ],
+      "order": 19056970,
+      "rows": [
+        0,
+        2,
+        1,
+        3,
+        4,
+        6,
+        8,
+        5,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        2,
+        0,
+        1,
+        3,
+        4,
+        6,
+        8,
+        5,
+        7
+      ],
+      "order": 19126810,
+      "rows": [
+        0,
+        2,
+        1,
+        3,
+        4,
+        6,
+        8,
+        5,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        1,
+        3,
+        4,
+        8,
+        6,
+        7,
+        5
+      ],
+      "order": 19237701,
+      "rows": [
+        0,
+        2,
+        1,
+        3,
+        4,
+        6,
+        8,
+        7,
+        5
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        1,
+        3,
+        6,
+        8,
+        4,
+        5,
+        7
+      ],
+      "order": 19419186,
+      "rows": [
+        0,
+        2,
+        1,
+        3,
+        4,
+        8,
+        6,
+        5,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        1,
+        3,
+        8,
+        4,
+        6,
+        5,
+        7
+      ],
+      "order": 19782098,
+      "rows": [
+        0,
+        2,
+        1,
+        3,
+        8,
+        4,
+        6,
+        5,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        1,
+        3,
+        8,
+        4,
+        6,
+        7,
+        5
+      ],
+      "order": 19782099,
+      "rows": [
+        0,
+        2,
+        1,
+        3,
+        8,
+        4,
+        6,
+        5,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        1,
+        3,
+        8,
+        6,
+        4,
+        5,
+        7
+      ],
+      "order": 19782108,
+      "rows": [
+        0,
+        2,
+        1,
+        3,
+        8,
+        4,
+        6,
+        5,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        3,
+        1,
+        8,
+        4,
+        6,
+        5,
+        7
+      ],
+      "order": 19782818,
+      "rows": [
+        0,
+        2,
+        1,
+        3,
+        8,
+        4,
+        6,
+        5,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        2,
+        0,
+        1,
+        3,
+        8,
+        4,
+        6,
+        5,
+        7
+      ],
+      "order": 19852658,
+      "rows": [
+        0,
+        2,
+        1,
+        3,
+        8,
+        4,
+        6,
+        5,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        1,
+        3,
+        8,
+        4,
+        6,
+        7,
+        5
+      ],
+      "order": 19963539,
+      "rows": [
+        0,
+        2,
+        1,
+        3,
+        8,
+        4,
+        6,
+        7,
+        5
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        4,
+        1,
+        5,
+        3,
+        6,
+        7,
+        8
+      ],
+      "order": 21960744,
+      "rows": [
+        0,
+        2,
+        1,
+        4,
+        5,
+        3,
+        6,
+        7,
+        8
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        4,
+        1,
+        5,
+        3,
+        6,
+        8,
+        7
+      ],
+      "order": 22142185,
+      "rows": [
+        0,
+        2,
+        1,
+        4,
+        5,
+        3,
+        6,
+        8,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        4,
+        1,
+        6,
+        5,
+        7,
+        3,
+        8
+      ],
+      "order": 22686536,
+      "rows": [
+        0,
+        2,
+        1,
+        4,
+        5,
+        6,
+        7,
+        3,
+        8
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        4,
+        5,
+        6,
+        1,
+        8,
+        3,
+        7
+      ],
+      "order": 26678452,
+      "rows": [
+        0,
+        2,
+        1,
+        4,
+        6,
+        7,
+        8,
+        3,
+        5
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        1,
+        4,
+        6,
+        8,
+        3,
+        5,
+        7
+      ],
+      "order": 27039786,
+      "rows": [
+        0,
+        2,
+        1,
+        4,
+        6,
+        8,
+        3,
+        5,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        4,
+        1,
+        8,
+        5,
+        6,
+        7,
+        3
+      ],
+      "order": 27585465,
+      "rows": [
+        0,
+        2,
+        1,
+        4,
+        6,
+        8,
+        5,
+        7,
+        3
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        6,
+        4,
+        8,
+        3,
+        1,
+        5,
+        7
+      ],
+      "order": 28131462,
+      "rows": [
+        0,
+        2,
+        1,
+        4,
+        8,
+        3,
+        6,
+        5,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        1,
+        3,
+        7,
+        5
+      ],
+      "order": 29037337,
+      "rows": [
+        0,
+        2,
+        1,
+        4,
+        8,
+        6,
+        3,
+        7,
+        5
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        6,
+        4,
+        8,
+        1,
+        3,
+        7,
+        5
+      ],
+      "order": 29038657,
+      "rows": [
+        0,
+        2,
+        1,
+        4,
+        8,
+        6,
+        3,
+        7,
+        5
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        4,
+        1,
+        6,
+        8,
+        5,
+        3,
+        7
+      ],
+      "order": 29218388,
+      "rows": [
+        0,
+        2,
+        1,
+        4,
+        8,
+        6,
+        5,
+        3,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        8,
+        1,
+        4,
+        6,
+        3,
+        7,
+        5
+      ],
+      "order": 30128437,
+      "rows": [
+        0,
+        2,
+        1,
+        8,
+        4,
+        3,
+        6,
+        7,
+        5
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        8,
+        1,
+        4,
+        6,
+        3,
+        5,
+        7
+      ],
+      "order": 30491316,
+      "rows": [
+        0,
+        2,
+        1,
+        8,
+        4,
+        6,
+        3,
+        5,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        3,
+        1,
+        4,
+        6,
+        8,
+        5,
+        7
+      ],
+      "order": 32664970,
+      "rows": [
+        0,
+        2,
+        3,
+        1,
+        4,
+        6,
+        8,
+        5,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        4,
+        3,
+        1,
+        5,
+        6,
+        7,
+        8
+      ],
+      "order": 33391560,
+      "rows": [
+        0,
+        2,
+        3,
+        4,
+        1,
+        5,
+        6,
+        7,
+        8
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        4,
+        3,
+        1,
+        5,
+        6,
+        8,
+        7
+      ],
+      "order": 33573001,
+      "rows": [
+        0,
+        2,
+        3,
+        4,
+        1,
+        5,
+        6,
+        8,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        4,
+        3,
+        6,
+        5,
+        1,
+        7,
+        8
+      ],
+      "order": 35387454,
+      "rows": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        1,
+        7,
+        8
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        4,
+        3,
+        1,
+        6,
+        5,
+        8,
+        7
+      ],
+      "order": 35931727,
+      "rows": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        1
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        4,
+        3,
+        6,
+        5,
+        8,
+        7,
+        1
+      ],
+      "order": 35931779,
+      "rows": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        1
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        4,
+        3,
+        1,
+        6,
+        7,
+        5,
+        8
+      ],
+      "order": 37020368,
+      "rows": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        1,
+        7,
+        5,
+        8
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        4,
+        6,
+        3,
+        5,
+        8,
+        7,
+        1
+      ],
+      "order": 39379355,
+      "rows": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        7,
+        5,
+        8,
+        1
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        4,
+        3,
+        6,
+        8,
+        1,
+        5,
+        7
+      ],
+      "order": 39923466,
+      "rows": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        8,
+        1,
+        5,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        4,
+        3,
+        8,
+        6,
+        1,
+        5,
+        7
+      ],
+      "order": 39923508,
+      "rows": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        8,
+        1,
+        5,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        6,
+        4,
+        8,
+        1,
+        3,
+        7,
+        5
+      ],
+      "order": 41013697,
+      "rows": [
+        0,
+        2,
+        3,
+        4,
+        8,
+        1,
+        6,
+        7,
+        5
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        4,
+        1,
+        3,
+        5,
+        6,
+        7,
+        8
+      ],
+      "order": 43552080,
+      "rows": [
+        0,
+        2,
+        4,
+        1,
+        3,
+        5,
+        6,
+        7,
+        8
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        4,
+        1,
+        3,
+        5,
+        6,
+        8,
+        7
+      ],
+      "order": 43733521,
+      "rows": [
+        0,
+        2,
+        4,
+        1,
+        3,
+        5,
+        6,
+        8,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        4,
+        3,
+        1,
+        6,
+        8,
+        5,
+        7
+      ],
+      "order": 44640850,
+      "rows": [
+        0,
+        2,
+        4,
+        1,
+        3,
+        6,
+        8,
+        5,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        4,
+        5,
+        1,
+        3,
+        6,
+        8,
+        7
+      ],
+      "order": 45185281,
+      "rows": [
+        0,
+        2,
+        4,
+        1,
+        5,
+        3,
+        6,
+        8,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        4,
+        1,
+        6,
+        8,
+        5,
+        3,
+        7
+      ],
+      "order": 50083988,
+      "rows": [
+        0,
+        2,
+        4,
+        1,
+        6,
+        8,
+        5,
+        3,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        1,
+        3,
+        5,
+        7
+      ],
+      "order": 50810136,
+      "rows": [
+        0,
+        2,
+        4,
+        1,
+        8,
+        6,
+        3,
+        5,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        4,
+        2,
+        3,
+        1,
+        5,
+        6,
+        8,
+        7
+      ],
+      "order": 52089241,
+      "rows": [
+        0,
+        2,
+        4,
+        3,
+        1,
+        5,
+        6,
+        8,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        4,
+        6,
+        3,
+        8,
+        1,
+        5,
+        7
+      ],
+      "order": 66051042,
+      "rows": [
+        0,
+        2,
+        4,
+        5,
+        6,
+        8,
+        1,
+        3,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        4,
+        2,
+        6,
+        8,
+        5,
+        3,
+        7,
+        1
+      ],
+      "order": 67330551,
+      "rows": [
+        0,
+        2,
+        4,
+        5,
+        8,
+        6,
+        7,
+        3,
+        1
+      ],
+      "sign_refutations": {
+        "-1": "bafe81ea5bda62ffa60ee72d22bedb3c0e6b7a91272c608ffe0ef10e1ac5ee1c",
+        "1": "6225765bc6f5f6ac9bbf179b31afc976c87157cf02a7ec50334fcf9b41281b59"
+      },
+      "status": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        4,
+        6,
+        1,
+        3,
+        5,
+        7,
+        8
+      ],
+      "order": 67502520,
+      "rows": [
+        0,
+        2,
+        4,
+        6,
+        1,
+        3,
+        5,
+        7,
+        8
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        4,
+        6,
+        1,
+        8,
+        3,
+        5,
+        7
+      ],
+      "order": 70768458,
+      "rows": [
+        0,
+        2,
+        4,
+        6,
+        1,
+        8,
+        3,
+        5,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        1,
+        3,
+        5,
+        7
+      ],
+      "order": 70768536,
+      "rows": [
+        0,
+        2,
+        4,
+        6,
+        1,
+        8,
+        3,
+        5,
+        7
+      ],
+      "sign_refutations": {
+        "-1": "b4e00a70aeb02494cbd0ed5fd4fe61bce3ac5ce37bf09d0471653da9332ae872",
+        "1": "c4b81dc50714375303839e01d073722420647e65b371594227d7bf84d54dd847"
+      },
+      "status": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        4,
+        6,
+        7,
+        8,
+        1,
+        3,
+        5
+      ],
+      "order": 70949970,
+      "rows": [
+        0,
+        2,
+        4,
+        6,
+        1,
+        8,
+        3,
+        7,
+        5
+      ],
+      "sign_refutations": {
+        "-1": "c103b803a3ef748d1f79c0ea050224b10d6b45fd2bfc21d90f138298f5fb75a9",
+        "1": "9fd64016cda47c23599f69ff04aeb14a922ba6f74b81419d4583d2323cb0b979"
+      },
+      "status": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        1,
+        3,
+        5,
+        7
+      ],
+      "order": 72582936,
+      "rows": [
+        0,
+        2,
+        4,
+        6,
+        3,
+        1,
+        8,
+        5,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        4,
+        6,
+        5,
+        8,
+        1,
+        3,
+        7
+      ],
+      "order": 75123066,
+      "rows": [
+        0,
+        2,
+        4,
+        6,
+        3,
+        8,
+        1,
+        5,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        1,
+        5,
+        3,
+        7
+      ],
+      "order": 79477658,
+      "rows": [
+        0,
+        2,
+        4,
+        6,
+        5,
+        8,
+        1,
+        3,
+        7
+      ],
+      "status": "excluded",
+      "wiring_replay": "excluded"
+    },
+    {
+      "columns": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        1,
+        3,
+        5,
+        7
+      ],
+      "order": 84920856,
+      "rows": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        1,
+        3,
+        5,
+        7
+      ],
+      "sign_refutations": {
+        "-1": "eaa6fd289242bcf074b5787670ff292d4422671623d950a3115af49a4d071d54",
+        "1": "39bebf9afa1fc82666452ac8a888b62db29bcc0767927c7699fc0cda72a419b4"
+      },
+      "status": "excluded"
+    }
+  ],
+  "excluded": true,
+  "monitored_rows": 485,
+  "results": [
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 0,
+      "stop": 1,
+      "summary": {
+        "axis_exchange_excluded": "0",
+        "checked": "181440",
+        "column_twin_excluded": "170088",
+        "matching_excluded": "2339",
+        "possible": "0",
+        "row_orders": "1",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "2",
+        "wiring_excluded": "9011"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 1,
+      "stop": 3,
+      "summary": {
+        "axis_exchange_excluded": "72",
+        "checked": "362880",
+        "column_twin_excluded": "340176",
+        "matching_excluded": "6258",
+        "possible": "0",
+        "row_orders": "2",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "3",
+        "wiring_excluded": "16371"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 3,
+      "stop": 5,
+      "summary": {
+        "axis_exchange_excluded": "168",
+        "checked": "362880",
+        "column_twin_excluded": "340176",
+        "matching_excluded": "5037",
+        "possible": "0",
+        "row_orders": "2",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "3",
+        "wiring_excluded": "17496"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 5,
+      "stop": 7,
+      "summary": {
+        "axis_exchange_excluded": "264",
+        "checked": "362880",
+        "column_twin_excluded": "340176",
+        "matching_excluded": "5077",
+        "possible": "0",
+        "row_orders": "2",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "1",
+        "wiring_excluded": "17362"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 7,
+      "stop": 9,
+      "summary": {
+        "axis_exchange_excluded": "360",
+        "checked": "362880",
+        "column_twin_excluded": "340176",
+        "matching_excluded": "6456",
+        "possible": "0",
+        "row_orders": "2",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "3",
+        "wiring_excluded": "15885"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 9,
+      "stop": 11,
+      "summary": {
+        "axis_exchange_excluded": "456",
+        "checked": "362880",
+        "column_twin_excluded": "340176",
+        "matching_excluded": "6251",
+        "possible": "0",
+        "row_orders": "2",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "2",
+        "wiring_excluded": "15995"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 11,
+      "stop": 13,
+      "summary": {
+        "axis_exchange_excluded": "552",
+        "checked": "362880",
+        "column_twin_excluded": "340176",
+        "matching_excluded": "6042",
+        "possible": "0",
+        "row_orders": "2",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "1",
+        "wiring_excluded": "16109"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 13,
+      "stop": 15,
+      "summary": {
+        "axis_exchange_excluded": "624",
+        "checked": "362880",
+        "column_twin_excluded": "340176",
+        "matching_excluded": "5571",
+        "possible": "0",
+        "row_orders": "2",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "5",
+        "wiring_excluded": "16504"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 15,
+      "stop": 17,
+      "summary": {
+        "axis_exchange_excluded": "720",
+        "checked": "362880",
+        "column_twin_excluded": "340176",
+        "matching_excluded": "4636",
+        "possible": "0",
+        "row_orders": "2",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "2",
+        "wiring_excluded": "17346"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 17,
+      "stop": 19,
+      "summary": {
+        "axis_exchange_excluded": "816",
+        "checked": "362880",
+        "column_twin_excluded": "340176",
+        "matching_excluded": "4479",
+        "possible": "0",
+        "row_orders": "2",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "4",
+        "wiring_excluded": "17405"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 19,
+      "stop": 21,
+      "summary": {
+        "axis_exchange_excluded": "912",
+        "checked": "362880",
+        "column_twin_excluded": "340176",
+        "matching_excluded": "4149",
+        "possible": "0",
+        "row_orders": "2",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "1",
+        "wiring_excluded": "17642"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 21,
+      "stop": 23,
+      "summary": {
+        "axis_exchange_excluded": "1008",
+        "checked": "362880",
+        "column_twin_excluded": "340176",
+        "matching_excluded": "5030",
+        "possible": "0",
+        "row_orders": "2",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "1",
+        "wiring_excluded": "16665"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 23,
+      "stop": 25,
+      "summary": {
+        "axis_exchange_excluded": "1104",
+        "checked": "362880",
+        "column_twin_excluded": "340176",
+        "matching_excluded": "5589",
+        "possible": "0",
+        "row_orders": "2",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "3",
+        "wiring_excluded": "16008"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 25,
+      "stop": 29,
+      "summary": {
+        "axis_exchange_excluded": "2496",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "10193",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "2",
+        "wiring_excluded": "32717"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 29,
+      "stop": 33,
+      "summary": {
+        "axis_exchange_excluded": "2880",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "8790",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "3",
+        "wiring_excluded": "33735"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 33,
+      "stop": 37,
+      "summary": {
+        "axis_exchange_excluded": "3264",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "10243",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "2",
+        "wiring_excluded": "31899"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 37,
+      "stop": 41,
+      "summary": {
+        "axis_exchange_excluded": "3648",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "8340",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "2",
+        "wiring_excluded": "33418"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 41,
+      "stop": 45,
+      "summary": {
+        "axis_exchange_excluded": "4032",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "8417",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "4",
+        "wiring_excluded": "32955"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 45,
+      "stop": 49,
+      "summary": {
+        "axis_exchange_excluded": "4416",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "7194",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "33798"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 49,
+      "stop": 53,
+      "summary": {
+        "axis_exchange_excluded": "4800",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "8343",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "2",
+        "wiring_excluded": "32263"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 53,
+      "stop": 57,
+      "summary": {
+        "axis_exchange_excluded": "5184",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "8767",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "1",
+        "wiring_excluded": "31456"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 57,
+      "stop": 61,
+      "summary": {
+        "axis_exchange_excluded": "5568",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "10614",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "5",
+        "wiring_excluded": "29221"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 61,
+      "stop": 65,
+      "summary": {
+        "axis_exchange_excluded": "5940",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "11046",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "1",
+        "wiring_excluded": "28421"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 65,
+      "stop": 69,
+      "summary": {
+        "axis_exchange_excluded": "6264",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "10562",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "28582"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 69,
+      "stop": 73,
+      "summary": {
+        "axis_exchange_excluded": "6624",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "9359",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "3",
+        "wiring_excluded": "29422"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 73,
+      "stop": 77,
+      "summary": {
+        "axis_exchange_excluded": "7008",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "10096",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "3",
+        "wiring_excluded": "28301"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 77,
+      "stop": 81,
+      "summary": {
+        "axis_exchange_excluded": "7392",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "8926",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "29090"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 81,
+      "stop": 85,
+      "summary": {
+        "axis_exchange_excluded": "7776",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "8081",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "1",
+        "wiring_excluded": "29550"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 85,
+      "stop": 89,
+      "summary": {
+        "axis_exchange_excluded": "8160",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "8816",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "2",
+        "wiring_excluded": "28430"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 89,
+      "stop": 93,
+      "summary": {
+        "axis_exchange_excluded": "8544",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "8357",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "2",
+        "wiring_excluded": "28505"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 93,
+      "stop": 97,
+      "summary": {
+        "axis_exchange_excluded": "8928",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "7400",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "8",
+        "wiring_excluded": "29072"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 97,
+      "stop": 101,
+      "summary": {
+        "axis_exchange_excluded": "9312",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "7562",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "2",
+        "wiring_excluded": "28532"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 101,
+      "stop": 105,
+      "summary": {
+        "axis_exchange_excluded": "9696",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "6041",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "4",
+        "wiring_excluded": "29667"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 105,
+      "stop": 109,
+      "summary": {
+        "axis_exchange_excluded": "10080",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "7784",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "5",
+        "wiring_excluded": "27539"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 109,
+      "stop": 113,
+      "summary": {
+        "axis_exchange_excluded": "10428",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "6500",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "6",
+        "wiring_excluded": "28474"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 113,
+      "stop": 117,
+      "summary": {
+        "axis_exchange_excluded": "10800",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "4837",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "29771"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 117,
+      "stop": 121,
+      "summary": {
+        "axis_exchange_excluded": "11184",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "6529",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "27695"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 121,
+      "stop": 125,
+      "summary": {
+        "axis_exchange_excluded": "11568",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "6227",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "2",
+        "wiring_excluded": "27611"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 125,
+      "stop": 129,
+      "summary": {
+        "axis_exchange_excluded": "11952",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "6450",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "1",
+        "wiring_excluded": "27005"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 129,
+      "stop": 133,
+      "summary": {
+        "axis_exchange_excluded": "12336",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "5672",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "27400"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 133,
+      "stop": 137,
+      "summary": {
+        "axis_exchange_excluded": "12720",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "5199",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "27489"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 137,
+      "stop": 141,
+      "summary": {
+        "axis_exchange_excluded": "13104",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "4482",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "27822"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 141,
+      "stop": 145,
+      "summary": {
+        "axis_exchange_excluded": "13488",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "5389",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "26531"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 145,
+      "stop": 149,
+      "summary": {
+        "axis_exchange_excluded": "13872",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "5544",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "1",
+        "wiring_excluded": "25991"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 149,
+      "stop": 153,
+      "summary": {
+        "axis_exchange_excluded": "14256",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "7341",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "2",
+        "wiring_excluded": "23809"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 153,
+      "stop": 157,
+      "summary": {
+        "axis_exchange_excluded": "14628",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "6997",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "1",
+        "wiring_excluded": "23782"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 157,
+      "stop": 161,
+      "summary": {
+        "axis_exchange_excluded": "14940",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "6822",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "2",
+        "wiring_excluded": "23644"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 161,
+      "stop": 165,
+      "summary": {
+        "axis_exchange_excluded": "15312",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "6294",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "1",
+        "wiring_excluded": "23801"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 165,
+      "stop": 169,
+      "summary": {
+        "axis_exchange_excluded": "15696",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "6022",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "2",
+        "wiring_excluded": "23688"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 169,
+      "stop": 173,
+      "summary": {
+        "axis_exchange_excluded": "16080",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "5707",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "23621"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 173,
+      "stop": 177,
+      "summary": {
+        "axis_exchange_excluded": "16464",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "5443",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "23501"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 177,
+      "stop": 181,
+      "summary": {
+        "axis_exchange_excluded": "16848",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "5812",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "1",
+        "wiring_excluded": "22747"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 181,
+      "stop": 185,
+      "summary": {
+        "axis_exchange_excluded": "17220",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "5903",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "1",
+        "wiring_excluded": "22284"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 185,
+      "stop": 189,
+      "summary": {
+        "axis_exchange_excluded": "17568",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "4235",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "1",
+        "wiring_excluded": "23604"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 189,
+      "stop": 193,
+      "summary": {
+        "axis_exchange_excluded": "17952",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "5409",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "22047"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 193,
+      "stop": 197,
+      "summary": {
+        "axis_exchange_excluded": "18336",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "4616",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "1",
+        "wiring_excluded": "22455"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 197,
+      "stop": 201,
+      "summary": {
+        "axis_exchange_excluded": "18720",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "5664",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "2",
+        "wiring_excluded": "21022"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 201,
+      "stop": 205,
+      "summary": {
+        "axis_exchange_excluded": "19104",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "4412",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "1",
+        "wiring_excluded": "21891"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 205,
+      "stop": 209,
+      "summary": {
+        "axis_exchange_excluded": "19488",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "4236",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "21684"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 209,
+      "stop": 213,
+      "summary": {
+        "axis_exchange_excluded": "19872",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "4145",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "21391"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 213,
+      "stop": 217,
+      "summary": {
+        "axis_exchange_excluded": "20256",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "4176",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "20976"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 217,
+      "stop": 221,
+      "summary": {
+        "axis_exchange_excluded": "20640",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "5270",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "3",
+        "wiring_excluded": "19495"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 221,
+      "stop": 225,
+      "summary": {
+        "axis_exchange_excluded": "21024",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "5093",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "19291"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 225,
+      "stop": 229,
+      "summary": {
+        "axis_exchange_excluded": "21372",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "5662",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "1",
+        "wiring_excluded": "18373"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 229,
+      "stop": 233,
+      "summary": {
+        "axis_exchange_excluded": "21696",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "4268",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "19444"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 233,
+      "stop": 237,
+      "summary": {
+        "axis_exchange_excluded": "22080",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "4193",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "19135"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 237,
+      "stop": 241,
+      "summary": {
+        "axis_exchange_excluded": "22464",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "4023",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "1",
+        "wiring_excluded": "18920"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 241,
+      "stop": 245,
+      "summary": {
+        "axis_exchange_excluded": "22848",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "2895",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "1",
+        "wiring_excluded": "19664"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 245,
+      "stop": 249,
+      "summary": {
+        "axis_exchange_excluded": "23232",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "3771",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "1",
+        "wiring_excluded": "18404"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 249,
+      "stop": 253,
+      "summary": {
+        "axis_exchange_excluded": "23616",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "3174",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "1",
+        "wiring_excluded": "18617"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 253,
+      "stop": 257,
+      "summary": {
+        "axis_exchange_excluded": "24000",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "3291",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "18117"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 257,
+      "stop": 261,
+      "summary": {
+        "axis_exchange_excluded": "24384",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "2781",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "18243"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 261,
+      "stop": 265,
+      "summary": {
+        "axis_exchange_excluded": "24768",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "2576",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "18064"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 265,
+      "stop": 269,
+      "summary": {
+        "axis_exchange_excluded": "25152",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "2839",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "17417"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 269,
+      "stop": 273,
+      "summary": {
+        "axis_exchange_excluded": "25536",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "3093",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "16779"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 273,
+      "stop": 277,
+      "summary": {
+        "axis_exchange_excluded": "25920",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "4271",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "1",
+        "wiring_excluded": "15216"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 277,
+      "stop": 281,
+      "summary": {
+        "axis_exchange_excluded": "26304",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "4253",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "1",
+        "wiring_excluded": "14850"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 281,
+      "stop": 285,
+      "summary": {
+        "axis_exchange_excluded": "26616",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "3908",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "14884"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 285,
+      "stop": 289,
+      "summary": {
+        "axis_exchange_excluded": "26976",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "2780",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "1",
+        "wiring_excluded": "15651"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 289,
+      "stop": 293,
+      "summary": {
+        "axis_exchange_excluded": "27360",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "2692",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "15356"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 293,
+      "stop": 297,
+      "summary": {
+        "axis_exchange_excluded": "27744",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "2705",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "14959"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 297,
+      "stop": 301,
+      "summary": {
+        "axis_exchange_excluded": "28128",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "2594",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "14686"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 301,
+      "stop": 305,
+      "summary": {
+        "axis_exchange_excluded": "28512",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "2309",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "14587"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 305,
+      "stop": 309,
+      "summary": {
+        "axis_exchange_excluded": "28896",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "2359",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "14153"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 309,
+      "stop": 313,
+      "summary": {
+        "axis_exchange_excluded": "29280",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "2050",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "14078"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 313,
+      "stop": 317,
+      "summary": {
+        "axis_exchange_excluded": "29664",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "2120",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "13624"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 317,
+      "stop": 321,
+      "summary": {
+        "axis_exchange_excluded": "30048",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "2762",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "12598"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 321,
+      "stop": 325,
+      "summary": {
+        "axis_exchange_excluded": "30432",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "2816",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "12160"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 325,
+      "stop": 329,
+      "summary": {
+        "axis_exchange_excluded": "30780",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "2690",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "11938"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 329,
+      "stop": 333,
+      "summary": {
+        "axis_exchange_excluded": "31104",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "2566",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "11738"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 333,
+      "stop": 337,
+      "summary": {
+        "axis_exchange_excluded": "31488",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "2322",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "11598"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 337,
+      "stop": 341,
+      "summary": {
+        "axis_exchange_excluded": "31872",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "2256",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "11280"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 341,
+      "stop": 345,
+      "summary": {
+        "axis_exchange_excluded": "32256",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "2252",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "10900"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 345,
+      "stop": 349,
+      "summary": {
+        "axis_exchange_excluded": "32640",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "2044",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "10724"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 349,
+      "stop": 353,
+      "summary": {
+        "axis_exchange_excluded": "33024",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "1954",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "10430"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 353,
+      "stop": 357,
+      "summary": {
+        "axis_exchange_excluded": "33408",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "1833",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "10167"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 357,
+      "stop": 361,
+      "summary": {
+        "axis_exchange_excluded": "33792",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "1816",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "9800"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 361,
+      "stop": 365,
+      "summary": {
+        "axis_exchange_excluded": "34176",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "2521",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "1",
+        "wiring_excluded": "8710"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 365,
+      "stop": 369,
+      "summary": {
+        "axis_exchange_excluded": "34560",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "2259",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "8589"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 369,
+      "stop": 373,
+      "summary": {
+        "axis_exchange_excluded": "34908",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "2241",
+        "possible": "1",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "1",
+        "wiring_excluded": "8257"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 373,
+      "stop": 377,
+      "summary": {
+        "axis_exchange_excluded": "35232",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "1282",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "8894"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 377,
+      "stop": 381,
+      "summary": {
+        "axis_exchange_excluded": "35616",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "1251",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "8541"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 381,
+      "stop": 385,
+      "summary": {
+        "axis_exchange_excluded": "36000",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "1354",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "8054"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 385,
+      "stop": 389,
+      "summary": {
+        "axis_exchange_excluded": "36384",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "1299",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "7725"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 389,
+      "stop": 393,
+      "summary": {
+        "axis_exchange_excluded": "36768",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "2022",
+        "possible": "2",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "1",
+        "wiring_excluded": "6615"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 393,
+      "stop": 397,
+      "summary": {
+        "axis_exchange_excluded": "37152",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "1610",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "6646"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 397,
+      "stop": 401,
+      "summary": {
+        "axis_exchange_excluded": "37536",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "977",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "1",
+        "wiring_excluded": "6894"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 401,
+      "stop": 405,
+      "summary": {
+        "axis_exchange_excluded": "37920",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "770",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "6718"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 405,
+      "stop": 409,
+      "summary": {
+        "axis_exchange_excluded": "38304",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "885",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "6219"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 409,
+      "stop": 413,
+      "summary": {
+        "axis_exchange_excluded": "38688",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "701",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "6019"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 413,
+      "stop": 417,
+      "summary": {
+        "axis_exchange_excluded": "39072",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "1230",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "1",
+        "wiring_excluded": "5105"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 417,
+      "stop": 421,
+      "summary": {
+        "axis_exchange_excluded": "39456",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "1157",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "4795"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 421,
+      "stop": 425,
+      "summary": {
+        "axis_exchange_excluded": "39840",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "854",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "4714"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 425,
+      "stop": 429,
+      "summary": {
+        "axis_exchange_excluded": "40224",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "668",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "4516"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 429,
+      "stop": 433,
+      "summary": {
+        "axis_exchange_excluded": "40608",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "767",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "4033"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 433,
+      "stop": 437,
+      "summary": {
+        "axis_exchange_excluded": "40992",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "690",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "3726"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 437,
+      "stop": 441,
+      "summary": {
+        "axis_exchange_excluded": "41376",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "1067",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "1",
+        "wiring_excluded": "2964"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 441,
+      "stop": 445,
+      "summary": {
+        "axis_exchange_excluded": "41760",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "920",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "2728"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 445,
+      "stop": 449,
+      "summary": {
+        "axis_exchange_excluded": "42144",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "584",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "2680"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 449,
+      "stop": 453,
+      "summary": {
+        "axis_exchange_excluded": "42528",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "468",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "2412"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 453,
+      "stop": 457,
+      "summary": {
+        "axis_exchange_excluded": "42912",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "513",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "1983"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 457,
+      "stop": 461,
+      "summary": {
+        "axis_exchange_excluded": "43296",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "514",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "1598"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 461,
+      "stop": 465,
+      "summary": {
+        "axis_exchange_excluded": "43680",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "582",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "1146"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 465,
+      "stop": 469,
+      "summary": {
+        "axis_exchange_excluded": "44064",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "603",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "1",
+        "wiring_excluded": "740"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 469,
+      "stop": 473,
+      "summary": {
+        "axis_exchange_excluded": "44376",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "358",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "674"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 473,
+      "stop": 477,
+      "summary": {
+        "axis_exchange_excluded": "44700",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "239",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "469"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 477,
+      "stop": 481,
+      "summary": {
+        "axis_exchange_excluded": "44988",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "180",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "240"
+      }
+    },
+    {
+      "missing_candidates": false,
+      "open": 0,
+      "start": 481,
+      "stop": 485,
+      "summary": {
+        "axis_exchange_excluded": "45228",
+        "checked": "725760",
+        "column_twin_excluded": "680352",
+        "matching_excluded": "92",
+        "possible": "0",
+        "row_orders": "4",
+        "support": "2+2+2+2",
+        "symmetries": "384",
+        "unknown": "0",
+        "wiring_excluded": "88"
+      }
+    }
+  ],
+  "singleton_degree": 3,
+  "support": "2+2+2+2",
+  "target": 58,
+  "total_rows": 485,
+  "unresolved_orders": 0
+}

@@ -1,0 +1,39 @@
+{
+  "excludes_58": true,
+  "deletion_cases": [
+    {
+      "removed": 0,
+      "orbit_size": 3,
+      "retained_triples": 38,
+      "remaining_tangents": 14,
+      "elementary_upper": 58,
+      "partitions": 54,
+      "retained": []
+    },
+    {
+      "removed": 1,
+      "orbit_size": 6,
+      "retained_triples": 38,
+      "remaining_tangents": 14,
+      "elementary_upper": 58,
+      "partitions": 150,
+      "retained": []
+    },
+    {
+      "removed": 2,
+      "orbit_size": 6,
+      "retained_triples": 39,
+      "remaining_tangents": 12,
+      "elementary_upper": 57
+    },
+    {
+      "removed": 3,
+      "orbit_size": 3,
+      "retained_triples": 38,
+      "remaining_tangents": 14,
+      "elementary_upper": 58,
+      "partitions": 54,
+      "retained": []
+    }
+  ]
+}

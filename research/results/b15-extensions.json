@@ -1,0 +1,105 @@
+{
+  "allowed_exceptional_specializations": [
+    {
+      "a": "-1/2 + sqrt(5)/2",
+      "b": "(1 - sqrt(5))/(-5 + sqrt(5))",
+      "concurrency": {
+        "2": 39,
+        "6": 1
+      }
+    },
+    {
+      "a": "-sqrt(5)/2 - 1/2",
+      "b": "(-sqrt(5) - 1)/(sqrt(5) + 5)",
+      "concurrency": {
+        "2": 39,
+        "6": 1
+      }
+    }
+  ],
+  "base_three_point_lines": 31,
+  "five_edge_matchings": 48,
+  "ordinary_edges": [
+    [
+      3,
+      11
+    ],
+    [
+      3,
+      12
+    ],
+    [
+      4,
+      11
+    ],
+    [
+      4,
+      12
+    ],
+    [
+      5,
+      10
+    ],
+    [
+      5,
+      13
+    ],
+    [
+      6,
+      9
+    ],
+    [
+      6,
+      14
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      7,
+      14
+    ],
+    [
+      8,
+      10
+    ],
+    [
+      8,
+      13
+    ]
+  ],
+  "projection_factors": [
+    {
+      "cases": 48,
+      "factor": "a",
+      "real_roots": 1
+    },
+    {
+      "cases": 47,
+      "factor": "a + 1",
+      "real_roots": 1
+    },
+    {
+      "cases": 48,
+      "factor": "a - 1",
+      "real_roots": 1
+    },
+    {
+      "cases": 46,
+      "factor": "a**2 + a + 1",
+      "real_roots": 0
+    },
+    {
+      "cases": 6,
+      "factor": "a**2 + a - 1",
+      "real_roots": 2
+    },
+    {
+      "cases": 4,
+      "factor": "a**4 + 2*a**3 + 2*a**2 + a + 1/2",
+      "real_roots": 0
+    }
+  ],
+  "upper_bound_after_two_additions": 40
+}

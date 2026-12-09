@@ -1,0 +1,1477 @@
+Real orchard problem research, 2026-12-08
+
+Run the commands below from the repository's research/ directory with the
+dependencies in ../requirements.txt installed. The worked derivations are in
+../docs/derivations.tex. The results/ directory records the computations
+described below. ../scripts/verify.py provides the release verification entry
+point. Temporary paths in this research log identify intermediate outputs.
+
+Finite torsion groups
+
+  clang++ -std=c++20 -O3 -Wall -Wextra -pedantic torsion_search.cpp -o /tmp/orchard-torsion
+  /tmp/orchard-torsion 17 25 32
+
+This reports one maximum and one subset witness for each combination of size,
+ambient group, and sum target. An independent Python count verified all 179
+reported witnesses. A second enumeration without bounds or pruning agreed on
+all 154 group, target, and subset-size cases with group order at most 15.
+
+Grid direction equations
+
+  clang++ -std=c++20 -O3 -Wall -Wextra -pedantic grid_directions.cpp -o /tmp/orchard-grid
+  /tmp/orchard-grid 7
+  /tmp/orchard-grid 8
+
+The counts are labeled within one fixed representative of each bipartite grid
+type. The output separates survivors by the linear rank of their equations.
+Independent elimination over rational numbers agreed for all 417 complete
+pairings examined in the controls with widths two through four.
+
+SAT probes for 17 points and 42 three-point lines
+
+Use exist.py and chirosat.py from orchard-15/research/orchard-15/chiro in
+artwasteland/Maths at commit ee336ef016731909f324055f65e104dcc6e7c024.
+Install python-sat 1.9.dev15, then run, for example:
+
+  python sat_probe.py /path/to/chiro 7 42 --timeout 45
+
+The other cycle arguments are 2+5, 3+4, and 2+2+3. The four recorded probes
+all timed out and provide no certifiable exclusions. The reference engine's
+independent orbit listing for two anchored saturated points produced four
+orbits of sizes 3360, 16128, 13440, and 46080, covering 79008 matchings.
+
+The option --pivot-length anchors a finite point of ordinary degree zero
+in a chosen cycle. One run of each distinct length covers every pivot
+location up to color-preserving grid symmetries. The seven 60-second
+records at 17,42 also timed out. They record the extra pivot constraint
+and provide no certifiable exclusions. The grid enumeration itself
+continues to check only the linear diagonal equations.
+
+Six directions through one finite point
+
+  clang++ -std=c++20 -O3 -Wall -Wextra -pedantic grid_pivot.cpp -o /tmp/orchard-pivot
+  /tmp/orchard-pivot
+
+The output is results/grid-pivot-7.csv. Independent fraction-free
+elimination over the integers agreed with all seven rows, including
+the feasible counts by log-equation rank. This checks the slope and
+coordinate requirements around the pivot. The diagonal pairs away
+from the pivot and the remaining finite triples still need to be imposed.
+
+Diagonal matchings and finite pivot triples
+
+  clang++ -std=c++20 -O3 -Wall -Wextra -pedantic grid_joint.cpp -o /tmp/orchard-joint
+  /tmp/orchard-joint > /tmp/grid-joint.csv 2> /tmp/grid-joint-rejected.csv
+  python -m pip install sympy==1.14.0
+  python grid_real.py --rejected /tmp/grid-joint-rejected.csv --jobs 6 --timeout 5000
+  python grid_real.py --samples 2 --seed 17 --jobs 6 --timeout 3000
+  python grid_real.py --split --samples 1 --seed 17 --jobs 6 --timeout 125
+
+The C++ census tests each possible triple through the pivot on the
+linear subspace defined by a diagonal matching. It reports counts by
+grid type, pivot location and number of unpaired cells. The stderr
+file lists the six cases losing all perfect matchings and has columns
+cycle partition, pivot cell, singleton count, and the 14 zero-based
+cell partners (with -1 for a singleton). The Python script uses exact
+rational elimination and runs Z3 5.4.1 with qfnra-nlsat. All six
+exclusions were confirmed. Exact single-equation queries also agreed
+with 1,120 individual edge classifications on the six exclusions
+and 28 sampled candidates. The separate 28 sampled cases returned
+unknown at the time limit. The Python model tests simultaneous pivot
+triples and leaves triples away from the pivot unrestricted. The
+split run tests each possible five-pair matching individually. A
+solver model was converted to Q(sqrt(2)), and all 680 homogeneous
+determinants were independently counted. The coordinates and line
+counts are in results/grid-pivot-witness.json.
+
+Exact simultaneous exclusion of one seven-cycle case
+
+  python grid_algebra.py
+  python grid_algebra.py --order lex
+
+Both runs give results/grid-algebra-7.json byte for byte. They
+enumerate all 212 matchings and check rational ideal membership or
+the real-root count for the last branch. This pattern survives the
+C++ single-triple filter and returned unknown in the real solver
+sample. It is excluded by the polynomial calculation.
+
+Full line counts on fourteen fixed diagonal patterns
+
+  python grid_global.py results/grid-real-split.jsonl --check-lines --timeout 20
+  python grid_global.py results/grid-real-split.jsonl --all-matchings --threshold 41 --timeout 75
+
+The first command treats the 47 previously satisfiable pivot matchings.
+The check-lines flag independently recounts projective lines on their
+zero-dimensional components by normalizing all 136 pairwise line
+equations in the associated number field. The second command includes
+all 3,145 matchings of the 14 fixed cases, including the matchings for
+which Z3 previously reported unknown. Use --case (repeatable,
+zero-based) for one or more cases, or --resume with a JSONL output to
+retest previously unfinished branches. The finite calculation uses
+rational equations and Sturm real-root counts, without a numerical tolerance.
+
+The combined branch records are in results/grid-global-sample.jsonl.
+An independent enumeration confirmed all 3,145 unordered pair partitions.
+The summary is results/grid-global-summary.csv. A blank exact maximum
+means that none of the exact branches realizes a valid configuration
+with no four collinear points. Two branches have a target certificate
+below 41 in place of an exact maximum. The explicit 30-line sample in
+results/grid-global-witness.json was checked by counting all homogeneous
+lines over the number field.
+
+Integer grid coordinates
+
+  clang++ -std=c++20 -O3 -Wall -Wextra -pedantic lattice_grids.cpp -o /tmp/orchard-lattice
+  /tmp/orchard-lattice 6
+  /tmp/orchard-lattice 7
+  /tmp/orchard-lattice 8
+  /tmp/orchard-lattice 9
+
+Each results/lattice-span-*.csv gives one row for each unordered pair of
+axis sets, including equal sets. Coordinates are single decimal digits.
+The witness is a bit mask in row-major order with the first x coordinate
+of the first y row at bit zero. A separate homogeneous determinant count
+confirmed each of the 4,005 reported witnesses and verified the axis and
+diagonal constraints. The two axes may have different integer spans up to
+the given bound, measured after the slope-one normalization.
+
+Exact extension of two classical seeds
+
+  python -m pip install sympy==1.14.0
+  python classical_extensions.py 16
+  python classical_extensions.py 19
+
+The seed fields are exact number fields. The report lists the maxima 39 and
+55 for appending one point. For deleting one old point and adding two, the
+threshold searches for 40 and 56 tested 21,324 and 822 pairs respectively
+after the individual-gain filter, and found no success. Direct determinant
+counts independently confirmed the two seeds' incidence totals. For the
+19-point seed, the code also checks the entire labeled BGS incidence list.
+
+  python classical_extensions.py 19 --retain-seventeen
+
+The last search verifies the maximum 55 for twenty-point sets retaining
+at least seventeen points of the BGS seed. The projective symmetries
+cover all 171 deletion pairs in 34 orbits. The exact test evaluates
+6,090 three-point extensions. The output is archived in
+results/grid-20-bgs17-extensions.json.
+
+  python classical_extensions.py 19 --retain-sixteen
+
+This variant covers all 969 deletion triples in 176 symmetry orbits.
+The gain test at threshold 57 leaves 41,526 extensions of four points.
+The exact connector-line correction rejects each of them, giving the
+upper bound 56. See results/grid-20-bgs16-extensions.json.
+
+Two points added to a full 18-point cubic coset
+
+  python cyclic18_tangencies.py
+  python shifted18_polar.py
+
+The first program works over the rational polynomial ring. For the centered
+family it groups 255 six-edge matchings into 47 projective symmetry orbits.
+Only the orbit with the six BGS tangent lines has nondegenerate roots. An
+independent Gröbner calculation using a different monomial order, pair of
+reference lines, and explicit inversion of the nonzero product agreed on
+all 47 survivors and exclusions. The second program has no dependencies.
+Both shifted targets have 18 candidate matchings satisfying the polar-conic
+sum condition, and no two edge-disjoint candidates leave a common vertex
+uncovered. An independent bit-mask enumeration checked both counts.
+
+Seventeen retained points of a centered 18-point cubic coset
+
+  python centered17_extensions.py
+  python centered17_extensions.py --replay
+
+The calculation eliminates all 258 candidate partitions of the retained
+tangents across the degree-one deletion orbits. The replay uses the
+uncancelled projective coordinates and explicitly inverts the nonzero
+factor of the centered coset model. Both produce the archived conclusion
+in results/grid-20-centered17-extensions.json.
+
+Two replacements in a closed 20-point cubic coset
+
+  python coset20_replacements.py
+  python coset20_replacements.py --ignore-polar
+
+The first command covers all 190 deletion pairs in each of the two
+groups of order 20. No matching pairs can give 58 lines. The output
+is archived in results/grid-20-coset-replacements.json. The comparison
+with the polar sum omitted exhibits four cyclic deletion pairs with
+sixteen candidates in total. An independent SAT encoding found the
+same feasibility status for all deletion pairs with or without the
+polar condition. A direct counting argument covers a single
+replacement and the case of two replacements on a singular cubic.
+
+Outside concurrences for singular 20-point cubic cosets
+
+  python singular20_coset.py
+  python singular20_coset.py --reverse-pivot
+
+The exact number-field coordinates cover the three closed cosets
+on the normalized acnodal cubic. Each has 76 determined lines and
+1,860 intersection points outside the coset. Each such point lies
+on exactly two of the lines. Both normalization choices give
+results/grid-20-singular-coset-concurrences.json. The proof uses
+this to rule out an improvement from replacing up to seven points.
+
+Eighteen retained points of a closed 19-point cubic coset
+
+  python coset19_augmentations.py
+
+The output is archived in results/grid-20-coset19-augmentations.json.
+For each nonflex deletion the enumeration gives one possible pair
+of matchings. Each tangency source set is invariant under inversion,
+which places both added points on the fixed line of the involution.
+That line contains no retained point and cannot provide the required
+three-point connector.
+
+Eighteen retained points of a closed 21-point cubic coset
+
+  python coset20_replacements.py --size 21
+
+All 1,330 deletion triples are checked for each of the three
+cyclic alignments. The output rules out 58 lines and is archived
+in results/grid-20-coset21-augmentations.json. An enumeration
+reduced by the affine label symmetries gives identical matching
+counts after weighting by orbit size.
+
+The unrestricted values at 17, 18 and 19 are 40, 46 and 52. At 20 the
+current bounds are 57 through 58. A general threshold for unrestricted
+configurations remains pending.
+
+Coordinate orders and diagonal directions
+
+  clang++ -std=c++20 -O3 -Wall -Wextra -pedantic grid_orders.cpp -o /tmp/orchard-orders
+  /tmp/orchard-orders --linear-diagonals
+  /tmp/orchard-orders --diagonals
+
+To also save the excluded mate lists, split by support type:
+
+  for grid_type in 7 2+5 3+4 2+2+3; do
+    /tmp/orchard-orders --diagonals "$grid_type" "/tmp/excluded-$grid_type.csv"
+  done
+  awk 'FNR==1 && NR!=1 {next} {print}' /tmp/excluded-7.csv /tmp/excluded-2+5.csv \
+    /tmp/excluded-3+4.csv /tmp/excluded-2+2+3.csv > /tmp/orchard-excluded.csv
+  /tmp/orchard-orders --seven-universe > /tmp/orchard-seven.csv
+  python grid_direction_symmetry.py /tmp/orchard-excluded.csv --output /tmp/orchard-symmetric.csv \
+    --universe /tmp/orchard-seven.csv --orbits /tmp/orchard-seven-orbits.csv
+
+The summaries are results/grid-orders-linear.csv,
+results/grid-orders-quadratic.csv, and results/grid-orders-symmetry-summary.csv.
+The two exclusion lists use labeled grid cells, as ordered by grid_cells.
+The eligible_41 column is zero when the tests also exclude 41 lines and
+one when they leave 41 open. A separate check confirmed that every
+symmetrized exclusion is a linearly feasible diagonal matching. The
+integer phase-I computation agreed with Z3 on 1,500 gap systems, and
+the coefficient-sign test agreed with rational RREF on 1,200 systems.
+The 508 seven-pair orbit representatives are in
+results/grid-orders-seven-orbits.csv. The enumerator checks that
+every member of an orbit is present in the linearly feasible
+universe and that exclusion status is constant across the orbit.
+
+Two-point extensions of the B15 family
+
+  python b15_extensions.py
+
+The computation uses the coordinates in Section 4 of Lampa-Baczynska
+and Szpond's paper. It tests the 48 five-edge matchings of the ordinary
+graph, projects the incidence conditions by exact resultants and
+checks the two permissible exceptional parameters in Q(sqrt(5)).
+An independent check instead intersected the two opposite edges
+from each of two four-cycles and imposed incidence on a line of
+the third cycle, finding the same possible real parameters.
+The data are in results/b15-extensions.json.
+
+Improved upper bound on one cubic
+
+The translation discrepancy argument in derivations.tex gives the
+formula for all points on one real cubic from n=17, and an improved
+bound when k points are outside the smooth locus. Integer endpoint
+inequalities were cross-checked for n=17..2999 and k=1..1000. The written
+argument treats the full parameter ranges.
+
+Small cosets and one or two additions
+
+  python cyclic15_tangencies.py
+  python polar16.py
+  /tmp/orchard-torsion 16 16 36
+
+The 15-point computation records eight matching/chart combinations.
+Two survive saturation. Each has one irreducible factor with real roots;
+both real embeddings of each factor were checked. An alternative
+monomial order and a different choice of line pair gave the same two
+charts. The 16-point data was generated up to ambient group order 36.
+The bound for retaining 16 out of a larger coset uses orders 19..31,
+where every retained subset has at most 31 triples.
+
+Ordinary graphs at 17 points
+
+  python -m pip install igraph==1.0.0
+  python leave_graphs.py 10
+  python leave_graphs.py 13
+  python leave_sat.py /path/to/chiro results/leave-10.json --jobs 6 --conflicts 50000
+
+To cross-check the catalogs independently, use nauty 2.9.3 geng to
+generate n-vertex e-edge graphs, with minimum degree two and maximum
+degree at most 2*(e-n+1), then retain only graphs of all even degrees.
+Compare the canonical graphs for every active vertex count n. This
+agreed with both the 26-type and 230-type catalogs. Each of the 26
+fixed-graph sign probes hit the conflict limit, and all 26 abstract
+pair decompositions were independently found without sign constraints.
+
+Saturated-point search at 17 points and 42 three-point lines
+
+  clang++ -std=c++20 -O3 -Wall -Wextra -pedantic grid_incidence.cpp -o /tmp/orchard-incidence
+  python grid_orbit_search.py results/grid-orders-seven-orbits.csv --all-pivots --incidence-input > /tmp/orchard-incidence-input.txt
+  /tmp/orchard-incidence < /tmp/orchard-incidence-input.txt
+  python grid_orbit_search.py results/grid-orders-seven-orbits.csv --incidence /tmp/orchard-incidence --directory /tmp/orchard-saturated-4 --free-variables 4 --jobs 12 --timeout 3
+  python grid_orbit_search.py results/grid-orders-seven-orbits.csv --incidence /tmp/orchard-incidence --directory /tmp/orchard-saturated-5 --free-variables 5 --jobs 10 --timeout 3
+  python grid_orbit_rectangles.py results/grid-orders-seven-orbits.csv
+
+The incidence output is results/grid-orbit42-incidence.csv. The local
+algebra saves the branch results for each pivot and reuses completed
+exclusions on subsequent runs with the same directory. Longer runs
+can select an individual class with --orbit. The per-class snapshot
+is results/grid-orbit42-saturated-summary.csv. A class is eliminated
+when pivots with every branch excluded cover at least 11 finite points.
+The two six-variable classes have ten necessary concurrence
+conditions in results/grid-orbit42-rectangles.json. The residual
+curve search excludes both classes. It uses python-flint 0.9.0 and
+is cross-checked by reversing the projection direction and by
+independently counting lines from homogeneous line coefficients.
+
+  python -m pip install python-flint==0.9.0
+  python grid_rectangle_curves.py results/grid-orders-seven-orbits.csv
+  python grid_rectangle_curves.py results/grid-orders-seven-orbits.csv --reverse-projection
+
+The paired results are in results/grid-orbit42-rectangle-certificates.jsonl.
+
+  python grid_joint_saturation.py results/grid-orders-seven-orbits.csv results/grid-orbit42-saturated-branches.jsonl.gz --incidence /tmp/orchard-incidence --jobs 7 --timeout 25
+
+This replays the 14 joint saturation tests in
+results/grid-orbit42-joint-saturation.jsonl. The independent pivot
+branch archive supplies the previous exclusions used to restrict the
+possible saturated cells. The combined census excludes all 137
+seven-diagonal classes left by the preceding order tests.
+
+  clang++ -std=c++20 -O3 -Wall -Wextra -pedantic grid_orders.cpp -o /tmp/orchard-orders
+  /tmp/orchard-orders --six-no-saturated 3+4 /tmp/orchard-3+4-exclusions.csv
+
+Repeat with the other support types 7, 2+5 and 2+2+3. This computation
+uses the hypothesis that there is no line through three saturated
+points. The summary in results/grid-orbit42-six-summary.csv marks
+which support censuses finished. The optional exclusion lists retain
+the ordinary grid output schema. Their eligible_41 column is reserved
+in this mode and should not be used for a 41-line feasibility claim.
+
+  /tmp/orchard-orders --six-universe 3+4 > /tmp/orchard-3+4-universe.csv
+  python grid_six_orbits.py 3+4 /tmp/orchard-3+4-universe.csv /tmp/orchard-3+4-exclusions.csv /tmp/orchard-3+4-orbits.csv
+
+The four supports are combined in results/grid-orbit42-six-orbits.csv
+and the counts are in results/grid-orbit42-six-orbit-summary.csv.
+
+  clang++ -std=c++20 -O3 -Wall -Wextra -pedantic grid_six_incidence.cpp -o /tmp/orchard-six-incidence
+  python grid_six_models.py results/grid-orbit42-six-orbits.csv > /tmp/orchard-six-input.txt
+  /tmp/orchard-six-incidence 1000000 < /tmp/orchard-six-input.txt > /tmp/orchard-six-models.csv
+  python grid_six_models.py results/grid-orbit42-six-orbits.csv --verify /tmp/orchard-six-models.csv
+
+All 7,456 classes have an abstract model in
+results/grid-orbit42-six-model-witnesses.csv.gz. The verifier runs
+without using the search program or its determinant code.
+
+  python grid_joint_saturation.py results/grid-orbit42-six-orbits.csv results/grid-orbit42-six-pilot-branches.jsonl.gz --incidence /tmp/orchard-incidence --jobs 8 --timeout 20
+
+The initial 16 coordinate cases use the five-variable classes among
+the candidates with a single suitable pivot orbit. To regenerate
+the branch archive, pass their row indices from the pilot summary
+as repeated --orbit options to grid_orbit_search.py with the six-orbit
+table. The extra joint tests are in results/grid-orbit42-six-joint-saturation.jsonl.
+
+Simultaneous coordinate orders in the six-diagonal case
+
+  python -m pip install z3-solver==5.5.0.0
+  python grid_six_linear_order.py results/grid-orbit42-six-orbits.csv results/grid-orbit42-six-model-witnesses.csv.gz --jobs 8 --timeout 600 --no-minimize
+  python grid_six_partial_saturation.py results/grid-orbit42-six-orbits.csv --whole-orbit --jobs 8 --timeout 1200
+
+The first command after installation checks the single stored abstract
+completion for each class. The second tests whether there is any
+simultaneous choice of five saturated cells and a coordinate order
+with the required local pair completions. When the time-limited
+whole-orbit run is incomplete, only rows with status unsat support
+an exclusion. The anchored command instead accepts repeated --orbit
+arguments and omits --whole-orbit. Use --alternate-normalization
+to test the same constraints in a different normalized chart.
+
+The witness order tests are in
+results/grid-orbit42-six-witness-order-audit.jsonl.gz. The combined
+class exclusions in results/grid-orbit42-six-current-exclusions.csv
+are produced by grid_six_exclusion_summary.py from the whole-orbit
+snapshot, anchored results, and the audited pilot algebra table.
+The bounded FLINT Gröbner basis backend is available with python-flint
+0.9.0. It falls back to the SymPy algorithm on reaching its limits
+or when a required ordering is unsupported.
+
+Completed coverage at 42 lines
+
+  python grid_six_partial_saturation.py results/grid-orbit42-six-orbits.csv --whole-orbit --projected-coordinates --mode complete --jobs 8 --timeout 4500
+  python grid_six_algebra_cuts.py results/grid-orbit42-six-orbits.csv --verify results/grid-orbit42-six-algebraic-cuts.jsonl.gz --mode complete --jobs 6 --timeout 150000
+  python grid_six_exclusion_summary.py results/grid-orbit42-six-orbits.csv --whole results/grid-orbit42-six-partial-order-snapshot.jsonl --whole results/grid-orbit42-six-complete-order.jsonl --whole results/grid-orbit42-six-algebraic-cuts-verified.jsonl --anchored results/grid-orbit42-six-partial-order-anchored.jsonl --algebra results/grid-orbit42-six-pilot-summary.csv --require-complete --output /tmp/orchard-six-final.csv
+
+The complete-order command can use --selection-file to repeat selected
+orbit indices. The archive combines 4,023 checks across time-limited
+batches. Thirty-two of its exclusions were repeated in a separate
+coordinate formulation. The algebra archive contains the cuts and the
+solver settings for 63 exclusions. The replay recomputes the cuts with
+SymPy and changes the coordinate normalization in the linear model.
+
+The final coverage command must exclude all 7,456 eligible classes.
+The seven-diagonal summary independently excludes all 137 eligible
+classes there. Together with the previous diagonal universes and order
+exclusions this gives the upper bound 41 for 17 real points.
+
+Initial order search at 41 lines
+
+  python grid_six_partial_saturation.py results/grid-orders-seven-orbits.csv --target 41 --whole-orbit --projected-coordinates --mode complete --jobs 7 --timeout 3000
+
+One can use the six-diagonal orbit table with the same command. In that
+table the 42-line eligibility column is deliberately not used at 41.
+
+The initial seven-diagonal run is archived at
+results/grid-orbit41-seven-complete-order-initial.jsonl. It covers the
+504 eligible classes, with 374 exclusions, one feasible order model and
+129 timeouts. The initial six-diagonal run is archived at
+results/grid-orbit41-six-complete-order-initial.jsonl. It covers 64 of
+22,158 classes, with six exclusions, four feasible order models and
+54 timeouts. Feasible order models still require a geometric realization.
+
+Final coverage of the seven-diagonal case at 41 lines
+
+Of the 508 classes, four already have eligible_41 equal to zero in
+results/grid-orders-seven-orbits.csv. The first order run excludes 374
+of the remaining classes. Its refinement archive combines the replay
+of class 188 with the midpoint retry and the linear determinant retry
+of the classes that timed out. These runs give another 106 exclusions.
+
+  python grid_six_partial_saturation.py results/grid-orders-seven-orbits.csv --target 41 --whole-orbit --projected-coordinates --mode complete --midpoints --jobs 5 --timeout 10000 --selection-file /tmp/initial-seven-timeouts.txt
+  python grid_six_partial_saturation.py results/grid-orders-seven-orbits.csv --target 41 --whole-orbit --projected-coordinates --alternate-normalization --mode complete --midpoints --linear-determinants --jobs 5 --timeout 23000 --selection-file /tmp/midpoint-seven-timeouts.txt
+
+Generate the selection files from the orbit fields with status unknown
+in each preceding run. Class 188 is tested with the midpoint options.
+The last 24 are listed in the projective exclusions archive. Generate
+the projective implications with
+
+  clang++ -std=c++20 -O3 -Wall -Wextra -pedantic grid_incidence.cpp -o /tmp/orchard-incidence
+  /tmp/orchard-incidence --cuts < /tmp/seven-41-grid-input.txt > /tmp/seven-41-projective-cuts.csv
+
+Each input line contains the orbit index, the number of support parts,
+the support parts and the 14 mates. The replay-ready output is
+results/grid-orbit41-seven-projective-cuts.csv. Independently checking
+sampled implications with exact nonlinear arithmetic and forbidding
+four-point lines refuted all 64 sampled seven-diagonal counterexamples
+and all 64 sampled six-diagonal counterexamples.
+
+  python grid_six_partial_saturation.py results/grid-orders-seven-orbits.csv --target 41 --whole-orbit --projected-coordinates --mode complete --midpoints --linear-determinants --incidence-symmetry --projective-cuts results/grid-orbit41-seven-projective-cuts.csv --orbit 29 --orbit 42 --orbit 53 --orbit 507 --jobs 4 --timeout 26000
+  python grid_six_partial_saturation.py results/grid-orders-seven-orbits.csv --target 41 --whole-orbit --projected-coordinates --mode complete --midpoints --linear-determinants --incidence-symmetry --projective-cuts results/grid-orbit41-seven-projective-cuts.csv --pivot-certificates results/grid-orbit42-saturated-branches.jsonl.gz --selection-file /tmp/other-twenty-seven-classes.txt --jobs 8 --timeout 22000
+
+The second selection contains the other 20 rows in
+results/grid-orbit41-seven-projective-exclusions.jsonl. Seventeen of
+them use pivot certificates whose matching lists and line bounds
+remain valid at 41. All 24 searches were also run with
+--alternate-normalization, at limits of 34000 and 50000 milliseconds.
+Those outputs are in results/grid-orbit41-seven-projective-replay.jsonl.
+
+  python grid_six_exclusion_summary.py results/grid-orders-seven-orbits.csv --target 41 --whole results/grid-orbit41-seven-complete-order-initial.jsonl --whole results/grid-orbit41-seven-order-refinements.jsonl --whole results/grid-orbit41-seven-projective-exclusions.jsonl --require-complete --output /tmp/orchard-seven-41-exclusions.csv
+
+The output covers all 504 eligible classes. Compare it with
+results/grid-orbit41-seven-exclusions.csv. A 41-line configuration
+therefore has no line through three saturated points.
+
+The six-diagonal refinements exclude 18 classes within the 64-class
+pilot, including three of the four initial feasible order models.
+The focused run excludes the fourth one, class 19544, in two coordinate
+normalizations. In a separate stratified sample of 901 classes, 898
+timed out and three admitted an order model. Exact determinant cuts
+exclude all three, namely 9310, 13237 and 21382, using two, eight and ten
+cuts respectively. All 20 cuts and the three exclusions were replayed
+in the alternate normalization. The six-diagonal summary combines
+22 exclusions.
+
+  python grid_six_algebra_cuts.py results/grid-orbit42-six-orbits.csv --target 41 --mode complete --midpoints --symmetry --orbit 13237 --timeout 16000 --seconds 75 --models 300 --jobs 1
+  python grid_six_algebra_cuts.py results/grid-orbit42-six-orbits.csv --mode complete --verify results/grid-orbit41-six-algebraic-cuts.jsonl --timeout 110000 --jobs 1
+
+The separate local-order census leaves all six-diagonal classes open.
+Its per-support totals are in results/grid-orbit41-six-local-order-summary.csv.
+
+  /tmp/orchard-orders --six-no-saturated-41 2+2+3 /tmp/six-41-local-exclusions.csv
+
+Repeat with 2+5, 3+4 and 7. This particular census only checks local
+matchings and the finite ordinary degree budget. The complete pair-cover
+search remains necessary for the six-diagonal case.
+
+Wiring bounds for the six-diagonal case at 41 lines
+
+  clang++ -std=c++20 -O3 -Wall -Wextra -pedantic grid_wiring.cpp -o /tmp/orchard-wiring
+  python grid_six_wiring.py results/grid-orbit42-six-orbits.csv --wiring /tmp/orchard-wiring --samples 360 --jobs 4 --selection-file /tmp/wiring-pilot-selection.txt --proof-output /tmp/wiring-pilot-first.jsonl.gz
+  python grid_six_wiring.py results/grid-orbit42-six-orbits.csv --wiring /tmp/orchard-wiring --samples 1400 --check-incidence --jobs 3 --selection-file /tmp/wiring-pilot-remaining.txt --proof-output /tmp/wiring-pilot-last.jsonl.gz
+  python grid_six_wiring.py results/grid-orbit42-six-orbits.csv --wiring /tmp/orchard-wiring --verify results/grid-orbit41-six-wiring-pilot-proofs.jsonl.gz --timeout 30000 --jobs 4
+
+The pilot selects up to 16 classes from each combination of grid
+support and 42-line eligibility using Python's random.Random(170412)
+and traversing the source order. Its exact class list is recoverable
+from the proof archive. The first run excludes 113 classes and the
+second excludes the remaining twelve. The symbolic ranks, sector
+permutations and lower bounds are replayed in a separate normalization.
+Both orientations of the archived orders are accounted for. The
+standalone minimum was checked against a Python recurrence for all
+5,913 permutations up to seven wires and against 182 rational wiring
+segments with directly counted crossings.
+
+The first 160 exclusions from the larger stratified run are in
+results/grid-orbit41-six-wiring-stratified-first-proofs.jsonl.gz
+with replays in results/grid-orbit41-six-wiring-stratified-first-replay.jsonl.
+Those replays check 25,938 archived order exclusions. The pilot replays
+check another 23,474. The current coverage file combines those with
+the earlier pair-cover and determinant exclusions, as well as the new
+degree-cut and determinant replays.
+The next replay snapshot is stored alongside its matching proof
+records, with filenames ending in wiring-next-replay.jsonl and
+wiring-next-proofs.jsonl.gz.
+Additional exclusions from the two initial larger runs are in the
+matching files ending in wiring-legacy-replay.jsonl and
+wiring-legacy-proofs.jsonl.gz.
+
+  python grid_six_exclusion_summary.py results/grid-orbit42-six-orbits.csv --target 41 \
+    --whole results/grid-orbit41-six-complete-order-initial.jsonl \
+    --whole results/grid-orbit41-six-refinements-pilot.jsonl \
+    --whole results/grid-orbit41-six-focused-replay.jsonl \
+    --whole results/grid-orbit41-six-stratified-order.jsonl \
+    --whole results/grid-orbit41-six-algebraic-cuts-verified.jsonl \
+    --whole results/grid-orbit41-six-degree-replay.jsonl \
+    --whole results/grid-orbit41-six-degree-algebra-verified.jsonl \
+    --whole results/grid-orbit41-six-wiring-pilot-replay.jsonl \
+    --whole results/grid-orbit41-six-wiring-stratified-first-replay.jsonl \
+    --whole results/grid-orbit41-six-wiring-next-replay.jsonl \
+    --whole results/grid-orbit41-six-wiring-legacy-replay.jsonl \
+    --whole results/grid-orbit41-six-wiring-pattern-target-replay.jsonl \
+    --whole results/grid-orbit41-six-wiring-small-final-replay.jsonl \
+    --whole results/grid-orbit41-six-wiring-incidence-replay.jsonl \
+    --whole results/grid-orbit41-six-wiring-turn5-replay.jsonl \
+    --whole results/grid-orbit41-six-wiring-next-tail-replay.jsonl \
+    --whole results/grid-orbit41-six-wiring-turn6-tail-replay.jsonl \
+    --whole results/grid-orbit41-six-wiring-turn7-replay.jsonl \
+    --whole results/grid-orbit41-six-wiring-turn7-extra-replay.jsonl \
+    --whole results/grid-orbit41-six-wiring-turn8-replay.jsonl \
+    --whole results/grid-orbit41-six-wiring-cap4-tail-replay.jsonl \
+    --whole results/grid-orbit41-six-axis-census.jsonl \
+    --whole results/grid-orbit41-six-41-fixed-3+4-tail-replay.jsonl \
+    --whole results/grid-orbit41-six-41-fixed-7-tail-replay.jsonl \
+    --whole results/grid-orbit41-six-41-fixed-2+5-tail-replay.jsonl \
+    --whole results/grid-orbit41-six-reflection-replay.jsonl \
+    --wiring-sweep results/grid-orbit41-six-wiring-sweep \
+    --require-complete --output /tmp/grid-orbit41-six-current-exclusions.csv
+
+The separate comparison of 125 classes with and without the canonical
+support restriction excluded the same two classes at the initial
+4.5-second limit. The matching computations were checked against
+independent graph traversal. A restriction that chooses only preferred
+charts is never counted as an unconditional exclusion in the ordinary
+coverage ledger.
+
+Batch sweep of the remaining classes
+
+The sweep manifest at results/grid-orbit41-six-wiring-sweep/run.json
+records the exact selection and the hashes of the orbit table and the
+compiled checker. It covers 20,344 classes outside the previous
+selections. Exclusions are replayed as each class is processed.
+Only a batch with a complete check ledger and matching proof records
+is published. Re-running the command skips published batches.
+
+  python -c 'import json; print(*json.load(open("results/grid-orbit41-six-wiring-sweep/run.json"))["indexes"], sep="\n")' > /tmp/wiring-full-selection.txt
+  python grid_six_wiring_sweep.py results/grid-orbit42-six-orbits.csv \
+    --wiring /tmp/orchard-wiring --selection-file /tmp/wiring-full-selection.txt \
+    --output results/grid-orbit41-six-wiring-sweep --jobs 9 --samples 450 \
+    --batch-size 160 --replay-timeout 30000
+
+The pattern test enumerates all triple crossing sets in each sector
+with the admissible ordinary counts. If every combined set has an
+exact determinant obstruction, the order can be excluded. It is
+recorded separately from an order excluded by the ordinary budget.
+For class 22130, its first incidence-feasible order has two combined
+patterns and both imply coincidences. The full record and alternate
+replay are in the files ending in wiring-pattern-target-proofs.jsonl.gz
+and wiring-pattern-target-replay.jsonl.
+
+Completed support 2+2+3
+
+All 947 classes in this row--column support are included in
+the exclusion ledger. The final 575 records are in
+results/grid-orbit41-six-wiring-small-final-proofs.jsonl.gz, with
+replays in results/grid-orbit41-six-wiring-small-final-replay.jsonl.
+These replays check 146,505 order exclusions. The additional five
+stratified candidates that met the sector budget are archived in
+results/grid-orbit41-six-wiring-incidence-proofs.jsonl.gz and the
+matching replay file.
+
+  python - <<'PY'
+  import csv
+  rows = list(csv.DictReader(open("results/grid-orbit42-six-orbits.csv")))
+  scope = {i for i, row in enumerate(rows) if row["cycles"] == "2+2+3"}
+  excluded = {int(row["orbit"]) for row in csv.DictReader(
+      open("results/grid-orbit41-six-current-exclusions.csv"))}
+  assert len(scope) == 947 and scope <= excluded
+  PY
+
+Ordinary crossings at 18 points
+
+  clang++ -std=c++20 -O3 -Wall -Wextra -pedantic grid_perfect_ordinary.cpp -o /tmp/orchard-perfect
+  for support in 2+2+2+2 2+2+4 2+3+3 2+6 3+5 4+4 8; do
+    /tmp/orchard-perfect "$support"
+    /tmp/orchard-perfect "$support" 300000 3
+  done
+
+The first command in the loop checks a total of eight finite ordinary
+crossings (48 three-point lines). The second checks eleven finite
+ordinary crossings (47 three-point lines). The two resulting tables,
+results/grid-even18-perfect-ordinary.csv and
+results/grid-even18-three-extra-ordinary.csv, each cover all 65,842,560
+pairs of axis orders after symmetry reduction. Neither search reaches
+the recursion cutoff or finds a possible pair of orders. An independent
+Burnside count agrees on the number of order pairs in each support.
+
+Support 2 with zero excess admits both sector orders, as required by a
+real complete quadrilateral. With one excess at 16 points, supports 7
+and 2+5 have admissible orders. Independent direct sorting agrees on
+the number of admissible pairs for supports 2 and 3, for supports 4 and
+2+2 with one excess, and for supports 5 and 2+3 with three excess.
+
+Simultaneous pairs at 19 points
+
+  for support in 2+2+2+2 2+2+4 2+3+3 2+6 3+5 4+4 8; do
+    /tmp/orchard-perfect "$support" 8000 bundle
+  done
+
+The table results/grid-19-eight-bundled-pairs.csv covers the same
+65,842,560 axis order pairs as the two 18-point tables. Both sectors
+are tried as the location of the simultaneous reversal. The
+check rejects all of the pairs, with no time or state cutoffs.
+An independent implementation that keeps the simultaneous reversal
+as a single global move agrees on all 12,132 small-sector searches.
+The positive control below admits orders for the 9-point, 10-line
+cubic construction.
+
+  /tmp/orchard-perfect 3 300000 bundle 6
+
+High ordinary degrees at 17 points and 41 lines
+
+  for support in 2+2+3 3+4 2+5 7; do
+    /tmp/orchard-perfect "$support" 300000 bundle 5 8 4
+    /tmp/orchard-perfect "$support" 300000 bundle 7 6 4
+    /tmp/orchard-perfect "$support" 300000 bundle-exception 7 6 2
+  done
+
+These three checks respectively place a degree-eight point, the
+only degree-six point, or one of two degree-six points at infinity.
+The parameters following "bundle" are the number of ordinary
+crossings in the finite diagram, the number of skipped wires, and
+the cap on ordinary degree before removing the line to infinity.
+The exceptional mode requires one skipped wire of finite degree
+five and applies the stated cap to the other wires. The tables
+results/grid-17-41-degree-eight-exclusions.csv,
+results/grid-17-41-one-degree-six-exclusions.csv, and
+results/grid-17-41-two-degree-six-exclusions.csv each exhaust
+1,103,760 order pairs. An independent Burnside count verifies
+the coverage. A separate recursion applying the simultaneous
+reversal as one global operation agrees on 6,111 small-sector
+profile searches and 433 paired-sector grid checks, including
+tests of skipped wires and the exceptional degree.
+
+The degree-four bound can be used in the 17-point wiring
+search with --ordinary-degree-cap 4. Such traces record the
+cap and replay it in the alternative projective normalization.
+The bound limits both the incidence model and the per-vertex
+counts of forced ordinary crossings and parity corrections.
+
+Direct order check at 17 points and 41 lines
+
+  for support in 2+2+3 3+4 2+5 7; do
+    /tmp/orchard-perfect "$support" 8000 bundle-saturation 11 2 4 0 \
+      "/tmp/direct17-$support-candidates.csv" > "/tmp/direct17-$support.csv"
+  done
+
+The rows written to the named files are orders that admit the
+required crossing pattern or reach the search cutoff. They must
+all be retained for further geometric tests. The mode uses
+the degree-two point at infinity in the general six-diagonal
+chart. It rules out a horizontal or vertical pair of saturated
+finite points, since either pair would be collinear with a
+saturated point at infinity.
+
+  clang++ -std=c++20 -O3 -Wall -Wextra -pedantic grid_orders.cpp -o /tmp/orchard-orders
+  python grid_six_direct_census.py results/grid-orbit42-six-orbits.csv \
+    --prefix results/grid-orbit41-axis-order-input/direct17 --orders /tmp/orchard-orders \
+    --nodes 16000 --support 3+4 --support 7 --support 2+5 \
+    --retained-dir /tmp/orchard-retained-wirings --rank-output /tmp/orchard-retained-ranks.jsonl \
+    --output /tmp/orchard-axis-census.jsonl
+
+The candidate tables and the matching order-count summaries are
+archived together in results/grid-orbit41-axis-order-input. The
+Python check validates their support symmetries, rank indices,
+permutations and counts. For every retained order the C++ check
+tries both diagonal orientations and checks each surviving
+pairing with the simultaneous pairs fixed. The result excludes
+21,060 orbit representatives. The remaining 151 representatives
+have 382 retained pairs of axis orders in the archived table.
+The separate fixed-support wiring searches did not use this
+narrower rank list. Their exclusions have replayed certificates.
+
+The final six-diagonal class at 17 points and 41 lines
+
+  python grid_six_reflection.py results/grid-orbit42-six-orbits.csv --orbit 12970 \
+    --ranks results/grid-orbit41-six-axis-retained-ranks.jsonl \
+    --output /tmp/orchard-reflection-proof.jsonl
+  python grid_six_reflection.py results/grid-orbit42-six-orbits.csv --orbit 12970 \
+    --ranks results/grid-orbit41-six-axis-retained-ranks.jsonl \
+    --replay /tmp/orchard-reflection-proof.jsonl --exhaustive \
+    --output /tmp/orchard-reflection-replay.jsonl
+
+Both runs exclude the same three rank chambers up to reversing all
+ranks. Two chambers have no complete pair cover after the determinant
+sign check. In the third, there are exactly four triple sets from the
+reflected crossing sequences. Each determinant system forces a
+forbidden coincidence. The replay uses a different coordinate pivot,
+all crossing orders and SymPy for the Gröbner bases. Include this
+replay in the six-diagonal coverage command. Its output must exclude
+all 22,158 representatives. With the seven-diagonal coverage at 41
+and the upper bound 41, this proves the exact value 40.
+
+Near cases at 19 and 20 points
+
+  /tmp/orchard-perfect 2+2+2+2 300000 bundle 12 0 2
+  /tmp/orchard-perfect 2+2+2+2 300000 bundle 10 2 2
+  /tmp/orchard-perfect 2+2+2+2 300000 bundle 8 4 4
+
+At 19 points and 53 lines these three charts respectively use an
+infinite point of ordinary degree zero, two, and four. For the
+degree-zero and degree-two charts the other points have degree at
+most two. The degree-four chart permits degree four. The results
+for this support are in results/grid-19-53-four-squares-exclusions.csv.
+The completed degree-two cases with a full simultaneous reversal are
+also in results/grid-19-53-full-bundle-degree-two-exclusions.csv.
+Run the first command for the other six support types to repeat that
+branch. The table records all seven support exclusions over 65,842,560
+canonical order pairs. There are no undecided orders.
+
+The completed seven-pair and six-pair exclusions are in
+results/grid-19-53-short-bundle-exclusions.csv. The no-saturation-line
+branch with ordinary degrees at most two may additionally use
+bundle-saturation in place of bundle. In this case a wire with zero
+ordinary degree cannot share a row or column with another such wire.
+
+  /tmp/orchard-perfect 2+3+3 12000 bundle 10 2 2
+  /tmp/orchard-perfect 2+3+3 12000 bundle 8 4 4
+  /tmp/orchard-perfect 2+2+4 12000 bundle 8 4 4
+  /tmp/orchard-perfect 4+4 12000 bundle 8 4 4 0 /tmp/orchard-4+4-candidates.csv
+  /tmp/orchard-perfect 4+4 4000000 bundle 8 4 4 0 /tmp/orchard-4+4-rechecked.csv --row-range 15 16
+
+The 4+4 pilot reaches the state limit at exactly one order, index
+307446. Its row index is 15 since there are 20,160 column orders
+per row. The exact recheck rejects all 20,160 pairs in that row,
+including the retained order. The two summaries and the candidate
+list are in results/grid-19-53-short-bundle-recheck.
+
+The seven-pair pilot for 4+4 retains ten orders in eight rows. Each
+row passes an exact recheck with the stronger separation constraint.
+
+  /tmp/orchard-perfect 4+4 12000 bundle 10 2 2 0 /tmp/orchard-4+4-seven-candidates.csv
+  for row in 15 17 20 33 39 47 52 137; do
+    /tmp/orchard-perfect 4+4 4000000 bundle-saturation 10 2 2 0 \
+      "/tmp/orchard-4+4-seven-row-$row.csv" --row-range "$row" "$((row+1))"
+  done
+
+For larger supports, run disjoint half-open ranges of canonical row
+indices. The runner verifies the coverage and the correspondence between
+retained orders and non-exclusions before merging the files.
+
+  python grid_order_ranges.py results/grid-19-eight-bundled-pairs.csv 8 /tmp/orchard-8-seven-pair \
+    --executable /tmp/orchard-perfect --skipped 2 --states 12000 --jobs 3
+  python grid_order_ranges.py results/grid-19-eight-bundled-pairs.csv 8 /tmp/orchard-8-six-pair \
+    --executable /tmp/orchard-perfect --skipped 4 --states 12000 --jobs 3
+
+The additional --axis-exchange option uses transposition of the grid.
+On each cyclic component with cells (i,i) and (i,i+1), the map
+(i,j) to (j,i+1) sends those cells to cells of the same support.
+The column order of the original chart therefore becomes the row
+order of the transposed chart. Reduce it by the same support maps and
+reversal used on row orders. If its canonical row index is smaller
+than the current index, leave the test to that earlier row. Tests
+with equal indices are kept. The additional summary column counts
+the transferred pairs and is included in the coverage arithmetic.
+
+The --column-twins option also identifies any two columns with the
+same pair of incident rows. Swapping such columns fixes the row
+order. Keep the smallest column order under all twin swaps and
+column-order reversal. The transferred orders have a separate
+summary column. Transposition may then reduce the row index, so the
+two reductions combine without discarding an entire equivalence class.
+
+The archived deeper rechecks close the additional supports below.
+
+  skipped   support   retained orders   rechecked rows
+    2        2+2+4            4               1
+    2        2+6             32              13
+    2        3+5             10               9
+    2        8               63              40
+    4        2+6              4               2
+    4        3+5              3               3
+    4        8               28              18
+
+Use a state limit of 12000 for the pilots, followed by 4000000 for
+each retained row. Use 20000000 for row 547 of support 8 with two
+skipped wires. Use bundle-saturation for the rechecks with two
+skipped wires and bundle for those with four. The audit reconstructs
+the canonical row and column orders and both sector permutations
+independently from the retained CSV. For example, with P set to
+results/grid-19-53-short-bundle-recheck/bundle19-53-8-skipped2, run
+
+  python grid_verify_order_rechecks.py "$P-pilot.csv" "$P-candidates.csv" \
+    --rechecks "$P-rechecks.csv" --output /tmp/orchard-8-seven-verified.csv
+
+These checks close all 21 support and branch entries at 53 lines.
+Verify their coverage, the separate 54-line exclusions and the exact
+52-line construction with
+
+  python grid_verify_nineteen_coverage.py
+
+  /tmp/orchard-perfect 2+2+2+3 300000 3
+  /tmp/orchard-perfect 3+3+3 300000 3
+
+These 20-point searches take the line of two degree-one vertices
+to infinity and allow twelve finite ordinary crossings, as required
+for a 59-line arrangement. The excluded supports are recorded in
+results/grid-20-59-ordinary-surplus-exclusions.csv.
+
+For the supports 2+2+5 and 2+3+4, the archived row ranges include
+the counts transferred by twin-column swaps and axis exchange.
+Recompute the coverage and every retained pattern with
+
+  python grid_audit_twenty_ranges.py 2+2+5 results/grid-20-59-order-ranges/2+2+5 \
+    --output /tmp/orchard-20-59-2+2+5-audit.json
+  python grid_audit_twenty_ranges.py 2+3+4 results/grid-20-59-order-ranges/2+3+4 \
+    --states 1200000 --patterns 1500 --output /tmp/orchard-20-59-2+3+4-audit.json
+
+The first census retains no orders. The second retains 85. In
+84 cases there is no wiring with the required ordinary budget.
+The remaining wiring violates Pappus.
+
+For support 3+6, the direct census uses state limit 300000 and
+two ranges partitioning the 2,552 canonical row orders at 1,276.
+It checks 463,034,880 order pairs, including the pairs transferred
+by axis exchange, with no unresolved orders. A second audit
+combines the low-budget ranges through row 1,275 with the same
+direct range for the upper half. All 51 candidates from the
+low-budget ranges are excluded. The two audits are in
+results/grid-20-59-order-ranges/3+6 and its direct subdirectory.
+
+  python grid_order_ranges.py results/grid-even20-perfect-ordinary.csv 3+6 /tmp/orchard-20-59-3+6 \
+    --executable /tmp/orchard-perfect --excess 3 --states 300000 --axis-exchange --jobs 2
+  python grid_audit_twenty_ranges.py 3+6 /tmp/orchard-20-59-3+6 \
+    --output /tmp/orchard-20-59-3+6-audit.json
+
+For support 4+5, the 16 ranges cover 418,037,760 order pairs. The
+independent crossing enumeration excludes all 195 retained orders.
+The archive contains both the range counts and the recheck results.
+
+  python grid_order_ranges.py results/grid-even20-perfect-ordinary.csv 4+5 /tmp/orchard-20-59-4+5 \
+    --executable /tmp/orchard-perfect --excess 3 --states 8000 --axis-exchange --chunks 16 --retain
+  python grid_audit_twenty_ranges.py 4+5 /tmp/orchard-20-59-4+5 \
+    --states 1200000 --patterns 1500 --output /tmp/orchard-20-59-4+5-audit.json
+
+Two retained orders in the 2+3+4 support have independent geometric
+exclusions. The crossing recurrence exhausts one list for each order.
+Both lists violate Pappus. The archived list covers these order indices
+only. To recompute them, run
+
+  python grid_twenty_patterns.py 2+3+4 results/grid-20-59-2+3+4-pappus-candidates.csv
+
+The 2+7 order 898034777 has one Pappus exclusion and one algebraic
+exclusion. The two commands verify the latter by a rational
+Grobner basis and by expansion of a stored determinant identity.
+
+  python grid_twenty_patterns.py 2+7 results/grid-20-59-2+7-algebra-candidate.csv --algebra
+  python grid_twenty_patterns.py 2+7 results/grid-20-59-2+7-algebra-candidate.csv \
+    --identity results/grid-20-59-2+7-identity.json
+
+The complete 2+7 census covers all 6,528 canonical rows in 32
+ranges. It uses a state limit of 8000 for the first half and
+3000 for the second, with axis exchange and twin columns. Of
+the 670 retained orders, 668 are excluded by the deeper wiring
+replay. The two remaining orders give six crossing lists,
+all excluded by Pappus or rational polynomial elimination.
+
+  clang++ -std=c++20 -O3 -Wall -Wextra -pedantic grid_recheck_unbundled.cpp -o /tmp/orchard-recheck
+  python grid_audit_twenty_ranges.py 2+7 results/grid-20-59-order-ranges/2+7 \
+    --wiring-replay /tmp/orchard-recheck --replay-states 800000 --algebra \
+    --states 3000000 --patterns 1500 --output /tmp/orchard-20-59-2+7-audit.json
+
+The single nine-cycle uses 72 ranges with limits 1200 or 8000.
+It covers all 10,176 canonical rows and 1,846,333,440 order
+pairs. Of 7,120 retained orders, 7,118 are excluded by the
+wiring replay. The two remaining orders give three crossing
+lists, all excluded by Pappus or by equality of two row ranks.
+
+  python grid_audit_twenty_ranges.py 9 results/grid-20-59-order-ranges/9 \
+    --wiring-replay /tmp/orchard-recheck --replay-states 800000 --algebra \
+    --states 3000000 --patterns 1500 --output /tmp/orchard-20-59-9-audit.json
+
+To verify the complete 59- and 60-line coverage ledgers and
+recount the exact 57-line lower bound, run
+
+  python grid_verify_twenty_coverage.py
+
+At 58 lines with no four collinear points, the same choice of two
+points at infinity permits fifteen finite ordinary crossings.
+This is a combined parity excess of six. To retain unresolved
+orders in this branch, run for example
+
+  python grid_order_ranges.py results/grid-even20-perfect-ordinary.csv 3+3+3 /tmp/orchard-20-58-three-triangles \
+    --executable /tmp/orchard-perfect --excess 6 --states 12000 --jobs 2 --retain --axis-exchange
+
+To replay a subset of archived orders without scanning their full
+coordinate ranges, use the same wiring checker on the two rank
+permutations of each order. A higher limit still leaves any
+unresolved order labeled budget.
+
+  clang++ -std=c++20 -O3 -Wall -Wextra -pedantic grid_recheck_unbundled.cpp -o /tmp/orchard-recheck
+  awk -F, 'NR>1 {print $1, $4, $5}' results/grid-20-58-3+3+3-deep-sample.csv \
+    | /tmp/orchard-recheck 18 6 5000000
+
+The preliminary sample contains 1,502 candidate orders from the
+3+3+3 census. The rank permutations were reconstructed from
+the row and column orders before replay. The first 1,356 orders
+leave twelve at 500000 states, and at 5000000 states those twelve
+and the later 146 orders are excluded. This verifies the archived
+sample only.
+
+The complete 3+3+3 and 2+2+2+3 censuses at 58 lines cover 148
+and 644 canonical rows. Their 5,505 retained orders are all
+excluded. The native sector enumerator replays the crossing
+lists without the memory overhead of the Python pattern cache.
+
+  clang++ -std=c++20 -O3 -Wall -Wextra -pedantic grid_pattern_replay.cpp -o /tmp/orchard-pattern-replay
+  for support in 3+3+3 2+2+2+3; do
+    python grid_audit_twenty_ranges.py "$support" "results/grid-20-58-order-ranges/$support" \
+      --target 58 --wiring-replay /tmp/orchard-recheck --replay-states 5000000 \
+      --pattern-replay /tmp/orchard-pattern-replay --algebra \
+      --states 16000000 --patterns 3500 --output "/tmp/orchard-20-58-$support-audit.json"
+  done
+
+The complete 2+2+5 census in results/grid-20-58-order-ranges/2+2+5
+covers all 2,304 canonical rows and 418,037,760 order pairs,
+including those omitted by exchange and twin-column symmetry.
+The same audit command with support 2+2+5 independently rechecks
+all 15,281 retained orders. Wiring replay excludes 15,128. The other
+153 orders give 1,973 crossing lists. The recorded exclusions are
+1,783 Pappus violations, 128 Desargues violations, 14 cubic proofs,
+and 48 Pascal conic proofs. Each archived cubic certificate includes
+the nine seed points and the transverse grids used to extend them.
+The archived audit has unresolved_orders=0 and excluded=true.
+
+The complete 2+3+4 census in the same directory covers all 1,908
+canonical rows and 346,187,520 order pairs. Wiring replay excludes
+21,075 of the 21,180 retained orders. The other 105 give 956 crossing
+lists. Of these, 893 violate Pappus, 59 violate Desargues, and four
+force a contradiction using a conic.
+
+The partial censuses for 4+5, 3+6, 2+7 and 9 exclude 1,280, 1,311,
+1,446 and 775 canonical rows. Wiring replay excludes 28,345,
+27,199, 16,017 and 24,390 retained orders, respectively. The other
+67, 65, 46 and 12 orders give 396, 305, 366 and 44 crossing lists.
+Their certificates use Pappus, Desargues, conics and transfer to
+an excluded support in a different ordinary-pair chart.
+
+When a sector has one extra ordinary crossing, its matching is
+tested after fixing the only wire that can gain two ordinary
+incidences. The sector with smaller excess is also searched first.
+On the first four canonical 4+5 rows, the two changes reduced wall
+time from 110.71 to 25.99 seconds. A deeper replay excluded the
+single order whose initial budget verdict changed. For a bounded
+scan use --row-range BEGIN END with a new output directory.
+
+The unbundled search now also updates the two packed cache-key
+fields affected by each reversal. Five four-row trials produced
+identical census and retained-order tables with the old and new
+keys. The new runs used 341.162 seconds of wall time in total,
+compared with 394.845 seconds for the old runs. These timings
+are for the selected ranges, with other census workers active.
+
+The unbundled search stores completed verdicts in an open-addressed
+table. Replaying 512 retained orders at 240,000 states gave identical
+verdicts, with total process user time of 6.18 seconds before the
+change and 4.81 after it. Another 256 factorized or contraction
+checks gave the same verdicts. A four-row 4+5 census gave identical
+summary and candidate tables, with user time of 68.15 versus 59.86
+seconds.
+
+The same 58-line checks can use a different ordinary edge joining
+two leaves to recover a grid support already fully excluded. They
+can also use the converse of Pascal's theorem to construct an
+irreducible conic and then test the incidences it forces. Seventeen
+examples, including seven forced collinear triples and ten missing
+Pascal lines, are in results/grid-20-58-conic-certificates.jsonl.
+
+  python verify_conic_obstructions.py results/grid-20-58-conic-certificates.jsonl
+
+The optional --wiring-mode factor splits a sector order whenever a
+contiguous block has no remaining inversions against the other wires.
+The total ordinary excess is distributed among the resulting blocks.
+The mode --wiring-mode forbid-contractible is available at target 58.
+It also rules out three consecutive ordinary swaps forming a block
+reversal, using the excluded 59-line lists below. In a comparison on
+the first 4,190 retained orders of 2+2+5 at five million states, the
+three modes agreed on all verdicts. The two alternatives did not
+improve the replay time in that run.
+
+To test the 58-line patterns obtained by deleting just one crossing
+from any of the ten archived 59-line wiring lists, run
+
+  python grid_twenty_drop_one.py results/grid-20-59-order-ranges --jobs 4
+
+Every one of the 410 rational polynomial systems implies a
+contradiction. The output is in results/grid-20-58-dropped-crossings.jsonl.
+This rules out contracting one block reversal of three adjacent
+wires to obtain a 59-line wiring from a real 58-line configuration.
+
+The ten parent lists give three incidence types under relabeling.
+All one-triple deletions, including deletions incident to a point
+at infinity, give 127 incidence types. The 410 finite deletions
+already cover these same types. The following program constructs
+an explicit determinant identity in a chart for each type and
+independently verifies the archived identities. Enumeration uses
+python-igraph, and generation uses python-flint.
+
+  python grid_drop_certificates.py results/grid-20-59-order-ranges --jobs 2 \
+    > /tmp/orchard-20-58-drop-type-certificates.jsonl
+  python grid_drop_certificates.py results/grid-20-59-order-ranges --verify \
+    results/grid-20-58-drop-type-certificates.jsonl
+
+For the separate case with no ordinary edge joining two leaves,
+generate the six ordinary graphs with leave20_noleaf.py. Each graph
+identifies an ordinary edge joining a leaf to a degree-three
+vertex and groups of leaves with interchangeable labels.
+
+  python leave20_noleaf.py > /tmp/orchard-20-noleaf-graphs.json
+  python leave_sat.py /path/to/chiro /tmp/orchard-20-noleaf-graphs.json \
+    --points 20 --jobs 2 --conflicts 100000
+
+The six graphs give 23 charts after taking one representative per
+orbit of triples of distinct leaf neighbors. Regenerate their
+catalogue and probe the incidence patterns with PySAT and SymPy:
+
+  python leave20_noleaf.py --charts > /tmp/orchard-20-noleaf-charts.json
+  cmp /tmp/orchard-20-noleaf-charts.json results/grid-20-58-noleaf-leaf-charts.json
+  python leave_incidence_sat.py /tmp/orchard-20-noleaf-charts.json \
+    --jobs 3 --models 500 --conflicts 15000 --cuts 512 --chart-test polynomial
+
+A separate chart starts with two leaves of the same maximum-degree
+neighbor. This adds a singleton row and column to each eight-row
+cycle support. The third infinity point can be chosen of degree one
+or three. The input tables give the canonical rows and the resulting
+degree signatures for the matched and omitted wires.
+
+  python grid_same_neighbor.py > /tmp/orchard-same-neighbor-degrees.csv
+  python grid_same_neighbor.py --census > /tmp/orchard-same-neighbor-rows.csv
+  cmp /tmp/orchard-same-neighbor-degrees.csv results/grid-20-58-same-neighbor-degrees.csv
+  cmp /tmp/orchard-same-neighbor-rows.csv results/grid-20-58-same-neighbor-rows.csv
+  for d in 1 3; do
+    P="/tmp/orchard-same-neighbor-2+2+2+2-d$d"
+    python grid_order_ranges.py /tmp/orchard-same-neighbor-rows.csv 2+2+2+2 "$P" \
+      --executable /tmp/orchard-perfect --states 12000 --row-range 0 1 --axis-exchange --column-twins \
+      --singleton-degree "$d" --degree-profiles /tmp/orchard-same-neighbor-degrees.csv
+    python grid_audit_twenty_ranges.py 2+2+2+2 "$P" --target 58 \
+      --singleton-degree "$d" --degree-profiles /tmp/orchard-same-neighbor-degrees.csv \
+      --wiring-replay /tmp/orchard-recheck --replay-states 2000000 --output "$P/audit.json"
+  done
+
+The first row leaves five degree-one and two degree-three orders
+at the initial state limit. Replay excludes all seven. Both complete
+audits cover 485 canonical rows and 87,998,400 order pairs. The
+degree-one audit retains 552 orders. Wiring replay excludes 532
+and signed refutations exclude 20. The degree-three audit retains
+129 orders, of which replay excludes 119 and signed refutations
+exclude ten. A recovered abstract wiring appears
+in results/grid-20-58-same-neighbor-first-wiring.json and violates
+Pappus. The signed check excludes all wirings at that coordinate
+order. The sector checker also accepts fourteen chart orientations
+from the known 57-line real set, with their exact finite degree
+signatures and prescribed bundles supplied as controls.
+
+The signed verifier rebuilds each Boolean formula, checks its hash,
+and checks the corresponding DRAT proof. This verifies both signs of
+the third slope for thirty combinations of order and ordinary degree.
+The augmented formulas for orders 10342266 and 84920856 at degree three
+and positive slope use Desargues clauses regenerated from two and four
+incidence witnesses, respectively.
+
+  python grid_verify_same_neighbor_sign.py results/grid-20-58-same-neighbor-sign.jsonl \
+    --drat-trim /path/to/drat-trim --jobs 3
+
+Run grid_same_neighbor_sign.py on a wiring audit with --dimacs to
+emit the signed formulas for its remaining orders. The archived
+audit entries that carry sign_refutations match the corresponding
+formula hashes in the proof ledger. The coverage verifier checks
+the complete row ranges and those links for both singleton degrees.
+The degree-three 2+3+3 audit covers 112 of 1,268 canonical rows.
+Wiring replay excludes 398 orders, with signed refutations for both
+slopes of orders 11979573, 13069444, 15609698 and 15977437.
+
+The bundled search updates the permutation's Lehmer code after each
+pair or triple reversal. In a comparison using 220 retained orders
+from the singleton searches and the 65-line searches, both versions
+gave identical verdicts at a 180,000-state limit. Total process user
+time was 90.01 seconds before the change and 77.28 seconds afterward.
+
+Weighted-pair certificates prove that a subfamily of 15 of the 23
+charts suffices. The verifier recognizes chart orbits using an
+ordinary graph with the three selected leaves marked. It also
+checks 39 explicit abstract triangle covers that witness the
+failure of every smaller subfamily using only pair counts.
+
+  python leave_chart_family_certificates.py \
+    --verify results/grid-20-58-noleaf-orbit-certificates.jsonl \
+    --witnesses results/grid-20-58-noleaf-orbit-avoidance.jsonl
+  python leave_chart_family_certificates.py \
+    --verify results/grid-20-58-noleaf-orbit-certificates.jsonl --indices
+
+There are additional weighted-pair certificates strengthening the
+minimum number of qualifying triples for 41 of the 190 ordinary
+graphs. The verifier uses only integer arithmetic. Regeneration
+uses SciPy to find candidate weights, then verifies them exactly.
+
+  python leave_leaf_certificates.py --verify results/grid-20-58-weighted-leaf-bounds.jsonl
+
+All 167 ordinary graphs with at least two ordinary leaf pairs have
+certificates prescribing at least one endpoint of such a pair in
+the triple at infinity. The recorded minimum is one for 75 graphs,
+two for 77, and three for 15. The corresponding finite singletons
+then have no fully finite ordinary crossings.
+
+  python leave_leaf_certificates.py --paired \
+    --verify results/grid-20-58-paired-leaf-chart-certificates.jsonl
+
+Use --checkpoint-dir with the chart solver to record checked
+triangle covers. With the same directory and a larger --models
+value, the solver rederives and reinstalls the geometric clauses
+before advancing the same case. The --models value counts both
+replayed and new models.
+
+The log results/grid-20-58-noleaf-selected-4000-probe.jsonl
+records 4,000 checked incidence models per chosen chart. All 15
+charts reached the model limit after excluding the models checked.
+
+The ordered-chart option requires consistent orders for the three
+projections and sorts interchangeable finite labels by (x,y).
+The certificate file contains subsets of triples whose projected
+orders are impossible under arbitrary labels in those groups.
+CaDiCaL found the subsets and Glucose verifies them.
+
+  python leave_chart_order_certificates.py results/grid-20-58-noleaf-leaf-charts.json \
+    --verify results/grid-20-58-noleaf-order-certificates.jsonl
+  python leave_chart_matchings.py results/grid-20-58-noleaf-leaf-charts.json --case 1
+
+The linear projection check accepts three labelled incidence lists
+with rational coordinates, archived in
+results/grid-20-58-noleaf-projection-feasible.jsonl. The logarithms
+of the projected rank distances satisfy linear equations derived
+from the collinearities. Stored integer combinations force three
+equal distances from one rank, which is impossible on a real line.
+
+  python leave_projection_sat.py results/grid-20-58-noleaf-leaf-charts.json --case 1 \
+    --fixed results/grid-20-58-noleaf-projection-feasible.jsonl --method smt
+  python grid_log_distances.py --verify results/grid-20-58-noleaf-projection-feasible.jsonl
+  python grid_log_distances.py --verify results/grid-20-58-noleaf-log-certificates.jsonl
+  python grid_verify_log_premises.py results/grid-20-58-noleaf-short-log-premises.jsonl
+
+The separate additivity verifier checks the exact log-distance rank
+and compares the gaps between exponents on projected triangles.
+Each certificate excludes both signs of the remaining nonconstant
+log parameter. Ten examples are archived.
+
+  python grid_log_additivity.py results/grid-20-58-noleaf-log-additivity.jsonl
+
+The last command uses only the positive and negative triples in each
+short certificate. It checks two integer identities in a system of
+distances indexed by point labels. The two shortest records have just
+eight triples, giving the eight-point obstruction that the search
+also recognizes by its alternating six-cycle.
+
+For each of the 23 certificates, the following command counts the
+abstract completions of the earlier and shorter sets of premises,
+stopping at 64. In 15 cases the earlier count is one and the shorter
+count reaches 64.
+
+  python grid_verify_log_premises.py results/grid-20-58-noleaf-short-log-premises.jsonl \
+    --compare-full results/grid-20-58-noleaf-log-certificates.jsonl \
+    --charts results/grid-20-58-noleaf-leaf-charts.json
+
+The binary relaxation searches for a nonconstant kernel of the same
+linear equations while choosing the incidence list. Use --exact to
+impose rational log equations and the restriction on distances from
+the three singleton projections. Both searches permit checkpoints.
+
+  python leave_log_sat.py results/grid-20-58-noleaf-leaf-charts.json \
+    --case 0 --case 1 --jobs 2 --models 512 --conflicts 200000
+
+Fix an axis matching using --axis-cube to add all Fano and
+eight-point exclusions through the first axis point up front.
+The output field axis_obstructions counts the added clauses.
+
+  python leave_log_sat.py results/grid-20-58-noleaf-leaf-charts.json \
+    --case 1 --axis-cube 0 --models 512 --conflicts 250000
+
+With --exact, the option --additive also requires a unique largest
+positive distance in each projected triangle and in each triple of
+nonzero distances along the three projections between two points.
+
+The chart solver imposes all ordinary and nonordinary pairs, the
+fixed triple at infinity, and labelled Pappus, Desargues and Fano
+cuts. It tests alternate ordinary-leaf charts, conics forced by
+Pascal and cubics forced by Cayley--Bacharach. It also tries a
+projective construction with one parameter and checks the three
+parallel matchings and finite determinants with rational algebra.
+A model or conflict limit
+leaves a chart unresolved.
+
+The three-leaf chart now builds sparse polynomial coefficient
+dictionaries directly from the projected affine forms, then uses
+exact FLINT row reduction when available. On one incidence model
+per chart, all 23 verdicts agree with the earlier rational check.
+The local sum of chart-check times was 50.649 seconds before the
+change and 0.734 seconds afterward. Each of the 23 witnesses
+still gives a contradiction after retaining only its 39 to 41
+required triples. The known 57-line cubic construction passes
+the check.
+
+All ordinary graphs at this target, including those with paired leaves,
+can be generated with:
+
+  python leave20_noleaf.py --all-graphs > /tmp/orchard-20-all-ordinary-graphs.json
+
+There are 190 graphs after the ordinary degree cap and the deletion
+test for a pair of degree-seven vertices. Six graphs have no paired
+leaves. The unique degree sequence starting with two sevens gives
+graph zero. For the six sample lists with no paired leaves, the
+full incidences and one-parameter certificates are in
+results/grid-20-58-noleaf-projective-construction.jsonl.
+One certificate for graph zero uses a fifth point with two free
+coordinates. It is in results/grid-20-58-double-seven-construction.json.
+The square of the product of the nonzero seed determinants vanishes
+modulo the required collinearities after removing seed factors.
+
+Ordinary graphs at 21 points
+
+At 66 lines the 12 ordinary edges form an even-degree graph with
+maximum degree four. At 65 lines there are 15 ordinary edges and
+maximum degree six. These restrictions give 92 and 1,339 possible
+graphs respectively. Unused labels are isolated vertices.
+
+  python leave_graphs.py 12 --max-degree 4
+  python leave_graphs.py 15 --max-degree 6
+
+Deleting a degree-four point at 66 lines or a degree-six point at
+65 lines leaves 58 lines. Enumerate the matchings on the resulting
+20-point ordinary graph that could concur at the removed point.
+Checking the ordinary degree cap after its restoration gives 103
+and 148 compatible graph types, respectively. The script tabulates
+the minimum number of ordinary leaf edges in each graph's matching.
+The axis orders are preserved by deletion in the chart through two
+degree-zero points. All excluded 58-line canonical row ranges carry
+over to this case, including the complete 3+3+3, 2+2+2+3, 2+2+5,
+and 2+3+4 supports. This applies at degree four for 66 or degree six
+for 65.
+
+  python leave21_deletion.py
+
+For the 66-line search, two degree-zero points can be used as axes
+with a third point of degree four, if there is one. Otherwise
+Sylvester--Gallai on the nine degree-zero points gives a suitable
+third point of degree two. The width-nine bundled search accepts
+the corresponding numbers of fully finite ordinary crossings,
+omitted wires, and maximum ordinary degree. For a one-row pilot:
+
+  /tmp/orchard-perfect 3+3+3 12000 bundle 8 4 4 --axis-exchange --column-twins --row-range 0 1
+  /tmp/orchard-perfect 3+3+3 12000 bundle 10 2 2 --axis-exchange --column-twins --row-range 0 1
+
+The 3+3+3, 2+2+2+3, and 2+2+5 censuses are archived under
+results/grid-21-66-order-ranges. Both degree branches exclude all
+148, 644, and 2,304 canonical rows of the respective supports.
+The audits check the row ranges, symmetry counts and retained
+orders. Any retained order stays open.
+
+The 2+3+4-d2 census excludes all 1,908 canonical rows.
+The 4+5-d2 audit excludes 144 canonical rows, including eight
+orders excluded by wiring replay.
+To recheck retained orders in a bundled census, use the same
+--wiring-replay option with the native grid_recheck_unbundled
+executable. The audit invokes its --bundle-66 mode and keeps
+any order that is still possible or budget-limited open.
+
+Use --bundle-21 TARGET DEGREE when running disjoint canonical row
+ranges at either 65 or 66 lines. The 65-line searches at degrees
+two and four both impose maximum ordinary degree four. The 65-line
+replay uses --target 65 with the same --bundled-degree option.
+
+The first canonical row of support 3+3+3 is excluded in both
+65-line degree branches. The archived first-row record gives
+the 1-state census counts and the orders remaining after replay
+at 12,000 states. All 25 of those orders are excluded on replay
+at 5,000,000 states.
+The first 23 degree-two rows and the 54 audited degree-four rows
+are archived under results/grid-21-65-order-ranges/3+3+3-d2 and -d4.
+Replay excludes 127 and 64 retained orders, respectively. The
+degree-two order 2908980 is excluded by the two signed proofs.
+Replay those proofs with
+
+  python grid_verify_same_neighbor_sign.py results/grid-21-65-sign.jsonl \
+    --drat-trim /path/to/drat-trim --jobs 2
+
+  for support in 3+3+3 2+2+2+3 2+2+5; do
+    for d in 2 4; do
+      python grid_audit_twenty_ranges.py "$support" "results/grid-21-66-order-ranges/$support-d$d" \
+        --target 66 --bundled-degree "$d" --output "/tmp/orchard-21-66-$support-d$d-audit.json"
+    done
+  done
+
+At 58 lines with a four-point line, send that line to infinity.
+Use two complete directions as the axes. The total ordinary
+degree d on the line is 0, 2 or 4. The results directories
+grid-20-58-four-line-dN-ranges contain audited four-line exclusions
+for the indicated degree N. For example, all seven supports at
+d = 4 can be reproduced with
+
+  for support in 2+2+2+2 2+2+4 2+3+3 2+6 3+5 4+4 8; do
+    P="/tmp/orchard-four-line-d4-$support"
+    python grid_order_ranges.py results/grid-19-eight-bundled-pairs.csv "$support" "$P" \
+      --executable /tmp/orchard-perfect --four-line-degree 4 --chunks 4 --states 15000 \
+      --axis-exchange --column-twins
+    python grid_audit_twenty_ranges.py "$support" "$P" --target 58 --four-line-degree 4 \
+      --output "$P/audit.json"
+  done
+
+For d = 0, 2, use the corresponding degree in both commands and
+a state limit of 12000 in the first one. The audits independently
+reconstruct the complete row index set and both symmetry counts.
+The eight-cycle at d = 2 leaves one budget-limited order in row 547.
+Run this partition of its canonical rows to obtain the complete
+zero-retention audit.
+
+  P=/tmp/orchard-four-line-d2-8-complete
+  mkdir -p "$P"
+  while read -r start stop limit; do
+    file=$(printf 'rows-%05d-%05d.csv' "$start" "$stop")
+    /tmp/orchard-perfect 8 "$limit" four-line-d2 --axis-exchange --column-twins \
+      --row-range "$start" "$stop" > "$P/$file"
+  done <<'EOF'
+  0 330 12000
+  330 547 12000
+  547 548 2000000
+  548 660 12000
+  660 990 12000
+  990 1320 12000
+EOF
+  python grid_audit_twenty_ranges.py 8 "$P" --target 58 --four-line-degree 2 \
+    --output "$P/audit.json"
+
+All 21 support and degree entries exclude 58 lines with a four-point
+line. Their ranges cover 197,527,680 orders in the aggregate, including
+orders transferred by the two additional symmetry rules.
+
+Perfect ordinary matching at 20 points
+
+  for support in 2+2+2+3 2+2+5 2+3+4 2+7 3+3+3 3+6 4+5 9; do
+    /tmp/orchard-perfect "$support"
+  done
+
+The eight supports in results/grid-even20-perfect-ordinary.csv cover
+4,819,772,160 axis order pairs. They all fail the matching or exact
+sorting tests. The coverage count agrees with an independent Burnside
+count using the dihedral actions on individual cycles and permutations
+of equal cycles. No search reaches the recursion cutoff.
+
+The 73-line chart at 22 points
+
+The common-neighbor chart now has 19 finite points. Each of the 18
+wires used in the third direction has exactly one ordinary incidence
+across the two sectors, while the omitted wire has none. These
+conditions specialize the bundled search to zero excess.
+
+  python grid_same_neighbor.py --census --target 73 > /tmp/orchard-22-rows.csv
+  cmp /tmp/orchard-22-rows.csv results/grid-22-73-singleton-rows.csv
+  P=/tmp/orchard-22-73-first-row
+  python grid_order_ranges.py /tmp/orchard-22-rows.csv 2+2+2+3 "$P" \
+    --singleton-22 --executable /tmp/orchard-perfect --axis-exchange --column-twins \
+    --states 12000 --row-range 0 1
+  python grid_audit_twenty_ranges.py 2+2+2+3 "$P" --target 73 --singleton-22 \
+    --wiring-replay /tmp/orchard-recheck --replay-states 2000000 --output "$P/audit.json"
+
+The archive under results/grid-22-73-order-ranges contains complete
+audits of 2+2+2+3 and 3+3+3. Deeper wiring replay excludes the only
+two orders retained at the original limit, both in 2+2+2+3. The
+partial 2+2+5 and 2+3+4 audits cover 6,600 and 3,100 rows. Wiring
+replay excludes both retained orders, in 2+2+5.
+
+The 19-wire replay has a positive control consisting of nine
+adjacent ordinary swaps in one sector and nine adjacent bundled
+swaps in the other. Both sector orientations return possible.
+These synthetic orders test the wiring search directly.
+
+  /tmp/orchard-recheck 19 1 12000 --singleton-22 < results/grid-22-73-wiring-control.txt
+
+The 72-line singleton charts at 22 points
+
+The 2+2+2+3 audit excludes the first canonical row at degree one
+and the first 25 at degree three. Wiring replay excludes the two
+and nine retained orders, respectively. The degree profiles use the common
+neighbor of two leaves as the singleton and include all nineteen
+ordinary graph types admitting this chart. The three remaining
+graphs use an ordinary edge between leaves.
+
+  python grid_same_neighbor.py --target 72 > /tmp/orchard-22-72-profiles.csv
+  cmp /tmp/orchard-22-72-profiles.csv results/grid-22-72-same-neighbor-degrees.csv
+  for d in 1 3; do
+    P="/tmp/orchard-22-72-2+2+2+3-d$d"
+    python grid_order_ranges.py results/grid-22-73-singleton-rows.csv 2+2+2+3 "$P" \
+      --singleton-72 "$d" --degree-profiles results/grid-22-72-same-neighbor-degrees.csv \
+      --executable /tmp/orchard-perfect --axis-exchange --column-twins --states 12000 --row-range 0 1
+    python grid_audit_twenty_ranges.py 2+2+2+3 "$P" --target 72 --singleton-degree "$d" \
+      --degree-profiles results/grid-22-72-same-neighbor-degrees.csv \
+      --wiring-replay /tmp/orchard-recheck --replay-states 2000000 --output "$P/audit.json"
+  done
+
+The paired 72-line charts at 22 points
+
+The three ordinary graph types without a common-neighbor singleton
+have four degree-three vertices spanning a four-cycle. The 20-wire
+replay tests the allocation of the four additional pairs of ordinary
+incidences across the two sectors and checks that a four-cycle fits.
+The positive control has a complete ordinary graph on the four hubs.
+The negative control allocates the degrees but has only two disjoint
+edges among the hubs. Their expected verdicts are possible and excluded.
+
+  /tmp/orchard-recheck 20 4 12000 --four-hub-72 < results/grid-22-72-paired-wiring-controls.txt
+  python grid_same_neighbor.py --census --target 72 --paired > /tmp/orchard-22-72-paired-rows.csv
+  cmp /tmp/orchard-22-72-paired-rows.csv results/grid-22-72-paired-rows.csv
+  P=/tmp/orchard-22-72-paired-first-rows
+  Q=/tmp/orchard-22-72-paired-next-rows
+  python grid_order_ranges.py /tmp/orchard-22-72-paired-rows.csv 2+2+2+2+2 "$P" \
+    --four-hub-72 --executable /tmp/orchard-perfect --axis-exchange --column-twins \
+    --states 12000 --row-range 0 2
+  python grid_order_ranges.py /tmp/orchard-22-72-paired-rows.csv 2+2+2+2+2 "$Q" \
+    --four-hub-72 --executable /tmp/orchard-perfect --axis-exchange --column-twins \
+    --states 12000 --row-range 2 42 --chunks 5
+  cp "$Q"/rows-*.csv "$P/"
+  python grid_audit_twenty_ranges.py 2+2+2+2+2 "$P" --target 72 --four-hub-72 \
+    --wiring-replay /tmp/orchard-recheck --replay-states 8000000 --output "$P/audit.json"
+
+The audit of the first 42 canonical rows is under
+results/grid-22-72-paired-ranges. All fifteen retained orders are excluded.

@@ -1,0 +1,382 @@
+{
+  "size": 19,
+  "retained": 17,
+  "target": 56,
+  "maximum": 55,
+  "deletion_orbits": [
+    {
+      "deleted": [
+        0,
+        1
+      ],
+      "orbit_size": 6,
+      "seed_triples": 36,
+      "eligible": 187,
+      "tested": 185,
+      "extensions_at_target": []
+    },
+    {
+      "deleted": [
+        0,
+        2
+      ],
+      "orbit_size": 6,
+      "seed_triples": 37,
+      "eligible": 156,
+      "tested": 154,
+      "extensions_at_target": []
+    },
+    {
+      "deleted": [
+        0,
+        3
+      ],
+      "orbit_size": 6,
+      "seed_triples": 37,
+      "eligible": 158,
+      "tested": 156,
+      "extensions_at_target": []
+    },
+    {
+      "deleted": [
+        0,
+        4
+      ],
+      "orbit_size": 6,
+      "seed_triples": 37,
+      "eligible": 156,
+      "tested": 154,
+      "extensions_at_target": []
+    },
+    {
+      "deleted": [
+        0,
+        5
+      ],
+      "orbit_size": 6,
+      "seed_triples": 36,
+      "eligible": 187,
+      "tested": 185,
+      "extensions_at_target": []
+    },
+    {
+      "deleted": [
+        0,
+        6
+      ],
+      "orbit_size": 3,
+      "seed_triples": 37,
+      "eligible": 152,
+      "tested": 150,
+      "extensions_at_target": []
+    },
+    {
+      "deleted": [
+        0,
+        7
+      ],
+      "orbit_size": 6,
+      "seed_triples": 36,
+      "eligible": 187,
+      "tested": 185,
+      "extensions_at_target": []
+    },
+    {
+      "deleted": [
+        0,
+        8
+      ],
+      "orbit_size": 6,
+      "seed_triples": 37,
+      "eligible": 156,
+      "tested": 154,
+      "extensions_at_target": []
+    },
+    {
+      "deleted": [
+        0,
+        9
+      ],
+      "orbit_size": 3,
+      "seed_triples": 36,
+      "eligible": 198,
+      "tested": 196,
+      "extensions_at_target": []
+    },
+    {
+      "deleted": [
+        0,
+        18
+      ],
+      "orbit_size": 3,
+      "seed_triples": 38,
+      "eligible": 138,
+      "tested": 136,
+      "extensions_at_target": []
+    },
+    {
+      "deleted": [
+        1,
+        2
+      ],
+      "orbit_size": 6,
+      "seed_triples": 36,
+      "eligible": 196,
+      "tested": 194,
+      "extensions_at_target": []
+    },
+    {
+      "deleted": [
+        1,
+        3
+      ],
+      "orbit_size": 6,
+      "seed_triples": 36,
+      "eligible": 208,
+      "tested": 206,
+      "extensions_at_target": []
+    },
+    {
+      "deleted": [
+        1,
+        4
+      ],
+      "orbit_size": 6,
+      "seed_triples": 36,
+      "eligible": 195,
+      "tested": 193,
+      "extensions_at_target": []
+    },
+    {
+      "deleted": [
+        1,
+        5
+      ],
+      "orbit_size": 3,
+      "seed_triples": 35,
+      "eligible": 235,
+      "tested": 233,
+      "extensions_at_target": []
+    },
+    {
+      "deleted": [
+        1,
+        7
+      ],
+      "orbit_size": 6,
+      "seed_triples": 35,
+      "eligible": 235,
+      "tested": 233,
+      "extensions_at_target": []
+    },
+    {
+      "deleted": [
+        1,
+        8
+      ],
+      "orbit_size": 6,
+      "seed_triples": 36,
+      "eligible": 196,
+      "tested": 194,
+      "extensions_at_target": []
+    },
+    {
+      "deleted": [
+        1,
+        9
+      ],
+      "orbit_size": 6,
+      "seed_triples": 36,
+      "eligible": 208,
+      "tested": 206,
+      "extensions_at_target": []
+    },
+    {
+      "deleted": [
+        1,
+        10
+      ],
+      "orbit_size": 6,
+      "seed_triples": 36,
+      "eligible": 195,
+      "tested": 193,
+      "extensions_at_target": []
+    },
+    {
+      "deleted": [
+        1,
+        11
+      ],
+      "orbit_size": 3,
+      "seed_triples": 35,
+      "eligible": 235,
+      "tested": 233,
+      "extensions_at_target": []
+    },
+    {
+      "deleted": [
+        1,
+        14
+      ],
+      "orbit_size": 6,
+      "seed_triples": 36,
+      "eligible": 196,
+      "tested": 194,
+      "extensions_at_target": []
+    },
+    {
+      "deleted": [
+        1,
+        15
+      ],
+      "orbit_size": 6,
+      "seed_triples": 36,
+      "eligible": 208,
+      "tested": 206,
+      "extensions_at_target": []
+    },
+    {
+      "deleted": [
+        1,
+        16
+      ],
+      "orbit_size": 6,
+      "seed_triples": 36,
+      "eligible": 197,
+      "tested": 195,
+      "extensions_at_target": []
+    },
+    {
+      "deleted": [
+        1,
+        17
+      ],
+      "orbit_size": 3,
+      "seed_triples": 35,
+      "eligible": 235,
+      "tested": 233,
+      "extensions_at_target": []
+    },
+    {
+      "deleted": [
+        1,
+        18
+      ],
+      "orbit_size": 6,
+      "seed_triples": 38,
+      "eligible": 151,
+      "tested": 149,
+      "extensions_at_target": []
+    },
+    {
+      "deleted": [
+        2,
+        3
+      ],
+      "orbit_size": 6,
+      "seed_triples": 37,
+      "eligible": 169,
+      "tested": 167,
+      "extensions_at_target": []
+    },
+    {
+      "deleted": [
+        2,
+        4
+      ],
+      "orbit_size": 3,
+      "seed_triples": 37,
+      "eligible": 152,
+      "tested": 150,
+      "extensions_at_target": []
+    },
+    {
+      "deleted": [
+        2,
+        8
+      ],
+      "orbit_size": 6,
+      "seed_triples": 36,
+      "eligible": 200,
+      "tested": 198,
+      "extensions_at_target": []
+    },
+    {
+      "deleted": [
+        2,
+        9
+      ],
+      "orbit_size": 6,
+      "seed_triples": 37,
+      "eligible": 169,
+      "tested": 167,
+      "extensions_at_target": []
+    },
+    {
+      "deleted": [
+        2,
+        10
+      ],
+      "orbit_size": 3,
+      "seed_triples": 37,
+      "eligible": 152,
+      "tested": 150,
+      "extensions_at_target": []
+    },
+    {
+      "deleted": [
+        2,
+        15
+      ],
+      "orbit_size": 6,
+      "seed_triples": 37,
+      "eligible": 169,
+      "tested": 167,
+      "extensions_at_target": []
+    },
+    {
+      "deleted": [
+        2,
+        16
+      ],
+      "orbit_size": 3,
+      "seed_triples": 37,
+      "eligible": 152,
+      "tested": 150,
+      "extensions_at_target": []
+    },
+    {
+      "deleted": [
+        2,
+        18
+      ],
+      "orbit_size": 6,
+      "seed_triples": 39,
+      "eligible": 110,
+      "tested": 108,
+      "extensions_at_target": []
+    },
+    {
+      "deleted": [
+        3,
+        9
+      ],
+      "orbit_size": 3,
+      "seed_triples": 37,
+      "eligible": 176,
+      "tested": 174,
+      "extensions_at_target": []
+    },
+    {
+      "deleted": [
+        3,
+        18
+      ],
+      "orbit_size": 3,
+      "seed_triples": 38,
+      "eligible": 144,
+      "tested": 142,
+      "extensions_at_target": []
+    }
+  ]
+}

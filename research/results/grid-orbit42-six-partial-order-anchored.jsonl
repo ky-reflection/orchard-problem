@@ -1,0 +1,22 @@
+{"orbit": 13170, "pivot": 4, "points": [4, 5, 6, 7, 8, 9, 10, 11, 12, 13], "seconds": 0.1828, "status": "sat"}
+{"orbit": 17777, "pivot": 6, "points": [6, 7, 8, 9, 10, 11, 12, 13], "seconds": 0.7701, "status": "unsat"}
+{"orbit": 18520, "pivot": 6, "points": [6, 7, 8, 9, 10, 11, 12, 13], "seconds": 0.6747, "status": "unsat"}
+{"orbit": 20746, "pivot": 0, "points": [0, 1, 2, 3, 4, 5], "seconds": 0.4829, "status": "unsat"}
+{"orbit": 20748, "pivot": 0, "points": [0, 1, 2, 3, 4, 5], "seconds": 0.7644, "status": "unsat"}
+{"orbit": 20750, "pivot": 0, "points": [0, 1, 2, 3, 4, 5], "seconds": 0.9087, "status": "unsat"}
+{"orbit": 20751, "pivot": 0, "points": [0, 1, 2, 3, 4, 5], "seconds": 0.735, "status": "unsat"}
+{"orbit": 20752, "pivot": 0, "points": [0, 1, 2, 3, 4, 5], "seconds": 0.761, "status": "unsat"}
+{"orbit": 20754, "pivot": 0, "points": [0, 1, 2, 3, 4, 5], "seconds": 0.5647, "status": "unsat"}
+{"orbit": 20756, "pivot": 0, "points": [0, 1, 2, 3, 4, 5], "seconds": 0.7529, "status": "unsat"}
+{"orbit": 20759, "pivot": 0, "points": [0, 1, 2, 3, 4, 5], "seconds": 0.7161, "status": "unsat"}
+{"orbit": 21215, "pivot": 8, "points": [8, 9, 10, 11, 12, 13], "seconds": 0.5473, "status": "unsat"}
+{"orbit": 21297, "pivot": 8, "points": [8, 9, 10, 11, 12, 13], "seconds": 0.7015, "status": "unsat"}
+{"orbit": 21370, "pivot": 8, "points": [8, 9, 10, 11, 12, 13], "seconds": 0.8149, "status": "unsat"}
+{"orbit": 21395, "pivot": 8, "points": [8, 9, 10, 11, 12, 13], "seconds": 0.7044, "status": "unsat"}
+{"orbit": 21441, "pivot": 8, "points": [8, 9, 10, 11, 12, 13], "seconds": 0.6796, "status": "unsat"}
+{"orbit": 22049, "pivot": 0, "points": [0, 1, 2, 3, 4, 5, 6, 7], "seconds": 1.039, "status": "unsat"}
+{"orbit": 22050, "pivot": 0, "points": [0, 1, 2, 3, 4, 5, 6, 7], "seconds": 1.3717, "status": "unsat"}
+{"orbit": 22051, "pivot": 9, "points": [9, 10, 12, 13], "seconds": 1.3367, "status": "unsat"}
+{"orbit": 22128, "pivot": 0, "points": [0, 1, 2, 3, 4, 5, 6, 7], "seconds": 1.1681, "status": "unsat"}
+{"orbit": 22129, "pivot": 0, "points": [0, 1, 2, 3, 4, 5, 6, 7], "seconds": 1.3249, "status": "unsat"}
+{"orbit": 22130, "pivot": 9, "points": [9, 10, 12, 13], "seconds": 0.2335, "status": "sat"}

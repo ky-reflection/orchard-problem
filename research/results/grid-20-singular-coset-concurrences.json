@@ -1,0 +1,26 @@
+[
+  {
+    "shift": 0,
+    "ordinary": 19,
+    "triples": 57,
+    "outside_multiplicities": {
+      "2": 1860
+    }
+  },
+  {
+    "shift": 1,
+    "ordinary": 19,
+    "triples": 57,
+    "outside_multiplicities": {
+      "2": 1860
+    }
+  },
+  {
+    "shift": 2,
+    "ordinary": 19,
+    "triples": 57,
+    "outside_multiplicities": {
+      "2": 1860
+    }
+  }
+]

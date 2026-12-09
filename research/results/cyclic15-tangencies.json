@@ -1,0 +1,164 @@
+{
+  "matching_counts": {
+    "0": 8,
+    "1": 0,
+    "2": 0
+  },
+  "charts": [
+    {
+      "sources": [
+        1,
+        2,
+        3,
+        4,
+        8,
+        12
+      ],
+      "chart": "{x: 1}",
+      "basis": [
+        "1"
+      ],
+      "factors": []
+    },
+    {
+      "sources": [
+        1,
+        2,
+        3,
+        4,
+        8,
+        12
+      ],
+      "chart": "{x: 0, y: 1}",
+      "basis": [
+        "1"
+      ],
+      "factors": []
+    },
+    {
+      "sources": [
+        1,
+        2,
+        4,
+        6,
+        8,
+        9
+      ],
+      "chart": "{x: 1}",
+      "basis": [
+        "1"
+      ],
+      "factors": []
+    },
+    {
+      "sources": [
+        1,
+        2,
+        4,
+        6,
+        8,
+        9
+      ],
+      "chart": "{x: 0, y: 1}",
+      "basis": [
+        "1"
+      ],
+      "factors": []
+    },
+    {
+      "sources": [
+        1,
+        4,
+        6,
+        9,
+        11,
+        14
+      ],
+      "chart": "{x: 1}",
+      "basis": [
+        "-128*v**5/405 - 1256*v**4/891 - 2168*v**3/891 - 176*v**2/81 + 203*v/891 + y + 611/891",
+        "u + 4*v**5/15 + 202*v**4/297 - 97*v**3/297 + v**2/9 + 155*v/297 + 76/297",
+        "v**6 + 105*v**5/22 + 315*v**4/44 + 215*v**3/44 - 15*v**2/22 - 25/44"
+      ],
+      "factors": [
+        {
+          "factor": "4*v**2 + 10*v - 5",
+          "multiplicity": 1,
+          "real_roots": 2,
+          "configuration": {
+            "old_triples": 37,
+            "ordinary_lines": 9,
+            "intersections_tested": 33,
+            "maximum_after_addition": 39,
+            "maximizing_point_count": 24
+          }
+        },
+        {
+          "factor": "11*v**4 + 25*v**3 + 30*v**2 + 10*v + 5",
+          "multiplicity": 1,
+          "real_roots": 0
+        }
+      ]
+    },
+    {
+      "sources": [
+        1,
+        4,
+        6,
+        9,
+        11,
+        14
+      ],
+      "chart": "{x: 0, y: 1}",
+      "basis": [
+        "1"
+      ],
+      "factors": []
+    },
+    {
+      "sources": [
+        2,
+        3,
+        7,
+        8,
+        12,
+        13
+      ],
+      "chart": "{x: 1}",
+      "basis": [
+        "-v/2 + y + 1",
+        "u + v - 2",
+        "v**2 + 10*v - 20"
+      ],
+      "factors": [
+        {
+          "factor": "v**2 + 10*v - 20",
+          "multiplicity": 1,
+          "real_roots": 2,
+          "configuration": {
+            "old_triples": 37,
+            "ordinary_lines": 9,
+            "intersections_tested": 33,
+            "maximum_after_addition": 39,
+            "maximizing_point_count": 24
+          }
+        }
+      ]
+    },
+    {
+      "sources": [
+        2,
+        3,
+        7,
+        8,
+        12,
+        13
+      ],
+      "chart": "{x: 0, y: 1}",
+      "basis": [
+        "1"
+      ],
+      "factors": []
+    }
+  ]
+}

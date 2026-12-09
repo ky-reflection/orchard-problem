@@ -1,0 +1,282 @@
+"""Require a nonconstant log-distance kernel over the field of two elements."""
+
+import argparse
+from concurrent.futures import ProcessPoolExecutor, as_completed
+from itertools import combinations, islice, product
+import json
+from pathlib import Path
+from time import perf_counter
+
+from pysat.solvers import Solver
+
+from grid_incidence_obstructions import eight_point_obstruction
+from grid_log_distances import certificate_premises, equal_distance_obstruction
+from leave_axis_obstructions import axis_clauses
+from leave_chart_matchings import matchings
+from leave_incidence_sat import checkpoint, initialize, leaf_chart_bound, model_cuts, model_table
+
+
+ODD_ASSIGNMENTS = [bits for bits in product((0, 1), repeat=4) if sum(bits) % 2]
+
+
+def chart_layout(graph):
+    infinity = tuple(graph["infinity_triple"])
+    finite = sorted(set(range(graph["vertices"])) - set(infinity))
+    singletons = []
+    for direction in infinity:
+        point, = (b if a == direction else a for a, b in graph["edges"] if direction in (a, b))
+        singletons.append(point)
+    return infinity, finite, singletons
+
+
+def relations(infinity, finite, variables):
+    def distance(axis, a, b):
+        return axis, tuple(sorted((a, b)))
+
+    for axis, direction in enumerate(infinity):
+        others = [k for k in range(3) if k != axis]
+        for a, b in combinations(finite, 2):
+            line = variables.get(tuple(sorted((direction, a, b))))
+            if line is None:
+                continue
+            yield line, ((distance(axis, a, b), 1),)
+            for point in finite:
+                if point in (a, b):
+                    continue
+                left, right = distance(axis, a, point), distance(axis, b, point)
+                yield line, ((left, 1), (right, -1))
+            left, right = (distance(other, a, b) for other in others)
+            yield line, ((left, 1), (right, -1))
+
+    for triple in combinations(finite, 3):
+        line = variables.get(triple)
+        if line is None:
+            continue
+        pairs = tuple(combinations(triple, 2))
+        for axis in (1, 2):
+            for pair in pairs[1:]:
+                yield line, (((0, pairs[0]), 1), ((0, pair), -1),
+                             ((axis, pairs[0]), -1), ((axis, pair), 1))
+
+
+def kernel_clauses(graph, variables, top_id):
+    infinity, finite, singletons = chart_layout(graph)
+    keys = [(axis, pair) for axis in range(3) for pair in combinations(finite, 2)]
+    bits = {key: i for i, key in enumerate(keys, top_id + 1)}
+    clauses = []
+    for line, row in relations(infinity, finite, variables):
+        row_variables = [bits[key] for key, _ in row]
+        if len(row_variables) == 1:
+            clauses.append([-line, -row_variables[0]])
+        elif len(row_variables) == 2:
+            left, right = row_variables
+            clauses.extend(([-line, -left, right], [-line, left, -right]))
+        else:
+            clauses.extend([-line, *(-v if bit else v for v, bit in zip(row_variables, forbidden))]
+                           for forbidden in ODD_ASSIGNMENTS)
+
+    singleton = singletons[0]
+    other = next(p for p in finite if p != singleton)
+    # Adding the constant kernel vector toggles every nonzero distance
+    # entry and leaves the dummy entries for tied pairs at zero.
+    clauses.extend(([-bits[0, tuple(sorted((singleton, other)))]], list(bits.values())))
+    return clauses
+
+
+def log_cut(triples, graph, variables):
+    infinity = tuple(graph["infinity_triple"])
+    at_infinity = set(infinity)
+    proof = equal_distance_obstruction(triples, infinity, graph["vertices"])
+    if proof is None:
+        return None
+    required, absent, _ = certificate_premises(triples, infinity, graph["vertices"], proof)
+    short = [-variables[t] for t in required] + [variables[t] for t in absent if t in variables]
+    finite = [t for t in triples if at_infinity.isdisjoint(t)]
+    used = {index // 4 for identity in proof["identities"] for index, _ in identity["terms"] if index < 4 * len(finite)}
+    fixed_chart = [t for t in triples if not at_infinity.isdisjoint(t)]
+    fixed_chart.extend(finite[i] for i in used)
+    if len(short) < len(fixed_chart):
+        return tuple(sorted(short))
+    return tuple(sorted(-variables[t] for t in fixed_chart))
+
+
+def solve_case(task):
+    index, cube, graph, fixed, ordinary_orders, models, conflicts, name, exact, additive, timeout, directory = task
+    start = perf_counter()
+    variables, clauses = initialize(graph, ordered_chart=ordinary_orders)
+    clauses.extend([variables[tuple(t)]] for t in fixed)
+    axis_obstructions = {}
+    if fixed:
+        early, axis_obstructions = axis_clauses(graph, variables, fixed)
+        clauses.extend(early)
+    choices, _ = leaf_chart_bound(graph)
+    eight_point_cuts = 0
+
+    def derive(triples):
+        nonlocal eight_point_cuts
+        if (eight := eight_point_obstruction(model_table(triples, variables, graph))) is not None:
+            eight_point_cuts += 1
+            return [tuple(sorted(-variables[tuple(sorted(t))] for t in eight))]
+        reason = log_cut(triples, graph, variables)
+        if reason is not None:
+            return [reason]
+        return list(model_cuts(triples, variables, graph, 512, "polynomial", choices))
+
+    suffix = "" if cube is None else f"-cube-{cube:05d}"
+    path = None if directory is None else directory / f"case-{index:04d}{suffix}.jsonl"
+    metadata = dict(version=1, graph=graph, fixed=fixed, ordered_chart=ordinary_orders, exact=exact)
+    if additive:
+        metadata["additive"] = True
+    cuts = 0
+    with checkpoint(path, metadata) as (stream, records):
+        for record in records:
+            derived = derive(tuple(map(tuple, json.loads(record))))
+            if not derived:
+                raise ValueError(f"A checkpoint model has no reproducible cut: {path}")
+            clauses.extend(derived)
+            cuts += len(derived)
+        if exact:
+            solver = exact_solver(graph, variables, clauses, timeout, additive)
+        else:
+            highest = max(abs(lit) for clause in clauses for lit in clause)
+            clauses.extend(kernel_clauses(graph, variables, highest))
+            solver = parity_solver(clauses, name, conflicts)
+        status = "model_budget"
+        processed = replayed = len(records)
+        try:
+            while processed < models:
+                result, add = next(solver)
+                if result is False or result is None:
+                    status = "excluded" if result is False else "budget"
+                    break
+                triples = tuple(t for t, v in variables.items() if result(v))
+                processed += 1
+                derived = derive(triples)
+                if not derived:
+                    return dict(index=index, cube=cube, status="candidate", models=processed, cuts=cuts, triples=triples,
+                                eight_point_cuts=eight_point_cuts, axis_obstructions=axis_obstructions,
+                                seconds=perf_counter()-start)
+                add(derived)
+                cuts += len(derived)
+                if stream is not None:
+                    stream.write((json.dumps(triples, separators=(",", ":")) + "\n").encode())
+                    stream.flush()
+        finally:
+            solver.close()
+    return dict(index=index, cube=cube, status=status, models=processed, replayed=replayed, cuts=cuts,
+                eight_point_cuts=eight_point_cuts, axis_obstructions=axis_obstructions,
+                seconds=perf_counter()-start)
+
+
+def parity_solver(clauses, name, conflicts):
+    with Solver(name=name, bootstrap_with=clauses) as solver:
+        while True:
+            solver.conf_budget(conflicts)
+            verdict = solver.solve_limited()
+            if verdict is True:
+                positive = {literal for literal in solver.get_model() if literal > 0}
+                yield positive.__contains__, solver.append_formula
+            else:
+                yield verdict, None
+
+
+def distance_triangles(infinity, finite, variables):
+    """Yield triples of positive distances unless one of the guard ties holds."""
+    def ties(pairs):
+        return [variables[t] for t in pairs if t in variables]
+
+    for axis, direction in enumerate(infinity):
+        for triangle in combinations(finite, 3):
+            pairs = tuple(combinations(triangle, 2))
+            yield ties(tuple(sorted((a, b, direction))) for a, b in pairs), [(axis, pair) for pair in pairs]
+    for pair in combinations(finite, 2):
+        yield ties(tuple(sorted((*pair, direction))) for direction in infinity), [(k, pair) for k in range(3)]
+
+
+def exact_solver(graph, variables, clauses, timeout, additive=False):
+    import z3
+
+    infinity, finite, singletons = chart_layout(graph)
+    top = max(abs(lit) for clause in clauses for lit in clause)
+    booleans = {v: z3.Bool(f"p_{v}") for v in range(1, top + 1)}
+    literals = {**booleans, **{-v: z3.Not(b) for v, b in booleans.items()}}
+    logs = {(axis, pair): z3.Real(f"d_{axis}_{pair[0]}_{pair[1]}")
+            for axis in range(3) for pair in combinations(finite, 2)}
+    solver = z3.SolverFor("QF_LRA")
+    solver.set(timeout=timeout)
+
+    def add(new_clauses):
+        solver.add(*(z3.Or(*(literals[v] for v in clause)) for clause in new_clauses))
+
+    add(clauses)
+    solver.add(*(z3.Implies(booleans[line], z3.Sum([coefficient * logs[key] for key, coefficient in row]) == 0)
+                 for line, row in relations(infinity, finite, variables)))
+    for axis, (direction, center) in enumerate(zip(infinity, singletons)):
+        for a, b, c in combinations((p for p in finite if p != center), 3):
+            tied = [booleans[v] for p, q in combinations((a, b, c), 2)
+                    if (v := variables.get(tuple(sorted((p, q, direction))))) is not None]
+            x, y, z = (logs[axis, tuple(sorted((center, p)))] for p in (a, b, c))
+            solver.add(z3.Or(*tied, x != y, x != z))
+    if additive:
+        for tied, distances in distance_triangles(infinity, finite, variables):
+            x, y, z = (logs[d] for d in distances)
+            solver.add(z3.Or(*(booleans[v] for v in tied), z3.And(x > y, x > z),
+                             z3.And(y > x, y > z), z3.And(z > x, z > y)))
+    anchor = singletons[0]
+    other = next(p for p in finite if p != anchor)
+    solver.add(logs[0, tuple(sorted((anchor, other)))] == 0)
+    while True:
+        verdict = solver.check()
+        if verdict == z3.sat:
+            model = solver.model()
+            yield lambda v: z3.is_true(model.eval(booleans[v], model_completion=True)), add
+        else:
+            yield False if verdict == z3.unsat else None, None
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("charts", type=Path)
+    parser.add_argument("--case", type=int, action="append")
+    parser.add_argument("--jobs", type=int, default=2)
+    parser.add_argument("--models", type=int, default=1000)
+    parser.add_argument("--conflicts", type=int, default=150000)
+    parser.add_argument("--ordered-chart", action="store_true")
+    parser.add_argument("--solver", default="cadical195")
+    parser.add_argument("--exact", action="store_true", help="use rational log equations and singleton distance constraints")
+    parser.add_argument("--additive", action="store_true", help="require a unique longest distance in each positive additive triple")
+    parser.add_argument("--timeout", type=int, default=30000, help="SMT milliseconds per exact search iteration")
+    parser.add_argument("--axis-cube", type=int, action="append", help="fix a representative matching for the first axis")
+    parser.add_argument("--checkpoint-dir", type=Path)
+    args = parser.parse_args()
+    if args.additive and not args.exact:
+        parser.error("The additive distance constraints require --exact")
+    catalogue = json.loads(args.charts.read_text())["graphs"]
+    cases = args.case if args.case is not None else range(len(catalogue))
+    if args.axis_cube is not None and (args.case is None or len(args.case) != 1 or min(args.axis_cube) < 0):
+        parser.error("Axis cubes require one chart and nonnegative indices")
+    if args.checkpoint_dir is not None:
+        args.checkpoint_dir.mkdir(parents=True, exist_ok=True)
+    tasks = []
+    for i in cases:
+        for cube in args.axis_cube if args.axis_cube is not None else (None,):
+            graph = catalogue[i]
+            fixed = []
+            if cube is not None:
+                axis = graph["infinity_triple"][0]
+                pairs = next(islice(matchings(graph, axis), cube, None), None)
+                if pairs is None:
+                    parser.error(f"The axis matching catalogue has no case {cube}")
+                group = {point: i for i, members in enumerate(graph.get("sorted_groups", ())) for point in members}
+                stable = [pair for pair in pairs if pair[0] in group and group[pair[0]] == group.get(pair[1])]
+                graph = dict(graph, sorted_groups=stable)
+                fixed = [tuple(sorted((*pair, axis))) for pair in pairs]
+            tasks.append((i, cube, graph, fixed, args.ordered_chart, args.models, args.conflicts,
+                          args.solver, args.exact, args.additive, args.timeout, args.checkpoint_dir))
+    with ProcessPoolExecutor(max_workers=args.jobs) as pool:
+        for task in as_completed(pool.submit(solve_case, item) for item in tasks):
+            print(json.dumps(task.result(), separators=(",", ":")), flush=True)
+
+
+if __name__ == "__main__":
+    main()

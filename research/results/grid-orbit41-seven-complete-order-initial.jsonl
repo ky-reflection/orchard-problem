@@ -1,0 +1,504 @@
+{"mode": "complete", "orbit": 5, "pivot": null, "points": [], "seconds": 1.7159, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 1, "pivot": null, "points": [], "seconds": 2.2264, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 2, "pivot": null, "points": [], "seconds": 2.7417, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 3, "pivot": null, "points": [], "seconds": 2.8561, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 4, "pivot": null, "points": [], "seconds": 2.8522, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 6, "pivot": null, "points": [], "seconds": 2.9519, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 0, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0915, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 7, "pivot": null, "points": [], "seconds": 2.8268, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 13, "pivot": null, "points": [], "seconds": 2.2002, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 8, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0741, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 9, "pivot": null, "points": [], "seconds": 2.626, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 12, "pivot": null, "points": [], "seconds": 2.7415, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 10, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0597, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 11, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0709, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 14, "pivot": null, "points": [], "seconds": 2.2064, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 17, "pivot": null, "points": [], "seconds": 2.0162, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 18, "pivot": null, "points": [], "seconds": 2.2181, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 16, "pivot": null, "points": [], "seconds": 2.717, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 15, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0595, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 20, "pivot": null, "points": [], "seconds": 2.698, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 19, "pivot": null, "points": [], "seconds": 2.8564, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 21, "pivot": null, "points": [], "seconds": 2.0259, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 22, "pivot": null, "points": [], "seconds": 2.5942, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 23, "pivot": null, "points": [], "seconds": 2.1088, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 26, "pivot": null, "points": [], "seconds": 1.9437, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 27, "pivot": null, "points": [], "seconds": 1.8754, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 25, "pivot": null, "points": [], "seconds": 2.5304, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 24, "pivot": null, "points": [], "seconds": 3.0221, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 28, "pivot": null, "points": [], "seconds": 2.9003, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 31, "pivot": null, "points": [], "seconds": 2.3165, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 29, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0659, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 30, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0636, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 32, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0661, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 34, "pivot": null, "points": [], "seconds": 2.7766, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 33, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0812, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 35, "pivot": null, "points": [], "seconds": 2.4815, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 37, "pivot": null, "points": [], "seconds": 2.4915, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 38, "pivot": null, "points": [], "seconds": 2.8076, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 36, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0611, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 39, "pivot": null, "points": [], "seconds": 2.994, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 41, "pivot": null, "points": [], "seconds": 2.8666, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 40, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0606, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 42, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0733, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 43, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0684, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 44, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0717, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 45, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0764, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 46, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0768, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 47, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.079, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 48, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0654, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 49, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0561, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 50, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.068, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 55, "pivot": null, "points": [], "seconds": 1.979, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 51, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0861, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 52, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0881, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 56, "pivot": null, "points": [], "seconds": 2.1618, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 53, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0685, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 54, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.06, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 59, "pivot": null, "points": [], "seconds": 1.9602, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 61, "pivot": null, "points": [], "seconds": 1.6918, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 57, "pivot": null, "points": [], "seconds": 2.617, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 60, "pivot": null, "points": [], "seconds": 2.671, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 58, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0666, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 62, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0643, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 63, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0636, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 64, "pivot": null, "points": [], "seconds": 2.3305, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 66, "pivot": null, "points": [], "seconds": 2.9149, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 65, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0667, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 67, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0643, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 68, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0683, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 71, "pivot": null, "points": [], "seconds": 2.3381, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 69, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0628, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 70, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.06, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 73, "pivot": null, "points": [], "seconds": 2.2076, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 74, "pivot": null, "points": [], "seconds": 2.3589, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 72, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0652, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 75, "pivot": null, "points": [], "seconds": 2.996, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 76, "pivot": null, "points": [], "seconds": 2.7282, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 77, "pivot": null, "points": [], "seconds": 2.7824, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 78, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0659, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 79, "pivot": null, "points": [], "seconds": 3.0356, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 81, "pivot": null, "points": [], "seconds": 2.6045, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 80, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0631, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 84, "pivot": null, "points": [], "seconds": 1.7902, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 85, "pivot": null, "points": [], "seconds": 1.9786, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 82, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0895, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 83, "pivot": null, "points": [], "seconds": 2.6641, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 87, "pivot": null, "points": [], "seconds": 1.7151, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 88, "pivot": null, "points": [], "seconds": 1.5066, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 86, "pivot": null, "points": [], "seconds": 2.4148, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 90, "pivot": null, "points": [], "seconds": 2.0106, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 89, "pivot": null, "points": [], "seconds": 2.698, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 91, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.066, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 92, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0618, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 96, "pivot": null, "points": [], "seconds": 2.5714, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 94, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0691, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 95, "pivot": null, "points": [], "seconds": 2.9934, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 97, "pivot": null, "points": [], "seconds": 2.42, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 98, "pivot": null, "points": [], "seconds": 2.6647, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 102, "pivot": null, "points": [], "seconds": 1.7496, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 99, "pivot": null, "points": [], "seconds": 2.2583, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 100, "pivot": null, "points": [], "seconds": 2.4441, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 101, "pivot": null, "points": [], "seconds": 2.4259, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 103, "pivot": null, "points": [], "seconds": 2.5336, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 104, "pivot": null, "points": [], "seconds": 2.5423, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 105, "pivot": null, "points": [], "seconds": 2.5643, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 108, "pivot": null, "points": [], "seconds": 2.1755, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 106, "pivot": null, "points": [], "seconds": 2.9672, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 107, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0587, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 109, "pivot": null, "points": [], "seconds": 2.8682, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 110, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0641, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 111, "pivot": null, "points": [], "seconds": 2.5774, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 112, "pivot": null, "points": [], "seconds": 2.2988, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 113, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.065, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 116, "pivot": null, "points": [], "seconds": 2.445, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 114, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0542, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 115, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0705, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 117, "pivot": null, "points": [], "seconds": 2.547, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 118, "pivot": null, "points": [], "seconds": 2.569, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 119, "pivot": null, "points": [], "seconds": 2.5354, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 121, "pivot": null, "points": [], "seconds": 2.008, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 120, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0598, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 125, "pivot": null, "points": [], "seconds": 2.2303, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 122, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0542, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 123, "pivot": null, "points": [], "seconds": 2.9943, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 126, "pivot": null, "points": [], "seconds": 2.2361, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 124, "pivot": null, "points": [], "seconds": 2.7766, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 127, "pivot": null, "points": [], "seconds": 2.1694, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 128, "pivot": null, "points": [], "seconds": 1.5613, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 129, "pivot": null, "points": [], "seconds": 1.4858, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 132, "pivot": null, "points": [], "seconds": 1.5544, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 131, "pivot": null, "points": [], "seconds": 2.1806, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 130, "pivot": null, "points": [], "seconds": 2.3785, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 136, "pivot": null, "points": [], "seconds": 1.2496, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 133, "pivot": null, "points": [], "seconds": 2.5684, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 135, "pivot": null, "points": [], "seconds": 1.9328, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 134, "pivot": null, "points": [], "seconds": 2.5019, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 138, "pivot": null, "points": [], "seconds": 1.8664, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 137, "pivot": null, "points": [], "seconds": 2.6462, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 139, "pivot": null, "points": [], "seconds": 2.1416, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 143, "pivot": null, "points": [], "seconds": 2.0885, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 142, "pivot": null, "points": [], "seconds": 2.6082, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 141, "pivot": null, "points": [], "seconds": 2.8172, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 140, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0593, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 144, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.066, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 145, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0639, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 146, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.066, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 147, "pivot": null, "points": [], "seconds": 2.2503, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 150, "pivot": null, "points": [], "seconds": 2.542, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 148, "pivot": null, "points": [], "seconds": 2.8596, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 149, "pivot": null, "points": [], "seconds": 2.8865, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 151, "pivot": null, "points": [], "seconds": 2.2685, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 154, "pivot": null, "points": [], "seconds": 1.9098, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 153, "pivot": null, "points": [], "seconds": 2.4094, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 155, "pivot": null, "points": [], "seconds": 1.7433, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 152, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0636, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 156, "pivot": null, "points": [], "seconds": 2.1196, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 157, "pivot": null, "points": [], "seconds": 2.3769, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 158, "pivot": null, "points": [], "seconds": 1.7036, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 160, "pivot": null, "points": [], "seconds": 1.9452, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 161, "pivot": null, "points": [], "seconds": 1.8708, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 159, "pivot": null, "points": [], "seconds": 2.5792, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 163, "pivot": null, "points": [], "seconds": 1.9946, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 164, "pivot": null, "points": [], "seconds": 1.9109, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 165, "pivot": null, "points": [], "seconds": 2.1146, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 162, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0612, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 167, "pivot": null, "points": [], "seconds": 2.3738, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 166, "pivot": null, "points": [], "seconds": 2.4916, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 172, "pivot": null, "points": [], "seconds": 1.6099, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 169, "pivot": null, "points": [], "seconds": 2.7608, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 168, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0618, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 170, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0596, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 171, "pivot": null, "points": [], "seconds": 2.6273, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 174, "pivot": null, "points": [], "seconds": 1.7854, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 177, "pivot": null, "points": [], "seconds": 1.7743, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 173, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.06, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 175, "pivot": null, "points": [], "seconds": 2.6063, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 176, "pivot": null, "points": [], "seconds": 2.4171, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 179, "pivot": null, "points": [], "seconds": 2.5294, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 178, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0592, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 181, "pivot": null, "points": [], "seconds": 1.8968, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 180, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0535, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 182, "pivot": null, "points": [], "seconds": 2.6126, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 185, "pivot": null, "points": [], "seconds": 1.9499, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 183, "pivot": null, "points": [], "seconds": 3.0425, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 184, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0575, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 186, "pivot": null, "points": [], "seconds": 2.4076, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 187, "pivot": null, "points": [], "seconds": 2.5676, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 188, "pivot": null, "points": [], "seconds": 2.488, "status": "sat", "target": 41}
+{"mode": "complete", "orbit": 189, "pivot": null, "points": [], "seconds": 1.9572, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 190, "pivot": null, "points": [], "seconds": 1.9241, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 192, "pivot": null, "points": [], "seconds": 2.2759, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 196, "pivot": null, "points": [], "seconds": 1.258, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 194, "pivot": null, "points": [], "seconds": 1.8748, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 193, "pivot": null, "points": [], "seconds": 2.1628, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 191, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0601, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 197, "pivot": null, "points": [], "seconds": 1.6967, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 195, "pivot": null, "points": [], "seconds": 2.546, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 198, "pivot": null, "points": [], "seconds": 1.6359, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 201, "pivot": null, "points": [], "seconds": 2.5032, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 199, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0587, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 200, "pivot": null, "points": [], "seconds": 2.9172, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 203, "pivot": null, "points": [], "seconds": 2.4687, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 202, "pivot": null, "points": [], "seconds": 2.8437, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 204, "pivot": null, "points": [], "seconds": 2.6279, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 205, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0611, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 206, "pivot": null, "points": [], "seconds": 1.8962, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 207, "pivot": null, "points": [], "seconds": 1.9178, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 210, "pivot": null, "points": [], "seconds": 2.3617, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 208, "pivot": null, "points": [], "seconds": 2.9918, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 209, "pivot": null, "points": [], "seconds": 3.0153, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 211, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0618, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 212, "pivot": null, "points": [], "seconds": 2.4927, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 214, "pivot": null, "points": [], "seconds": 2.1395, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 213, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0582, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 215, "pivot": null, "points": [], "seconds": 2.3718, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 216, "pivot": null, "points": [], "seconds": 2.147, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 217, "pivot": null, "points": [], "seconds": 2.207, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 220, "pivot": null, "points": [], "seconds": 2.6929, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 218, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.061, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 219, "pivot": null, "points": [], "seconds": 2.8874, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 224, "pivot": null, "points": [], "seconds": 1.6862, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 221, "pivot": null, "points": [], "seconds": 2.7176, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 222, "pivot": null, "points": [], "seconds": 2.3171, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 223, "pivot": null, "points": [], "seconds": 2.6403, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 228, "pivot": null, "points": [], "seconds": 1.9351, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 229, "pivot": null, "points": [], "seconds": 1.8102, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 226, "pivot": null, "points": [], "seconds": 2.4915, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 225, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0604, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 227, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0627, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 230, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0643, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 231, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0629, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 233, "pivot": null, "points": [], "seconds": 2.0463, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 234, "pivot": null, "points": [], "seconds": 2.6007, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 232, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0642, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 235, "pivot": null, "points": [], "seconds": 2.3608, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 236, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0647, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 237, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0561, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 239, "pivot": null, "points": [], "seconds": 2.6397, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 238, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0597, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 240, "pivot": null, "points": [], "seconds": 2.2907, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 242, "pivot": null, "points": [], "seconds": 2.5713, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 241, "pivot": null, "points": [], "seconds": 2.6466, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 246, "pivot": null, "points": [], "seconds": 1.945, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 243, "pivot": null, "points": [], "seconds": 2.9863, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 247, "pivot": null, "points": [], "seconds": 1.8771, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 244, "pivot": null, "points": [], "seconds": 2.8217, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 245, "pivot": null, "points": [], "seconds": 2.7379, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 248, "pivot": null, "points": [], "seconds": 2.5175, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 249, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0696, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 254, "pivot": null, "points": [], "seconds": 2.1003, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 253, "pivot": null, "points": [], "seconds": 2.4986, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 250, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0633, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 255, "pivot": null, "points": [], "seconds": 1.7745, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 251, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0534, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 252, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0629, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 256, "pivot": null, "points": [], "seconds": 1.9517, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 261, "pivot": null, "points": [], "seconds": 2.2844, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 257, "pivot": null, "points": [], "seconds": 2.6175, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 263, "pivot": null, "points": [], "seconds": 1.5858, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 258, "pivot": null, "points": [], "seconds": 2.5755, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 259, "pivot": null, "points": [], "seconds": 2.5828, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 262, "pivot": null, "points": [], "seconds": 2.7031, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 260, "pivot": null, "points": [], "seconds": 2.916, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 265, "pivot": null, "points": [], "seconds": 1.7162, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 266, "pivot": null, "points": [], "seconds": 2.0855, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 267, "pivot": null, "points": [], "seconds": 2.3989, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 264, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0601, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 268, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0595, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 269, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0585, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 271, "pivot": null, "points": [], "seconds": 1.8308, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 270, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0599, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 272, "pivot": null, "points": [], "seconds": 2.8869, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 273, "pivot": null, "points": [], "seconds": 2.8058, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 274, "pivot": null, "points": [], "seconds": 2.5826, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 275, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0584, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 277, "pivot": null, "points": [], "seconds": 2.7998, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 276, "pivot": null, "points": [], "seconds": 2.9878, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 278, "pivot": null, "points": [], "seconds": 2.9066, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 280, "pivot": null, "points": [], "seconds": 2.4894, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 279, "pivot": null, "points": [], "seconds": 2.8644, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 281, "pivot": null, "points": [], "seconds": 2.6729, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 284, "pivot": null, "points": [], "seconds": 2.196, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 282, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0569, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 283, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.052, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 285, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0602, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 286, "pivot": null, "points": [], "seconds": 1.9756, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 287, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0609, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 288, "pivot": null, "points": [], "seconds": 2.805, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 289, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0584, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 293, "pivot": null, "points": [], "seconds": 2.457, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 291, "pivot": null, "points": [], "seconds": 2.8291, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 290, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0574, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 292, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0589, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 294, "pivot": null, "points": [], "seconds": 2.0623, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 295, "pivot": null, "points": [], "seconds": 2.2451, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 296, "pivot": null, "points": [], "seconds": 2.4392, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 300, "pivot": null, "points": [], "seconds": 1.6274, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 301, "pivot": null, "points": [], "seconds": 1.9719, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 297, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0583, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 298, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0585, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 299, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0569, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 302, "pivot": null, "points": [], "seconds": 2.7244, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 304, "pivot": null, "points": [], "seconds": 2.6155, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 305, "pivot": null, "points": [], "seconds": 2.0066, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 303, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0586, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 307, "pivot": null, "points": [], "seconds": 1.9663, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 306, "pivot": null, "points": [], "seconds": 2.4238, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 309, "pivot": null, "points": [], "seconds": 2.4773, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 308, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.06, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 311, "pivot": null, "points": [], "seconds": 2.5311, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 312, "pivot": null, "points": [], "seconds": 2.4011, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 314, "pivot": null, "points": [], "seconds": 1.9983, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 310, "pivot": null, "points": [], "seconds": 2.8258, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 313, "pivot": null, "points": [], "seconds": 2.5502, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 316, "pivot": null, "points": [], "seconds": 2.2474, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 315, "pivot": null, "points": [], "seconds": 2.6953, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 317, "pivot": null, "points": [], "seconds": 2.0404, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 321, "pivot": null, "points": [], "seconds": 1.9316, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 318, "pivot": null, "points": [], "seconds": 2.3399, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 320, "pivot": null, "points": [], "seconds": 2.8259, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 319, "pivot": null, "points": [], "seconds": 2.9474, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 322, "pivot": null, "points": [], "seconds": 2.9944, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 324, "pivot": null, "points": [], "seconds": 2.623, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 323, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0582, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 325, "pivot": null, "points": [], "seconds": 2.9047, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 326, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0597, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 327, "pivot": null, "points": [], "seconds": 2.8753, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 329, "pivot": null, "points": [], "seconds": 1.785, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 328, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0611, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 330, "pivot": null, "points": [], "seconds": 2.556, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 331, "pivot": null, "points": [], "seconds": 2.8091, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 335, "pivot": null, "points": [], "seconds": 1.6312, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 332, "pivot": null, "points": [], "seconds": 2.6574, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 336, "pivot": null, "points": [], "seconds": 1.7661, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 333, "pivot": null, "points": [], "seconds": 2.831, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 334, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0677, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 337, "pivot": null, "points": [], "seconds": 1.8766, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 340, "pivot": null, "points": [], "seconds": 2.3873, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 342, "pivot": null, "points": [], "seconds": 1.8828, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 338, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.061, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 339, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0599, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 341, "pivot": null, "points": [], "seconds": 2.9422, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 343, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0567, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 344, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0671, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 346, "pivot": null, "points": [], "seconds": 2.7701, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 345, "pivot": null, "points": [], "seconds": 2.861, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 347, "pivot": null, "points": [], "seconds": 3.0501, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 348, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0643, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 349, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0633, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 350, "pivot": null, "points": [], "seconds": 2.2338, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 354, "pivot": null, "points": [], "seconds": 1.334, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 352, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0665, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 355, "pivot": null, "points": [], "seconds": 2.143, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 357, "pivot": null, "points": [], "seconds": 2.0177, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 353, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0591, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 356, "pivot": null, "points": [], "seconds": 2.5213, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 358, "pivot": null, "points": [], "seconds": 2.0945, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 359, "pivot": null, "points": [], "seconds": 2.2412, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 361, "pivot": null, "points": [], "seconds": 2.2059, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 362, "pivot": null, "points": [], "seconds": 2.1888, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 364, "pivot": null, "points": [], "seconds": 1.8785, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 360, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0597, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 366, "pivot": null, "points": [], "seconds": 1.7756, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 365, "pivot": null, "points": [], "seconds": 2.5125, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 363, "pivot": null, "points": [], "seconds": 3.0451, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 370, "pivot": null, "points": [], "seconds": 1.8329, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 368, "pivot": null, "points": [], "seconds": 2.4184, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 367, "pivot": null, "points": [], "seconds": 2.5842, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 371, "pivot": null, "points": [], "seconds": 2.4096, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 369, "pivot": null, "points": [], "seconds": 2.7315, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 372, "pivot": null, "points": [], "seconds": 2.3273, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 374, "pivot": null, "points": [], "seconds": 1.5374, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 373, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0568, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 379, "pivot": null, "points": [], "seconds": 1.439, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 377, "pivot": null, "points": [], "seconds": 1.918, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 375, "pivot": null, "points": [], "seconds": 3.0542, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 378, "pivot": null, "points": [], "seconds": 2.6892, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 376, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.067, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 380, "pivot": null, "points": [], "seconds": 2.3777, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 381, "pivot": null, "points": [], "seconds": 2.2382, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 382, "pivot": null, "points": [], "seconds": 2.2841, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 383, "pivot": null, "points": [], "seconds": 2.2883, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 385, "pivot": null, "points": [], "seconds": 2.2585, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 386, "pivot": null, "points": [], "seconds": 2.5593, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 388, "pivot": null, "points": [], "seconds": 1.9255, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 384, "pivot": null, "points": [], "seconds": 2.8411, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 387, "pivot": null, "points": [], "seconds": 2.6461, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 389, "pivot": null, "points": [], "seconds": 2.4497, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 393, "pivot": null, "points": [], "seconds": 1.5859, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 390, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0585, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 392, "pivot": null, "points": [], "seconds": 1.985, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 391, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0584, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 395, "pivot": null, "points": [], "seconds": 2.6702, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 394, "pivot": null, "points": [], "seconds": 2.9017, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 396, "pivot": null, "points": [], "seconds": 2.0542, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 397, "pivot": null, "points": [], "seconds": 2.1761, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 398, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0588, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 399, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0589, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 401, "pivot": null, "points": [], "seconds": 2.0376, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 403, "pivot": null, "points": [], "seconds": 2.2901, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 400, "pivot": null, "points": [], "seconds": 2.9774, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 402, "pivot": null, "points": [], "seconds": 2.6315, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 404, "pivot": null, "points": [], "seconds": 1.9519, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 405, "pivot": null, "points": [], "seconds": 2.3299, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 406, "pivot": null, "points": [], "seconds": 2.7573, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 409, "pivot": null, "points": [], "seconds": 2.1032, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 410, "pivot": null, "points": [], "seconds": 2.223, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 408, "pivot": null, "points": [], "seconds": 2.5231, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 407, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0588, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 412, "pivot": null, "points": [], "seconds": 1.2114, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 411, "pivot": null, "points": [], "seconds": 2.9798, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 413, "pivot": null, "points": [], "seconds": 1.6795, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 414, "pivot": null, "points": [], "seconds": 2.2087, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 415, "pivot": null, "points": [], "seconds": 2.3003, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 416, "pivot": null, "points": [], "seconds": 2.4746, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 418, "pivot": null, "points": [], "seconds": 2.2321, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 419, "pivot": null, "points": [], "seconds": 2.0221, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 417, "pivot": null, "points": [], "seconds": 2.7649, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 420, "pivot": null, "points": [], "seconds": 1.9668, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 421, "pivot": null, "points": [], "seconds": 1.6184, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 425, "pivot": null, "points": [], "seconds": 1.5192, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 423, "pivot": null, "points": [], "seconds": 2.0923, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 424, "pivot": null, "points": [], "seconds": 2.3911, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 422, "pivot": null, "points": [], "seconds": 2.8126, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 427, "pivot": null, "points": [], "seconds": 2.0076, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 426, "pivot": null, "points": [], "seconds": 2.6776, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 428, "pivot": null, "points": [], "seconds": 2.423, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 429, "pivot": null, "points": [], "seconds": 2.3325, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 431, "pivot": null, "points": [], "seconds": 1.839, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 432, "pivot": null, "points": [], "seconds": 1.8872, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 433, "pivot": null, "points": [], "seconds": 2.1431, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 430, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0566, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 434, "pivot": null, "points": [], "seconds": 2.0271, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 435, "pivot": null, "points": [], "seconds": 1.8068, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 436, "pivot": null, "points": [], "seconds": 1.5968, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 437, "pivot": null, "points": [], "seconds": 2.1851, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 441, "pivot": null, "points": [], "seconds": 2.0367, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 438, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0589, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 443, "pivot": null, "points": [], "seconds": 2.2472, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 439, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0583, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 440, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0609, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 442, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.059, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 444, "pivot": null, "points": [], "seconds": 2.0846, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 445, "pivot": null, "points": [], "seconds": 2.024, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 447, "pivot": null, "points": [], "seconds": 1.941, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 451, "pivot": null, "points": [], "seconds": 1.7069, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 448, "pivot": null, "points": [], "seconds": 2.2492, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 450, "pivot": null, "points": [], "seconds": 2.0989, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 446, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0599, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 449, "pivot": null, "points": [], "seconds": 2.5497, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 452, "pivot": null, "points": [], "seconds": 1.6673, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 453, "pivot": null, "points": [], "seconds": 2.0957, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 457, "pivot": null, "points": [], "seconds": 1.8836, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 455, "pivot": null, "points": [], "seconds": 2.2509, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 456, "pivot": null, "points": [], "seconds": 2.238, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 458, "pivot": null, "points": [], "seconds": 2.0388, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 459, "pivot": null, "points": [], "seconds": 1.9927, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 454, "pivot": null, "points": [], "seconds": 2.7928, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 460, "pivot": null, "points": [], "seconds": 1.8493, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 461, "pivot": null, "points": [], "seconds": 1.7552, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 465, "pivot": null, "points": [], "seconds": 1.4279, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 463, "pivot": null, "points": [], "seconds": 1.6335, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 464, "pivot": null, "points": [], "seconds": 1.9033, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 462, "pivot": null, "points": [], "seconds": 2.2013, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 466, "pivot": null, "points": [], "seconds": 2.3809, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 471, "pivot": null, "points": [], "seconds": 1.3788, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 468, "pivot": null, "points": [], "seconds": 2.0617, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 467, "pivot": null, "points": [], "seconds": 2.4545, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 469, "pivot": null, "points": [], "seconds": 2.1721, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 473, "pivot": null, "points": [], "seconds": 1.3045, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 470, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0605, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 472, "pivot": null, "points": [], "seconds": 2.9353, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 475, "pivot": null, "points": [], "seconds": 1.5588, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 474, "pivot": null, "points": [], "seconds": 1.8465, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 476, "pivot": null, "points": [], "seconds": 2.484, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 480, "pivot": null, "points": [], "seconds": 1.52, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 477, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0599, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 478, "pivot": null, "points": [], "seconds": 3.0209, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 479, "pivot": null, "points": [], "seconds": 2.5684, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 481, "pivot": null, "points": [], "seconds": 2.1813, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 482, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0629, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 485, "pivot": null, "points": [], "seconds": 1.4672, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 488, "pivot": null, "points": [], "seconds": 1.5025, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 486, "pivot": null, "points": [], "seconds": 1.9514, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 483, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0625, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 484, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0631, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 487, "pivot": null, "points": [], "seconds": 2.5668, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 490, "pivot": null, "points": [], "seconds": 1.8607, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 494, "pivot": null, "points": [], "seconds": 1.9251, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 491, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0628, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 497, "pivot": null, "points": [], "seconds": 1.6369, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 495, "pivot": null, "points": [], "seconds": 2.1511, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 492, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0631, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 493, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0633, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 498, "pivot": null, "points": [], "seconds": 1.6057, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 496, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.064, "status": "unknown", "target": 41}
+{"mode": "complete", "orbit": 499, "pivot": null, "points": [], "seconds": 1.8127, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 500, "pivot": null, "points": [], "seconds": 1.7654, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 503, "pivot": null, "points": [], "seconds": 1.9512, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 501, "pivot": null, "points": [], "seconds": 2.4422, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 504, "pivot": null, "points": [], "seconds": 2.1072, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 505, "pivot": null, "points": [], "seconds": 1.9567, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 506, "pivot": null, "points": [], "seconds": 1.7996, "status": "unsat", "target": 41}
+{"mode": "complete", "orbit": 507, "pivot": null, "points": [], "reason": "timeout", "seconds": 3.0647, "status": "unknown", "target": 41}

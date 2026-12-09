@@ -1,0 +1,23 @@
+{"cuts": {"conic": 42, "construction": 4, "cubic": 35, "desargues": 69, "pappus": 114}, "index": 0, "models": 192, "seconds": 1.8325163326226175, "status": "model_budget"}
+{"cuts": {"conic": 18, "construction": 13, "cubic": 11, "desargues": 159, "pappus": 215, "polynomial": 6}, "index": 1, "models": 192, "seconds": 19.190844332799315, "status": "model_budget"}
+{"cuts": {"conic": 27, "construction": 26, "cubic": 11, "desargues": 121, "pappus": 114, "polynomial": 1}, "index": 2, "models": 192, "seconds": 10.620379083789885, "status": "model_budget"}
+{"cuts": {"conic": 14, "construction": 14, "cubic": 5, "desargues": 139, "fano": 1, "pappus": 204, "polynomial": 5}, "index": 3, "models": 192, "seconds": 18.836332333739847, "status": "model_budget"}
+{"cuts": {"conic": 20, "construction": 21, "cubic": 12, "desargues": 125, "pappus": 135, "polynomial": 1}, "index": 4, "models": 192, "seconds": 8.406581124756485, "status": "model_budget"}
+{"cuts": {"conic": 19, "construction": 23, "cubic": 7, "desargues": 75, "pappus": 146, "polynomial": 7}, "index": 5, "models": 192, "seconds": 24.622756625059992, "status": "model_budget"}
+{"cuts": {"conic": 22, "construction": 35, "cubic": 11, "desargues": 70, "fano": 1, "pappus": 149, "polynomial": 10}, "index": 6, "models": 192, "seconds": 33.49736099969596, "status": "model_budget"}
+{"cuts": {"conic": 15, "construction": 13, "cubic": 3, "desargues": 161, "pappus": 195, "polynomial": 2}, "index": 7, "models": 192, "seconds": 6.8230993752367795, "status": "model_budget"}
+{"cuts": {"conic": 10, "construction": 11, "cubic": 1, "desargues": 183, "pappus": 214, "polynomial": 5}, "index": 8, "models": 192, "seconds": 14.350236166734248, "status": "model_budget"}
+{"cuts": {"conic": 17, "construction": 19, "cubic": 10, "desargues": 146, "pappus": 147, "polynomial": 10}, "index": 9, "models": 192, "seconds": 35.10707195894793, "status": "model_budget"}
+{"cuts": {"conic": 24, "construction": 54, "cubic": 11, "desargues": 98, "pappus": 60, "polynomial": 2}, "index": 10, "models": 192, "seconds": 28.856912875082344, "status": "model_budget"}
+{"cuts": {"conic": 16, "construction": 23, "cubic": 2, "desargues": 118, "pappus": 178, "polynomial": 7}, "index": 11, "models": 192, "seconds": 24.872013666667044, "status": "model_budget"}
+{"cuts": {"conic": 8, "construction": 7, "cubic": 12, "desargues": 183, "fano": 1, "pappus": 214}, "index": 12, "models": 192, "seconds": 4.8779880832880735, "status": "model_budget"}
+{"cuts": {"conic": 16, "construction": 25, "cubic": 14, "desargues": 129, "pappus": 175, "polynomial": 7}, "index": 13, "models": 192, "seconds": 30.693384416867048, "status": "model_budget"}
+{"cuts": {"conic": 24, "construction": 23, "cubic": 6, "desargues": 179, "pappus": 146, "polynomial": 2}, "index": 14, "models": 192, "seconds": 14.100571041926742, "status": "model_budget"}
+{"cuts": {"conic": 16, "construction": 19, "cubic": 9, "desargues": 143, "pappus": 172, "polynomial": 7}, "index": 15, "models": 192, "seconds": 23.418859499972314, "status": "model_budget"}
+{"cuts": {"conic": 17, "construction": 30, "cubic": 10, "desargues": 98, "pappus": 113, "polynomial": 12}, "index": 16, "models": 192, "seconds": 39.44940708298236, "status": "model_budget"}
+{"cuts": {"conic": 18, "construction": 36, "cubic": 7, "desargues": 85, "pappus": 148, "polynomial": 8}, "index": 17, "models": 192, "seconds": 27.257727709133178, "status": "model_budget"}
+{"cuts": {"conic": 17, "construction": 20, "cubic": 9, "desargues": 115, "pappus": 166, "polynomial": 4}, "index": 18, "models": 192, "seconds": 16.38044087542221, "status": "model_budget"}
+{"cuts": {"conic": 13, "construction": 33, "cubic": 20, "desargues": 112, "pappus": 112, "polynomial": 6}, "index": 19, "models": 192, "seconds": 26.645160750020295, "status": "model_budget"}
+{"cuts": {"conic": 20, "construction": 38, "cubic": 17, "desargues": 85, "pappus": 114}, "index": 20, "models": 192, "seconds": 13.732267125044018, "status": "model_budget"}
+{"cuts": {"conic": 28, "construction": 19, "cubic": 22, "desargues": 112, "pappus": 139}, "index": 21, "models": 192, "seconds": 7.764586166944355, "status": "model_budget"}
+{"cuts": {"conic": 13, "construction": 23, "cubic": 5, "desargues": 129, "pappus": 196, "polynomial": 5}, "index": 22, "models": 192, "seconds": 16.682141249999404, "status": "model_budget"}

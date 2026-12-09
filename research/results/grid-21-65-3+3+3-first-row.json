@@ -1,0 +1,78 @@
+{
+  "branches": [
+    {
+      "bundled_degree": 2,
+      "deep_orders": [
+        122,
+        5162,
+        40322,
+        40440,
+        40441,
+        40442,
+        40443,
+        40445,
+        40466,
+        41772,
+        45482,
+        80042
+      ],
+      "deep_replay_states": 5000000,
+      "first_replay_states": 12000,
+      "initial": {
+        "axis_exchange_excluded": "0",
+        "checked": "181440",
+        "column_twin_excluded": "0",
+        "matching_excluded": "36134",
+        "possible": "0",
+        "row_orders": "1",
+        "support": "3+3+3",
+        "symmetries": "1296",
+        "unknown": "77729",
+        "wiring_excluded": "67577"
+      },
+      "initial_retained": 77729,
+      "initial_states": 1,
+      "open_orders": 0
+    },
+    {
+      "bundled_degree": 4,
+      "deep_orders": [
+        40442,
+        40444,
+        40451,
+        40452,
+        40463,
+        40806,
+        40854,
+        41306,
+        41762,
+        42746,
+        75722,
+        131522,
+        137282
+      ],
+      "deep_replay_states": 5000000,
+      "first_replay_states": 12000,
+      "initial": {
+        "axis_exchange_excluded": "0",
+        "checked": "181440",
+        "column_twin_excluded": "0",
+        "matching_excluded": "49856",
+        "possible": "0",
+        "row_orders": "1",
+        "support": "3+3+3",
+        "symmetries": "1296",
+        "unknown": "55829",
+        "wiring_excluded": "75755"
+      },
+      "initial_retained": 55829,
+      "initial_states": 1,
+      "open_orders": 0
+    }
+  ],
+  "start": 0,
+  "stop": 1,
+  "support": "3+3+3",
+  "target": 65,
+  "total_rows": 148
+}

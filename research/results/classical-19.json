@@ -1,0 +1,245 @@
+{
+  "size": 19,
+  "one_extension": {
+    "old_triples": 52,
+    "ordinary_lines": 15,
+    "intersections_tested": 54,
+    "maximum_after_addition": 55,
+    "maximizing_points": [
+      [
+        "1",
+        "-1",
+        "-1"
+      ],
+      [
+        "1",
+        "-1",
+        "1"
+      ],
+      [
+        "1",
+        "-4 + 2*CRootOf(y**3 - y**2 - 2*y + 1, 0) + 4*CRootOf(y**3 - y**2 - 2*y + 1, 0)**2",
+        "1"
+      ],
+      [
+        "1",
+        "-6*CRootOf(y**3 - y**2 - 2*y + 1, 0)**2 + 4*CRootOf(y**3 - y**2 - 2*y + 1, 0) + 12",
+        "1"
+      ],
+      [
+        "1",
+        "-7/2 - CRootOf(y**3 - y**2 - 2*y + 1, 0) + 3*CRootOf(y**3 - y**2 - 2*y + 1, 0)**2/2",
+        "-7/2 - CRootOf(y**3 - y**2 - 2*y + 1, 0) + 3*CRootOf(y**3 - y**2 - 2*y + 1, 0)**2/2"
+      ],
+      [
+        "1",
+        "-CRootOf(y**3 - y**2 - 2*y + 1, 0)**2 + 1/2 - CRootOf(y**3 - y**2 - 2*y + 1, 0)/2",
+        "-CRootOf(y**3 - y**2 - 2*y + 1, 0)**2 + 1/2 - CRootOf(y**3 - y**2 - 2*y + 1, 0)/2"
+      ],
+      [
+        "1",
+        "1",
+        "-1"
+      ],
+      [
+        "1",
+        "1",
+        "-4 + 2*CRootOf(y**3 - y**2 - 2*y + 1, 0) + 4*CRootOf(y**3 - y**2 - 2*y + 1, 0)**2"
+      ],
+      [
+        "1",
+        "1",
+        "-6*CRootOf(y**3 - y**2 - 2*y + 1, 0)**2 + 4*CRootOf(y**3 - y**2 - 2*y + 1, 0) + 12"
+      ],
+      [
+        "1",
+        "1",
+        "2 + 2*CRootOf(y**3 - y**2 - 2*y + 1, 0)**2 - 6*CRootOf(y**3 - y**2 - 2*y + 1, 0)"
+      ],
+      [
+        "1",
+        "2 + 2*CRootOf(y**3 - y**2 - 2*y + 1, 0)**2 - 6*CRootOf(y**3 - y**2 - 2*y + 1, 0)",
+        "1"
+      ],
+      [
+        "1",
+        "3*CRootOf(y**3 - y**2 - 2*y + 1, 0)/2 - 1 - CRootOf(y**3 - y**2 - 2*y + 1, 0)**2/2",
+        "3*CRootOf(y**3 - y**2 - 2*y + 1, 0)/2 - 1 - CRootOf(y**3 - y**2 - 2*y + 1, 0)**2/2"
+      ]
+    ]
+  },
+  "delete_one_add_two_target": 56,
+  "delete_one_add_two": [
+    {
+      "deleted_index": 0,
+      "remaining_triples": 44,
+      "largest_individual_gain": 8,
+      "required_individual_gain": 3,
+      "eligible_points": 11,
+      "pairs_at_or_above_target": 0,
+      "maximum_at_or_above_target": null
+    },
+    {
+      "deleted_index": 1,
+      "remaining_triples": 43,
+      "largest_individual_gain": 9,
+      "required_individual_gain": 3,
+      "eligible_points": 13,
+      "pairs_at_or_above_target": 0,
+      "maximum_at_or_above_target": null
+    },
+    {
+      "deleted_index": 2,
+      "remaining_triples": 44,
+      "largest_individual_gain": 8,
+      "required_individual_gain": 3,
+      "eligible_points": 7,
+      "pairs_at_or_above_target": 0,
+      "maximum_at_or_above_target": null
+    },
+    {
+      "deleted_index": 3,
+      "remaining_triples": 44,
+      "largest_individual_gain": 8,
+      "required_individual_gain": 3,
+      "eligible_points": 7,
+      "pairs_at_or_above_target": 0,
+      "maximum_at_or_above_target": null
+    },
+    {
+      "deleted_index": 4,
+      "remaining_triples": 44,
+      "largest_individual_gain": 8,
+      "required_individual_gain": 3,
+      "eligible_points": 7,
+      "pairs_at_or_above_target": 0,
+      "maximum_at_or_above_target": null
+    },
+    {
+      "deleted_index": 5,
+      "remaining_triples": 43,
+      "largest_individual_gain": 9,
+      "required_individual_gain": 3,
+      "eligible_points": 13,
+      "pairs_at_or_above_target": 0,
+      "maximum_at_or_above_target": null
+    },
+    {
+      "deleted_index": 6,
+      "remaining_triples": 44,
+      "largest_individual_gain": 8,
+      "required_individual_gain": 3,
+      "eligible_points": 11,
+      "pairs_at_or_above_target": 0,
+      "maximum_at_or_above_target": null
+    },
+    {
+      "deleted_index": 7,
+      "remaining_triples": 43,
+      "largest_individual_gain": 9,
+      "required_individual_gain": 3,
+      "eligible_points": 13,
+      "pairs_at_or_above_target": 0,
+      "maximum_at_or_above_target": null
+    },
+    {
+      "deleted_index": 8,
+      "remaining_triples": 44,
+      "largest_individual_gain": 8,
+      "required_individual_gain": 3,
+      "eligible_points": 7,
+      "pairs_at_or_above_target": 0,
+      "maximum_at_or_above_target": null
+    },
+    {
+      "deleted_index": 9,
+      "remaining_triples": 44,
+      "largest_individual_gain": 8,
+      "required_individual_gain": 3,
+      "eligible_points": 7,
+      "pairs_at_or_above_target": 0,
+      "maximum_at_or_above_target": null
+    },
+    {
+      "deleted_index": 10,
+      "remaining_triples": 44,
+      "largest_individual_gain": 8,
+      "required_individual_gain": 3,
+      "eligible_points": 7,
+      "pairs_at_or_above_target": 0,
+      "maximum_at_or_above_target": null
+    },
+    {
+      "deleted_index": 11,
+      "remaining_triples": 43,
+      "largest_individual_gain": 9,
+      "required_individual_gain": 3,
+      "eligible_points": 13,
+      "pairs_at_or_above_target": 0,
+      "maximum_at_or_above_target": null
+    },
+    {
+      "deleted_index": 12,
+      "remaining_triples": 44,
+      "largest_individual_gain": 8,
+      "required_individual_gain": 3,
+      "eligible_points": 11,
+      "pairs_at_or_above_target": 0,
+      "maximum_at_or_above_target": null
+    },
+    {
+      "deleted_index": 13,
+      "remaining_triples": 43,
+      "largest_individual_gain": 9,
+      "required_individual_gain": 3,
+      "eligible_points": 13,
+      "pairs_at_or_above_target": 0,
+      "maximum_at_or_above_target": null
+    },
+    {
+      "deleted_index": 14,
+      "remaining_triples": 44,
+      "largest_individual_gain": 8,
+      "required_individual_gain": 3,
+      "eligible_points": 7,
+      "pairs_at_or_above_target": 0,
+      "maximum_at_or_above_target": null
+    },
+    {
+      "deleted_index": 15,
+      "remaining_triples": 44,
+      "largest_individual_gain": 8,
+      "required_individual_gain": 3,
+      "eligible_points": 7,
+      "pairs_at_or_above_target": 0,
+      "maximum_at_or_above_target": null
+    },
+    {
+      "deleted_index": 16,
+      "remaining_triples": 44,
+      "largest_individual_gain": 8,
+      "required_individual_gain": 3,
+      "eligible_points": 7,
+      "pairs_at_or_above_target": 0,
+      "maximum_at_or_above_target": null
+    },
+    {
+      "deleted_index": 17,
+      "remaining_triples": 43,
+      "largest_individual_gain": 9,
+      "required_individual_gain": 3,
+      "eligible_points": 13,
+      "pairs_at_or_above_target": 0,
+      "maximum_at_or_above_target": null
+    },
+    {
+      "deleted_index": 18,
+      "remaining_triples": 46,
+      "largest_individual_gain": 6,
+      "required_individual_gain": 3,
+      "eligible_points": 1,
+      "pairs_at_or_above_target": 0,
+      "maximum_at_or_above_target": null
+    }
+  ]
+}

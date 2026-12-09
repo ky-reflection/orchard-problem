@@ -1,0 +1,3482 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\emergencystretch}{2em}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newcommand{\F}{F}
+\newcommand{\Z}{\mathbb Z}
+\title{Finite cases of the real orchard problem}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+Write $L_3(P)$ for the number of lines containing exactly three points of
+$P$, and put $\F(n)=\lfloor n(n-3)/6\rfloor+1$. A finite affine configuration
+can be treated projectively, and a finite projective configuration can be
+moved into an affine chart by choosing a line at infinity disjoint from it.
+
+\section{A grid reduction for 17 and 19 points}
+
+\begin{proposition}
+Suppose that $|P|=17$ and $L_3(P)\ge41$, or that $|P|=19$ and $L_3(P)\ge53$.
+In an affine chart with three points of $P$ at infinity, put $m=(|P|-3)/2$.
+There are $m$ distinct abscissas and $m$ distinct ordinates, each occurring
+at exactly two of the $2m$ finite points. After independent rescaling of
+the two axes, at least $m-1$ of the diagonal lines of slope one each contain
+two finite points. No diagonal line contains more than two finite points.
+\end{proposition}
+
+\begin{proof}
+There are at most $13$ (respectively $12$) point pairs left after the pairs
+of the three-point lines are removed. Csima--Sawyer's bound gives at least
+$8$ (respectively $9$) ordinary lines, and a line with four points would
+consume at least six additional pairs. Thus no line has four points.
+
+Join two vertices in a graph if their line is ordinary. For $n=|P|$ odd,
+each degree in this graph is even, since the $n-1$ other points are
+partitioned at that vertex into ordinary neighbors and pairs on
+three-point lines. Write $e$ for the number of edges, $s$ for the number of
+isolated vertices and $h$ for the number of vertices of degree at least
+four. Then $e\ge n-s+h$, so $h\le s-2$ and $s\ge2$ in both cases.
+
+For any two isolated vertices $p,q$, their line contains a third point
+$r$. A fixed $r$ of degree at least four can complete at most
+$\lfloor s/2\rfloor$ such pairs, since the pairs it completes are disjoint.
+As $(s-2)\lfloor s/2\rfloor<\binom s2$, we can choose $p,q$ so that
+$r$ has ordinary degree zero or two.
+
+Send the line $pqr$ to infinity, with $p$ and $q$ in the two axis
+directions and $r$ in the slope-one direction. Isolation of $p,q$ means
+that every row and column with a finite point contains exactly two. In
+the direction $r$, zero or two finite points are unpaired. A diagonal
+with three finite points would give four points with $r$.
+\end{proof}
+
+The grid positions form a simple bipartite graph with every vertex of
+degree two. Up to row and column relabeling its components are determined
+by a partition of $m$ into parts of size at least two, where a part $k$
+represents a cycle of length $2k$. For $m=7$ the possibilities are
+$7$, $2+5$, $3+4$, and $2+2+3$. Each permitted diagonal pairing imposes
+linear equations $x_i-y_j=x_k-y_l$. Distinct rows, distinct columns, and
+all other differences that must be distinct impose disequalities. These
+are feasible over the reals exactly when none of the disequalities
+vanishes identically on the solution space of the equations.
+
+Since $s\ge n-e$ and at most three isolated vertices have been sent to
+infinity, at least one finite point still has ordinary degree zero. There
+are at least four such finite points for $(n,L_3)=(17,42)$ or $(19,53)$,
+and at least seven for $(19,54)$. A finite such point belongs to one pair
+in each of the three special directions. The remaining $2m-4$ finite
+points are paired into $m-2$ three-point lines through it. Translating
+this point to the origin, each additional pair imposes a binomial
+equation $x_i y_l=x_k y_j$. The abscissas and ordinates in these additional
+pairs are nonzero, since points of either axis through the origin have
+already been accounted for. These binomial equations can be tested
+alongside the linear equations from the direction at infinity.
+
+For $n=19$ and $L_3(P)=54$, there are nine ordinary lines and at
+least ten saturated points, meaning points of ordinary degree zero.
+If no line contains three saturated points, the same counting of
+their pairs gives $\binom{s}{2}\le(19-s)\lfloor s/2\rfloor$.
+It follows that $s=10$ and equality holds. Each of the nine other
+points completes a perfect matching on the ten saturated points,
+and all 45 pairs of saturated points belong to these matchings.
+Every pair with one point in each set has thus already been used.
+All nine nonsaturated points have ordinary degree two. Among those
+nine points they determine nine ordinary lines and nine three-point
+lines, with exactly three of the latter through each point. If
+there is a line of three saturated points, sending it to infinity
+instead gives all eight doubled diagonals.
+
+The alternative with no three collinear saturated points is
+impossible. Call the ten saturated points white and the nine
+others black. Every white secant contains exactly one black point,
+and through each white point the nine white secants contain all
+nine black points. The product argument of Blokhuis, Marino and
+Mazzocca \cite{BMM} normalizes white representatives $E_i$ so that
+the black point on $ij$ is $[E_i+E_j]$. For completeness, start
+with arbitrary representatives and write this black point as
+$[E_i+b_{ij}E_j]$. In the basis $(E_i,E_j,E_k)$, multiply the
+ratios of the $j$ and $k$ coordinates over the white points
+outside the triangle. Projection from $i$ identifies these ratios
+with those of the black points outside the three sides and of the
+one black point on $jk$. The latter ratio is $1/b_{jk}$. Multiplying
+the three cyclic identities cancels every white and every black
+coordinate ratio, so $b_{ij}b_{jk}b_{ki}=1$. Also
+$b_{ji}=1/b_{ij}$. Scaling each $E_i$ for $i\ne 1$ by $b_{1i}$
+gives the asserted sum normalization.
+
+Take a line containing exactly two black points, which exists
+because the black points determine nine ordinary lines among
+themselves. This line contains no white point. Every line through
+a white point and a black point is already a white secant with a
+unique black point. Let $\ell$ be a linear form defining the
+chosen line. For each nonzero value $h$ of $\ell(E_i)$, the
+two black points on the line give a white point of height $h$
+two distinct partners of height $-h$. Conversely every white
+point of height $-h$ is one of these two partners, since
+$[E_i+E_j]$ then lies on the chosen line. Thus each pair of
+heights $h,-h$ accounts for four white points. The ten white
+points cannot be partitioned this way. Consequently a 54-line
+configuration at 19 points must have three collinear saturated
+points, leaving only the eight-diagonal grid alternative above.
+
+For $n=18$ and $L_3(P)\ge47$, the same pair count gives at most twelve
+ordinary lines and rules out four collinear points. All ordinary degrees
+are positive and odd. The sum of degrees exceeds $18$ by at most six,
+so the total degree at vertices of degree at least three is at most nine.
+If $L_3(P)=48$, every ordinary degree is one. If $L_3(P)=47$, there are
+twelve ordinary lines, so some ordinary edge joins two degree-one
+vertices. Sending the line between such vertices to infinity again gives
+an $8\times8$ grid with two points per used row and column, now with no
+third point at infinity forced.
+
+At 47 lines, an ordinary degree of seven would leave 42 three-point
+lines after deleting that vertex, since it belongs to $(17-7)/2=5$
+three-point lines. The 17-point upper bound in
+Section~\ref{sec:seventeen-upper} rules this out. The only remaining
+ordinary degrees above one are therefore $(5,3)$ or $(3,3,3)$.
+
+\section{Ordinary edges and a grid reduction at 20 points}
+
+For $L_3=59$ or $60$, there are respectively 13 or 10 ordinary lines and
+no four collinear points. In fact at least 10 ordinary lines are required
+by Csima--Sawyer, while there are only 13 or 10 unused pairs. All 20
+ordinary degrees are odd. For $L_3=59$ the excess above one per vertex is
+six, so the total degree of the vertices of degree at least three is at
+most nine and there are at least 17 vertices of degree one. Thus some
+ordinary edge joins two vertices of degree one. For $L_3=60$ all degrees
+are one.
+
+If $L_3=58$, there are 16 unused pairs. Either all are ordinary lines or
+one four-point line consumes six and the remaining ten are ordinary.
+In the latter case, the 16 points outside the four-point line have odd
+ordinary degree, and the four points on it have even ordinary degree.
+The sum of degrees exceeds the sum of these minima by four. At least
+14 of the 16 points have degree one, and the total degree of all
+remaining vertices is at most six. Again there is an ordinary edge
+joining two degree-one points, both outside the four-point line. In
+all the cases with such an edge, take its line to infinity. The 18
+finite points occupy nine used rows and nine used columns, with exactly
+two points in each.
+
+The remaining $L_3=58$ case has no four collinear points and no ordinary
+edge whose two endpoints have degree one. If $h$ vertices have degree at
+least three, the degree sum bound gives $h\le6$. The ordinary graph
+induced by those $h$ vertices has $h-4$ edges because the other $20-h$
+vertices are leaves attached to them. In particular $4\le h\le6$.
+The graph is determined by the induced graph and the total degrees of
+its vertices, since the distinction fixes the number of leaves at
+each vertex. For $h=4$, the induced graph is empty and the degrees are
+$(7,3,3,3)$ or $(5,5,3,3)$. For $h=5$, there is one induced edge, and
+the unique vertex of total degree five is or is not incident to it.
+For $h=6$, all total degrees are three, and the two induced edges share
+an endpoint or are disjoint. This gives exactly six abstract ordinary
+graphs in the remaining case.
+
+The same description with paired leaves gives a census for all
+ordinary graphs at this target. The sum of the ordinary degrees is
+32, so the degrees of the nonleaves are obtained by partitioning the
+excess 12 into increments $2,4,6$. The cap of seven follows by
+deleting one point and applying the 19-point bound. If two vertices
+have degree seven and lie on a three-point line together, each is
+on six such lines and one is shared. Deleting both would leave
+$58-(6+6-1)=47$ lines, contrary to the 18-point bound. Thus a pair
+of degree-seven vertices has to be joined by an ordinary edge.
+
+For a prescribed sequence of nonleaf degrees, consider each simple
+induced graph on those vertices whose local degrees do not exceed
+the prescribed ones. If there are $h$ nonleaves and $e$ induced
+edges, the remaining ordinary edges consist of the required
+attached leaves and $e+4-h$ isolated ordinary edges. Up to
+permutations of equal-degree nonleaves there are respectively
+$1,8,20,4,28,69,60$ graphs for the sequences
+\[
+\begin{gathered}
+(7,7),\ (7,5,3),\ (7,3,3,3),\ (5,5,5),\\
+(5,5,3,3),\ (5,3,3,3,3),\ (3,3,3,3,3,3).
+\end{gathered}
+\]
+Thus exactly 190 abstract graphs
+pass these degree and deletion restrictions, including the six
+without an ordinary edge between leaves.
+
+In the first degree sequence, send the ordinary line joining the
+two degree-seven points to infinity. Each axis has six finite
+pairs and six singletons. A finite point cannot be a singleton
+in both directions since its ordinary degree is one. Thus the
+support is six paths of length at least two and some even cycles.
+If $j$ paths have both endpoints on the row side, exactly $j$ have
+both endpoints on the column side, leaving $6-2j$ odd paths.
+The minimum path lengths sum to $18-2j$. Distributing the other
+$2j$ edges in increments of two among paths and even cycles, and
+identifying axis exchange, gives respectively $1,2,7,7$ supports
+for $j=0,1,2,3$.
+
+The twelve singleton points have their sole ordinary line in an
+axis direction. The other six points form three finite ordinary
+lines. Comparing the two sectors changes the initial rank parity
+in each doubled row group and the final rank parity in each
+singleton column group. Exactly the six points in two doubled
+groups have opposite mismatches in the two sectors. For the
+twelve other points both mismatches must be zero. The sum of the
+ordinary-crossing parity minima is therefore three, the total
+number of available finite ordinary crossings. Both sectors have
+zero ordinary excess.
+
+\begin{proposition}
+In the 58-line case with no four collinear points and no ordinary
+edge between two leaves, three leaves with distinct ordinary
+neighbors lie on a three-point line. Sending that line to infinity
+leaves a bipartite grid with one path and a collection of cycles.
+There are 15 possible supports for this grid.
+\end{proposition}
+
+\begin{proof}
+Let $L$ be the number of leaves, and let $\ell_i$ be the number of
+leaves attached to the $i$th nonleaf vertex in the ordinary graph.
+Every leaf pair lies on a three-point line. A line with two leaves
+and nonleaf point $i$ uses two leaves outside its $\ell_i$ ordinary
+neighbors. Those pairs are disjoint for fixed $i$, so at most
+$\lfloor(L-\ell_i)/2\rfloor$ leaf pairs have that third point.
+
+Suppose every line of three leaves contains two leaves with the same
+ordinary neighbor. There are $\sum_i\binom{\ell_i}{2}$ such pairs,
+and each can belong to only one three-point line. Thus the total
+number of leaf pairs is at most
+\[
+  3\sum_i\binom{\ell_i}{2}+\sum_i\left\lfloor\frac{L-\ell_i}{2}\right\rfloor.
+\]
+The six ordinary graphs give the six rows below. In each the bound
+is strictly below the number of leaf pairs.
+\[
+\begin{array}{c|r|r}
+(\ell_i)&\text{bound}&\binom L2\\\hline
+(7,3,3,3)&112&120\\
+(5,5,3,3)&100&120\\
+(4,2,3,3,3)&77&105\\
+(5,2,2,3,3)&83&105\\
+(1,2,2,3,3,3)&66&91\\
+(2,2,2,2,3,3)&64&91
+\end{array}
+\]
+
+Send a line of three leaves with distinct ordinary neighbors to
+infinity. In each of its three directions the 17 finite points
+give eight pairs and one singleton. The three singletons are the
+three distinct ordinary neighbors of the points on the line at
+infinity. There are 13 ordinary lines and 33 three-point lines
+with all their points finite.
+
+Use the first two directions as the axes. Each side of the
+row--column support has one vertex of degree one and eight of
+degree two. The two vertices of degree one are the ends of one
+path. The remaining components are even cycles. The path has
+an equal number $p$ of row and column vertices. The singletons
+of the two axes are different points, so $p\ge2$. The cycles
+correspond to a partition of $9-p$ with parts at least two.
+For $p=2,3,4,5,6,7,8,9$ the respective numbers of partitions
+are $4,4,2,2,1,1,0,1$. This gives 15 supports in all.
+\end{proof}
+
+There is also a chart with one isolated finite cell. In each of the
+six graphs, choose two leaves $u,v$ with the same ordinary neighbor
+$h$. They are on a three-point line $uvw$ because no ordinary edge
+joins two leaves. Send $uvw$ to infinity. In the directions of $u$
+and $v$, the common singleton point is $h$, and each direction pairs
+the other sixteen finite points. The support consists of the cell
+of $h$ in its own row and column and an eight-by-eight support with
+two points in every row and column. Its cycle parts are therefore
+the seven partitions of eight into parts at least two. If $h$ has
+at least four leaf neighbors, the pair can be chosen so that $w$
+is outside that leaf group. Sylvester--Gallai applied to that group
+gives a line containing just two of its members.
+
+Write $d$ for the ordinary degree of $w$. The third direction has
+$b=(17-d)/2$ finite pairs and omits $d$ finite wires. There are
+$14-d$ fully finite ordinary crossings and $41-b$ triple crossings.
+Before counting the third direction, each wire has the same parity
+mismatch in the two sectors. Changing sectors reverses the entering
+order inside each doubled row and reverses the order of the exiting
+column groups. Both reversals change rank parity for all wires in
+doubled groups and preserve it for $h$. The bundle of $b$ swaps
+then flips the required ordinary parity of its participating wires
+in its sector. Thus the number of ordinary crossings required by
+parity is $b+j$, where $j$ of the omitted wires have a mismatch in
+both sectors. The ordinary excess is $(11-d)/2-j$. The fully finite
+ordinary degree of $h$ is its original degree minus two, with one
+further subtraction precisely when $h$ is omitted by the bundle.
+
+Choose $h$ of maximum degree with at least two leaf neighbors.
+Such a choice is available in all six graphs. If it has $k$ leaves,
+each other nonleaf can complete at most $\lfloor k/2\rfloor$ of the
+pairs from those leaves. Whenever $\binom{k}{2}$ exceeds this bound
+summed over the other nonleaves, some choice gives $w$ of degree one.
+This applies in the degree-seven graph and in the graph with two
+degree-five vertices. In the other graphs a maximum-degree hub
+leaves no possible $w$ of degree greater than three. Thus it suffices
+to use $d=1$ or $d=3$. At $d=1$ every fully finite ordinary degree is
+at most five, since the single degree-seven hub loses its two leaf
+edges to infinity. At $d=3$ the degree is at most three: the graph
+with degree seven and the graph with two degree-five vertices
+already permit the choice $d=1$, and a unique degree-five hub also
+loses its two leaf edges to infinity.
+
+For each choice, the finite ordinary degree of a vertex is found by
+subtracting its edges to the three points at infinity. The resulting
+degree at $h$ and the degree counts on the matched and omitted wires
+give nine signatures at $d=1$ and seven at $d=3$. The matched wires
+have odd degrees and the omitted wires have even degrees. The two
+sector searches record how many pairs of ordinary incidences each
+wire receives above its parity minimum. The combined degrees must
+have one of the signatures. Across the seven supports there are
+28,074 canonical row orders, accounting for 5,093,746,560 order pairs
+before additional axis-exchange and twin-column reductions in each
+of the two degree branches.
+
+At both $d=1$ and $d=3$ the $2+2+2+2$ support is excluded over
+all 485 canonical rows, accounting for 87,998,400 order pairs
+in each branch before axis exchange and twin-column reductions.
+At $d=1$, wiring replay excludes 532 of the 552 retained orders
+and signed tests exclude the other 20. At $d=3$ the corresponding
+counts are 119 and 10 out of 129. A wiring search may leave a
+coordinate order even when its determinant signs cannot be realized. To test
+these orders, assign a sign to each triple in the specified axis
+ranks. The affine coordinates fix the signs at the two axes and
+the sign at the third axis is the order in its corresponding
+projection. The selected three-term Grassmann--Pl\"ucker relations
+require both signs among the nonzero products of determinants.
+The Boolean model also tests the allowed ordinary-degree signatures
+and incidences forced by Pappus and Desargues. A sum of up to three
+equations for the third direction rules out their simultaneous
+occurrence when it is strictly positive on the axis gaps.
+
+The signed tests exclude thirty remaining combinations of an order
+and an ordinary degree, with both possible slopes of the third
+direction tested in each combination. Two cases at degree three
+and positive slope also use Desargues clauses obtained from two
+and four incidence witnesses, respectively. The recorded checks
+regenerate the Boolean formulas and replay 60 DRAT refutations.
+At degree three the $2+3+3$ census also excludes 112 canonical
+rows. Wiring replay excludes 398 retained orders, and signed
+refutations for both slopes exclude the other four orders.
+
+For a fixed one of the six ordinary graphs, the charts using distinct
+ordinary neighbors can be indexed by the orbits of the unordered
+triples of ordinary neighbors of the leaves on the line at infinity.
+Each permutation of
+the nonleaves preserving total degrees and the induced graph extends
+to an automorphism of the ordinary graph, since it preserves the
+numbers of attached leaves. The leaves attached to a given vertex
+are themselves interchangeable. Thus one may fix a representative
+triple of nonleaves in each orbit and choose one fixed leaf from
+each of the three leaf sets. In the order of the six rows above there
+are $2,2,4,5,6,4$ orbits, for a total of 23 chart cases.
+
+Only $2,2,3,3,3,2$ of these orbits are needed for the six graphs,
+respectively. To establish that a proposed subfamily covers a graph,
+give a rational weight $w_{ab}$ to each nonordinary pair. For every
+allowed triple, the sum of its three pair weights is at most one if
+it gives a chart in the subfamily, and at most zero otherwise. The
+sum of all pair weights is therefore a lower bound on the number
+of chart triples in that subfamily, since each nonordinary pair
+occurs once. The archived weights give positive lower bounds in
+the six cases, so it suffices to study the 15 chosen orbits.
+
+This count is minimal for coverage based on the triangle-cover
+condition alone. For each graph and each smaller choice of orbits
+of size one less than the certified size, an archived abstract
+triangle cover avoids every orbit in that choice. Every still
+smaller choice is contained in one of these choices. The 39
+avoidance witnesses impose the ordinary graph but need not have
+a straight-line realization.
+
+An exact incidence check in each case may fix the three directions
+to be the two axes and the direction of slope one. The third
+direction gives eight linear equations in the axis coordinates.
+If they force any two different axis ranks or two different
+diagonal groups to agree, the pattern is impossible. Otherwise
+substitute the linear solution into the finite collinearity
+determinants. The rational row span of these polynomials and their
+affine-linear multiples can certify contradictions. The chart count
+and these tests alone do not complete the case enumeration.
+
+The three projected coordinate orders give a separate necessary
+condition. Use $x,y,z$ with $x=y+z$ and encode the two non-strict
+comparisons for each ordered pair of finite points. Both comparisons
+hold exactly when the two finite points are paired in that direction.
+Transitivity holds separately for each projection, and the sign of
+a sum fixes more pair comparisons. On every finite three-point
+line the middle point is the same in all three projections. After
+fixing the infinity triple, interchangeable finite labels may be
+sorted lexicographically by $(x,y)$ within each group. Reversing
+both axes fixes one comparison involving their distinct singleton
+points. The archived 477 subsets of three-point lines violate the
+projection conditions with arbitrary finite labels within each
+group. Each was verified with a second SAT solver.
+
+Actual coordinates for the projection orders can be tested using
+rational linear arithmetic. Each comparison is the sign of a
+difference of affine projections. When the signs are impossible,
+a nonnegative integer combination of weak and strict differences
+sums to zero and uses a strict difference. The corresponding
+comparisons can be excluded together. Three incidence models from
+one fixed first-axis matching pass this linear test.
+
+To use the finite collinearities quantitatively, attach a variable
+$D_{k,ab}$ to the logarithm of the positive distance between two
+distinct ranks $a,b$ in projection $k$. Each finite three-point line
+has the same ratios of distances in each projection. Taking logs
+gives four linear equations comparing the two distance ratios in
+$y$ and $z$ with their counterparts in $x$. A pair of finite points
+tied in one projection has equal distances in the other two,
+since $x=y+z$.
+
+Integer combinations of these equations force three projected
+points to be the same positive distance from a fourth in each of
+the 477 sampled patterns and the three with rational projection
+coordinates. The real line has only two points at a fixed positive
+distance from a given point. Each recorded combination was checked
+by exact integer arithmetic. The 57-line construction passes the
+same projection and distance tests.
+
+The homogeneous equations also give a necessary condition over
+$\mathbb{F}_2$. The all-ones vector lies in the kernel on the 108
+distinct projected rank pairs. A real solution has a nonconstant
+log-distance vector because each projection has nine distinct
+coordinates. Hence the real kernel has dimension at least two.
+Reduction of the integer matrix modulo two cannot raise its rank,
+so the binary kernel also has dimension at least two. A SAT search
+can express this condition before the incidence list is known by
+giving each finite point pair one binary variable per projection,
+setting tied pairs to zero and identifying equal projected rank
+pairs. After setting one known nontied entry to zero, require a
+nonzero vector. This removes 345 of the 477 sampled incidence
+patterns from the search before their individual geometric checks.
+
+There is another exact check when the real log-distance kernel has
+dimension two. Write its vectors as $s\mathbf{1}+t e$, where $e$
+is a nonconstant integer vector. The case $t=0$ is impossible because
+three distinct projected ranks have one distance equal to the sum
+of the other two. For either sign of $t$, sort the three signed
+exponents as $a\le b\le c$ and write $r=\exp(|t|)>1$. Their distances
+require $r^{-(c-b)}+r^{-(c-a)}=1$. If $b=c$, the largest distance
+is repeated. If two gap pairs are comparable coordinatewise and
+differ in at least one coordinate, the two sums cannot both be one.
+The integer vector and these comparisons give a separate certificate
+when both signs of $t$ are excluded. In a sample of 1,058 incidence
+lists from the first two charts, this certifies all 873 lists with a
+two-dimensional real kernel. All 1,058 already had equidistance
+certificates. The known 57-line set passes the check in each of
+its four qualifying three-leaf charts.
+
+The exact certificates can be shortened by giving the directional
+equalities priority in the row basis and choosing a distance
+contradiction that uses few finite lines. A certificate needs only
+the direction ties it actually uses and the distinct projected
+ranks of the output distances. Other direction ties can be omitted.
+On the same 477 incidence patterns, the mean length of the resulting
+SAT clauses decreases from 50.291 to 43.256 literals. For one pattern
+per chart, the equations on the stated point pairs alone also verify
+the contradiction with the shorter premises. In 15 of these 23
+tests the earlier premises permit exactly one abstract completion,
+and the shorter premises permit at least 64. The completion counts
+use the same ordinary graph and stop after finding 64 incidence
+lists.
+
+The shortest two certificates each use eight three-point lines on
+eight points. This obstruction also has a direct real-plane proof.
+Each vertex is on at most three such lines, so eight points admit at
+most eight. In the equality case all the remaining four pairs are
+ordinary because four collinear points would use six of them. Every
+vertex is on three three-point lines and one ordinary line.
+Take an ordinary line as the line at infinity. Its endpoints each
+give a perfect matching on the six finite points. The matchings
+share no edge, so their union is a six-cycle. The two finite
+three-point lines have to take one point from each of the three
+rows and columns. There are just two such transversals, the
+alternating triples on the six-cycle.
+
+Relabel the columns so the first transversal has points $(x_i,y_i)$
+for $i=0,1,2$. Its collinearity lets us rescale and translate the
+vertical coordinates to have $y_i=x_i$. The other transversal has
+points $(x_i,x_{i+1})$ after numbering the rows cyclically. Its
+collinearity would give an affine map of the real line that cycles
+three distinct numbers. The map's third iterate would fix all three
+numbers, so its slope satisfies $a^3=1$ and is therefore one. A real
+translation of order three is the identity, a contradiction.
+It also follows that nine points have at most ten three-point lines.
+Eleven or twelve lines would use all but at most three pairs, so
+there could be no four collinear points. Deleting a vertex of minimum
+three-point degree would leave at least eight lines on eight points.
+
+To find this obstruction, follow alternating six-cycles in the two
+matching tables through each pair of points in the incidence list,
+then test both alternating triples. An occurrence gives a clause
+with just the eight required collinearities. Among the two
+8,192-model samples previously searched with the binary distance
+conditions, this check finds 333 and 340 occurrences, respectively.
+
+When the matching of an axis point is fixed, its three lines in an
+eight-point obstruction can be chosen before the search. Choose
+three matched pairs and a second point outside their six endpoints.
+The union with the second point's matching is a six-cycle precisely
+when that matching joins the three pairs cyclically. There are eight
+such matchings. The three new pairs and the two alternating triples
+give a five-literal exclusion. On the same six endpoints a Fano
+plane gives either of the two parity classes of four transversals,
+with one endpoint chosen from each pair. These four triples give a
+four-literal exclusion. The fixed-axis search installs both kinds
+of clauses before solving for the other incidences.
+
+One can further partition a fixed chart by the matching through one
+of its three infinity points. After removing its ordinary neighbor
+and the three infinity points, group the 16 remaining points into
+interchangeable labels. The group sizes and the number of matching
+pairs within and between groups determine the orbit under their
+permutations. In the first two chart cases there are 435 and 284
+possible matchings up to this equivalence, using their first axis.
+
+An incidence list can also force the entire configuration onto a
+cubic. Find a nine-point set with two transverse partitions into
+three lines. Choose eight of its points and one outside point on
+a cubic, which exists because cubic forms have ten coefficients.
+Cayley--Bacharach first gives the remaining point of the grid.
+Apply the same rule each time eight points of another grid are
+already known to lie on the curve. If this reaches all twenty
+points, the one-cubic bound gives at most 57 lines. The same check
+applies to the nineteen-point set obtained by deleting an ordinary
+degree-seven vertex. That set retains 52 lines, whereas on one
+cubic nineteen points give at most 51.
+
+Pascal's theorem and its converse give another incidence test.
+For a hexagon $A B C D E F$, let $U=AB\cap DE$, $V=BC\cap EF$,
+and $W=CD\cap FA$. Fix $A,B,C,D,E$ with no three collinear. The
+determinant expressing collinearity of $U,V,W$ is a homogeneous
+quadratic in $F$, since $V$ and $W$ have linear homogeneous
+representatives in $F$. It is not the zero polynomial. At $F=U$,
+$V$ lies on $DE$ and $W$ lies on $AB$, both distinct from $U$.
+The quadratic vanishes at every generic point of the conic through
+$A,B,C,D,E$ by Pascal, so it defines that same irreducible conic.
+Consequently a listed Pascal line forces all six vertices onto it.
+Any two such conics with five points in common are identical.
+The check can then find a listed collinear triple within the forced
+conic, or a second hexagon on it whose three opposite-side
+intersections lack their required Pascal line. Twelve points on
+this irreducible conic would also be impossible at the 58-line
+target, because their 66 chords give at least $66-8\cdot6=18$
+ordinary lines.
+
+Every ordinary edge joining two leaves of a candidate supplies a
+second way to compute the nine-row support. The two matchings
+through those leaves are determined by the incidence list. If
+their union has cycle support $3+3+3$ or $2+2+2+3$, the same
+candidate is excluded by the completed census for that support.
+
+For an algebraic check, choose four points forming a projective
+frame and a fifth point on a line between two of them. After
+normalizing the frame, the fifth is represented by $A+tB$.
+Whenever a point is the intersection of two lines determined by
+known points, its homogeneous coordinates follow by cross
+products. If the two lines coincide at a purported realization,
+that realization has at least four collinear points. When every
+point is obtained this way, each remaining collinearity becomes
+a univariate rational polynomial. Their greatest common divisor
+must have a real root at which all required noncollinearities
+hold. A certificate lists the frame, the construction steps and
+the collinearity and noncollinearity conditions used in the check.
+
+The same three-leaf chart is available even when there are ordinary
+edges between leaves. In fact every candidate for 58 lines with no
+four collinear points has at least two three-point lines whose three
+vertices are leaves with distinct ordinary neighbors. To see this,
+write $B$ for the number of ordinary leaf pairs and retain $\ell_i$
+for the number of leaves attached to nonleaf vertex $i$. The bound
+on pairs in the proof is now
+\[
+B+3\sum_i\binom{\ell_i}{2}+\sum_i\left\lfloor\frac{L-\ell_i}{2}\right\rfloor
+\le \frac{(h+1)L}{2}+\sum_i\left(3\binom{d_i}{2}-d_i\right),
+\]
+where $d_i$ is the total ordinary degree there. Indeed
+$2B=L-\sum_i\ell_i$ and the quadratic
+$3\binom z2-z$ has its maximum on $0\le z\le d_i$ at $d_i\ge3$.
+The ordinary degree cap of seven from deletion leaves the following
+possibilities. The rightmost column rounds the pair deficit up after
+dividing by three, since each qualifying triple uses three pairs.
+\[
+\begin{array}{c|r|r|r}
+(d_i)&\binom L2&\text{pair bound}&\text{triple lower bound}\\\hline
+(7,7)&153&139&5\\
+(7,5,3)&136&121&5\\
+(7,3,3,3)&120&114&2\\
+(5,5,5)&136&109&9\\
+(5,5,3,3)&120&102&6\\
+(5,3,3,3,3)&105&94&4\\
+(3,3,3,3,3,3)&91&85&2
+\end{array}
+\]
+Any such triple can be sent to infinity. Its three matched
+directions and their distinct singleton points give the same 15
+supports. If there are ordinary edges between leaves, a singleton
+point in this chart may itself be a leaf.
+
+For the 167 ordinary graphs with at least two ordinary edges between
+leaves, the weighted-pair inequalities can prescribe this property.
+They force a three-leaf chart in which at least one of the selected
+leaves is on such an edge for 75 graphs, at least two for another
+77, and all three for the remaining 15. Their ordinary neighbors
+are different finite singleton points. Each such singleton has
+ordinary degree one and therefore cannot be involved in any fully
+finite ordinary crossing.
+
+In this chart let $a,b$ be the single finite points in the singleton
+axis groups, and let $c$ be the singleton in the third direction.
+The initial orders of the two sectors differ by reversal within each
+row group. The final orders differ by reversing the order of the
+column groups but keeping the order within each group. A doubled
+group changes a wire's initial rank parity under the first reversal,
+and changes its final rank parity under the second because it has
+$17-2$ wires outside it. Neither parity changes for its respective
+singleton group. Thus the initial parity mismatches of the two
+sectors are opposite precisely on $\{a,b\}$.
+
+The third direction gives a simultaneous reversal of eight disjoint
+wire pairs in one sector, flipping the required ordinary parity
+there on all wires except $c$. After accounting for this event,
+the two sector mismatches are opposite on the other fourteen wires
+and equal on $a,b,c$. If $j$ of $a,b,c$ have both mismatches, the two
+sector parity bounds sum to $7+j$ ordinary crossings. The finite
+arrangement has thirteen ordinary crossings, so the excess is $6-j$.
+Every one of $a,b,c$ has an ordinary edge to a leaf at infinity.
+In the branch without ordinary edges joining two leaves, each
+of $a,b,c$ must have at least two finite ordinary crossings. Each
+of the $3-j$ distinguished wires with neither mismatch must receive
+at least two incidences beyond the sector parity bounds.
+
+There is a direct count of the coordinate orders in these 15
+supports. If there are $s_k$ cycles with $2k$ edges, put
+$g=\prod_k(2k)^{s_k}s_k!$ and $u=2^{s_2}$. The path is fixed
+pointwise by every color-preserving support symmetry. The cycles
+give $g$ such symmetries, of which $u$ fix every row by swapping
+twin columns. This leaves $R=9!u/(2g)$ row orders and
+$C=9!/(2u)$ column orders after relabeling and axis reversal.
+The factors for reversal act freely since the path fixes at least
+two rows and columns, whereas reversal of nine ranks fixes one.
+Each canonical row class receives the same number $C/R$ of
+column orders after transposition. Keeping a pair when its
+transposed row class is no earlier than its original row class
+retains $C(R+1)/2$ pairs. In total this would leave
+32,396,849,100 pairs, including 16,460,327,520 for the single
+path on its own. This count includes no test of the crossings.
+
+If the 58-line configuration does have a four-point line, that
+line itself gives another chart. Send its four points to infinity
+and write $d$ for their total ordinary degree. The other 16 points
+have odd degree and the four points at infinity have even degree,
+so $d\in\{0,2,4\}$. At least two of the four directions have
+ordinary degree zero and can serve as the two complete axes.
+The other two directions give two simultaneous reversals, each
+skipping as many wires as the ordinary degree of its point at
+infinity. There are $10-d$ ordinary lines and $26+d/2$
+three-point lines with all their points finite. For the latter
+count, the four directions use $32-d/2$ finite pairs and the
+four-point line at infinity contributes no three-point line.
+
+An infinite point of ordinary degree $u$ in this chart leaves
+$51+u/2$ three-point lines when deleted, since the four-point
+line becomes a three-point line. The nineteen-point exact bound
+in Section~\ref{sec:nineteen-exact} gives $u\le2$. In the $d=4$
+case the two incomplete directions therefore each omit two
+finite points. All sixteen finite points have ordinary degree one
+in the full arrangement. The two omission sets are disjoint and
+the six finite ordinary lines form a matching on the other
+twelve finite points.
+
+In the two wiring sectors a wire starts with a parity mismatch
+in exactly one sector. A simultaneous reversal in a direction
+flips this requirement for every wire that participates. An
+omitted point participates in just one of the two reversals
+and takes no ordinary swap. If both reversals lie in the same
+sector, their omissions must come from that sector's originally
+mismatched wires. If they lie in different sectors, the omitted
+wires of each reversal must come from the originally matched
+wires of that sector. In the latter case the two sets of eligible
+wires are complementary after identifying the wires, so the two
+sectors can be tested separately. For fixed omissions a sector
+search branches over adjacent inversions of length two and three
+and the prescribed simultaneous events. An ordinary inversion
+can swap only two wires with effective parity mismatches, which
+include the contribution of the simultaneous events still pending.
+This effects at most one ordinary swap on each wire.
+
+For $d=0$, the two simultaneous reversals use every wire. Each wire
+requires an odd number of ordinary swaps across the two sectors, so
+the minimum number of ordinary swaps obtained by adding the two sector
+parity bounds is eight. The required ten swaps exceed it by two.
+For $d=2$, one direction omits two wires. Each of the other fourteen
+wires contributes one to the sum of the sector parity counts.
+The two omitted wires contribute zero or two each, so the lower
+bound on the number of ordinary swaps is at least seven. The required
+eight swaps exceed it by at most one in any feasible layout.
+
+In a fixed sector and for given participation masks, subtract the
+number of prescribed swaps and the sector parity lower bound from its
+inversion count. Each finite three-point crossing accounts for three
+inversions, so this difference modulo three gives the remaining
+ordinary swaps modulo three. The combined excess is at most two,
+which determines the assignment to the sectors if it is feasible.
+Tracking exceptional ordinary swaps in the same adjacent-inversion
+search then tests each prescribed placement and omission choice.
+
+An order splits into blocks that have no inversions between them.
+Each prescribed direction uses an even number of wires in each block.
+An inversion edge that lies in no triangle of the inversion graph
+cannot belong to a three-wire crossing. If a wire is incident to $f$
+such edges and participates in $b$ prescribed reversals, at least
+$\max(0,f-b)$ of its remaining inversions are ordinary. Round that
+bound up to the required ordinary parity at the wire. The sum of the
+rounded bounds over the wires cannot exceed twice the allotted number
+of ordinary swaps. These tests can be used before the sector search.
+
+\begin{proposition}
+If twenty real points determine a line containing at least four of
+the points, they determine at most 57 lines containing exactly three.
+\end{proposition}
+
+\begin{proof}
+The pair count already excludes four collinear points at 59 or more
+three-point lines. At 58 lines it gives the single four-point line and
+the charts above. For each of $d=0,2,4$, the order search excludes all
+seven supports, covering 65,842,560 row and column orders after
+relabeling and axis reversal. The coverage audits recompute the
+counts transferred by axis exchange and twin columns. The $d=2$
+search on the single eight-cycle has one budget-limited order at
+the initial limit. Rechecking its entire canonical row at the higher
+limit excludes it. In total the audits cover 197,527,680 order pairs
+across the 21 support and degree entries without a surviving order.
+\end{proof}
+
+\section{Ordinary-line graph enumeration at 17 points}
+
+For a 17-point configuration with 41 or 42 three-point lines the
+ordinary graph has 13 or 10 edges, respectively, and has even degrees.
+After removing isolated vertices, every such simple graph has an
+edge-disjoint decomposition into cycles, with lengths at least three
+summing to its edge count. The program \texttt{leave\_graphs.py}
+enumerates the length partitions and all vertex identifications that
+preserve edge-disjointness, reducing to canonical graph representatives.
+It gives 26 types for 10 edges and 230 for 13 edges. Independent generation
+by nauty's \texttt{geng}, imposing positive even degrees, gives the same
+lists after canonicalization.
+
+One 13-edge type can be excluded by deleting two points. If $a,b$
+are deleted, the surviving number of three-point lines is
+$T-15+|\partial\{a,b\}|/2$, where $\partial\{a,b\}$ is the set of
+ordinary edges crossing that pair's cut. This follows by expressing
+the number of three-point lines through a vertex of ordinary degree
+$d$ as $(16-d)/2$ and correcting for any shared three-point line.
+The verified 15-point upper bound 31 gives $|\partial\{a,b\}|\le10$
+when $T=41$. A cut violating this has size 12 by degree parity.
+The sole edge off the cut cannot be $ab$, for then the six external
+neighbors of the pair would be common and each end would have odd
+degree seven. Thus the off-cut edge joins two outside vertices, each of
+which has one neighbor in the pair, and these neighbors are distinct
+by parity. The five remaining neighbors are all common. In other words,
+five paths of length two and one path of length three connect the
+two vertices, up to isolated vertices. This graph cannot occur.
+
+\texttt{leave\_sat.py} fixes the ordinary graph, requires each other
+pair to occur in exactly one triple, and imposes the rank-three
+Grassmann--Pl\"ucker sign relations. Every 10-edge type admits an
+abstract pair decomposition. Each of the 26 sign searches exhausted
+its conflict budget without a verdict.
+
+\section{Finite cosets and added points}
+
+On the smooth real locus of an irreducible plane cubic, use the group
+law in which three points on a line have sum zero. This includes the
+intersection multiplicities for tangents. The group has at most four
+elements killed by two and at most three killed by three.
+
+If $C=a+H$ is a coset of a finite subgroup with $3a\in H$, any two
+elements of $C$ determine a third element of $C$ under the group law.
+Writing $m=|C|$ and $f$ for the number of solutions of $3x=0$ in $C$,
+inclusion--exclusion on the repeated entries of ordered triples gives
+$(m^2-3m+2f)/6$ unordered triples with distinct entries. Here
+$f\le\gcd(m,3)$, so $L_3(C)\le \F(m)$.
+
+\begin{proposition}
+Let $P$ consist of such a coset $C$ and $k$ additional points. If
+$m\ge18+k$, then $L_3(P)\le\F(m+k)$.
+\end{proposition}
+
+\begin{proof}
+A three-point line of $P$ with two points in $C$ and one extra point
+must be tangent to the cubic. Otherwise the third intersection point
+is distinct and already in $C$, giving at least four points of $P$.
+For a fixed extra point $p$, the points of tangency lie on the intersection
+of the cubic and the polar conic of $p$. The polar is nonzero for an
+irreducible cubic, so there are at most six tangencies by B\'ezout.
+Lines with at least two extra points use at least one pair of extra points
+each. Consequently
+\[
+L_3(P)\le \F(m)+6k+\binom k2.
+\]
+When $m\ge18+k$, the difference of the expressions before taking the
+floors in $\F(m+k)$ and $\F(m)$ is
+$k(2m+k-3)/6\ge 6k+\binom k2$. The latter is integral, so the difference
+of the floors is also at least that large.
+\end{proof}
+
+In particular this rules out an improvement on the formula from adding
+one point to a coset of size $n-1$ for every $n\ge20$. For $n=17,18,19$
+the same counting bound for one added point gives $41,46,52$ respectively.
+
+\subsection{Replacing points of a complete coset}
+
+\begin{proposition}
+Let $C=a+H$ be a closed $m$-point coset on an irreducible real cubic,
+and let $r=|\{h\in H:2h=0\}|$. If $m\ge12+r+4k$, then replacing up to
+$k$ points of $C$ cannot increase its number of three-point lines.
+For a singular cubic, $m\ge8+r+4k$ suffices.
+\end{proposition}
+
+\begin{proof}
+An ordinary line in $C$ is a tangent. A point of $C$ can be its source
+at most once and its target at most $r$ times by the group law
+$2x+y=0$. Thus each point is on at least $(m-2-r)/2$ three-point lines.
+If $h$ points are removed, the resulting loss is at least
+$h(m-2-r)/2-\binom h2$. The subtracted pairs account for lines
+meeting two or three removed points.
+
+Each new point lies on at most six ordinary tangents of $C$.
+On a singular cubic the polar conic also contains the singular point,
+where its intersection multiplicity is at least two, leaving at most
+four smooth tangency points. Any other line containing two retained
+points and one new point passes through one of the $h$ removed
+points. For each removed point and new point there is only one such
+line. Thus each new point adds at most $s+h$ lines of this type,
+where $s$ is six or four. Lines through at least two new points
+contribute at most $\binom h2$ further lines. The net change is at
+most $h(s+2h-1-(m-2-r)/2)$, which is nonpositive under the stated bounds.
+\end{proof}
+
+\begin{proposition}
+A twenty-point set containing at least eighteen points of a closed
+twenty-point coset on an irreducible real cubic has at most 57
+three-point lines.
+\end{proposition}
+
+\begin{proof}
+Since 3 is coprime to 20, each closed coset of this size has a
+unique flex. Using it as origin labels its points by the finite
+group, with collinearity expressed by a zero sum. The complete
+coset has 57 three-point lines. The previous result treats one
+replacement and treats both replacements on a singular cubic.
+
+It remains to replace two points of a smooth cubic coset.
+The only abelian groups of order 20 are $\Z/20$ and
+$\Z/5\times\Z/2\times\Z/2$. For each group and each deletion pair
+$\{u,v\}$, count the surviving three-point lines. The old ordinary
+lines that may become three-point lines through a new point are the
+retained tangents and the secants through exactly one of $u,v$.
+For a fixed new point their retained endpoint pairs are disjoint.
+Its lines contain at most one from each of the two pencils through
+$u$ and $v$. They contain at most six tangents, and in the six-tangent
+case the sources sum to zero, by the degree-six conic section
+cut by the point's polar. The two new points cannot use the same
+old line in their matchings. If their connector contributes a
+three-point line, its one retained point is outside both matchings.
+
+The enumeration checks all 190 deletion pairs for each group.
+It uses \texttt{coset20\_replacements.py} and finds no pair of
+matchings that supplies the gain needed to give 58 lines. Without
+the source-sum condition there are sixteen candidate pairs across
+the four deletion pairs $\{0,4\}$, $\{0,8\}$, $\{0,12\}$, and $\{0,16\}$ in the
+cyclic group. The source-sum condition excludes them all.
+\end{proof}
+
+\begin{proposition}
+Let $C$ be a closed twenty-point coset on a singular irreducible
+real cubic. Every twenty-point set retaining at least thirteen
+points of $C$ has at most 57 three-point lines.
+\end{proposition}
+
+\begin{proof}
+Place the singular point at $(0:0:1)$ and use the equation
+\[
+Q_2(X,Y)Z+Q_3(X,Y)=0.
+\]
+If $Q_2$ splits into distinct real factors,
+it can be made $XY$. A linear change in $Z$ reduces $Q_3$ to
+$aX^3+bY^3$ with $ab\ne0$. The direction parameter $t=Y/X$ then
+multiplies to $-a/b$ on a line through three smooth points.
+Rescaling by its real cube root gives the real multiplicative group.
+
+If $Q_2$ has a repeated factor, make it $Y^2$ and reduce $Q_3$ to
+$aX^3+bX^2Y$ with $a\ne0$. The direction parameter $t=X/Y$ then
+sums to $-b/a$ on such a line and gives the real additive group after
+translation. Neither group has a subgroup of order 20.
+
+In the definite case put $Q_2=X^2+Y^2$. Modulo multiples of $Q_2$
+by linear forms, $Q_3$ is a real linear combination of $X^3-3XY^2$
+and $3X^2Y-Y^3$. It is nonzero in this quotient by irreducibility.
+Rotation in $(X,Y)$ and rescaling $Z$ can therefore put the curve
+in the form
+\[
+Y^2Z=X^2(X-Z).
+\]
+The affine parameter is $(X,Y)=(1+t^2,t(1+t^2))$. The Cayley
+parameter $\lambda=(t+i)/(t-i)$ gives the unit-circle group
+with the flex at $\lambda=1$. Indeed a line's polynomial in $t$
+has equal cubic and linear coefficients, giving
+$t_1t_2+t_1t_3+t_2t_3=1$ and hence $\lambda_1\lambda_2\lambda_3=1$.
+A line through the flex gives the same product rule with the
+two finite parameters opposite. A closed coset of order 20 is therefore
+the twentieth roots of unity multiplied by one of the three cube
+roots of unity. For $\lambda=a+bi\ne1$, its coordinates are
+$[2(1-a):2b:(1-a)^2]$, and for $\lambda=1$ they are $[0:1:0]$.
+
+In each of these three sets, the exact pair-line intersection
+calculation in \texttt{singular20\_coset.py} finds 19 ordinary
+lines and 57 three-point lines. Outside the set it finds 1,860
+intersections, all with exactly two lines through them. Thus every
+new point is on at most two lines determined by retained points,
+regardless of which points are removed.
+
+The ordinary degree in the original cyclic coset is at most three,
+so every point is on at least eight three-point lines. Removing $h$
+points loses at least $8h-\binom h2$ three-point lines. The $h$ new
+points give at most $2h$ three-point lines through two retained
+points and at most $\binom h2$ lines through two or more new
+points. In all this gives $57+h(h-7)$, which is at most 57
+when $h\le7$.
+\end{proof}
+
+\begin{proposition}
+A twenty-point set retaining at least eighteen points of a closed
+nineteen-point coset on an irreducible real cubic has at most 57
+three-point lines.
+\end{proposition}
+
+\begin{proof}
+The full coset has 51 three-point lines. A single added point
+contributes at most six lines through two coset points, all from
+ordinary tangents. For the remaining case delete one point and
+add two. Each point of the coset has ordinary degree at most two,
+so the retained points have at most 43 three-point lines. A new
+point lies on at most six retained ordinary tangents and on at
+most one ordinary chord through the deleted point. The line
+joining the two new points can contribute one further three-point
+line. On a singular cubic the tangent cap is four, so the target
+58 requires a smooth cubic, 43 retained triples, two gains of
+seven and a connector with a retained point.
+
+The order-19 coset can be labeled by $\Z/19$ with its unique
+flex labeled 0. Deleting the flex leaves 42 triples. For any other
+deletion, choose the deleted point as the generator and give it
+label 1. The six tangency sources through either new point must
+sum to zero by the polar conic. They and the chord through the
+deleted point must use disjoint retained endpoint pairs. The
+connector's retained point cannot be an endpoint of any of these
+pairs. The enumeration in \texttt{coset19\_augmentations.py}
+leaves one unordered pair of matchings, with tangent sources
+\[
+\{\pm2,\pm3,\pm7\}\qquad\text{and}\qquad\{\pm4,\pm5,\pm6\}.
+\]
+
+Each source set is invariant under group inversion. This projective
+involution permutes its tangent lines and fixes their point of
+concurrence. In Weierstrass coordinates it sends
+$(X:Y:Z)$ to $(X:-Y:Z)$ and fixes only the line $Y=0$ and the
+flex $(0:1:0)$. The two added points, which lie outside the
+coset, therefore both lie on $Y=0$. This line contains no
+point of the order-19 coset, since its cubic points are
+nontrivial two-torsion. Thus the required connector cannot occur.
+\end{proof}
+
+\begin{proposition}
+A twenty-point set retaining at least eighteen points of a closed
+twenty-one-point coset on an irreducible real cubic has at most 57
+three-point lines.
+\end{proposition}
+
+\begin{proof}
+The coset has at most 64 three-point lines. Its ordinary degree is
+at most two, since the order of the group is odd, so every point
+belongs to at least nine three-point lines. Retaining twenty leaves
+at most 55. Retaining nineteen leaves at most 47, and the one
+extra point contributes at most eight since two points were
+deleted. Retaining eighteen leaves at most 40, since deleting three
+points removes at least $27-\binom32$ three-point lines. On a
+singular cubic each of the two new points contributes at most seven
+lines through retained pairs. Including their connector gives at
+most 55 in this case.
+
+For a smooth cubic, label the coset $a+ig$ by $i\in\Z/21$.
+The triple rule is $i+j+k=t$ modulo 21 for some $t$, which may
+be reduced to $0$, $1$, or $2$ by translation of the labels.
+A set of six tangency sources through a new point must sum to
+$2t$ in these labels, since $6a=-2tg$. For a fixed new point
+the lines through two retained points again form a matching and
+use at most one chord through each of the three deleted points.
+The two matchings have disjoint line sets. If the new connector
+has one retained point, that point must be unused in both matchings.
+
+The enumeration uses \texttt{coset20\_replacements.py} with size 21.
+It rejects all 1,330 deletion triples for each of the three values
+of $t$. An independent enumeration using the residue-preserving
+affine permutations of $\Z/21$ gives the same matching counts.
+\end{proof}
+
+\section{An explicit threshold on one cubic}
+
+\begin{lemma}[Translation gap]\label{lem:translation-gap}
+Let $A$ be an $n$-element subset of an abelian group, let
+$D=|\{(a,b)\in A^2:-a-b\notin A\}|$, and put
+$d_a=|(A+a)\setminus(-A)|$ and $\delta(g)=|(A+g)\setminus A|$.
+If $1\le j\le n/2$ and $j(n-j)>2D$, then every $\delta(g)$ is
+at most $j-1$ or at least $n-j+1$. If also $n\ge3j-2$, the
+translations with $\delta(g)\le j-1$ form a finite subgroup $H$.
+\end{lemma}
+
+\begin{proof}
+The function $\delta$ is symmetric and subadditive, since it is half
+a symmetric difference. For $a,b\in A$, the triangle inequality for
+symmetric difference gives $\delta(a-b)\le d_a+d_b$. There are
+$n-\delta(g)$ ordered pairs $(a,b)$ with $a-b=g$, and each point
+appears at most once in either position. Summing gives
+\[\delta(g)(n-\delta(g))\le2\sum_{a\in A}d_a=2D.\]
+For $j\le\delta(g)\le n-j$ the left side is at least $j(n-j)$,
+giving the gap. A sum of two translations in $H$ has discrepancy
+at most $2(j-1)<n-j+1$, so it stays in $H$. Also $H\subseteq A-A$,
+since its translations all have nonempty intersection with $A$.
+\end{proof}
+
+\begin{proposition}
+If $n\ge17$ distinct points lie on the smooth real locus of one
+irreducible cubic, then $L_3(P)\le\F(n)$. For $n\ge23$, equality implies
+that $P$ is an entire finite subgroup coset closed under the ternary
+collinearity rule $a,b\mapsto-a-b$.
+\end{proposition}
+
+\begin{proof}
+Work in the cubic's group and write $A=P$. Let $b$ count the points
+$a\in A$ with $-2a\in A$, let $f$ count its flexes, and put $\tau=b-f$.
+Thus $\tau$ counts its ordinary tangents. If $T=L_3(A)$, then
+counting ordered triples with repetitions by inclusion--exclusion gives
+$D=n^2-6T-3b+2f$ in the notation of Lemma~\ref{lem:translation-gap}.
+Since $d_a\ge1$ whenever $-2a\notin A$, summing $d_a+d_b$ over the
+$n-\delta(g)$ pairs of difference $g$ omits at least
+$2\max(0,\delta(g)-b)$ from $2D$. Consequently
+\begin{equation}\label{eq:cubic-gap}
+ \delta(g)(n-\delta(g)+2)+4\tau\le2(n^2-6T).
+\end{equation}
+Indeed, after substituting for $D$, the extra amount on the left is
+$2\max(0,\delta-b)+6b-4f\ge2\delta+4\tau$.
+
+Suppose first that $T\ge\F(n)+1$. The right side of
+\eqref{eq:cubic-gap} is at most $6n-16$, or $6n-24$ if $3\mid n$.
+For $n\ge20$ and for $n=18$, this excludes discrepancies from 7
+through $n-6$, by checking the endpoints of the concave quadratic.
+For $n=19$ the only possible discrepancy in this interval is 7, and
+for $n=17$ the only discrepancies from 7 through 12 left to check
+are 7 and 12.
+
+In both $n=17$ and $n=19$, a discrepancy of 7 would require $\tau=0$.
+Then a nonflex point has $d_a=o_a+1$, where $o_a$ is its ordinary
+degree, because no ordinary line is tangent. Its ordinary degree is
+even by parity of the $n-1$ incident point pairs. At most $2f\le6$
+of the $n-7$ ordered pairs of difference $g$ involve a flex. Each
+of the remaining pairs has even $d_a+d_b$, so contributes at least
+8 rather than 7. This adds at least $n-13$ to the left side of
+\eqref{eq:cubic-gap}, ruling out discrepancy 7 in both cases.
+
+For $n=17$, a discrepancy of 12 would give two sets $U,V$ of five
+points each, the first and second entries of the ordered difference
+pairs. Always $d_a\le o_a+1$. Therefore
+$\sum_{a\in U}o_a+\sum_{a\in V}o_a\ge5(12-2)=50$.
+There are at most 13 ordinary edges, since $T\ge41$. If there are
+12 or fewer, the displayed sum is at most 48, a contradiction.
+If there are 13, the sum of ordinary degrees outside $U\cap V$ is
+at most $52-50=2$. At most ten edges lie inside the at-most-five-point
+intersection and at most two touch its exterior, also a contradiction.
+
+Thus the translations with discrepancy at most 6 form a finite
+subgroup $H$: the gap rules out all intermediate discrepancies,
+including 12 when $n=17$, and subadditivity gives closure. In every
+case outside $H$ the discrepancy is at least $n-5$.
+For the equality claim, take $T=\F(n)$ and $n\ge23$. The right side
+of \eqref{eq:cubic-gap} is at most $6n-4$, which excludes discrepancies
+from 8 through $n-6$. Here take $H$ to be the translations with
+discrepancy at most 7, again closed because $14<n-5$.
+
+Choose $a\in A$ with $d_a\le2$, which exists since $D<3n$. Let
+$C=A\cap(a+H)$, $m=|C|$ and $s=n-m$. Every point outside $a+H$ has
+$d_b\ge n-7$, so $s\le\lfloor D/(n-7)\rfloor\le4$ in both ranges.
+If $3a\notin H$, the completion of a pair in $C^2$ lies outside $a+H$,
+so $D\ge m(m-s)\ge(n-4)(n-8)>3n-2$. Therefore $3a\in H$.
+Pairs with one entry in $C$ and one outside give $D\ge2s(m-s)$.
+For $2\le s\le4$ this is at least $4(n-4)>3n-8$ in the improvement
+case, and greater than $3n-2$ in the equality range. Hence $s\le1$.
+Every triple is therefore wholly contained in $C$.
+
+Write $|H|=m+r$. For $g\in H$, the contribution from $a+H$ to
+$\delta(g)$ is $m-|C\cap(C+g)|\le6$ in the improvement case or 7
+in the equality case. Averaging gives $mr/(m+r)$ at most that bound.
+In the improvement case $m\ge16$ yields $r\le9$. In the equality
+case $m\ge22$ yields $r\le m/2$. For each missing element
+$u\in(a+H)\setminus C$, at
+least $m-r$ ordered pairs in $C^2$ sum to $-u$ by intersection of
+two size-$m$ subsets of the size-$m+r$ coset. Thus $D\ge r(m-r)$.
+If $r\ge4$, we have $D\ge4(m-4)\ge4(n-5)$, exceeding the respective
+bound on $D$. Here use concavity on $4\le r\le9$ when $m\ge16$,
+or monotonicity up to $m/2$ in the equality range. So $r\le3$.
+
+In fact $r\le2$. For $r=3$, each missing element can be $-2p$ for
+at most four points $p\in C$, so $b\ge m-12\ge n-13$. Since $f\le3$,
+the resulting upper bound on $D$ is 37 in the improvement case or
+43 in the equality case. Both contradict $D\ge3(m-3)\ge3(n-4)$
+in their respective ranges.
+
+Each missing element removes at least $(m-r-4)/2$ triples with the other
+two points in $C$, since at most four ordered pairs completing it have
+identical entries. Triples counted this way for different missing
+elements are disjoint. Hence
+\[
+L_3(C)\le \F(m+r)-r(m-r-4)/2.
+\]
+For $r=1,2$, this bound minus $\F(m)$ is at most
+$1+r(-m+4r+9)/6$. By integrality it gives $L_3(C)\le\F(m)$ for
+$m\ge18$ and a strict bound for $m\ge22$. For $m=17$, substitution of
+$\F(17)=40$, $\F(18)=46$, and $\F(19)=51$ gives $L_3(C)\le40$ for
+either value of $r$. At $m=16$, the bound is at most 36, sufficient
+since then $n=17$ and $s=1$. For $r=0$ use the complete-coset bound.
+This proves the upper bound and, in the equality range, forces $s=r=0$.
+\end{proof}
+
+If the single irreducible cubic has a singular point in the configuration,
+that point contributes no three-point lines by intersection multiplicity.
+For $n\ge18$ apply the proposition to the remaining points. At $n=17$
+the remaining 16 points contribute at most $\binom{16}{2}/3=40=\F(17)$.
+
+For a reducible cubic consisting of a line and a conic without a real
+line component, write $a$ for the number of points on the line and $b$
+for the number off it. Every three-point line except the line component
+contains one of the $a$ points and two of the $b$ points. Thus the count
+is at most $1+a\lfloor b/2\rfloor\le1+\lfloor n^2/8\rfloor$.
+For a union of at most three real lines, a three-point line other than
+a component needs one point from each of three components and cannot
+contain a point where two of those components meet. If the disjoint
+point counts are $a,b,c$, there are at most $\min(ab,ac,bc)$ such lines.
+This minimum is at most $(n/3)^2$, since it is at most
+$(abc)^{2/3}$. The total is at most $3+\lfloor n^2/9\rfloor$.
+Both reducible bounds are at most $\F(n)$ for $n\ge12$.
+Consequently the upper bound holds for \emph{any} single real cubic
+containing all the points when $n\ge17$.
+
+\section{A bound with points outside the cubic}
+
+\begin{proposition}
+Let $P$ have exactly $m$ points on the smooth real locus of a fixed
+irreducible cubic, and $k\ge1$ other points. Put
+$K=k+3+\lceil k/6\rceil$. If $m\ge12K$, then
+$L_3(P)\le\F(m+k)-1$. In particular, $m\ge14k+48$ suffices.
+\end{proposition}
+
+\begin{proof}
+Write $A$ for the $m$ points on the smooth locus. A line through a fixed
+additional point can contribute at most $\lfloor m/2\rfloor$ triples with
+two points of $A$, since the pairs of $A$ on such lines are disjoint.
+Lines with at least two additional points each use one pair of additional
+points. Thus if $L_3(P)\ge\F(m+k)$, then
+\[
+L_3(A)\ge \F(m+k)-km/2-\binom{k}{2}.
+\]
+As in the preceding proof, let $D$ count ordered pairs in $A^2$ whose
+completion is outside $A$. Since $6\F(n)\ge n(n-3)+2$, we have
+\[
+D\le m^2-6L_3(A)\le(k+3)m+2k^2-2\le Km.
+\]
+For the last inequality, $m\ge12K\ge12k$, so $2k^2/m\le k/6$.
+
+Apply the translation gap with $j=3K$, since $m\ge12K$ gives
+$j(m-j)>2Km$. Choose $a$ with $d_a\le K$ and set $C=A\cap(a+H)$.
+Write $u=|C|$, $s=m-u$, and $r=|H|-u$. An outside point has
+$d_b\ge m-4K+1$, so $s\le Km/(m-4K+1)<3K/2$.
+
+We have $u\ge7m/8$ and $u-s\ge3m/4$. If $3a\notin H$, then
+$D\ge u(u-s)>Km$, so $3a\in H$. Pairs with one entry in $C$ and one
+outside give $D\ge2s(u-s)\ge3ms/2$, hence $s\le2K/3$ and $u\ge17m/18$.
+Averaging over $H$ gives $ur/(u+r)\le3K$, so $r\le u/2$, and the
+missing completions give $D\ge r(u-r)$. First this implies
+$r\le2Km/u\le36K/17\le9K/4$. Then $u-r\ge m-35K/12\ge109m/144$,
+so $r\le144K/109<3K/2$.
+
+For $r>0$, removing the $r$ holes from the complete coset costs at
+least $r(u-r-4)/2$ lines with one hole and two points of $C$. Thus
+\[
+L_3(C)-\F(u)\le \F(u+r)-\F(u)-r(u-r-4)/2
+ \le 1+r(-u+4r+9)/6<0.
+\]
+For $r=0$ we already have $L_3(C)\le\F(u)$.
+
+A line through two points of $C$ and one of the $s$ points of
+$A\setminus C$ is impossible by the group law. For each of the $k$
+points outside the smooth locus, such lines arise from at most six
+tangents or by passing through a missing coset point, at most one per
+missing point. An isolated singular point contributes no such lines.
+With $h=k+s$, we obtain
+\[
+L_3(P)\le\F(u)+k(6+r)+\binom h2
+ \le\F(u)+h(6+r)+\binom h2.
+\]
+Finally, $h\le5K/3$ and $u\ge34K/3\ge21+3r+h$, as $K\ge5$. Hence
+\[
+\left\lfloor\frac{h(2u+h-3)}6\right\rfloor
+ \ge h(6+r)+\binom h2+h,
+\]
+while the left side is at most $\F(u+h)-\F(u)$. Since $h\ge1$,
+the upper bound for $L_3(P)$ is strictly below $\F(m+k)$.
+\end{proof}
+
+\section{Extensions of two classical configurations}
+
+For a fixed projective point set $Q$ with no four collinear, let $a(p)$
+and $b(p)$ count its two- and three-point lines through an outside point
+$p$. Then $L_3(Q\cup\{p\})-L_3(Q)=a(p)-b(p)$. In particular, an
+extension gaining at least two lines can be found among intersections
+of distinct ordinary lines of $Q$. At such an intersection, the
+ordinary edges through the point must form a matching on $Q$.
+
+For the 1974 construction with 19 points, the ordinary-edge graph is
+the union of the triangles on vertices $\{0,9,18\}$, $\{3,12,18\}$,
+$\{6,15,18\}$, $\{2,8,14\}$ and $\{4,10,16\}$. Here $0,\ldots,17$
+are the cyclically labeled cubic points and $18$ is the extra point.
+Its matching number is five, giving a coordinate-independent upper
+bound of 57 lines for any one-point extension of this configuration.
+
+An explicit realization of that list is obtained as follows. Let $y$
+be a real root of $y^3-3y^2-18y+27=0$, and put $x=6-y^2/3$.
+Set $O=(1,1,1)$, $R(u,v,w)=(w,u,v)$ and $S(u,v,w)=(u,w,v)$.
+The first six homogeneous coordinates are
+\[
+\begin{aligned}
+P_0&=(0,1,-1),& P_1&=(x,y,3-x-y),& P_2&=(3O-SP_1)/2,\\
+P_3&=(0,0,1),& P_4&=RSP_2,& P_5&=RSP_1.
+\end{aligned}
+\]
+Take $P_{i+6}=RP_i$, $P_{i+12}=R^2P_i$ for $0\le i\le5$, and
+$P_{18}=O$. Exact determinants reproduce the 46 zero-sum triples of
+$\Z/18$ and the six additional triples $\{i,-2i,18\}$ with
+$i\in\{1,5,7,11,13,17\}$, where $-2i$ is read modulo 18.
+
+For two distinct outside points $p,q$, the gain compared with the two
+separate gains $a(p)-b(p)+a(q)-b(q)$ depends only on the number of old
+points on $pq$. The correction is $0,+1,-2,+1$ when that number is
+$0,1,2,3$, respectively. If every single-point gain is at most $g$,
+then a two-point gain of at least $b$ requires each added point to have
+individual gain at least $b-g-1$. When $b-g-1\ge2$, the ordinary-line
+intersections give an exhaustive finite test for such pairs.
+
+For the precise realizations in \texttt{classical\_extensions.py}, this
+gives maximum values 39 and 55 after adding one point to the 16- and
+19-point seeds, respectively. After deleting one old point and adding
+two points, the exhaustive tests at thresholds 40 and 56 also return
+no extensions. Re-adding the deleted point attains the same lower
+bound, so these are the maxima under either edit allowance.
+
+\paragraph{Retaining seventeen of the BGS points.}
+Let $Q$ be a fixed seventeen-point subset of the BGS construction.
+Add distinct points $p,q,r$ outside $Q$ and write $g(p)=a(p)-b(p)$
+for the individual gain on $Q$. When $p,q,r$ are not collinear,
+each of the three connector lines changes the combined gain by at
+most one. Thus their combined gain is at most $g(p)+g(q)+g(r)+3$.
+If the three points are collinear, the one connector line changes
+the combined gain by at most two. In both cases, the gain from
+adding $p$ to $Q\cup\{q,r\}$ is at most $g(p)+2$. In the collinear
+case this follows from comparing the correction for two new points
+on their common line with that for three.
+
+The exact nineteen-point bound in Section~\ref{sec:nineteen-exact}
+implies that reaching 56 lines requires $g(p),g(q),g(r)\ge2$.
+Each point is therefore one of the exact intersections of two
+ordinary lines of $Q$. Enumerate triples of such points whose
+individual gains sum to at least $56-L_3(Q)-3$. The projective
+symmetries $R$ and $S$ of the BGS coordinates give 34 orbits of
+pairs of deleted points. The exact calculation tests 6,090
+extensions in these orbits and finds no arrangement with 56 lines.
+A one-point extension of the full BGS construction attains 55,
+so 55 is the maximum for twenty-point sets retaining at least
+seventeen points of this seed.
+
+For a sixteen-point subset $Q$, consider an extension by four points.
+Deleting one added point leaves at most 52 three-point lines.
+Compared with the contribution $g(p)$ of that point on $Q$, each
+of the at most three lines joining it to other added points can
+increase its contribution by at most one. To get $T\ge57$ lines,
+each added point therefore has $g(p)\ge T-55\ge2$ and can be
+enumerated as an intersection of two ordinary lines of $Q$.
+
+For each line through at least two added points, let $b$ be its
+number of old points and $m$ its number of added points. The
+correction to the sum of the individual gains on that line is
+\[
+\mathbf 1_{b+m=3} - \mathbf 1_{b=3}
+  - m(\mathbf 1_{b=2}-\mathbf 1_{b=3}).
+\]
+It is at most $\binom{m}{2}$, so the sum of corrections is at
+most six. This allows screening by the sum of the gains before
+recounting the lines through pairs of new points.
+The 969 triples of deleted BGS points fall into 176 orbits under
+$R$ and $S$. At threshold 57, the gain bounds leave 41,526
+extensions across those orbits. Exact evaluation excludes each
+of them, giving the upper bound 56 for configurations retaining
+at least sixteen points of this realization of the BGS seed.
+
+\section{Two points added to any complete 18-point coset}
+
+\begin{proposition}
+Let $A$ be an 18-element coset of a finite subgroup of the smooth real
+locus of an irreducible cubic, closed under $(a,b)\mapsto-a-b$. For any
+two additional points $p,q$, the set $A\cup\{p,q\}$ determines at most
+57 three-point lines.
+\end{proposition}
+
+\begin{proof}
+The group of order 18 is cyclic, by the real cubic group classification.
+Each ordinary line of $A$ is a tangent to the cubic. The polar conic
+of a point outside the smooth locus yields at most six tangent lines
+through it. For a point of the smooth locus outside the coset no
+ordinary line can pass through it, by closure. If the cubic is singular,
+its polar conic also passes through the singular point, contributing
+intersection multiplicity at least two, so at most four distinct
+smooth points can be tangency points of lines through an exterior point.
+If one of the extra points is the singular point itself, it lies on
+no ordinary line of $A$. Thus a singular cubic with two added points
+can give at most $46+4+4+1=55$ three-point lines.
+
+For a smooth cubic, label the points by $i\in\Z/18$, using $a+i g$
+for a generator $g$ and some $a$. The collinearity condition is
+$i+j+k\equiv t\pmod{18}$ where $3a=-t g$. A reindexing by a translation
+allows $t\in\{0,1,2\}$. The ordinary edge with tangency source $i$
+has target $t-2i$, when these indices are distinct. Any six ordinary
+lines through one additional point must form a matching and are the
+lines from six distinct tangency points. These points are the six
+intersections of the polar conic with the cubic. Their sum is zero
+because a conic cuts a divisor linearly equivalent to six times a
+flex. Consequently their source indices sum to $2t$ modulo 18.
+
+For $t=1,2$ there are no flexes in $A$ and it has 45 three-point
+lines. Attaining at least 58 would require both points to have
+individual gain six and the connector to contain exactly one old point.
+The two six-edge matchings must be edge-disjoint, and the old point
+on the connector must lie outside both sets of covered vertices. By
+enumeration of subsets of the 18 tangent sources, each of $t=1,2$ has
+18 size-six matchings satisfying the sum condition, and no pair fits
+these two criteria. See \texttt{shifted18\_polar.py}.
+
+For $t=0$, the 46 old three-point lines mean that an improvement to
+58 would require at least one added point with individual gain six.
+We classify all six-tangent concurrences in this centered case as
+follows. The maps $i\mapsto i+6$ and $i\mapsto-i$ extend to projective
+automorphisms $R,S$. Translation by a 3-torsion point and inversion each
+preserve the divisor class of three times the flex, hence preserve the
+plane embedding. Choose $P_3=(0,0,1)$, $P_9=(1,0,0)$, $P_{15}=(0,1,0)$
+as coordinate points, with $R(u,v,w)=(w,u,v)$ and $S(u,v,w)=(u,w,v)$.
+To see the normalization, take a lift of $R$ whose cube is the identity
+and choose the three basis vectors by successively applying it to a
+vector at $P_3$. A lift of $S$ fixing the vector at $P_9$ then exchanges
+the other two basis vectors, because $SRS=R^{-1}$ as matrices. The
+possible scalar in the last relation is one by taking determinants
+over the reals.
+
+The line through $P_0,P_6,P_{12}$ is the unique $R$-invariant real
+projective line $u+v+w=0$. Also $P_0$ lies on the line $P_3P_{15}$,
+so $P_0=(0,1,-1)$. Put $P_1=(x,y,3-x-y)$ and $P_2=(u,v,3-u-v)$.
+The incidences $(1,2,15)$ and $(1,3,14)$ give the two linear equations
+\[
+-uy+3u+vx-3x=0,\qquad ux+vx+vy-3x=0.
+\]
+Writing $d=x^2+xy-3x+y^2-3y$, Cramer's rule gives
+$u=-3xy/d$ and $v=3x(x+y-3)/d$. If $d=0$, consistency gives
+$xy=x(x+y-3)=0$, which on $d=0$ makes $P_1$ one of the three coordinate
+points. Thus $d\ne0$. The further incidence $(1,4,13)$ gives
+\[
+\begin{split}
+0={}&x^4+2x^3y-9x^3+3x^2y^2-21x^2y+27x^2\\
+&+2xy^3-12xy^2+36xy-27x+y^4-3y^3.
+\end{split}
+\]
+The remaining coordinates are obtained by rotation and reflection as
+in the preceding section. The product
+\[N=dxy(3-x-y)(x-y)(x-(3-x-y))(y-(3-x-y))\]
+is nonzero. A zero coordinate of $P_1$ puts it on a line already carrying
+three old points, and equal coordinates let a dihedral reflection fix
+one of the six labels in its orbit.
+
+There are 255 matchings of size six among the 15 ordinary lines, in 47
+orbits under this dihedral symmetry. For each representative the
+rational polynomial calculation in \texttt{cyclic18\_tangencies.py}
+expresses concurrence by taking the intersection of the first two
+ordinary lines and imposing incidence with the other four. For 46
+orbits a power of $N$ lies in the ideal of these equations and the
+quartic. For the remaining orbit, the saturated equations imply
+\[x=6-y^2/3,\qquad y^3-3y^2-18y+27=0.\]
+The six edges are exactly the BGS six edges used above and the added
+point is their concurrence $O=(1,1,1)$. Thus any putative improvement
+contains the 19-point incidence pattern whose ordinary-edge graph has
+matching number five. The second point can add at most five three-point
+lines to its 52, giving at most 57.
+\end{proof}
+
+\section{Extensions of seventeen coset points}
+
+\begin{proposition}
+Let $A$ be a complete eighteen-point coset on an irreducible real
+cubic, closed under $(a,b)\mapsto-a-b$. If the cubic is singular,
+or if $A$ has a cyclic labeling in which distinct triples are
+collinear exactly when $i+j+k=0$ modulo 18, then any twenty-point
+set containing at least seventeen points of $A$ has at most 57
+three-point lines.
+\end{proposition}
+
+\begin{proof}
+The full eighteen-point case follows from the preceding proposition.
+Otherwise write $Q=A\setminus\{r\}$. Every line containing exactly
+two points of $Q$ is either an ordinary tangent of $A$ or a line
+that contained $r$ and two other points of $A$. The second class
+consists of distinct lines through $r$. Each of the three added
+points lies on at most one of those lines. The lines containing
+at least two added points contribute at most three three-point
+lines, since each uses a pair of added points.
+
+The ordinary degree of $r$ in $A$ is at most three. There is at
+most one ordinary tangent sourced at $r$ and at most two from
+other sources, by the size of the kernel of doubling in the
+cyclic group of order 18. Thus at least seven three-point lines
+of $A$ pass through $r$, and $Q$ has at most 39. On a singular
+cubic, at most four ordinary tangents pass through any added
+point, by the polar argument above. The total is therefore at
+most $39+3(4+1)+3=57$.
+
+For the centered smooth coset, $A$ gives 46 triple lines and
+15 ordinary tangents. If $r$ has ordinary degree three, $Q$ gives
+39 old triples and retains twelve tangent lines. The resulting
+bound is $39+12+3+3=57$. If $r$ has ordinary degree one, $Q$
+gives 38 old triples and retains fourteen tangent lines. Then
+58 requires all fourteen tangents to give one triple each and
+each added point to lie on one of the newly ordinary lines
+through $r$. Each added point lies on at most six of the
+fourteen tangents, so it lies on at least two.
+
+The fourteen tangents must consequently split into three
+matchings of sizes two through six. Each matching must concur
+with at least one chord from the pencil through $r$. The chord
+shares no old endpoint with its matching, since two distinct
+lines cannot contain the same added point and old endpoint.
+The projective symmetries $i\mapsto i+6$ and $i\mapsto-i$
+reduce the degree-one deletions to $r=0,1,3$. These deletions
+give 54, 150 and 54 tangent partitions respectively. Compute
+the candidate point of concurrence as the intersection of the
+first two tangent lines in its group. Its incidences with the
+other tangents and the chosen chord give polynomial equations
+in $x,y$ on the quartic above. Over the rational polynomial
+ring, each partition has a group for which every eligible chord
+forces a power of $N$ to vanish. The replay excludes the same
+partitions by adjoining $Nw-1$ and checking for the unit ideal,
+without cancelling common coordinate factors. Thus no partition
+realizes the necessary incidences for 58.
+\end{proof}
+
+\section{Two points added to a complete 15-point coset}
+
+\begin{proposition}
+Let $A$ be a 15-element finite subgroup coset of the smooth real locus
+of an irreducible cubic, closed under $(a,b)\mapsto-a-b$. For any two
+additional points $p,q$, the set $A\cup\{p,q\}$ determines at most 40
+three-point lines.
+\end{proposition}
+
+\begin{proof}
+The finite subgroup is cyclic by the real cubic group classification.
+On a singular cubic an additional point can be on at most four ordinary
+tangents of $A$, by the polar argument of the preceding proposition.
+The bound is then $31+4+4+1=40$. Assume the cubic is smooth.
+
+If an exterior point lies on five distinct ordinary tangents of $A$,
+it lies on six. Indeed, the polar cuts out six ramification points with
+multiplicity in projection from that point. A nonflex point of tangency
+is simple and a flex point of tangency is double. Locally, with the center
+at $(0,0,1)$, the projection variable is $y$ in the affine chart $X=1$.
+On the curve at a ramification point one can write $y=\phi(z)$ because
+$F_y\ne0$ there. The polar $F_z=0$ then has vanishing order equal to
+that of $\phi'(z)$. Thus the five distinct nonflex points leave one
+more simple point of tangency. By the group sum rule for a conic, this
+sixth point is the negative sum of the first five. It belongs to $A$
+because $A=a+H$ and $6a\in H$. It cannot be a flex, as a flex would
+have multiplicity two. Consequently its tangent is also ordinary for $A$.
+
+If $L_3(A\cup\{p,q\})\ge41$, at least one added point lies on at least
+five ordinary lines of $A$: two gains of at most four plus the possible
+connector bonus cannot reach 41. That point therefore lies on six
+ordinary tangents. Writing $t\in\{0,1,2\}$ for the collinearity target
+in cyclic labeling, these edges form a matching, and their tangent
+sources have sum $2t$ modulo 15. The respective numbers of matchings
+with the sum condition are $8,0,0$. It remains to treat $t=0$.
+
+Use the projective symmetries $R(i)=i+5$ and $S(i)=-i$. The first is
+translation by a 3-torsion point and the second is inversion, preserving
+the divisor class of a line. They can be represented by cyclic
+coordinate permutation and by exchanging the second and third
+coordinates. For this normalization, take a lift of $R$ with cube the
+identity. Take a lift of $S$ fixing the center of $R$ and acting as a
+reflection on the $R$-invariant plane. Choose one basis vector fixed by
+$S$ with nonzero components in both invariant subspaces of $R$, and
+use its cyclic images as the other basis vectors. The flex line has
+coordinate sum zero. The identity flex $P_0$ occupies the negative
+eigenline of $S$, since inversion in Weierstrass coordinates fixes the
+line of nonidentity 2-torsion points and has the identity flex as its
+isolated fixed point. Hence $P_0=(0,1,-1)$.
+
+Writing $O=(1,1,1)$, use
+\[
+\begin{aligned}
+P_1&=O+(x,y,-x-y),& P_2&=O+(u,v,-u-v),\\
+P_3&=RSP_2,& P_4&=RSP_1,
+\end{aligned}
+\]
+and obtain the remaining points by $R$. Rescaling all deviations from
+$O$ gives the two charts $x=1$ and $x=0,y=1$. The two incidences
+$(1,2,12)$ and $(1,3,11)$ give the necessary equations
+\[
+\begin{split}
+&-u^2-uv-v^2+ux-uy+2vx+vy=0,\\
+&ux-uy-vx-2vy+x^2+xy+y^2=0.
+\end{split}
+\]
+In valid configurations the three coordinates of $P_1$ are distinct,
+as are the three coordinates of $P_2$, since each point has six distinct
+dihedral images. Hence
+$(x-y)(2x+y)(x+2y)(u-v)(2u+v)(u+2v)\ne0$.
+
+There are four orbits of centered size-six matchings. In each chart
+we impose concurrence by four determinant equations and saturate by the
+nonzero product just given. The exact calculations in
+\texttt{cyclic15\_tangencies.py} leave two cases, both with $x=1$.
+The sets of tangent sources and their univariate factors are
+\[
+\begin{array}{c|l}
+\{1,4,6,9,11,14\}&4v^2+10v-5,\quad 11v^4+25v^3+30v^2+10v+5\\
+\{2,3,7,8,12,13\}&v^2+10v-20.
+\end{array}
+\]
+The quartic has no real roots. For example, subtract
+$11(v^2+25v/22)^2$ and observe that the remaining quadratic has positive
+leading coefficient and negative discriminant. The other two coordinates
+are uniquely determined by $v$ in the saturated equations. Each
+irreducible quadratic can be checked in a single real embedding, since
+conjugation preserves all projective incidences and the counts of
+available real intersections. In both cases the original 15-point
+pattern has 31 three-point lines, the six-tangent extension has 37,
+and exhaustive intersection checks give at most 39 with one further
+point. This contradicts the putative 41 and completes the proof.
+\end{proof}
+
+\paragraph{Sixteen-point cosets.}
+A closed coset of size 16 contains a flex, since multiplication by
+three is invertible in its underlying subgroup. With this flex as
+origin, the subgroup is isomorphic to $\Z/16$ or $\Z/8\times\Z/2$.
+In either group, \texttt{polar16.py} finds no matching of six
+ordinary tangents whose sources sum to zero. By the simple
+ramification argument just used, no exterior point can therefore lie
+on five ordinary tangents either. The coset has 35 three-point and
+15 ordinary lines. After adding $k$ points it determines at most
+$35+\min(4k,15)+\binom{k}{2}$ three-point lines: lines using exactly two
+old points are drawn from the 15 ordinary lines, with at most four
+through each new point. This gives 39, 44, 50, and 57 for the first four
+values of $k$.
+
+\begin{proposition}
+If 16 points of a 17-point set belong to a closed finite coset on a
+real irreducible cubic of order at most 31, the set determines at most
+40 three-point lines.
+\end{proposition}
+
+\begin{proof}
+If the last point is on that cubic, apply the single-cubic bound.
+Otherwise, for any line through two retained coset elements and the
+additional point, the line is tangent or the third element of the
+complete coset is one of the omitted points. Each omitted point can
+account for at most one such line, and there are at most six tangents.
+
+Order 16 is the complete-coset case above. At order 17 the whole
+coset has 40 triples and each point is on at least seven: every
+nonflex vertex has ordinary degree two because $-2$ permutes the
+group with no two-cycles, and the flex has degree zero. Removing
+one and adding an exterior point loses at least seven and gains at
+most $6+1$.
+
+At order 18 a shifted coset has 45 triples and each point is on at
+least seven, since the ordinary degree is at most three by the fibers
+of multiplication by two. Removing two loses at least 13, and adding
+one gains at most eight. A centered coset has 46 triples with the
+same minimum incidence. Thus a total exceeding 40 would require
+eight gains, including six tangents. The exact centered classification
+above forces the six BGS tangents. The two omitted points can then
+only lie among the six unused indices $0,3,6,9,12,15$. Each has
+ordinary degree one and thus lies on eight three-point lines. Removing
+the two loses at least 15, precluding an improvement.
+
+For coset orders 19 through 31, exact finite group enumeration in
+\texttt{torsion\_search.cpp} bounds the triples in any 16 retained points
+by 31. The finite subgroup is cyclic or of type $\Z/q\times\Z/2$,
+and the program tests each ternary target modulo translation and
+negation. An additional point gives at most eight lines because its
+lines use disjoint pairs of the retained points. Hence the total
+is at most 39 in this range.
+\end{proof}
+
+\section{Extensions of the real $B_{15}$ family}
+
+The $B_{15}$ family of Lampa-Baczy\'nska and Szpond
+\cite{LBS} gives a second class of 15-point seeds, using the
+dual points to their 15 lines. Any real member of this family with
+15 distinct points and no four collinear points can be extended
+by two distinct points to at most 40 three-point lines.
+
+Use the parameters of \cite[Section 4]{LBS}. The parameter relation is
+\[
+f(a,b)=(1-a-a^2)b^2+(a^4+a^2)b-a^3=0.
+\]
+Compute the line coefficients as successive joins and intersections.
+The 31 identically collinear triples of dual points use 93 pairs
+and leave 12 ordinary pairs, in three disjoint four-cycles.
+For a valid specialization all these triples persist. The
+15-point upper bound of 31 \cite{AW} ensures that no additional triples
+occur in the nondegenerate family. It also suffices for the result
+to consider only members with no four collinear points, since every
+17-point target of at least 41 has that property.
+
+An added point on at least five of the original ordinary lines
+selects a matching of five of the 12 ordinary edges. For each of
+the 48 such matchings, intersect two lines and impose incidence
+with the remaining three. Reduce the incidence polynomials modulo
+$f$, take the resultants with $f$ in $b$, and take their gcd in
+$\mathbb Q[a]$. The only factors with real roots across these gcds
+are
+\[
+a,\quad a-1,\quad a+1,\quad a^2+a-1.
+\]
+The parameters $a=0,1$ are excluded by the construction, and $a=-1$
+forces $b=a$. At the two roots of $a^2+a-1$ the parameter relation
+is linear in $b$ and gives $b=a/(1+a^2)$. Exact computation over
+$\mathbb Q(\sqrt5)$ gives one six-fold ordinary-line intersection
+outside the configuration at either specialization. The other
+39 outside intersections have multiplicity two. Thus two distinct
+added points gain at most eight lines that use just one new point.
+Outside the exceptional parameters this also follows from the
+bound of four ordinary lines through each new point. The line
+joining the two added points contributes at most one more, giving
+the bound $31+8+1=40$. An independent resultant calculation
+intersects opposite pairs in two of the ordinary four-cycles
+and imposes one incidence from the third cycle. It gives the same
+four possible real-root factors.
+
+\section{Computations}
+
+The program \texttt{torsion\_search.cpp} enumerates subsets of size
+$17\le n\le25$ in groups $\Z/q$ and $\Z/q\times\Z/2$ of order at most
+$32$. The latter only needs even $q$, since otherwise the product is
+cyclic. It considers each sum target modulo translations by $3G$ and
+negation. The highest value across these groups is $\F(n)$ for each
+tested $n$. The search does not impose a bound on a general cubic
+configuration, whose group elements need not lie in these finite groups.
+
+The program \texttt{grid\_directions.cpp} enumerates diagonal matchings
+on the grids in the first section. It checks the linear constraints only.
+For the seven-row case every grid partition has surviving matchings.
+The finite three-point lines impose additional quadratic constraints on
+the row and column coordinates, which the grid program does not test.
+
+\subsection{The six nonaxis directions through one finite point}
+
+Fix an ordinary-degree-zero finite point as origin in a seven-row grid.
+Of the 11 points off its two axes, one is on the positive-slope unit
+diagonal and the other ten form five pairs with equal slope within each
+pair. Slopes from different groups are distinct. Write each nonzero
+abscissa as $\epsilon_i\exp(X_i)$ and each nonzero ordinate as
+$\eta_j\exp(Y_j)$, with $\epsilon_i,\eta_j\in\{1,-1\}$. The log-magnitude
+of the slope for cell $(i,j)$ is $Y_j-X_i$, and its sign is
+$\epsilon_i\eta_j$. The six slope constraints give homogeneous linear
+equalities on the logs and linear equalities modulo two on the sign bits.
+Coordinate and slope disequalities need opposite signs when equality
+of the corresponding log-magnitudes follows from the log equations.
+Any other log-magnitude equalities can all be avoided together by
+choosing a vector outside the corresponding finite union of proper
+hyperplanes. This proves that the signed-log test is exact for these
+pivot constraints alone.
+
+The program \texttt{grid\_pivot.cpp} enumerates the unit-diagonal mate
+and all five-pair matchings. A component of a given cycle length needs
+one representative pivot by symmetry. Rank and row-span tests in the
+log equations use reduction modulo $1009$. Their equivalence with
+rational elimination follows from Hadamard's bound since the at most
+seven rows in a test have norms at most two. There are 27,808 matchings
+in the seven representative pivot cases, with 26,332 feasible. All
+four grid types survive. The test leaves the diagonal conditions away
+from the origin and the other finite triples to be enforced.
+
+\subsection{One potential pivot triple on a fixed diagonal matching}
+
+For each linearly feasible diagonal matching, let $V$ be the linear
+coordinate space cut out by its equations. The excluded loci in $V$
+are the hyperplanes where two axis coordinates coincide or two
+different diagonals of the matching coincide. After choosing the
+finite pivot and its diagonal partner, ten cells must be paired into
+finite triples with the pivot. A potential pair must avoid the
+already paired diagonals and the pairs on a common row or column.
+
+Let $A,C$ be the coordinates of the first cell relative to the
+pivot and $B,D$ those of the second. Its determinant is $AD-BC$.
+The following tests decide whether the determinant can vanish
+somewhere in $V$ outside the excluded hyperplanes. Work on the image
+of $V$ under $(A,B,C,D)$. If it has rank four, the determinant is
+indefinite of rank four. If the image has rank three with relation
+$aA+bB+cC+dD=0$, the determinant is indefinite because the image
+meets both the positive and negative two-dimensional subspaces of
+the split form. It is degenerate exactly when $ad-bc=0$. In that
+case, after permuting rows and columns of the determinant to make
+$a\ne0$, the equation factors as
+\[
+a^2(AD-BC)=-(aB+cD)(aC+bD).
+\]
+For image rank two, compute the discriminant of the binary
+quadratic on two independent image columns. A negative
+discriminant forces all four relative coordinates to vanish. With
+real roots, the factors are linear. In rank one, the determinant
+either vanishes identically or can vanish only when all four
+coordinates vanish.
+
+An identically zero determinant forces the triple. An indefinite
+quadratic of rank at least three is irreducible, and its smooth real
+zero locus has a component spanning the space, so its zero locus
+cannot be covered by finitely many hyperplanes. For a linear factor
+it suffices to test whether its zero hyperplane is among the excluded
+ones. An irrational factor of a binary rational quadratic cannot
+coincide with any of the rational excluded hyperplanes.
+
+The program \texttt{grid\_joint.cpp} applies these tests to the seven
+representative pivot locations. Its reduced coordinate forms are
+recovered over the integers. The product of the modular pivots
+is the determinant of the selected row and pivot-column minor in
+insertion order. Multiplying by that determinant gives integral
+coordinate coefficients by Cramer's rule, each of absolute value
+at most $2^7$ by Hadamard's bound. Hence taking the signed residue
+modulo 1009 recovers each coefficient exactly, also for differences
+of two such coordinates. After deleting impossible edges and using
+any forced edges, the remaining graph must admit a perfect matching.
+The test excludes six labeled diagonal-matching and pivot-location
+choices out of 2,140,399 passing the prior checks. The graph test
+imposes individual feasibility of its edges. Simultaneous
+feasibility is a further requirement on its matchings.
+
+\texttt{grid\_real.py} constructs the full real arithmetic problem
+for the diagonal matching and all five pivot triples, with the
+pivot placed at $(0,0)$ and its diagonal partner at $(1,1)$.
+Z3 found all six exclusions unsatisfiable. It reached the three-second
+limit per query on all 28 sampled additional diagonal matchings.
+Splitting each query into separate five-pair matchings produced
+47 satisfiable branches and 780 unsatisfiable branches across a
+14-case sample, with 2,318 branches reaching the time limit. One
+exact witness in $\mathbb Q(\sqrt{2})$ is recorded in
+\texttt{results/grid-pivot-witness.json}. It has all prescribed
+lines through the pivot, with 28 three-point lines in the full
+17-point set.
+
+\subsection{A simultaneous exclusion by polynomial elimination}
+
+For the seven-cycle support, label cells starting at zero in the
+order used by \texttt{grid\_cells}. Take cell zero as the finite
+pivot and use the diagonal matching
+\[
+(0,4),(1,12),(2,9),(3,7),(5,11),(6,13),(8,10).
+\]
+This matching passes the single-triple test. After exact rational
+linear elimination and setting cell 4 to $(1,1)$, there are four
+free coordinates. There are 212 combinatorial matchings for the
+five additional triples through cell zero. The rational Gr\"obner
+bases of the five determinant equations contain $1$ in 34 cases.
+In 174 cases an excluded linear form reduces to zero, and in three
+cases a product of excluded linear forms reduces to zero.
+
+The final matching is $(2,5),(3,9),(6,8),(7,11),(10,12)$.
+The ideal contains
+\[
+t^2(t^6+t^5+3t^4+4t^3+4t^2+3t+1),\qquad t=y_6.
+\]
+The coordinate $t$ is distinct from the origin ordinate, so it is
+nonzero. The sextic has three Sturm sign variations both at
+$-\infty$ and $+\infty$, hence it has no real roots. This excludes
+the entire labeled diagonal matching at this pivot. Direct lexicographic
+elimination and conversion from graded reverse lexicographic
+elimination agree on all counts and the same univariate equation.
+
+\subsection{Full line counts on fixed diagonal patterns}
+
+After fixing the diagonal matching and the five extra pivot
+triples, write $I$ for the rational ideal of the five determinant
+equations in the free coordinates. The forbidden affine linear
+forms $f$ record the coincidences excluded by the grid and its
+diagonal matching. Dividing an equation by a factor known to be
+nonzero on this domain preserves its zeros there. Also, adjoining
+$zf-1$ and eliminating $z$ preserves every allowed solution and
+introduces no solutions on the remaining open domain. Inversion
+can remove positive-dimensional components of coincident points
+before computing the finite solutions.
+
+For a zero-dimensional ideal, use lexicographic elimination to
+write the coordinate residues as polynomials in one coordinate on
+each irreducible factor of the elimination polynomial. Every real
+root of that factor has the same incidences, since a rational
+polynomial evaluated at the corresponding coordinates vanishes
+exactly when its univariate residue is divisible by the factor.
+Test the forbidden forms and every finite three-cell determinant
+in this way. Two finite triples sharing a pair give four collinear
+points and exclude the component at the target. Otherwise the
+total is the number of finite triples plus 15 (the rows, columns and
+line at infinity), plus the number of doubled diagonals. The record
+also retains the count on each valid real component.
+
+For a rationally parametrized curve, verify that the inverse
+parameter is defined and all reconstructed coordinate identities
+follow from the basis. A common denominator reduces the conditions
+on the parameter to univariate polynomials. A finite triple either
+holds identically or only at the roots of its numerator. A generic
+parameter meets only the identically zero conditions. The remaining
+cases are the irreducible factors of the numerators with real roots,
+excluding the factors of the forbidden conditions and denominators.
+Distinct irreducible factors cannot share a root.
+
+For a target-only bound on a remaining curve, group the finite
+determinants with equal normalized nonzero remainders. All triples
+within such a group occur together if the remainder vanishes.
+Reject groups that reuse a pair internally or on an already
+forced triple. Remove groups until the union of the remaining
+available pairs is too small to support the required number of
+extra triples. Any realization meeting the target must then make
+at least one removed remainder zero. Adjoin each of these
+equations in turn and certify the bound on the resulting sections.
+In one of the two applications, exact coordinate relations reduce
+the sections to equations in two variables.
+
+The 14 fixed diagonal patterns in
+\texttt{results/grid-real-split.jsonl} have 3,145 pivot matchings.
+All are excluded at 41 lines. The maximum among the 3,143 branches
+with exact counts is 30. Two remaining branches are excluded at 41
+by 31 algebraic sections each. Four diagonal patterns have no
+admissible realization without four collinear points. These
+computations are exhaustive for the listed patterns and designated
+pivots. The other linearly feasible diagonal patterns are open.
+
+\subsection{Integer grid coordinates}
+
+The program \texttt{lattice\_grids.cpp} checks grid coordinates that
+are integers of span at most $s$ in each direction after the
+normalization to slope one. Translate so each axis starts at zero.
+There are $\binom{s}{6}$ axis sets to consider and exchange of the
+axes is a symmetry. For each pair of axis sets the search chooses two
+cells per row, rejects columns or diagonals with more than two cells,
+and requires at least six doubled diagonals. Remaining lines are
+counted by primitive integer directions, rejecting four collinear
+points. The maxima for $s=6,7,8,9$ under these constraints are
+$32,32,33,33$. This bound assumes the stated lattice and span conditions.
+
+\subsection{Exhaustive coordinate-order restrictions}
+
+Consider the coordinate order on the seven used rows and seven
+used columns in the 17-point grid reduction. A finite triple has
+strictly monotone ordinates after its points are ordered by
+abscissa. All three pair slopes are either positive or negative.
+A nonaxis pair with no third cell that makes such a monotone
+triple must be ordinary unless the pair is increasing and is used
+with the slope-one point at infinity. This bounds the ordinary
+degree of each cell. Round the bound up to an even integer.
+A stronger bound pairs the other 11 nonaxis finite cells and the
+diagonal point at infinity in a graph of possible completions
+through the cell. A matching of size $\nu$ covers $2\nu$ of these
+12 points. Every unmatched point corresponds to a potentially
+ordinary line, so $12-2\nu$ is a degree lower bound at maximum
+matching. Summing exact matching lower bounds and dividing by two
+gives an ordinary-line lower bound. The axis points at infinity
+have ordinary degree zero.
+
+Enumerate the row and column orders with the first order reduced
+by the projected color-preserving grid automorphisms. In a
+two-regular grid these are the permutations of $x$ labels
+preserving the multiset of the two-element neighbor sets of the
+$y$ labels. The second order runs through all permutations, so
+the remaining representatives cover every ordered grid.
+The four support types give 4,142,880 ordered grids in this
+enumeration.
+
+For each surviving order, enumerate diagonal matchings on
+increasing pairs. Their equalities say that particular intervals
+of consecutive $x$-gaps and $y$-gaps have the same length.
+An inclusion of intervals in one direction with reversed
+inclusion in the other contradicts these equalities if one
+inclusion is strict. To test all equations jointly, seek a
+solution with every axis gap strictly positive. By homogeneity
+this is equivalent to asking for every gap to be at least one.
+The program shifts by one and uses an exact phase-I simplex with
+integer basis-determinant-scaled tableaux. All basis columns
+have entries in $\{-1,0,1\}$. The basis size is at most seven,
+so each coefficient recovered from a basis minor has absolute
+value at most $7^{7/2}$. The right-hand side is a difference of
+interval lengths, bounded by six in absolute value. These bounds
+also keep every integer pivot intermediate within 64 bits.
+
+The diagonal coordinate $d=x-y$ adds a further order.
+Nondecreasing $x$ and nonincreasing $y$ with at least one strict
+force strictly increasing $d$. The quotient by the diagonal
+matching must satisfy these inequalities without cycles.
+Along a finite nonaxis triple, $d$ must be strictly monotone
+in the $x$ order because slope one is already accounted for.
+On a negative-slope triple it must increase. These restrictions
+remove edges from the local completion graphs. Remove edges
+using any previously paired diagonal, and account for any
+ordinary lines through the diagonal point at infinity.
+
+Finally, express every axis gap in the free axis gaps of the
+linear system. Multiply the expressions by the absolute pivot
+minor determinant to recover exact integers. Each coefficient
+is a signed minor of size at most seven, hence a residue modulo
+10007 determines it uniquely. Substitute these expressions into
+each remaining three-cell determinant. If its nonzero monomial
+coefficients all have the same sign, the determinant cannot
+vanish with all free gaps positive. Deleting these possible
+triples further strengthens the matching lower bounds.
+
+Under these tests, 20,728 labeled diagonal matchings are
+incompatible with at most 10 ordinary lines, hence with 42
+three-point lines. Among those, 76 are also incompatible with at
+most 13 ordinary lines, hence with 41 three-point lines.
+When all seven diagonal pairs are present, all three points
+at infinity have ordinary degree zero. Either of the three
+pair directions may then be the diagonal direction. Exchanging
+the two axes is valid also when two diagonal singletons occur.
+Re-expressing the exclusions in these equivalent frames gives
+46,341 labeled exclusions at 42 lines and 168 at 41 lines.
+There are 68,324 linearly feasible labeled seven-pair matchings.
+The exclusions remove 46,271 of them at 42 lines. The
+six-pair case has 1,356,300 linearly feasible labeled matchings
+and the tests exclude 70 of them at 42 lines.
+Taking the quotient of the seven-pair universe by grid
+relabelings and permutations of the three directions gives
+508 classes. At 42 lines, 137 classes survive. At 41 lines,
+504 classes survive. These are classes of the three matchings.
+Each still needs the additional finite triples required by its
+target.
+
+\subsection{Saturated points at the 42-line target}
+
+Call a point saturated if its ordinary degree is zero. At 42
+three-point lines there are exactly ten ordinary lines. All
+ordinary degrees are even, so at least seven points are saturated.
+In a seven-diagonal frame the three points at infinity are saturated.
+Consequently certification that eleven of the fourteen finite cells
+cannot be saturated at the target suffices to exclude a class.
+Automorphisms of the three matchings may permute the three directions.
+Such permutations can be realized by a linear change of coordinates,
+so only one pivot from each selected orbit of finite cells is needed.
+
+For each selected pivot, enumerate its five further lines through
+pairs of finite cells. Pappus's theorem forces a triple whenever the
+distinct intersections of the three pairs of opposite cross-lines
+between two disjoint collinear triples are all present. Repeat this
+step, rejecting whenever two distinct triples use the same pair.
+In addition, nine points with two distinct partitions into three
+collinear triples are a transverse complete intersection of two
+products of three lines. The partitions cannot share a triple or
+share two points between distinct triples, since all pairs have
+unique lines. If eight of the nine points are on a cubic, so is the
+ninth by the Cayley--Bacharach theorem \cite{GT}. If a set of nine
+points closes to the whole configuration by this rule, first choose
+a nonzero cubic through the nine and then use the one-cubic bound.
+
+Across the 137 surviving seven-diagonal classes there are 1,316
+finite-pivot representatives and 267,469 local pairings. Pappus
+excludes 13,210 pairings and forces at least one additional triple
+in 13,339 further pairings. No cubic closure was detected.
+The remaining algebraic search imposes the required determinants,
+including the inferred triples, on the linear projection and counts
+or bounds simultaneous zeros. A pivot is excluded only when every
+local pairing is excluded. The computation covers at least eleven
+finite cells in each of the 100 classes with four free coordinates.
+See \texttt{results/grid-orbit42-saturated-summary.csv} for the
+coverage of each class. An uncompleted calculation contributes no
+exclusion.
+
+For example, class 32, pivot 2, pairing 123 has a plane equation
+$(y_5-1)^3+y_5^2y_6^2=0$ after solving for its three other
+coordinates. The grid restrictions give $y_5\ne0,1$. With
+$t=y_5y_6/(1-y_5)$, one has $y_5=1-t^2$ and
+$y_6=t^3/(1-t^2)$. The chart verifies the substituted identities
+against the ideal and tests all determinant roots. Its maximum
+is 29 lines.
+
+When a saturated pivot leaves a finite algebra, multiplication by
+each coordinate is a rational matrix in the standard monomial basis.
+Choose a linear combination $L$ and use the square-free part of its
+characteristic polynomial as the projection. Trace moments of powers
+of $L$ give a linear system for expressing each coordinate as a
+polynomial in $L$. A candidate expression is accepted only if the
+difference of its multiplication matrix from the original coordinate
+matrix is nilpotent. This proves equality on every point of the
+finite scheme, including when the quotient has multiplicities.
+Checks of the real roots and of the forbidden differences then apply
+to each irreducible factor of the projection.
+
+After testing saturation one point at a time and treating the two
+rectangle classes below, eleven classes remained. In each, the prior
+certificates left only four or five cells that could be saturated.
+A surviving pairing at a pivot must therefore coexist with saturation
+of other cells in this set. At each such cell, a residual pair must
+have a third point. Use the pair with the fewest distinct determinant
+equations after reduction by the current ideal. Each equation gives
+a slice. A slice is rejected if it violates a grid disequality or
+cannot reach 42, and a finite slice is counted as above. Excluding enough other
+cells makes it impossible to have four finite saturated points,
+even with the original pivot saturated.
+
+This excludes all fourteen pending pairings in those eleven classes.
+The reproduction notes identify the partner checks and their prior
+pivot dependencies.
+Together the certificates exclude all 137 classes surviving the
+seven-diagonal order tests. Thus any 17-point realization of 42
+three-point lines has no line containing three saturated points.
+
+\subsection{The six-diagonal case without a saturated triple}
+
+If a line contains three saturated points, it can be sent to
+infinity to give a seven-diagonal frame. In the complementary case
+write $S$ for the saturated points and $s=|S|$. Every pair in $S$
+needs a third point outside $S$, and one outside point can complete
+at most $\lfloor s/2\rfloor$ disjoint pairs. Thus
+\[
+  \binom{s}{2}\le (17-s)\lfloor s/2\rfloor,
+\]
+which leaves $s=7,8$. There are five ordinary graph types at each of
+these two values, from the 10-edge census. With a saturated point
+in each axis direction, the finite saturated cells number five or
+six, and no two may share a row or column. Each finite nonsaturated
+point has ordinary degree two, except for exactly one degree-four
+point when $s=8$. The remaining point at infinity has degree two.
+
+For a proposed set of saturated cells, each local matching must
+cover every pair touching a saturated point and attain the proper
+ordinary degree. A local matching at a saturated pivot may not
+pair two other saturated cells. Requiring these matchings separately
+at each cell gives necessary conditions, since all local matchings
+in a realization agree on the triples they select. The conditional
+census in \texttt{results/grid-orbit42-six-summary.csv} counts the
+labeled diagonal matchings left by these tests.
+
+The four support types have 1,356,300 linearly feasible labeled
+matchings. The order tests exclude 610,023. Relabeling rows and
+columns while preserving the support, and exchanging the two
+axes, partitions that universe into 22,158 classes. If any
+member is excluded, the class is excluded. This removes 14,762
+further labeled matchings, leaving 731,515 in 7,456 classes.
+See \texttt{results/grid-orbit42-six-orbit-summary.csv}.
+
+Each of the 7,456 classes admits a joint abstract completion of
+its pair cover. This completes the six-diagonal baseline by 21
+finite triples and eight finite ordinary pairs with the required
+saturation and with all checked Pappus and Desargues implications.
+The stored model lists have been independently verified for those
+finite conditions.
+The abstract completion does not supply real coordinates.
+
+In a first coordinate calculation, sixteen classes each have a
+single orbit of pivots whose exclusion leaves all eligible cells
+incident to at most four row or column labels. Since the saturated
+cells must be disjoint in both coordinates, there can then be at
+most four of them, below the required five. The single-pivot
+algebra excludes eight of these classes directly. For the other
+eight, joint saturation tests exclude the remaining eighteen
+pairings. In these tests a putative set of five finite saturated
+cells cannot contain a forced triple and must be disjoint in both
+coordinates. All sixteen classes are therefore excluded at 42
+before the simultaneous order test below.
+
+\subsection{Simultaneous orders at five saturated cells}
+
+For a finite cell write $d=x-y$. On a line through three cells
+with no equal row, column, or diagonal labels, the column order
+and diagonal order each either agree with the row order or reverse
+it. In particular, over the three pairs of the triple, the signs
+of $(x_i-x_j)(y_i-y_j)$ must agree. The same holds with $d$ in
+place of $y$. Each comparison uses only rational linear
+inequalities in the row and column coordinates. The difference
+labels must also satisfy all six diagonal equalities and the
+distinctions among the eight diagonal classes.
+
+Select five finite saturated cells. A realization with six such
+cells can use any five of them in this test. Two selected cells
+cannot share a row or column, and a diagonal singleton cannot be
+selected. Every pair involving a selected cell belongs to a triple.
+If that pair is still uncovered after the three specified directions,
+choose one finite triple for it. Its three pairs cannot be reused,
+its three points cannot all be selected, and its coordinate orders
+must satisfy the preceding conditions. Triples disjoint from the
+selected cells need not be imposed. Thus infeasibility in this
+linear-arithmetic system excludes the whole class at 42. One can
+also prescribe a selected pivot and then use a cover of five-cell
+sets by pivot orbits to combine the exclusions.
+
+The exact linear solver reports satisfiability, infeasibility or
+an incomplete search under its time limit. The class exclusion
+table includes only infeasibility and combines all methods by
+orbit index. The reproduction notes identify the exact checks
+and the census snapshot. In a separate test of the 7,456
+stored abstract completions, 7,455 failed the order equations.
+The sole completion passing this test, in class 12970, forces a
+forbidden coordinate equality after imposing its finite triple
+determinants. The reduced basis is recorded with that witness.
+These tests of individual completions apply to those triple lists.
+
+\subsection{The two seven-diagonal classes with six free coordinates}
+
+The fourteen cells in classes 29 and 42 split into a set $A$ of
+eight cells in two rectangles and a set $B$ of six cells in another
+grid component. For each class the three matchings preserve both
+sets and their automorphisms act transitively on $B$. There are
+sixteen pairs of $A$ and six pairs of $B$ unused by the three
+special directions. The six pairs of $B$ form two triangles. Write
+the six points of $B$ in order as
+\[
+\begin{gathered}
+ (x,y),\quad (x,y+u),\quad (x+u+v,y+u),\\
+ (x+u+v,y+u+v),\quad (x+v,y+u+v),\quad (x+v,y).
+\end{gathered}
+\]
+The triangle determinants are $\pm(u^2+uv+v^2)$ and do not vanish
+for distinct grid coordinates. Thus there are no finite triples
+wholly in $B$. Write $a,b,c$ for the finite triples using three,
+two and one point of $A$, respectively. At the 42-line target,
+$a+b+c=20$, while $3a+b\le16$ and $c\le6$. It follows that
+$a\le1$ and $b\ge13$.
+
+A point of $B$ incident to three lines of type $AAB$ gives three
+disjoint pairs of $A$ whose lines concur there. The determinant
+enumeration of the 88 such matchings finds, for each class, only
+one concurrence with no polynomial restriction on the two free
+parameters of $A$. It is a point on four disjoint $A$-pair lines.
+If every point of $B$ incident to three or more lines of type $AAB$
+arose in this way, there would be only one such point and $b\le14$.
+It cannot be on a line of type $ABB$, since each line joining it
+to $A$ already contains a second point of $A$. The six usable
+$B$-pairs include two pairs through that point, so $c\le4$.
+This gives at most 19 finite triples, a contradiction.
+
+Hence one may take the first point of $B$ to be a restricted
+concurrence, fixing $(x,y)$ by intersection. The enumeration modulo
+the stabilizer of that point gives two representative matchings
+for class 29 and eight for class 42. At least two independent
+linear equations from further $AAB$ lines then determine $u,v$.
+If either the third or fifth point of $B$ lies on two such lines,
+their nonparallel directions give independent equations since
+the respective maps from $(u,v)$ to those points are invertible.
+Otherwise those two points contribute at most one each. The first
+point contributes at most four, so at least two of the second,
+fourth, and sixth points must contribute to reach $b\ge13$.
+Their positions depend on the distinct linear forms $u,u+v,v$,
+respectively, and each moves along a special direction. An
+eligible $A$-pair line cannot be parallel to such a direction.
+This again gives two independent equations.
+
+If the first point of $B$ has homogeneous coordinates $(P,Q,D)$,
+use $(Du,Dv)$ as the two unknowns in these linear equations. The
+two equations uniquely determine them by a homogeneous cross
+product $(S,T,W)$, with $W\ne0$. This gives rational charts on
+each concurrence curve, with all finite coordinates sharing
+denominator $DW$. Two disjoint eligible pairs may meet at the
+third or fifth point. The other charts use one pair each through
+two of the second, fourth, and sixth points.
+
+For each chart reduce the 96 proposed $AAB$ incidences modulo
+its concurrence polynomial. No chart surviving the pair bound
+has 13 identities. Every nonidentity gives a nonzero resultant with the
+concurrence polynomial. Group incidences by the irreducible
+factors of these resultants. For a group that can supply at
+least 13 $AAB$ lines with the identities, factor the specialized
+concurrence polynomial over the number field of the projected
+coordinate. On each irreducible factor verify the actual incidences,
+distinct rows, columns and diagonals, and count all finite triples.
+Factors with complex roots are also allowed for this upper bound.
+The two choices of projection each enumerate 7,273 charts and
+find 56 admissible fibers with at least 13 $AAB$ lines, counted
+with chart multiplicity. Their largest line count is 36 in both
+calculations. This excludes 42 in both classes. The results of
+all ten concurrence conditions in each projection are in
+\texttt{grid-orbit42-rectangle-certificates.jsonl} in the results directory.
+
+\section{The computational upper bound of 41 at 17 points}
+\label{sec:seventeen-upper}
+
+\begin{proposition}
+Seventeen distinct real planar points determine at most 41 lines
+containing exactly three of the points. The known lower bound is 40.
+\end{proposition}
+
+\begin{proof}
+The ordinary-line bound of Csima and Sawyer \cite{CS} gives at least
+eight ordinary lines for a noncollinear set of 17 points. The pair
+count therefore gives at most 42 three-point lines. Suppose there are
+42. Only ten pairs remain, so a line containing four points would
+leave at most four ordinary lines, a contradiction. There are exactly
+ten ordinary lines and all ordinary degrees are even. Consequently
+there are at least seven saturated points.
+
+If three saturated points are collinear, send their line to infinity.
+The three perfect direction matchings give the seven-diagonal case.
+Of its 508 classes, the order tests exclude 371. The remaining 137
+are covered by the single-pivot, joint-pivot and rectangle certificates
+above. Thus this case cannot occur.
+
+In the complementary case no three saturated points are collinear.
+If there are $s$ saturated points, at most $\lfloor s/2\rfloor$
+of their pairs can have the same nonsaturated third point. Thus
+$\binom s2\le (17-s)\lfloor s/2\rfloor$ and $s$ is seven or eight.
+At most one nonsaturated point has degree four and the others have
+degree two. At least one saturated pair has a degree-two third point,
+since any degree-four point completes at most four saturated pairs.
+Sending this triple to infinity gives the six-diagonal case. The
+order and symmetry tests in that case leave the 7,456 classes in
+the six-diagonal orbit table.
+
+The complete coordinate-order model uses all finite pairs rather
+than just pairs incident to a selected saturated set. Each pair
+outside the three specified directions is either ordinary or belongs
+to exactly one finite triple. There are eight finite ordinary pairs.
+The finite ordinary degrees, augmented by the two ordinary incidences
+with the diagonal point at infinity, specify the saturated cells and
+the possible degree-four cell. All these constraints, including the
+coordinate-order implications of collinearity, hold in any real
+realization. The solver expresses the orders in exact rational linear
+arithmetic after eliminating the six diagonal equalities.
+
+In classes with a surviving order model, impose the determinants
+of its selected triples on the projected coordinates. A unit ideal,
+a forbidden coincidence, or a certified line bound below 42 excludes
+the corresponding set of triples in every order. Add the resulting
+clause to the linear model and continue. Sixty-three exclusions from
+this stage were replayed by recomputing the algebraic obstructions in
+SymPy and checking the linear models in a different normalization.
+
+The final six-diagonal coverage check includes the coordinate-order
+exclusions, the algebraic replays and the earlier pivot certificates.
+It covers exactly the 7,456 eligible classes. Both alternatives for
+42 are therefore excluded.
+
+For the lower bound, the standard cubic construction \cite{BGS}
+can use $P(t)=[1+t^2:t(1+t^2):1]$ with $P(\infty)=[0:1:0]$.
+Choose $t_j=\cot(\pi j/17)$ for $j=0,\ldots,16$, interpreting
+$t_0$ as infinity. A line with equation $AX+BY+CZ=0$ gives the
+polynomial $Bt^3+At^2+Bt+A+C$. For three distinct finite roots
+the sum of the pairwise products is one. The cotangent addition
+identity makes this equivalent to the three indices summing to
+zero modulo 17. If one index is zero, $B=0$ and the other two
+parameters are opposites, giving the same criterion. Each line
+contains at most three of these points. There are $17^2$ ordered
+zero-sum triples, of which $3\cdot17-2$ have a repeated index.
+Dividing the remainder by six gives 40 three-point lines. Moving
+the line at infinity off the points gives a real affine example.
+\end{proof}
+
+\section{The remaining case at 17 points and 41 lines}
+\label{sec:seventeen-41}
+
+\begin{proposition}
+If 17 real points determine 41 three-point lines, no three saturated
+points are collinear. After the grid reduction, there are exactly six
+doubled diagonals and between two and six saturated finite points.
+\end{proposition}
+
+\begin{proof}
+At 41 lines there are 13 ordinary lines and no line through four points.
+Every ordinary degree is even, so the degree sum of 26 allows at most
+13 nonsaturated points. It also requires at least seven nonsaturated
+points, since six or fewer vertices of positive even degree contribute
+at most $6\cdot4$.
+
+Suppose three saturated points are collinear. Send their line to
+infinity. The rows, columns and seven doubled diagonals, together with
+the line at infinity, account for 22 three-point lines. There must also
+be 19 all-finite three-point lines and 13 all-finite ordinary lines.
+There are between one and seven saturated finite points. The finite pair
+cover prescribes these counts and the ordinary degree of each point.
+An ordinary degree $d$ is at most eight, because the point and its
+$d$ ordinary neighbors contribute at least $3d$ to the degree sum.
+
+For a collinear finite triple, the position of its middle point relative
+to the midpoint of the other two agrees in the three projected
+coordinates. If its projected determinant factors into affine linear
+forms, the solver can impose the disjunction that at least one factor
+vanishes. The test checks that the factors reconstruct the determinant.
+Further implications come from closing the fixed incidences together
+with one or two finite triples under Pappus and Desargues. An implication
+is a contradiction if its conclusion forces a fourth point on an
+existing line or uses a specified ordinary pair.
+
+The incidence order is taken lexicographically maximal over the grid
+automorphisms, using the saturated vertices followed by an initial
+segment of the finite triple indicators. An automorphism can permute
+the three fixed directions. An invertible linear map induces any such
+permutation on the line at infinity, so the lexicographic restriction
+preserves the existence of a real realization.
+
+The local algebraic certificates at a proposed saturated pivot can be
+reused when they exclude 41 lines. Each remaining matching of the ten
+points not paired with the pivot in the three fixed directions specifies
+five finite triples through it. The solver requires one of these
+matchings whenever the pivot is saturated. The exclusions are propagated
+only to relabelings supplied by the grid automorphisms.
+
+The coordinate-order census excludes four of the 508 seven-diagonal
+classes. The complete finite pair cover and its order refinements
+exclude another 480 classes. The remaining 24 are excluded using the
+projective implications and symmetry, using local pivot certificates
+for 17 of those classes. The 24 exclusions were repeated using
+a different coordinate normalization. Thus the seven-diagonal case is
+impossible.
+
+With no triple of saturated points, their number $s$ satisfies
+$\binom{s}{2}\le(17-s)\lfloor s/2\rfloor$, so $4\le s\le8$. As in the
+initial grid reduction, some pair of saturated points has a degree-two
+third point. Send this line to infinity. Exactly two saturated points
+lie there, leaving between two and six at finite positions. The line at
+infinity and the three fixed directions account for 21 three-point
+lines, so a realization needs 20 all-finite three-point lines and
+11 all-finite ordinary lines.
+\end{proof}
+
+\paragraph{A chart with fewer ordinary lines for higher degrees.}
+Let $h_d$ count the points of positive ordinary degree $d$.
+The degree sum gives $s=4+h_4+2h_6+3h_8$. A point of ordinary
+degree $d$ belongs to a three-point line with two saturated
+points whenever $s-8+d/2>0$: its ordinary neighbors are all
+nonsaturated, and at most $16-s-d$ other nonsaturated points
+remain to be paired with its $s$ saturated neighbors.
+Thus one can choose a degree-eight point, a degree-six point,
+or a degree-four point if $h_4\ge3$, together with two saturated
+points on its line, as the points at infinity. The grid is still
+of width seven. Its third direction gives $7-d/2$ simultaneous
+pairs, and there are $13-d$ finite ordinary crossings.
+
+In the sector containing the third direction, only the paired
+wires take part in the simultaneous reversal. Each other wire
+has one ordinary line to the point at infinity. The search
+uses the same two sectors as in Section~\ref{sec:nineteen-upper},
+but switches the effective parity only for wires still awaiting
+the simultaneous reversal. In a single block of the order, the
+position of a skipped wire can interrupt the simultaneous pairs.
+A reversal is permissible only if every remaining run of paired
+wires can be grouped into adjacent inverted pairs. At a cut
+with no inversions between its two sides, the number of pending
+wires on each side must be even. As before, the moves of the
+two blocks can be handled independently.
+
+An ordinary reversal that creates a mismatch in a wire contributes
+one excess crossing for that wire. If its initial effective
+mismatch is $m\in\{0,1\}$ and it acquires $e$ new mismatches in
+one sector, its ordinary degree in that sector is $m+2e$.
+For a paired wire the initial effective mismatches agree in
+the two sectors. For a skipped wire their sum is one. The
+two sector profiles are combined only when their summed degrees
+respect the ordinary degree cap and the finite ordinary total.
+The ordinary line at infinity incident with a skipped wire
+reduces its finite cap by one.
+
+\begin{proposition}
+If seventeen points determine 41 three-point lines, all ordinary
+degrees are at most four.
+\end{proposition}
+
+\begin{proof}
+In the chart with a degree-eight point at infinity, all other
+degrees are at most four: $h_8\ge1$ and $s\le8$ force
+$h_8=1$, $h_6=0$, and $h_4\le1$. The check uses five finite
+ordinary crossings and eight skipped wires. It rejects all
+1,103,760 pairs of axis orders in the four supports.
+
+If $h_6=1$, choose the degree-six point at infinity. There
+are seven finite ordinary crossings and six skipped wires.
+All other degrees are at most four. The same order count
+is rejected with these parameters.
+
+If two points have degree six, $s\le8$ forces $h_6=2$ and
+$h_4=0$. The two points must lie on an ordinary line. Otherwise
+their common three-point line would be counted twice in the
+five three-point lines through each, and deleting the two
+points would leave 32 three-point lines on 15 points, exceeding
+the 15-point bound \cite{AW}. When one of the degree-six points
+is taken to infinity, the other is therefore skipped. It must
+have finite ordinary degree five. The other skipped wires have
+finite ordinary degree one, and the paired wires have finite
+degree zero or two. The check tries each possible exceptional
+skipped wire and again excludes all the order pairs. The three
+enumerations finish without undecided orders.
+\end{proof}
+
+\subsection{Ordinary crossings in three sectors}
+\label{sec:wiring-41}
+
+In the six-diagonal chart, write the dual line of a finite point
+$(x_i,y_i)$ as $u x_i+v y_i+w=0$. The three dual lines of the points at
+infinity are $u=0$, $v=0$ and $u+v=0$. They divide the projective plane
+into three sectors. Within a sector choose successive boundary rays
+$U,V$ in the $(u,v)$-plane and represent each point using
+$(u,v)=(1-t)U+tV$, with $0<t<1$. The finite dual lines are then graphs
+of affine functions of $t$. Their orders at the ends of the sectors
+are given by sorting the following pairs of lists, up to simultaneous
+reversal.
+\[
+ (x_i,y_i),\qquad (x_i,x_i-y_i),\qquad (y_i,y_i-x_i).
+\]
+A tie at one end is ordered by the other end, since two distinct
+affine functions agreeing at an endpoint keep their relative order in
+the interior. A pair of finite lines that meets on a sector boundary
+has no crossing in that sector.
+
+Relabel the wires by their order at the second end of the sector.
+An ordinary intersection reverses two adjacent wires, and a triple
+intersection reverses three adjacent wires. Before each crossing the
+participating wires are in decreasing order in the new labels.
+Separate intersections at the same parameter value have disjoint
+wire sets and can be processed in either order. It follows that the
+least number of two-wire reversals in these sorting sequences is a
+lower bound for the number of ordinary intersections inside the
+sector. The sum of the three sector minima is at most 11 in a
+41-line configuration.
+
+The search branches over adjacent descending pairs and triples. The
+ordinary budget has the same residue modulo three as the inversion
+count. Furthermore, a triple reversal preserves the parity of each
+wire's position, so half the number of wires in positions of the
+wrong parity is a lower bound for the ordinary budget. Replacing a
+triple reversal by three ordinary reversals proves that infeasibility
+at one budget implies infeasibility at the smaller budgets with the
+same residue. A time-limited search uses only the budgets it has
+exhausted as lower-bound evidence.
+
+An exhaustively rejected order can supply three separate conditional
+bounds, each guarded by the orders of only that sector's two boundary
+directions. The order model reuses them independently while keeping
+one shared ordinary budget. The recorded lower bounds are computed
+again during verification. The verification changes the affine
+normalization and applies each bound to the reflected order as well.
+Negating the common affine scale reverses both ends of every sector.
+Reflecting the positions and complementing the wire ranks preserves
+the possible sorting sequences and their ordinary costs.
+
+If a sector-feasible order survives this test, the complete pair
+cover can be checked with that order fixed. As an additional
+constraint, deleting any two points leaves $26$ plus half the size
+of their ordinary cut. The 15-point upper bound of 31 forces that
+cut to have size at most ten. Thus two vertices of total ordinary
+degree twelve must form an ordinary pair, and a degree sum above
+twelve is impossible.
+
+For the representative pilot of 125 six-diagonal classes, the
+sector bounds exclude 113 classes within 360 order queries per
+class. Increasing the budget and checking the complete pair cover
+for sector-feasible orders excludes the other twelve. All 125
+certificates were replayed with the alternate normalization.
+
+\paragraph{Enumerating the triple crossings of a fixed order.}
+When the sector lower bounds do not exceed the ordinary budget,
+there are still only finitely many admissible ordinary counts in
+the three sectors. Each count is at least that sector's certified
+lower bound, has the residue of its inversion count modulo three,
+and the three counts sum to eleven. For each count the adjacent
+reversal search can record the set of labelled triples used by each
+successful sorting sequence. A prefix that contains exactly the
+smallest ranks has no inversions with its complement. Sorting that
+prefix first preserves the possible sets of labelled triples
+because the moves in disjoint blocks commute.
+
+For a fixed order, combine the three crossing sets for every
+admissible split of the ordinary budget. This yields a finite list
+of candidates for the 20 finite triples in any straight-line
+realization. Each candidate can be tested by substituting its
+determinants in the projected coordinate equations. When all
+candidates imply a coincidence or another certified obstruction,
+the fixed order is excluded. The calculation can be replayed from
+the order lists and the sector bounds, with no incidence model
+supplied by the search.
+
+One order of class 22130 survives the ordinary budgets and the
+pair-cover check. Its three sector minima are $7,2,2$, and the
+sectors admit two, one and one distinct triple crossing sets.
+Both combinations force a forbidden coincidence in exact
+arithmetic. The complete search for this class uses this stronger
+test at 80 orders and is verified in the alternate normalization.
+
+\paragraph{Symmetry of the coordinate orders.}
+An automorphism may exchange the two complete direction matchings,
+and it preserves the incomplete diagonal matching. Relabeling the
+points therefore preserves the coordinate orders up to a possible
+exchange of $x,y$ and a reversal of $x-y$. Fix the common orientation
+by the sign of the horizontal displacement of a specified diagonal
+pair. The resulting sign vectors form a finite orbit, and one of
+them is lexicographically maximal. Requiring maximality retains
+at least one representative of every realizable grid.
+
+\begin{proposition}
+The six-diagonal case at 41 lines cannot have row--column support
+$2+2+3$, consisting of two alternating cycles of length four and
+one of length six.
+\end{proposition}
+
+\begin{proof}
+The linear matching census has 947 classes of this support.
+Every one has a replayed exclusion in the six-diagonal ledger.
+The replay files for the last 575 classes cover 146,505 coordinate
+orders. Their class identifiers, together with those of the earlier
+exclusions, exhaust the 947 entries of this support in the orbit table.
+\end{proof}
+
+\paragraph{Joint check of axis orders and diagonal matchings.}
+In the six-diagonal case, the two complete directions supply the
+same two sectors as for 18 points. The six diagonal pairs form
+one simultaneous reversal in one of the sectors, and the two
+unmatched wires are skipped. There are eleven finite ordinary
+crossings. As in the preceding proposition, their total degree
+at a wire is at most four, reduced by one at either skipped wire.
+Also two finite saturated points cannot share a row or column.
+
+We first enumerate the two axis orders without specifying the
+diagonal pairs. Reflection of either coordinate is allowed provided
+the simultaneous reversal is tested in both sectors. Symmetries
+of the row--column support and those reflections reduce the
+enumeration to 1,103,760 pairs of axis orders. There are 770 retained
+pairs, including every pair on which the recursion reaches its
+state limit. We then enumerate the labelled diagonal matchings
+for these 770 order pairs using the exact positive-gap test and
+the ordinary-degree and collinearity constraints described above.
+We try both orientations of the $y$ order to normalize the slope
+of the diagonal to $+1$.
+
+At this second stage a simultaneous pair must agree with the
+specified diagonal matching. Two wires paired by that matching
+cannot be swapped earlier in an ordinary or triple move, because
+an inversion is removed at most once. They also cannot be separated
+by an inversion-free cut while awaiting their reversal. The sorting
+search checks these conditions together with the ordinary degrees
+and the restrictions on saturated points. Orders that reach the
+state limit are still retained. Any orbit representative with no
+retained order is excluded. The test can also relabel the retained
+orders to the orbit representatives, keeping both common axis
+orientations for use in the remaining incidence models.
+
+With a state limit of 16,000 this excludes 21,060 of the 21,211
+representatives of supports $7$, $2+5$ and $3+4$. The fourth
+support $2+2+3$ was already excluded by independently replayed
+certificates. The remaining incidence proofs are merged with
+both sets of exclusions by orbit identifier.
+
+\subsection{The reflected grid and the exact value at 17 points}
+\label{sec:seventeen-exact}
+
+\begin{proposition}
+The maximum number of lines containing exactly three of 17 distinct
+points in the real plane is 40.
+\end{proposition}
+
+\begin{proof}
+The preceding exclusions leave only the six-diagonal class 12970
+at 41 lines. Its support is a single alternating cycle, and its
+diagonal involution exchanges labels $i$ and $14-i$ for $1\le i\le6$
+while fixing labels 0 and 7. The diagonal equations imply that this
+permutation on the points is the affine reflection
+\[
+  (x,y)\longmapsto(h-y,h-x)
+\]
+for a common $h$. The certificate computes the projected coordinates
+and checks both identities at every point. The fixed points 0 and 7
+are the only points on the axis $x+y=h$. Their line has slope $-1$
+and is ordinary, since this is not one of the three directions at
+infinity. Every other finite ordinary line and every finite triple
+line is exchanged with a distinct line. A reflection-invariant line
+would have to be the axis or have slope $+1$.
+
+The fourteen retained axis-order pairs and the complete linear
+incidence conditions admit three chambers of $(x,y,x-y)$ orders.
+Within a chamber, homogenize the projected linear coordinate forms
+in one extra variable. The closure of the chamber is contained in
+the cone given by its weak homogeneous inequalities. Their matrix
+has full column rank, so the cone is pointed. Enumerate its extreme
+rays by taking the null lines of all sets of independent rows of
+rank one less than the dimension, and keep the directions satisfying
+every inequality. Each strict chamber vector is a positive linear
+combination of all the extreme rays. Indeed, one can subtract a
+small positive multiple of their sum while staying in the cone.
+
+For a triple, its homogeneous determinant is a quadratic form.
+In the extreme-ray coordinates, the diagonal coefficients are its
+values on individual rays. A mixed coefficient is its value on
+the sum of the two rays minus the two individual values. If all
+coefficients have one weak sign with at least one strict sign, the
+determinant cannot vanish in the strict chamber. Adding these
+exclusions to the linear incidence model closes two chambers.
+
+In the third chamber every pair outside the fixed directions has
+negative slope. Sort the wires by $x+ty$ as $t$ increases from zero
+to infinity. Reflection reverses their order and takes $t$ to
+$1/t$. Each crossing before $t=1$ therefore has its reflected
+crossing after $t=1$. At $t=1$ the axis crossing is the ordinary
+swap of 0 and 7. Any other crossings with $t=1$ occupy disjoint
+blocks and occur in reflected pairs. Put one of each pair before
+the axis swap and the other after it. Thus a realization gives a
+sequence of five ordinary swaps and ten triple reversals before
+the axis swap, followed by the reflected sequence. Before the axis
+swap the middle two wires must be 0 and 7, and the outer six ranks
+on each side must be in reverse reflected order.
+
+The recursion enumerates the algebraically permitted adjacent
+descending pair and triple moves in this half of the sector. It
+does not allow a pair to cross in both a move and the reflected
+image of an earlier move. It yields four distinct sets of twenty
+finite triples after reflection. In all four cases their determinants
+generate an ideal containing a forbidden coordinate difference.
+The replay uses the other normalization, enumerates all crossing
+orders and recomputes the four Gröbner bases in SymPy.
+
+The merged census covers all 22,158 six-diagonal representatives
+and the separate seven-diagonal census covers all 504 eligible
+representatives at 41. The upper bound and the 40-line construction
+in Section~\ref{sec:seventeen-upper} now give equality.
+\end{proof}
+
+\section{The exact computational value at 18 points}
+\label{sec:eighteen-upper}
+
+\begin{proposition}
+The maximum number of lines containing exactly three of 18 distinct
+points in the real plane is 46.
+\end{proposition}
+
+\begin{proof}
+The pair count and the Csima--Sawyer bound \cite{CS} give at most 48
+three-point lines. At equality, all nine unused pairs must determine
+ordinary lines. Each point has odd ordinary degree, so all 18 ordinary
+degrees are one. Send any ordinary line to infinity. The two point
+directions on it then give eight used values of $x$ and eight used
+values of $y$, with exactly two points at every used value. The
+bipartite support is a disjoint union of cycles with part sizes at least
+two, partitioning eight.
+
+In the dual, the two points at infinity give the boundary directions
+of two sectors for the remaining 16 wires. Use $(u,v)=(1-t,t)$ and
+$(u,v)=(1-t,-t)$, respectively, with $0<t<1$. Each wire is represented
+by the function $u x_i+v y_i$. The first sector starts in lexicographic
+order $(x_i,y_i)$ and ends in order $(y_i,x_i)$. The other starts in
+order $(x_i,-y_i)$ and ends in order $(-y_i,x_i)$. A finite wire takes
+part in exactly one ordinary crossing across both sectors. For each
+sector, label the wires by their exit ranks. Triple crossings reverse
+descending adjacent triples and preserve the parity of the position
+of each wire. Ordinary crossings swap descending adjacent pairs and
+flip both positions. Hence in each sector a wire with initial position
+of the wrong parity must take exactly one ordinary crossing, and a
+wire with initial position of the correct parity cannot take one.
+
+The initial matching test uses the inversion graph of the two orders.
+An inversion edge in no triangle of this graph must be ordinary.
+The forced edges must form a matching on the wires that need ordinary
+crossings. The matching must join wires of opposite initial parities,
+since before swapping, each of those wires has taken only triple
+crossings. The other wires needing ordinary crossings must also admit
+a matching in the remaining inversion graph between the two parities.
+
+After this necessary test, a finite recursion branches over all
+descending adjacent triples and over descending adjacent pairs whose
+two current position parities differ from their exit parities.
+After a pair reversal those wires have correct parities and cannot
+take another pair reversal. A prefix containing exactly the smallest
+ranks has no inversions with its complement and can be sorted first.
+Each move strictly decreases the inversion count. A budget cutoff
+records an undecided order.
+
+For each support, the computation takes one $x$ order up to support
+automorphism and reversal, then every $y$ order up to reversal. The
+possible permutations of the rows induced by support automorphisms
+are exactly those preserving the multiset of pairs of rows linked by
+the columns. These permutations extend to the columns, including
+when two columns have the same pair of neighbors. Independent
+reflections of the two coordinates justify both reversals.
+The seven supports exhaust 65,842,560 order pairs. Every pair fails
+the matching test or the exact recursion in at least one sector.
+There are no undecided pairs. The counts for each support are
+recorded in \texttt{grid-even18-perfect-ordinary.csv} and can be
+recomputed by \texttt{grid\_perfect\_ordinary.cpp}.
+
+At 47 three-point lines there are twelve ordinary lines. As explained
+above, some ordinary line joins two vertices of ordinary degree one.
+Send it to infinity and use the same chart. This gives eleven finite
+ordinary crossings. For any chosen orders, reversing the sign of $y$
+switches the two entering positions within every equal-$x$ pair
+and reverses the order of the equal-$y$ pairs at the exit without
+switching positions within those pairs. A wire therefore has an initial
+parity mismatch in exactly one sector. The sum of the two minimum
+ordinary counts from parity alone is $16/2=8$.
+
+Let $M$ count mismatched wires at a given state. A triple reversal
+changes neither $M$ nor the ordinary count. A pair reversal moving
+$c$ wires to the wrong parity, with $c\in\{0,1,2\}$, changes $M$ by
+$2c-2$. Thus the remaining number of pair reversals equals $M/2$
+plus the sum of the costs $c$ on those reversals. We search for a
+combined cost of three, allowing it to fall on any wires and any
+compatible split between the two sectors.
+
+In each sector the ordinary count is congruent to the initial
+inversion count modulo three. If a wire initially has parity mismatch
+$m\in\{0,1\}$ and is incident to $f$ inversion edges that belong to no
+inversion triangle, it must take at least $f$ ordinary crossings.
+The crossings alternate between correcting and creating a mismatch.
+They contribute at least $\lfloor(f+1-m)/2\rfloor$ to the excess
+cost. Sum this bound over wires and discard splits below it. For
+a split with zero cost in a sector, the matching test above still
+applies. For other splits, the same inversion-decreasing recursion
+allows every pair reversal whose cost fits the remaining budget.
+A sorted order is accepted only with zero cost left.
+
+All 65,842,560 order pairs fail these tests at combined cost three,
+again with no undecided pairs. The per-support table is in the
+results directory alongside the 48-line computation.
+
+The cyclic cubic construction in Section~\ref{sec:seventeen-upper},
+with indices modulo 18, gives 46 three-point lines. The 324 ordered zero-sum
+triples contain 48 with repeated indices, leaving 276 ordered triples
+of distinct points.
+\end{proof}
+
+Consequently, at 19 points a hypothetical 54-line configuration has
+every ordinary degree at most two. Deleting a point of ordinary
+degree $d$ would leave $45+d/2$ three-point lines on 18 points.
+Exactly nine points have degree two, so the ordinary graph is a
+union of cycles on those nine points and ten isolated vertices.
+At 53 lines there are twelve ordinary lines and no line through
+four or more points, by the pair count and Csima--Sawyer. The same
+deletion then gives $44+d/2$, so the ordinary degrees are at most four.
+
+\section{Excluding 54 three-point lines at 19 points}
+\label{sec:nineteen-upper}
+
+\begin{proposition}
+Nineteen distinct points in the real plane determine at most 53
+lines containing exactly three of the points.
+\end{proposition}
+
+\begin{proof}
+The pair count together with the ordinary-line bound gives at
+most 54 three-point lines. At equality the preceding deletion
+argument forces all ordinary degrees to be zero or two.
+The argument above with ten saturated points shows that
+three saturated points must be collinear.
+
+Choose a line of three saturated points as the line at infinity.
+After the two complete grid directions have been used as sector
+boundaries, the third direction is a simultaneous reversal of eight
+disjoint adjacent pairs in one sector. Immediately before this
+operation, the pairs occupy positions $(0,1),(2,3),\ldots,(14,15)$.
+Each pair comes from a three-point line with the same point at
+infinity. Across the interiors of the two sectors there are nine
+genuine ordinary crossings. Every finite wire takes part in zero or
+two of them.
+
+Before accounting for the simultaneous reversal, each wire has an
+initial parity mismatch in exactly one of the two sectors. The
+simultaneous reversal flips the parity of every wire in its sector.
+Therefore the two sectors now require ordinary crossings of odd
+parity on the same wires. If the sector without the simultaneous
+reversal has $M$ initial mismatches, at least $M$ genuine ordinary
+crossings are needed altogether, so $M\le 8$ since $M$ is even.
+Each of these $M$ wires takes exactly one ordinary crossing in each
+sector. The other wires can take two ordinary crossings in one
+sector or none.
+
+In a search of the sector containing the simultaneous reversal,
+while this operation is pending, treat a wire as mismatched when
+its current position and exit rank have equal parity. Once the
+operation has occurred, use the ordinary comparison of parities.
+With this convention, the simultaneous reversal preserves the
+mismatch status of every wire. The same ordinary swap costs can
+therefore be used for both sectors, with combined excess $9-M$.
+The operation must be performed once and can only reverse adjacent
+inverted pairs. If a prefix consists of the smallest exit ranks,
+its wires have no crossings with the remaining wires. Its length
+must therefore be even: an odd prefix would force one of the
+simultaneous pairs to cross the boundary of the prefix. This test
+applies at the start and at any state before the simultaneous
+reversal. A reflection of just one coordinate exchanges the
+two sectors, so an enumeration quotienting by these reflections
+must try the simultaneous reversal in both sectors.
+
+For a fixed split of the ordinary budget, the search records the
+set of wires that acquire an effective parity mismatch during
+an ordinary swap in each sector. A wire initially mismatched
+can only lose that mismatch. A wire without an initial mismatch
+can acquire one at most once in a sector and must subsequently
+lose it. Thus a recorded wire has two ordinary crossings in
+that sector. The records from the two sectors must be disjoint
+after relabeling by the point identities. An inversion edge in no
+inversion triangle must be either an ordinary crossing or one of
+the simultaneous pairs. This bounds the genuine ordinary degree
+at each wire from below, discounting at most one incident edge in
+the sector with the simultaneous reversal. The search also
+enforces the crossing counts modulo three.
+
+When an inversion-free cut splits a sector into blocks, no future
+move can cross that cut. The moves of the blocks commute, so
+one block can be finished before examining another. In the sector
+with the simultaneous reversal, a block can perform its part of
+that reversal as it is finished. The parts can be synchronized
+because all other moves in different blocks are independent.
+Inside an unsplit block, the part of the reversal is performed
+as a single operation. Ordinary and triple moves are still
+restricted to adjacent decreasing ranks. A search cutoff leaves
+an undecided order pair.
+
+The seven supports give 65,842,560 order pairs. The checks from
+both orientations of each order pair reject all of them and leave
+no undecided pairs. The known 52-line configuration \cite{BGS}
+gives the lower bound.
+\end{proof}
+
+\paragraph{The remaining 53-line case.}
+The ordinary degrees are zero, two or four. If $h$ points have
+degree four, the number $s$ of saturated points is $7+h$.
+If no three saturated points are collinear, the saturated pair
+count gives $s\le 10$. Equality again produces ten white points
+and nine black points completing a factorization of the white
+secants. Every ordinary line joins black points, so the same
+two-height argument rules out equality. Hence $h\le 2$ in this
+case. The degree-four points can complete at most
+$h\lfloor s/2\rfloor$ saturated pairs, which is strictly smaller
+than $\binom{s}{2}$ for $7\le s\le 9$ and $h=s-7$.
+
+Take a triple consisting of two saturated points and a degree-two
+point to infinity. The third direction now contributes a
+simultaneous reversal of seven disjoint pairs, leaving two
+wires unpaired. These wires are the two ordinary neighbors of
+the degree-two point moved to infinity. There are ten finite
+ordinary lines and 29 finite three-point lines. Of the two
+unpaired wires, if $a$ come from degree-four points, their
+finite ordinary degrees are three for those $a$ wires and
+one for the other $2-a$. The paired wires have finite degrees
+four, two and zero with multiplicities $h-a$, $9-2h+a$ and
+$5+h$, respectively. If instead three saturated points are
+collinear, the chart uses the full eight-pair reversal and
+has twelve finite ordinary lines and 28 finite three-point
+lines.
+
+There is a chart with a smaller ordinary budget whenever $h>0$,
+regardless of whether three saturated points are collinear.
+Choose a degree-four point $v$. None of its four ordinary
+neighbors is saturated. The other $14$ points are paired by
+the three-point lines through $v$. They include $s$ saturated
+points and $14-s$ other points, so at least $s-7=h$ of the
+pairs are both saturated. Send the line of one such pair and
+$v$ to infinity. This leaves eight finite ordinary lines and
+30 finite three-point lines. The simultaneous reversal has
+six pairs and skips the four ordinary neighbors of $v$.
+Of these four neighbors, if $a$ originally had degree four,
+their finite degrees are three for those $a$ wires and one
+for the other $4-a$. The paired wires have finite degrees
+four, two and zero with multiplicities $h-1-a$, $8-2h+a$ and
+$5+h$, respectively.
+
+These choices give three exhaustive branches. Use the six-pair
+chart if $h>0$. Otherwise all ordinary degrees are zero or two,
+so use the eight-pair chart when three saturated points are
+collinear and the seven-pair chart in the remaining case.
+
+The eight-pair branch with twelve ordinary crossings is excluded
+for all seven supports. At a state limit of 300,000, the two-sector
+profile check rejects all 65,842,560 canonical axis order pairs.
+The full-bundle degree-two exclusion table in the results directory
+records the coverage. In the seven-pair branch at $h=0$, the five
+finite saturated points have distinct row and column labels, since
+a shared row or column would contain a third saturated point at
+infinity. The profile search can impose this condition after combining
+the ordinary crossing profiles in the two sectors.
+
+\subsection{Exact value at 19 points}
+\label{sec:nineteen-exact}
+
+\begin{proposition}
+The maximum number of lines containing exactly three of 19 distinct
+points in the real plane is 52.
+\end{proposition}
+
+\begin{proof}
+The upper bound of 53 leaves precisely the three branches above.
+Each branch has seven possible supports and 65,842,560 canonical
+axis-order pairs. In the seven-pair and six-pair branches, the
+short-bundle exclusion table records zero remaining orders in all
+fourteen support entries. The search first restricts the ordinary
+degrees in the two sectors and tests the simultaneous reversal with
+the required number of skipped wires. It retains every possible order
+and every order that reaches a state limit. It then rechecks the rows
+containing retained orders at a higher limit. For the seven-pair branch
+the rechecks may use separation
+of the saturated points, as justified above. The 21 support entries
+rule out 53. The 52-line construction in \cite{BGS} is also checked by
+counting projective lines over its real cubic number field.
+\end{proof}
+
+\section{The bounds at 20 points}
+\label{sec:twenty-upper}
+
+\begin{proposition}
+Twenty distinct points in the real plane determine at most 59 lines
+containing exactly three of the points.
+\end{proposition}
+
+\begin{proof}
+Csima--Sawyer \cite{CS} gives at least ten ordinary lines. Since
+$\binom{20}{2}=190$, there can be at most 60 three-point lines.
+At equality all ten remaining pairs are ordinary and all
+ordinary degrees are one. As in Section~\ref{sec:eighteen-upper},
+send one ordinary line to infinity. The eighteen remaining
+points have exactly two points on each of nine rows and each
+of nine columns. The regular ordinary crossing condition is
+the same as at 18 points with 48 lines. The eight partitions
+of nine into parts of size at least two give 4,819,772,160
+order pairs after symmetry reduction. The matching and sorting
+tests reject every order pair without reaching the recursion
+cutoff. The per-support counts are recorded in the results
+directory.
+\end{proof}
+
+In a 59-line configuration, deleting a point of ordinary degree $d$
+leaves $59-(19-d)/2$ three-point lines. By Section~\ref{sec:nineteen-exact}
+this is at most 52, so $d\le5$. The ordinary degrees above one are
+therefore $(5,3)$ or $(3,3,3)$. The same deletion calculation for a
+58-line configuration with no four collinear points gives $d\le7$.
+
+Two retained orders of support $2+3+4$ at 59 lines have exactly
+one finite crossing list each. The ordinary counts in the two
+sectors are seven and five. Label the finite points by the grid
+cell list from 0 to 17, with the row point at infinity labelled 18.
+For the first order, apply Pappus to $(2,7,12)$ and $(6,3,9)$.
+The three cross intersections are 18, 17 and 14, so they must be
+collinear. The prescribed row through 18 and 17 already contains
+16. The second order exchanges the twin columns and gives the
+same obstruction up to relabeling. The two crossing lists therefore
+have no straight-line realization.
+
+The order 898034777 of support $2+7$ has two crossing lists.
+One violates Pappus. For the other, normalize both axis ranges
+to $[0,1]$ and index their ranks from zero. A linear-polynomial
+combination of 39 of the finite collinearity determinants is
+$4002314136(x_3-x_2)$. Hence the row ranks 2 and 3 would be
+equal. The coefficients are recorded in the results directory
+and the independent polynomial expansion verifies the identity.
+
+The order censuses cover all eight supports at 59 lines.
+At $3+6$ the direct census covers 463,034,880 order pairs including
+those transferred by axis exchange. It has no retained orders.
+An audit using smaller search limits in the first half of the
+canonical row orders gives the same exclusion after rechecking all
+51 retained orders. At $4+5$ the census covers 418,037,760 order
+pairs and retains 195 orders for rechecking. The independent
+crossing enumeration excludes every one of them. At $2+7$, the
+census covers 1,184,440,320 order pairs, including those transferred
+by axis exchange and twin columns. Of the 670 retained orders,
+668 fail the deeper wiring test. The two remaining orders give
+six crossing lists, each excluded by Pappus or by equality of two
+distinct coordinate ranks. For support $9$, the 72 ranges cover
+1,846,333,440 pairs. Exactly 7,120 orders reach the first-pass
+search limit. The deeper wiring replay rejects 7,118 of them.
+The last two orders give three crossing lists. One violates
+Pappus, and the other two force two distinct row ranks to agree.
+
+\begin{proposition}
+For twenty distinct points in the real plane, the maximum number
+$t_3(20)$ of lines containing exactly three of the points satisfies
+\[
+57\le t_3(20)\le58.
+\]
+\end{proposition}
+
+\begin{proof}
+Suppose there are 59 three-point lines. The unused thirteen pairs
+are ordinary since the lower bound of ten ordinary lines leaves
+no room for a four-point line. The ordinary degree sum is 26 and
+each degree is odd. At most three vertices have degree greater
+than one, and their total degree is at most nine. Some ordinary
+edge therefore joins two degree-one vertices. Sending its line
+to infinity gives the nine-row, nine-column grid chart.
+
+This leaves twelve ordinary crossings among finite wires in
+the two sectors. A wire has a parity mismatch in exactly one
+sector, as in the 18-point two-sector search, so the sum of the
+parity lower bounds is nine. The calculation tests all compatible
+splits with three additional ordinary crossings. All eight
+supports are excluded by the order covers and the rechecks above.
+The verified ledger covers 4,819,772,160 order pairs, as in the
+60-line case. The 57-line lower bound is attained by a closed
+twenty-point coset of the acnodal cubic described above, and can
+also be checked by counting its exact projective lines.
+\end{proof}
+
+There is also a restriction at 58 lines in the chart based on
+an ordinary pair of leaves. Its finite crossing list cannot be
+obtained from a 59-line crossing list by replacing just one
+triple crossing by its three ordinary crossings. Indeed all
+possible 59-line wiring lists occur among the ten lists retained
+for geometric rechecking. Dropping any one finite triple leaves
+40 determinant equations in the normalized nine-by-nine grid.
+The exact rational row span of these equations and their products
+by each individual coordinate contains a contradiction in all
+410 cases. The contradiction is either the constant 1 or equality
+of two distinct axis ranks. In particular the three swaps of a
+reversal of one block of three wires cannot occur as consecutive
+ordinary swaps in either sector of a real 58-line arrangement in
+this chart. Replacing those swaps by one triple reversal would
+give one of the excluded crossing lists.
+
+The ten retained 59-line lists have three incidence types up to a
+permutation of the twenty point labels. Deleting any of their 59
+triples gives 127 incidence types, the same 127 obtained from the
+410 finite deletions. The types are compared by the incidence graph
+with point vertices distinguished from line vertices. In
+particular, allowing the deleted line to pass through a point chosen
+at infinity contributes no new type.
+
+For each of the 127 types, choose an ordinary pair of leaves and
+derive all forty finite determinants in that chart. An explicit
+integer combination of these determinants with affine-linear
+multipliers yields a nonzero constant for 83 types and equality
+of distinct axis coordinates for 44. The identities use the
+distinctness of the occupied rows and columns, with no prescribed
+ordering of their labels. Thus each certificate applies in any chart
+in which the same incidence type appears.
+
+In the ordinary-leaf-edge chart at 58 lines, the support $3+3+3$
+is excluded over all 148 canonical row orders. The support $2+2+2+3$
+is also excluded over all 644 canonical rows. The two censuses
+cover 143,700,480 order pairs and retain 5,505 orders altogether.
+Deeper wiring rechecks reject 5,461 of those orders. The remaining
+44 orders give 438 crossing lists, of which 430 violate Pappus
+and eight violate Desargues. The independent sector pattern
+enumerator in \texttt{grid\_pattern\_replay.cpp} handles the large
+states that reached the limit in the Python enumeration.
+
+The support $2+2+5$ is excluded as well. Its 2,304 canonical rows
+account for 418,037,760 order pairs, including those transferred by
+axis exchange and twin-column symmetries. The direct search leaves
+15,281 orders for rechecking. The deeper wiring search excludes
+15,128, and the other 153 give 1,973 crossing lists. Among them
+1,783 violate Pappus, 128 violate Desargues, 48 violate a conic
+condition, and 14 force all twenty points onto a single cubic.
+
+The support $2+3+4$ is excluded over all 1,908 canonical rows,
+accounting for 346,187,520 pairs of coordinate orders. Deeper wiring
+replay excludes 21,075 of its 21,180 retained orders. The other 105
+give 956 crossing lists. Among them 893 violate Pappus, 59 violate
+Desargues, and four violate a conic condition.
+
+If one sector has exactly one ordinary crossing above its parity
+bound, one wire has two additional ordinary incidences and all
+other wires meet their parity minimum. Each of those other wires
+has at most one ordinary incidence, at which its parity is its
+initial parity. At the exceptional wire, parity alternates over
+its two or three ordinary incidences. Thus once its necessary
+neighbors are selected by their initial parities, all other wires
+requiring an ordinary incidence must form a matching between
+opposite initial parities. Edges that belong to no inversion
+triangle are reserved as ordinary before checking this matching.
+This test and searching the lower-excess sector first decrease the
+cost of a bounded wiring census.
+
+The partial canonical row censuses give the following coverage.
+The last two columns give the number of retained orders examined
+by deeper wiring replay or by the finite crossing-list check.
+\[
+\begin{array}{c|r|r|r|r}
+\text{support}&\text{excluded rows}&\text{total rows}&
+\text{wiring}&\text{geometry}\\\hline
+4+5&1280&2304&28345&67\\
+3+6&1311&2552&27199&65\\
+2+7&1446&6528&16017&46\\
+9&775&10176&24390&12
+\end{array}
+\]
+Each geometric exclusion eliminates all crossing lists for its
+coordinate orders. The four partial censuses give, respectively,
+396, 305, 366, and 44 crossing lists at this stage. Their
+certificates use Pappus, Desargues, conics, and an alternate
+ordinary pair whose support is already excluded.
+
+\section{A grid reduction at 21 points}
+
+At 21 points the cubic construction gives 64 three-point lines and
+Csima--Sawyer gives at least ten ordinary lines. Thus the maximum
+is between 64 and 66. If $L_3$ is 65 or 66, at most 15 point pairs
+are unused by the three-point lines. A line containing four points
+would consume six of those pairs, leaving fewer than ten ordinary
+lines. Consequently there are no four collinear points, and the
+ordinary graph has $E=210-3L_3$ edges and all degrees even.
+
+Let $s$ be the number of vertices of degree zero and $h$ the
+number of vertices of degree at least four. Summing degrees gives
+$E\ge21-s+h$, so $s\ge6$ and $h\le s-6$. Every pair of degree-zero
+vertices lies on a three-point line. A fixed third vertex can
+complete at most $\lfloor s/2\rfloor$ such pairs. Since
+$h\lfloor s/2\rfloor<\binom{s}{2}$, some three-point line contains
+two degree-zero vertices and a third point of ordinary degree zero
+or two.
+
+Sending this line to infinity gives a nine-by-nine grid of eighteen
+finite points with two in each used row and column. The third
+direction pairs all finite points or all but two. Write $j=0,1$
+for those two possibilities. Removing the infinity line and its
+three direction classes leaves $L_3-28+j$ finite three-point lines
+and $210-3L_3-2j$ finite ordinary lines.
+
+Deleting a point of ordinary degree $d$ leaves $L_3-10+d/2$
+three-point lines. The twenty-point upper bound therefore gives
+$d\le4$ at 66 lines and $d\le6$ at 65. Enumerating even-degree
+graphs by their edge-disjoint cycle decompositions gives 92
+ordinary graph types at 66 and 1,339 at 65 after these caps.
+At 66 the numbers indexed by the count of degree-four vertices
+are $9,11,29,25,13,4,1$. These counts include isolated points so as
+to reach a total of 21 vertices. In particular at 66 lines two or
+more degree-four vertices imply $s\ge11$. Whenever $s\ge11$,
+$(21-s)\lfloor s/2\rfloor<\binom{s}{2}$, so the infinity line may
+be chosen with all three vertices of degree zero.
+
+Suppose instead that a point reaches the degree cap: degree four
+at 66 lines or degree six at 65. Deleting it leaves 58 lines and
+creates an ordinary edge on each of the $r=(20-d)/2$ pairs on the
+deleted point's three-point lines. All $s$ originally isolated
+points lie among these pairs, because none is an ordinary neighbor
+of the deleted point. The degree sum gives $s\ge10>r$ at 66 lines
+and $s\ge8>r$ at 65. Thus at least one pair consists of two
+originally isolated points. They become ordinary leaves after the
+deletion. This forces the paired-leaf branch of the twenty-point
+problem, and the $r$ ordinary lines of the matching concur at the
+deleted point. Equivalently, send the line through the deleted point
+and this pair to infinity. Its two degree-zero points give the
+nine-by-nine grid and the other direction pairs $r-1$ of the
+remaining ordinary crossing pairs. There are 40 fully finite
+three-point lines in both cases.
+
+Deleting that infinity point leaves all finite grid cells and their
+two axis orders unchanged. Every excluded 58-line ordinary-pair
+order therefore transfers to the degree-four branch at 66 lines
+and the degree-six branch at 65 lines. In particular the completed
+twenty-point supports $3+3+3$, $2+2+2+3$, $2+2+5$, and $2+3+4$ are
+excluded in both deletion branches.
+
+The same argument shows that at least $s-r$ edges of the matching
+join two leaves after deletion. This gives at least two such
+edges at 66 lines and at least one at 65 lines. To recover the
+possible ordinary graphs, take each of the 190 twenty-point
+graphs and enumerate its size-$r$ matchings. Remove that matching
+and connect each unmatched vertex to the new point. The ordinary
+degree of a matched vertex falls by one and that of an unmatched
+vertex increases by one. The new degree cap admits 103 graphs
+at 66 lines and 148 at 65 lines. The counts by the fewest
+leaf-pair edges of any admissible matching are
+\[
+\begin{array}{c|rrrrr}
+ L_3 & 1 & 2 & 3 & 4 & 5\\\hline
+ 66 & 0 & 11 & 34 & 42 & 16\\
+ 65 & 15 & 46 & 62 & 24 & 1
+\end{array}
+\]
+Concurrence of the lines on the matching remains necessary.
+
+At 66 lines, if there is no degree-four vertex, the ordinary
+graph has twelve degree-two vertices and nine isolated ones.
+The isolated points are noncollinear because there are no four
+collinear points. By Sylvester--Gallai there is a line with
+exactly two isolated points on it. The pair lies on a three-point
+line in the full set, so its third point has degree two. Thus every
+66-line case can choose the third infinity point to have degree
+two when there is no degree four and degree four otherwise. The
+respective finite searches have eight and seven simultaneous
+pairs, ten and eight fully finite ordinary crossings, and finite
+ordinary degree caps two and four. Both use the same eight
+nine-by-nine supports as the twenty-point ordinary-pair search.
+In both branches the $3+3+3$, $2+2+2+3$, and $2+2+5$ supports are
+excluded by complete wiring censuses. These cover 148, 644, and 2,304
+canonical row orders, accounting for 26,853,120, 116,847,360, and
+418,037,760 pairs of coordinate orders before the additional
+symmetries, respectively. Every order receives an exclusion verdict
+in the initial censuses.
+
+The degree-two census for support $2+3+4$ excludes all 1,908
+canonical rows without a retained order. The degree-four exclusion
+for this support follows from the twenty-point deletion above.
+The degree-two census for $4+5$ excludes 144 rows.
+Wiring replay excludes all eight retained orders.
+
+At 65 lines with maximum ordinary degree at most four, the same
+Sylvester--Gallai argument chooses a third infinity point of
+degree two or four. If at least three points have degree four,
+then $s\ge9$ and the matching through a degree-four point must
+contain two isolated points, since it has only eight pairs. The
+two searches at degree two or four have 13 or 11 fully finite
+ordinary crossings, respectively, and both have ordinary degree
+cap four. A degree-six point instead gives the separate
+58-line deletion case above.
+
+For the first canonical $3+3+3$ row, the 65-line searches at
+degree two and degree four retain 12 and 13 orders after the
+12,000-state recheck, respectively. Replaying those orders with
+a five-million-state limit excludes all of them. The degree-two
+audit now covers the first 23 canonical rows. Wiring replay excludes
+127 orders and signed refutations exclude the other order, 2908980.
+The sign test assigns even ordinary degree at most four to each
+finite point, counting an ordinary line to the third point at
+infinity if present. The degree-four audit covers 54 rows,
+with all 64 retained orders excluded by replay.
+
+\section{The 73-line case at 22 points}
+
+The cubic construction gives 70 lines. By Csima--Sawyer at least
+eleven pairs are ordinary, so the pair count gives at most 73
+three-point lines. At 73 lines there are twelve unused pairs.
+A four-point line would use six of them and leave too few ordinary
+lines. Thus the ordinary graph has twelve edges. All ordinary
+degrees are odd, and their sum is 24, so the graph consists of one
+three-leaf star and nine isolated edges.
+
+Choose two leaves $u,v$ of the star with hub $h$. Their line is
+a three-point line $uvw$, with $w\ne h$. All three of its points
+have ordinary degree one. Send that line to infinity. The two axis
+directions pair the 18 finite points other than $h$, so the support
+has one isolated cell and even cycles with parts summing to nine.
+The third direction has nine pairs and omits one finite point.
+There are nine fully finite ordinary lines and 45 fully finite
+three-point lines.
+
+As in the common-neighbor chart at twenty points, a finite wire has
+the same initial parity mismatch in both sectors. The third direction
+reverses the required ordinary parity in its sector on each of its
+18 paired wires. Each such wire therefore needs at least one ordinary
+incidence across the two sectors. All 18 available incidences are
+accounted for. The omitted wire must have zero mismatch in both
+sectors, and each paired wire has exactly one ordinary incidence.
+This reduces the 73-line case to the eight supports with zero
+ordinary excess in both sectors.
+
+For each support, let $G$ be the induced group of row permutations.
+Its elements preserve the singleton label. Reversing a row order on
+ten ranks moves the singleton, so a relabeling followed by reversal
+has no fixed row orders. A nonidentity relabeling alone cannot fix
+a total order. Thus the number of canonical row orders is
+$10!/(2|G|)$. The eight supports give 262,760 rows with
+1,814,400 column orders each before axis exchange and twin-column
+symmetries.
+
+The native enumerator uses the zero-excess condition in both sectors.
+The supports $2+2+2+3$ and $3+3+3$ are excluded over all 6,300 and
+1,400 canonical rows. The two coordinate orders retained at the
+initial state limit in $2+2+2+3$ are excluded by deeper wiring replay.
+The audited 6,600 rows of $2+2+5$ and 3,100 rows of $2+3+4$
+are also excluded. Wiring replay excludes both retained orders
+of $2+2+5$. The independent audits reconstruct the canonical row
+indices and symmetry counts.
+
+\subsection{Ordinary graphs at 72 lines}
+
+At 72 lines there are fifteen unused pairs. A four-point line would
+leave at most nine ordinary lines, so all fifteen pairs are ordinary.
+Every ordinary degree is positive and odd. The sum of the degrees
+is 30, an excess of eight over the degree-one baseline. If $H$ is
+the induced graph on the points of degree at least three, the
+possible ordinary degree sequences on $V(H)$ are
+\[
+(9),\quad(7,3),\quad(5,5),\quad(5,3,3),\quad(3,3,3,3).
+\]
+The edges of $H$ and these degrees determine the number of leaves
+adjacent to each of its vertices. With $k=|V(H)|$ and $e=|E(H)|$,
+the remaining leaves form $7-k+e$ isolated ordinary edges. The five
+degree sequences allow respectively $1,2,2,6,11$ graphs up to
+relabeling. In the $(5,3,3)$ sequence there are three possible counts
+of edges from the degree-five vertex to the other two, and their mutual
+edge is optional. For $(3,3,3,3)$ the numbers of four-vertex graphs
+indexed by their edge counts are $1,1,2,3,2,1,1$.
+
+In the first four degree sequences, a vertex of maximum ordinary
+degree has at least $9,6,4,3$ leaf neighbors, respectively. If it
+has $a$ leaf neighbors, each of the other $k-1$ vertices of $H$
+can complete at most $\lfloor a/2\rfloor$ pairs of those leaves.
+In all four cases $(k-1)\lfloor a/2\rfloor<\binom a2$. Thus two
+of the leaves lie on a three-point line with a third leaf. At
+$(3,3,3,3)$, the same singleton chart applies whenever some vertex
+has two leaf neighbors. The third point has ordinary degree one
+or three. The only graphs without such a vertex have minimum
+degree two in $H$. These are the four-cycle, the complete
+four-vertex graph minus one edge, and the complete graph.
+
+In the singleton chart let $d$ denote the third ordinary degree,
+and let $j$ count the wires omitted by the third-direction matching
+that have a parity mismatch in both sectors. The chart has
+$(19-d)/2$ pairs in that matching and $13-d$ fully finite ordinary
+lines. The parity minimum is one ordinary incidence per matched
+wire and two for each of the $j$ omitted wires. The excess of the
+available ordinary crossings over the parity minimum is therefore
+$(7-d)/2-j$. The largest finite ordinary degree is at most five
+except in the degree-nine case. In that case the nine ordinary
+directions through the hub have a cyclic order in its projective
+pencil. Choose $u,v$ so that these directions cut the pencil into
+arcs containing three and four of the other ordinary directions.
+The third point $w$ on $uv$ is a leaf. After sending $uvw$ to
+infinity the two arcs give the two wiring sectors. If $w$ is also
+an ordinary neighbor of the hub, its direction is removed from one
+arc. In either case the hub has at most four ordinary crossings
+in any one sector. The two sector searches each need to track at
+most two pairs of extra incidences at the hub beyond the sector
+parity minimum. Together they may contribute three pairs. This allows
+one singleton census for all nineteen ordinary graphs that admit
+the chart.
+
+The finite graph gives fourteen degree signatures at $d=1$ and
+six at $d=3$. For $2+2+2+3$ the audits exclude the first canonical
+row at $d=1$ and the first 25 at $d=3$. Deeper wiring replay excludes
+the two and nine retained orders, respectively.
+
+Deleting the degree-nine vertex gives a 66-line configuration at 21 points
+with no degree-four vertex. Indeed the remaining ordinary degrees
+fall to zero at its nine old neighbors and rise to two elsewhere.
+On the twelve degree-two vertices, the old six isolated ordinary
+edges and the six new ordinary edges are disjoint perfect matchings.
+All ordinary cycles therefore have even length. The possible cycle
+partitions are $12$, $8+4$, $6+6$, and $4+4+4$. In each cycle,
+the new edges must be one of its two alternating matchings. The
+lines on the chosen edges across all cycles must concur at the
+deleted point.
+
+In the three other graphs, send an isolated ordinary edge to infinity.
+The twenty finite points give a ten-by-ten grid with two points in
+each used row and column. In the two sectors there are fourteen
+ordinary crossings and a sum of parity minima of ten, so the
+ordinary excess is four. Each of the four degree-three vertices
+contributes exactly two incidences beyond the parity minimum in
+one sector. Each sector records the possible sets of such vertices.
+After identifying wires across sectors, the two sets must be disjoint
+and their union must contain all four vertices.
+
+The graph induced on these vertices has a four-cycle in each of the
+three cases. An ordinary edge of the cycle must be an inversion in
+its sector and must fit the ordinary degree at each endpoint. If
+both degrees are one, the endpoints must start at opposite position
+parities. Neither has an earlier ordinary crossing, and triple
+reversals preserve position parity. If the two cycle edges at a
+vertex are in the same sector, its sector degree must be at least
+two. Thus it suffices for exclusion to test all three four-cycles
+on the candidate vertices under these necessary conditions.
+
+There are twelve grid supports. For the row relabeling group $G$,
+the identity fixes all $10!$ row orders. A relabeling can fix a
+reversed order only if it is an involution without fixed points.
+Each such relabeling fixes $2^5 5!$ orders after reversal, by choosing
+and orienting the five pairs of labels for the symmetric positions.
+If there are $f$ such relabelings, Burnside's lemma gives
+$(10!+f2^5 5!)/(2|G|)$ canonical rows. The twelve supports give
+251,442 rows in total, with 513 in $2+2+2+2+2$. The first 42 rows
+of this support retain fifteen orders at the initial state limit.
+Deeper replay excludes all fifteen.
+
+\subsection{The 71-line case}
+
+At 71 lines, eighteen pairs are unused by the three-point lines.
+There are at least eleven ordinary lines, so there is at most one
+four-point line and no line with five or more points. If the
+four-point line is present there are twelve ordinary lines. Its
+four points have even ordinary degree and all other points have
+odd degree. The sum of degrees is 24, so at least fifteen points
+have degree one. Their total degree exceeds the total degree of
+all other points. There is therefore an ordinary edge between
+two degree-one vertices. Sending this edge to infinity gives the
+fully paired twenty-point grid. It has 51 finite three-point lines,
+eleven finite ordinary lines, and the one four-point line. The
+four-point line reverses four wires and changes the position parity
+of each. If $j$ of these four wires have two sector parity mismatches
+after accounting for the reversal, the ordinary crossing excess is
+$11-(8+j)=3-j$.
+
+With no four-point line, all degrees are odd and there are eighteen
+ordinary edges. An ordinary edge between two leaves again gives a
+fully paired twenty-point grid, with 51 finite three-point lines and
+seventeen finite ordinary lines. If there is no such edge, let $k$
+be the number of vertices with ordinary degree above one. The
+$22-k$ leaves attach to those vertices, and the induced graph on
+the $k$ vertices has $k-4$ ordinary edges. Thus $4\le k\le7$.
+The upper bound follows from the sum of degrees. Some vertex has
+at least three leaf neighbors since $22-k>2k$.
+
+If all ordinary degrees are at most five, two such leaves lie on
+a three-point line whose third point has degree at most five.
+If the maximum degree is at least seven, the sum of degrees implies
+$k\le5$. A vertex of maximum degree then has at least six leaf
+neighbors, as there is at most one edge among nonleaves. With $a$
+such neighbors, the other $k-1$ nonleaves can complete at most
+$(k-1)\lfloor a/2\rfloor<\binom a2$ pairs of leaves. Thus we may take
+the third point to have degree one. This gives the common-neighbor
+singleton grid with third ordinary degree $d\in\{1,3,5\}$,
+$(19-d)/2$ pairs in that direction and $16-d$ finite ordinary lines.
+
+\section{The 80-line case at 23 points}
+
+The cubic construction gives 77 three-point lines. Csima--Sawyer
+requires at least eleven ordinary lines, so there are at most 80
+three-point lines. At 80, the thirteen unused pairs must all be
+ordinary, since a four-point line would leave fewer than eleven.
+All ordinary degrees are even. If $s$ vertices have ordinary
+degree zero and $k$ have ordinary degree at least four, then
+$13\ge23-s+k$, so $s\ge10+k$.
+
+Deleting a vertex of ordinary degree $d$ leaves $69+d/2$
+three-point lines. The 22-point upper bound of 73 gives $d\le8$.
+If $d\ge4$, all $s$ isolated vertices lie on the $(22-d)/2\le9$
+three-point lines through this vertex, so at least one of those
+lines also contains two isolated vertices. If no ordinary degree
+is above two, the ten isolated vertices are noncollinear and
+Sylvester--Gallai gives a line containing exactly two of them.
+Its third point in the full set has ordinary degree two.
+
+Sending the resulting line to infinity gives a ten-by-ten grid
+with two points in each used row and column. There are twelve
+cycle supports. For third ordinary degree $d=2,4,6,8$, the third
+direction has $10-d/2$ simultaneous pairs, with $13-d$ fully
+finite ordinary crossings and $49+d/2$ fully finite three-point
+lines. In the degree-eight branch the deletion must give a
+73-line configuration at 22 points.
+
+\begin{thebibliography}{9}
+\bibitem{BGS} S. Burr, B. Gr\"unbaum, and N. Sloane,
+  The orchard problem, Geometriae Dedicata 2 (1974), 397--424.
+\bibitem{CS} J. Csima and E. Sawyer, There exist $6n/13$ ordinary points,
+  Discrete \& Computational Geometry 9 (1993), 187--202.
+\bibitem{GT} B. Green and T. Tao, On sets defining few ordinary lines,
+  Discrete \& Computational Geometry 50 (2013), 409--468.
+\bibitem{LBS} M. Lampa-Baczy\'nska and J. Szpond,
+  From Pappus Theorem to parameter spaces of some extremal line point
+  configurations and applications, Geometriae Dedicata 188 (2017), 103--121.
+\bibitem{AW} Artificial Wasteland, No Thirty-Second Row, computational
+  result and certificates, 2026.
+\bibitem{BMM} A. Blokhuis, G. Marino, and F. Mazzocca,
+  Generalized Hyperfocused Arcs in $\mathrm{PG}(2,p)$,
+  arXiv:1304.3617, 2013.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,727 @@
+[
+  {
+    "removed": 0,
+    "old_triples": 42,
+    "possible_matchings": []
+  },
+  {
+    "removed": 1,
+    "old_triples": 43,
+    "possible_matchings": [
+      {
+        "sources": [
+          [
+            2,
+            3,
+            7,
+            12,
+            16,
+            17
+          ],
+          [
+            4,
+            5,
+            6,
+            13,
+            14,
+            15
+          ]
+        ],
+        "chords": [
+          [
+            8,
+            10
+          ],
+          [
+            2,
+            16
+          ]
+        ],
+        "connector": [
+          0,
+          18
+        ]
+      }
+    ]
+  },
+  {
+    "removed": 2,
+    "old_triples": 43,
+    "possible_matchings": [
+      {
+        "sources": [
+          [
+            4,
+            5,
+            6,
+            13,
+            14,
+            15
+          ],
+          [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        ],
+        "chords": [
+          [
+            1,
+            16
+          ],
+          [
+            4,
+            13
+          ]
+        ],
+        "connector": [
+          0,
+          17
+        ]
+      }
+    ]
+  },
+  {
+    "removed": 3,
+    "old_triples": 43,
+    "possible_matchings": [
+      {
+        "sources": [
+          [
+            1,
+            4,
+            7,
+            12,
+            15,
+            18
+          ],
+          [
+            2,
+            6,
+            9,
+            10,
+            13,
+            17
+          ]
+        ],
+        "chords": [
+          [
+            6,
+            10
+          ],
+          [
+            5,
+            11
+          ]
+        ],
+        "connector": [
+          0,
+          16
+        ]
+      }
+    ]
+  },
+  {
+    "removed": 4,
+    "old_triples": 43,
+    "possible_matchings": [
+      {
+        "sources": [
+          [
+            1,
+            3,
+            5,
+            14,
+            16,
+            18
+          ],
+          [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        ],
+        "chords": [
+          [
+            7,
+            8
+          ],
+          [
+            2,
+            13
+          ]
+        ],
+        "connector": [
+          0,
+          15
+        ]
+      }
+    ]
+  },
+  {
+    "removed": 5,
+    "old_triples": 43,
+    "possible_matchings": [
+      {
+        "sources": [
+          [
+            1,
+            6,
+            8,
+            11,
+            13,
+            18
+          ],
+          [
+            3,
+            4,
+            9,
+            10,
+            15,
+            16
+          ]
+        ],
+        "chords": [
+          [
+            4,
+            10
+          ],
+          [
+            2,
+            12
+          ]
+        ],
+        "connector": [
+          0,
+          14
+        ]
+      }
+    ]
+  },
+  {
+    "removed": 6,
+    "old_triples": 43,
+    "possible_matchings": [
+      {
+        "sources": [
+          [
+            1,
+            4,
+            7,
+            12,
+            15,
+            18
+          ],
+          [
+            2,
+            5,
+            8,
+            11,
+            14,
+            17
+          ]
+        ],
+        "chords": [
+          [
+            3,
+            10
+          ],
+          [
+            1,
+            12
+          ]
+        ],
+        "connector": [
+          0,
+          13
+        ]
+      }
+    ]
+  },
+  {
+    "removed": 7,
+    "old_triples": 43,
+    "possible_matchings": [
+      {
+        "sources": [
+          [
+            2,
+            5,
+            8,
+            11,
+            14,
+            17
+          ],
+          [
+            3,
+            4,
+            9,
+            10,
+            15,
+            16
+          ]
+        ],
+        "chords": [
+          [
+            13,
+            18
+          ],
+          [
+            14,
+            17
+          ]
+        ],
+        "connector": [
+          0,
+          12
+        ]
+      }
+    ]
+  },
+  {
+    "removed": 8,
+    "old_triples": 43,
+    "possible_matchings": [
+      {
+        "sources": [
+          [
+            1,
+            3,
+            5,
+            14,
+            16,
+            18
+          ],
+          [
+            2,
+            6,
+            9,
+            10,
+            13,
+            17
+          ]
+        ],
+        "chords": [
+          [
+            4,
+            7
+          ],
+          [
+            14,
+            16
+          ]
+        ],
+        "connector": [
+          0,
+          11
+        ]
+      }
+    ]
+  },
+  {
+    "removed": 9,
+    "old_triples": 43,
+    "possible_matchings": [
+      {
+        "sources": [
+          [
+            1,
+            6,
+            8,
+            11,
+            13,
+            18
+          ],
+          [
+            2,
+            3,
+            7,
+            12,
+            16,
+            17
+          ]
+        ],
+        "chords": [
+          [
+            14,
+            15
+          ],
+          [
+            11,
+            18
+          ]
+        ],
+        "connector": [
+          0,
+          10
+        ]
+      }
+    ]
+  },
+  {
+    "removed": 10,
+    "old_triples": 43,
+    "possible_matchings": [
+      {
+        "sources": [
+          [
+            1,
+            6,
+            8,
+            11,
+            13,
+            18
+          ],
+          [
+            2,
+            3,
+            7,
+            12,
+            16,
+            17
+          ]
+        ],
+        "chords": [
+          [
+            4,
+            5
+          ],
+          [
+            1,
+            8
+          ]
+        ],
+        "connector": [
+          0,
+          9
+        ]
+      }
+    ]
+  },
+  {
+    "removed": 11,
+    "old_triples": 43,
+    "possible_matchings": [
+      {
+        "sources": [
+          [
+            1,
+            3,
+            5,
+            14,
+            16,
+            18
+          ],
+          [
+            2,
+            6,
+            9,
+            10,
+            13,
+            17
+          ]
+        ],
+        "chords": [
+          [
+            12,
+            15
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "connector": [
+          0,
+          8
+        ]
+      }
+    ]
+  },
+  {
+    "removed": 12,
+    "old_triples": 43,
+    "possible_matchings": [
+      {
+        "sources": [
+          [
+            2,
+            5,
+            8,
+            11,
+            14,
+            17
+          ],
+          [
+            3,
+            4,
+            9,
+            10,
+            15,
+            16
+          ]
+        ],
+        "chords": [
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            5
+          ]
+        ],
+        "connector": [
+          0,
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "removed": 13,
+    "old_triples": 43,
+    "possible_matchings": [
+      {
+        "sources": [
+          [
+            1,
+            4,
+            7,
+            12,
+            15,
+            18
+          ],
+          [
+            2,
+            5,
+            8,
+            11,
+            14,
+            17
+          ]
+        ],
+        "chords": [
+          [
+            9,
+            16
+          ],
+          [
+            7,
+            18
+          ]
+        ],
+        "connector": [
+          0,
+          6
+        ]
+      }
+    ]
+  },
+  {
+    "removed": 14,
+    "old_triples": 43,
+    "possible_matchings": [
+      {
+        "sources": [
+          [
+            1,
+            6,
+            8,
+            11,
+            13,
+            18
+          ],
+          [
+            3,
+            4,
+            9,
+            10,
+            15,
+            16
+          ]
+        ],
+        "chords": [
+          [
+            9,
+            15
+          ],
+          [
+            7,
+            17
+          ]
+        ],
+        "connector": [
+          0,
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "removed": 15,
+    "old_triples": 43,
+    "possible_matchings": [
+      {
+        "sources": [
+          [
+            1,
+            3,
+            5,
+            14,
+            16,
+            18
+          ],
+          [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        ],
+        "chords": [
+          [
+            11,
+            12
+          ],
+          [
+            6,
+            17
+          ]
+        ],
+        "connector": [
+          0,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "removed": 16,
+    "old_triples": 43,
+    "possible_matchings": [
+      {
+        "sources": [
+          [
+            1,
+            4,
+            7,
+            12,
+            15,
+            18
+          ],
+          [
+            2,
+            6,
+            9,
+            10,
+            13,
+            17
+          ]
+        ],
+        "chords": [
+          [
+            9,
+            13
+          ],
+          [
+            8,
+            14
+          ]
+        ],
+        "connector": [
+          0,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "removed": 17,
+    "old_triples": 43,
+    "possible_matchings": [
+      {
+        "sources": [
+          [
+            4,
+            5,
+            6,
+            13,
+            14,
+            15
+          ],
+          [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        ],
+        "chords": [
+          [
+            3,
+            18
+          ],
+          [
+            6,
+            15
+          ]
+        ],
+        "connector": [
+          0,
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "removed": 18,
+    "old_triples": 43,
+    "possible_matchings": [
+      {
+        "sources": [
+          [
+            2,
+            3,
+            7,
+            12,
+            16,
+            17
+          ],
+          [
+            4,
+            5,
+            6,
+            13,
+            14,
+            15
+          ]
+        ],
+        "chords": [
+          [
+            9,
+            11
+          ],
+          [
+            3,
+            17
+          ]
+        ],
+        "connector": [
+          0,
+          1
+        ]
+      }
+    ]
+  }
+]

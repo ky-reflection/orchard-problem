@@ -1,0 +1,12 @@
+[
+  {
+    "target": 1,
+    "six_tangent_matchings_with_sum_condition": 18,
+    "edge_disjoint_pairs_with_common_unused_point": []
+  },
+  {
+    "target": 2,
+    "six_tangent_matchings_with_sum_condition": 18,
+    "edge_disjoint_pairs_with_common_unused_point": []
+  }
+]

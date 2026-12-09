@@ -1,0 +1,3 @@
+{"incidence_symmetry": true, "linear_determinants": true, "mode": "complete", "orbit": 13237, "pivot": null, "points": [], "projective_cuts": 75, "seconds": 4.929, "status": "sat", "target": 41}
+{"incidence_symmetry": true, "linear_determinants": true, "mode": "complete", "orbit": 19544, "pivot": null, "points": [], "projective_cuts": 64, "seconds": 14.0457, "status": "unsat", "target": 41}
+{"incidence_symmetry": true, "linear_determinants": true, "mode": "complete", "orbit": 9310, "pivot": null, "points": [], "projective_cuts": 67, "seconds": 16.566, "status": "sat", "target": 41}

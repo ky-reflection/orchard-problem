@@ -1,0 +1,4 @@
+finite_ordinary,skipped,degree_cap,support,symmetries,row_orders,checked,matching_excluded,wiring_excluded,unknown,possible
+12,0,2,2+2+2+2,384,65,1310400,980056,330344,0,0
+10,2,2,2+2+2+2,384,65,1310400,572776,737624,0,0
+8,4,4,2+2+2+2,384,65,1310400,977280,333120,0,0

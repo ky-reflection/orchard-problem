@@ -1,0 +1,4 @@
+{"orbit": 21289, "pivot": null, "status": "unsat", "target": 41, "verified_cuts": 2}
+{"orbit": 21304, "pivot": null, "status": "unsat", "target": 41, "verified_cuts": 0}
+{"orbit": 21303, "pivot": null, "status": "unsat", "target": 41, "verified_cuts": 5}
+{"orbit": 21354, "pivot": null, "status": "unsat", "target": 41, "verified_cuts": 6}

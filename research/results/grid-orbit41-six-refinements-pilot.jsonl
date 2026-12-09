@@ -1,0 +1,131 @@
+{"orbit": 13740, "pivot": null, "status": "unsat", "target": 41, "verified_cuts": 0}
+{"orbit": 21280, "pivot": null, "status": "unsat", "target": 41, "verified_cuts": 0}
+{"orbit": 21039, "pivot": null, "status": "unsat", "target": 41, "verified_cuts": 0}
+{"linear_determinants": true, "mode": "complete", "orbit": 3392, "pivot": null, "points": [], "seconds": 7.7563, "status": "unsat", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 2635, "pivot": null, "points": [], "reason": "timeout", "seconds": 8.2138, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 2628, "pivot": null, "points": [], "reason": "timeout", "seconds": 8.2514, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 3140, "pivot": null, "points": [], "reason": "timeout", "seconds": 8.228, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 3862, "pivot": null, "points": [], "reason": "timeout", "seconds": 8.218, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 4005, "pivot": null, "points": [], "reason": "timeout", "seconds": 8.204, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 4620, "pivot": null, "points": [], "reason": "timeout", "seconds": 8.2111, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 4702, "pivot": null, "points": [], "reason": "timeout", "seconds": 8.228, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 5277, "pivot": null, "points": [], "reason": "timeout", "seconds": 8.2283, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 7994, "pivot": null, "points": [], "reason": "timeout", "seconds": 8.2383, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 10823, "pivot": null, "points": [], "seconds": 5.1727, "status": "unsat", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 9113, "pivot": null, "points": [], "reason": "timeout", "seconds": 8.2219, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 9547, "pivot": null, "points": [], "reason": "timeout", "seconds": 8.2193, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 11010, "pivot": null, "points": [], "reason": "timeout", "seconds": 8.2094, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 11783, "pivot": null, "points": [], "reason": "timeout", "seconds": 8.2237, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 12770, "pivot": null, "points": [], "reason": "timeout", "seconds": 8.1795, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 13003, "pivot": null, "points": [], "reason": "timeout", "seconds": 8.1783, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 13423, "pivot": null, "points": [], "seconds": 7.8474, "status": "unsat", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 13189, "pivot": null, "points": [], "seconds": 8.0845, "status": "unsat", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 13020, "pivot": null, "points": [], "reason": "timeout", "seconds": 8.193, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 13658, "pivot": null, "points": [], "reason": "timeout", "seconds": 8.1767, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 13740, "pivot": null, "points": [], "reason": "timeout", "seconds": 8.1759, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 13969, "pivot": null, "points": [], "reason": "timeout", "seconds": 8.1676, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 14668, "pivot": null, "points": [], "reason": "timeout", "seconds": 8.1711, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 14908, "pivot": null, "points": [], "reason": "timeout", "seconds": 8.1852, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 14958, "pivot": null, "points": [], "reason": "timeout", "seconds": 8.1852, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 15407, "pivot": null, "points": [], "seconds": 6.4154, "status": "unsat", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 15396, "pivot": null, "points": [], "reason": "timeout", "seconds": 8.1857, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 16262, "pivot": null, "points": [], "reason": "timeout", "seconds": 8.1735, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 16318, "pivot": null, "points": [], "reason": "timeout", "seconds": 8.1757, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 16605, "pivot": null, "points": [], "reason": "timeout", "seconds": 8.1853, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 16977, "pivot": null, "points": [], "reason": "timeout", "seconds": 8.1962, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 17697, "pivot": null, "points": [], "seconds": 7.5132, "status": "unsat", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 18030, "pivot": null, "points": [], "reason": "timeout", "seconds": 8.192, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 18628, "pivot": null, "points": [], "reason": "timeout", "seconds": 8.2084, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 18726, "pivot": null, "points": [], "reason": "timeout", "seconds": 8.1848, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 19182, "pivot": null, "points": [], "reason": "timeout", "seconds": 8.1894, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 19288, "pivot": null, "points": [], "reason": "timeout", "seconds": 8.1774, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 19474, "pivot": null, "points": [], "reason": "timeout", "seconds": 8.1771, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 19544, "pivot": null, "points": [], "reason": "timeout", "seconds": 8.1952, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 19878, "pivot": null, "points": [], "reason": "timeout", "seconds": 8.1744, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 19943, "pivot": null, "points": [], "reason": "timeout", "seconds": 8.1871, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 19955, "pivot": null, "points": [], "reason": "timeout", "seconds": 8.179, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 20121, "pivot": null, "points": [], "reason": "timeout", "seconds": 8.1718, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 20451, "pivot": null, "points": [], "reason": "timeout", "seconds": 8.1798, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 20567, "pivot": null, "points": [], "reason": "timeout", "seconds": 8.1706, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 20892, "pivot": null, "points": [], "seconds": 7.2561, "status": "unsat", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 21228, "pivot": null, "points": [], "seconds": 6.2905, "status": "unsat", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 21039, "pivot": null, "points": [], "reason": "timeout", "seconds": 8.1671, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 21215, "pivot": null, "points": [], "reason": "timeout", "seconds": 8.1764, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 21277, "pivot": null, "points": [], "seconds": 7.5126, "status": "unsat", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 21278, "pivot": null, "points": [], "reason": "timeout", "seconds": 8.1721, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 21280, "pivot": null, "points": [], "reason": "timeout", "seconds": 8.1545, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 21281, "pivot": null, "points": [], "seconds": 7.8757, "status": "unsat", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 21282, "pivot": null, "points": [], "seconds": 7.9556, "status": "unsat", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 21343, "pivot": null, "points": [], "reason": "timeout", "seconds": 8.1624, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 21370, "pivot": null, "points": [], "reason": "timeout", "seconds": 8.1621, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 21579, "pivot": null, "points": [], "reason": "timeout", "seconds": 8.1638, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 21669, "pivot": null, "points": [], "reason": "timeout", "seconds": 8.1606, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 21830, "pivot": null, "points": [], "reason": "timeout", "seconds": 8.1577, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 22019, "pivot": null, "points": [], "seconds": 7.7993, "status": "unsat", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 22076, "pivot": null, "points": [], "seconds": 7.234, "status": "unsat", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 22139, "pivot": null, "points": [], "reason": "timeout", "seconds": 8.16, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 22144, "pivot": null, "points": [], "reason": "timeout", "seconds": 8.1491, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 3392, "pivot": null, "points": [], "projective_cuts": 23, "seconds": 5.7434, "status": "unsat", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 2628, "pivot": null, "points": [], "projective_cuts": 23, "reason": "timeout", "seconds": 7.6933, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 2635, "pivot": null, "points": [], "projective_cuts": 15, "reason": "timeout", "seconds": 7.7004, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 3140, "pivot": null, "points": [], "projective_cuts": 51, "reason": "timeout", "seconds": 7.7106, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 3862, "pivot": null, "points": [], "projective_cuts": 27, "reason": "timeout", "seconds": 7.7181, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 4005, "pivot": null, "points": [], "projective_cuts": 58, "reason": "timeout", "seconds": 7.6759, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 4620, "pivot": null, "points": [], "projective_cuts": 61, "reason": "timeout", "seconds": 7.6766, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 4702, "pivot": null, "points": [], "projective_cuts": 20, "reason": "timeout", "seconds": 7.6856, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 5277, "pivot": null, "points": [], "projective_cuts": 26, "reason": "timeout", "seconds": 7.6868, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 7994, "pivot": null, "points": [], "projective_cuts": 16, "reason": "timeout", "seconds": 7.6777, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 9113, "pivot": null, "points": [], "projective_cuts": 20, "reason": "timeout", "seconds": 7.6773, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 10823, "pivot": null, "points": [], "projective_cuts": 34, "seconds": 7.4881, "status": "unsat", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 9547, "pivot": null, "points": [], "projective_cuts": 19, "reason": "timeout", "seconds": 7.6882, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 11783, "pivot": null, "points": [], "projective_cuts": 120, "reason": "timeout", "seconds": 7.6706, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 11010, "pivot": null, "points": [], "projective_cuts": 20, "reason": "timeout", "seconds": 7.6841, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 12770, "pivot": null, "points": [], "projective_cuts": 96, "reason": "timeout", "seconds": 7.6967, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 13003, "pivot": null, "points": [], "projective_cuts": 15, "reason": "timeout", "seconds": 7.695, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 13423, "pivot": null, "points": [], "projective_cuts": 27, "seconds": 7.6482, "status": "unsat", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 13020, "pivot": null, "points": [], "projective_cuts": 14, "reason": "timeout", "seconds": 7.6943, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 13189, "pivot": null, "points": [], "projective_cuts": 40, "reason": "timeout", "seconds": 7.6957, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 13658, "pivot": null, "points": [], "projective_cuts": 29, "reason": "timeout", "seconds": 7.7124, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 13740, "pivot": null, "points": [], "projective_cuts": 77, "reason": "timeout", "seconds": 7.699, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 13969, "pivot": null, "points": [], "projective_cuts": 39, "reason": "timeout", "seconds": 7.6973, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 14668, "pivot": null, "points": [], "projective_cuts": 98, "reason": "timeout", "seconds": 7.706, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 14908, "pivot": null, "points": [], "projective_cuts": 29, "reason": "timeout", "seconds": 7.7148, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 14958, "pivot": null, "points": [], "projective_cuts": 34, "reason": "timeout", "seconds": 7.7241, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 15396, "pivot": null, "points": [], "projective_cuts": 91, "reason": "timeout", "seconds": 7.8134, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 15407, "pivot": null, "points": [], "projective_cuts": 51, "reason": "timeout", "seconds": 7.7908, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 16262, "pivot": null, "points": [], "projective_cuts": 30, "reason": "timeout", "seconds": 7.7747, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 16318, "pivot": null, "points": [], "projective_cuts": 16, "reason": "timeout", "seconds": 7.7882, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 16605, "pivot": null, "points": [], "projective_cuts": 23, "reason": "timeout", "seconds": 7.7939, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 16977, "pivot": null, "points": [], "projective_cuts": 106, "reason": "timeout", "seconds": 7.7845, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 18030, "pivot": null, "points": [], "projective_cuts": 36, "reason": "timeout", "seconds": 7.7949, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 17697, "pivot": null, "points": [], "projective_cuts": 37, "reason": "timeout", "seconds": 7.8173, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 18628, "pivot": null, "points": [], "projective_cuts": 160, "reason": "timeout", "seconds": 7.8144, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 18726, "pivot": null, "points": [], "projective_cuts": 63, "reason": "timeout", "seconds": 7.7667, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 19182, "pivot": null, "points": [], "projective_cuts": 34, "reason": "timeout", "seconds": 7.8541, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 19474, "pivot": null, "points": [], "projective_cuts": 76, "reason": "timeout", "seconds": 7.7313, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 19288, "pivot": null, "points": [], "projective_cuts": 70, "reason": "timeout", "seconds": 7.7866, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 19544, "pivot": null, "points": [], "projective_cuts": 64, "reason": "timeout", "seconds": 7.8225, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 19878, "pivot": null, "points": [], "projective_cuts": 34, "reason": "timeout", "seconds": 7.8161, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 19943, "pivot": null, "points": [], "projective_cuts": 34, "reason": "timeout", "seconds": 7.776, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 20121, "pivot": null, "points": [], "projective_cuts": 62, "reason": "timeout", "seconds": 7.7487, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 19955, "pivot": null, "points": [], "projective_cuts": 35, "reason": "timeout", "seconds": 7.8163, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 20451, "pivot": null, "points": [], "projective_cuts": 68, "reason": "timeout", "seconds": 7.8329, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 20567, "pivot": null, "points": [], "projective_cuts": 70, "reason": "timeout", "seconds": 7.7014, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 20892, "pivot": null, "points": [], "projective_cuts": 32, "reason": "timeout", "seconds": 7.6919, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 21039, "pivot": null, "points": [], "projective_cuts": 62, "reason": "timeout", "seconds": 7.6881, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 21215, "pivot": null, "points": [], "projective_cuts": 72, "reason": "timeout", "seconds": 7.6901, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 21228, "pivot": null, "points": [], "projective_cuts": 91, "reason": "timeout", "seconds": 7.7093, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 21277, "pivot": null, "points": [], "projective_cuts": 29, "reason": "timeout", "seconds": 7.7325, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 21278, "pivot": null, "points": [], "projective_cuts": 97, "reason": "timeout", "seconds": 7.7127, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 21280, "pivot": null, "points": [], "projective_cuts": 26, "reason": "timeout", "seconds": 7.699, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 21281, "pivot": null, "points": [], "projective_cuts": 26, "reason": "timeout", "seconds": 7.7019, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 21282, "pivot": null, "points": [], "projective_cuts": 42, "reason": "timeout", "seconds": 7.7084, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 21343, "pivot": null, "points": [], "projective_cuts": 93, "reason": "timeout", "seconds": 7.7006, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 21370, "pivot": null, "points": [], "projective_cuts": 132, "reason": "timeout", "seconds": 7.719, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 21579, "pivot": null, "points": [], "projective_cuts": 162, "reason": "timeout", "seconds": 7.6989, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 21669, "pivot": null, "points": [], "projective_cuts": 29, "reason": "timeout", "seconds": 7.6967, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 21830, "pivot": null, "points": [], "projective_cuts": 46, "reason": "timeout", "seconds": 7.6955, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 22019, "pivot": null, "points": [], "projective_cuts": 43, "reason": "timeout", "seconds": 7.6973, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 22076, "pivot": null, "points": [], "projective_cuts": 62, "reason": "timeout", "seconds": 7.7033, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 22139, "pivot": null, "points": [], "projective_cuts": 42, "reason": "timeout", "seconds": 7.708, "status": "unknown", "target": 41}
+{"linear_determinants": true, "mode": "complete", "orbit": 22144, "pivot": null, "points": [], "projective_cuts": 48, "reason": "timeout", "seconds": 7.7144, "status": "unknown", "target": 41}

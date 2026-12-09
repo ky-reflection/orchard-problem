@@ -1,0 +1,160 @@
+{"mode": "wiring", "orbit": 4566, "orders_excluded": 75, "pivot": null, "search_seconds": 1.913, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 75}
+{"mode": "wiring", "orbit": 4568, "orders_excluded": 77, "pivot": null, "search_seconds": 2.004, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 77}
+{"bounds": [], "mode": "wiring", "orbit": 4567, "orders": [], "orders_excluded": 450, "pivot": null, "search_seconds": 3.705, "search_status": "order_budget", "status": "order_budget", "target": 41}
+{"mode": "wiring", "orbit": 4564, "orders_excluded": 191, "pivot": null, "search_seconds": 2.714, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 191}
+{"mode": "wiring", "orbit": 4569, "orders_excluded": 132, "pivot": null, "search_seconds": 2.741, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 132}
+{"mode": "wiring", "orbit": 4571, "orders_excluded": 321, "pivot": null, "search_seconds": 3.317, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 321}
+{"mode": "wiring", "orbit": 4565, "orders_excluded": 257, "pivot": null, "search_seconds": 3.542, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 257}
+{"mode": "wiring", "orbit": 4572, "orders_excluded": 386, "pivot": null, "search_seconds": 3.927, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 386}
+{"mode": "wiring", "orbit": 4563, "orders_excluded": 306, "pivot": null, "search_seconds": 3.899, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 306}
+{"mode": "wiring", "orbit": 4573, "orders_excluded": 134, "pivot": null, "search_seconds": 2.801, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 134}
+{"mode": "wiring", "orbit": 4574, "orders_excluded": 210, "pivot": null, "search_seconds": 3.644, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 210}
+{"mode": "wiring", "orbit": 4575, "orders_excluded": 324, "pivot": null, "search_seconds": 4.385, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 324}
+{"mode": "wiring", "orbit": 4577, "orders_excluded": 396, "pivot": null, "search_seconds": 4.044, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 396}
+{"mode": "wiring", "orbit": 4578, "orders_excluded": 170, "pivot": null, "search_seconds": 3.362, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 170}
+{"mode": "wiring", "orbit": 4582, "orders_excluded": 79, "pivot": null, "search_seconds": 2.155, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 79}
+{"mode": "wiring", "orbit": 4581, "orders_excluded": 344, "pivot": null, "search_seconds": 3.33, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 344}
+{"mode": "wiring", "orbit": 4576, "orders_excluded": 442, "pivot": null, "search_seconds": 4.833, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 442}
+{"mode": "wiring", "orbit": 4580, "orders_excluded": 300, "pivot": null, "search_seconds": 4.03, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 300}
+{"mode": "wiring", "orbit": 4583, "orders_excluded": 170, "pivot": null, "search_seconds": 2.475, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 170}
+{"mode": "wiring", "orbit": 4579, "orders_excluded": 436, "pivot": null, "search_seconds": 5.01, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 436}
+{"mode": "wiring", "orbit": 4586, "orders_excluded": 66, "pivot": null, "search_seconds": 2.285, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 66}
+{"mode": "wiring", "orbit": 4584, "orders_excluded": 166, "pivot": null, "search_seconds": 2.933, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 166}
+{"bounds": [], "mode": "wiring", "orbit": 4590, "orders": [], "orders_excluded": 450, "pivot": null, "search_seconds": 4.204, "search_status": "order_budget", "status": "order_budget", "target": 41}
+{"mode": "wiring", "orbit": 4587, "orders_excluded": 235, "pivot": null, "search_seconds": 2.974, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 235}
+{"mode": "wiring", "orbit": 4588, "orders_excluded": 159, "pivot": null, "search_seconds": 3.112, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 159}
+{"mode": "wiring", "orbit": 4585, "orders_excluded": 326, "pivot": null, "search_seconds": 3.926, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 326}
+{"bounds": [], "mode": "wiring", "orbit": 4593, "orders": [], "orders_excluded": 450, "pivot": null, "search_seconds": 4.411, "search_status": "order_budget", "status": "order_budget", "target": 41}
+{"bounds": [], "mode": "wiring", "orbit": 4595, "orders": [], "orders_excluded": 450, "pivot": null, "search_seconds": 3.898, "search_status": "order_budget", "status": "order_budget", "target": 41}
+{"mode": "wiring", "orbit": 4591, "orders_excluded": 358, "pivot": null, "search_seconds": 4.0, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 358}
+{"mode": "wiring", "orbit": 4592, "orders_excluded": 273, "pivot": null, "search_seconds": 3.838, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 273}
+{"mode": "wiring", "orbit": 4597, "orders_excluded": 182, "pivot": null, "search_seconds": 2.649, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 182}
+{"mode": "wiring", "orbit": 4594, "orders_excluded": 446, "pivot": null, "search_seconds": 4.451, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 446}
+{"mode": "wiring", "orbit": 4596, "orders_excluded": 261, "pivot": null, "search_seconds": 3.701, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 261}
+{"mode": "wiring", "orbit": 4598, "orders_excluded": 251, "pivot": null, "search_seconds": 3.429, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 251}
+{"mode": "wiring", "orbit": 4599, "orders_excluded": 144, "pivot": null, "search_seconds": 3.074, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 144}
+{"mode": "wiring", "orbit": 4600, "orders_excluded": 179, "pivot": null, "search_seconds": 3.057, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 179}
+{"mode": "wiring", "orbit": 4603, "orders_excluded": 184, "pivot": null, "search_seconds": 2.793, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 184}
+{"mode": "wiring", "orbit": 4604, "orders_excluded": 136, "pivot": null, "search_seconds": 2.747, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 136}
+{"mode": "wiring", "orbit": 4605, "orders_excluded": 190, "pivot": null, "search_seconds": 2.729, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 190}
+{"mode": "wiring", "orbit": 4602, "orders_excluded": 275, "pivot": null, "search_seconds": 3.872, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 275}
+{"bounds": [], "mode": "wiring", "orbit": 4608, "orders": [], "orders_excluded": 450, "pivot": null, "search_seconds": 3.845, "search_status": "order_budget", "status": "order_budget", "target": 41}
+{"mode": "wiring", "orbit": 4609, "orders_excluded": 328, "pivot": null, "search_seconds": 2.788, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 328}
+{"mode": "wiring", "orbit": 4607, "orders_excluded": 393, "pivot": null, "search_seconds": 3.342, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 393}
+{"mode": "wiring", "orbit": 4606, "orders_excluded": 437, "pivot": null, "search_seconds": 4.106, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 437}
+{"mode": "wiring", "orbit": 4610, "orders_excluded": 390, "pivot": null, "search_seconds": 3.575, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 390}
+{"mode": "wiring", "orbit": 4614, "orders_excluded": 159, "pivot": null, "search_seconds": 2.335, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 159}
+{"mode": "wiring", "orbit": 4615, "orders_excluded": 154, "pivot": null, "search_seconds": 2.484, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 154}
+{"mode": "wiring", "orbit": 4613, "orders_excluded": 371, "pivot": null, "search_seconds": 3.436, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 371}
+{"mode": "wiring", "orbit": 4612, "orders_excluded": 441, "pivot": null, "search_seconds": 4.143, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 441}
+{"mode": "wiring", "orbit": 4618, "orders_excluded": 146, "pivot": null, "search_seconds": 2.853, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 146}
+{"mode": "wiring", "orbit": 4616, "orders_excluded": 349, "pivot": null, "search_seconds": 4.255, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 349}
+{"mode": "wiring", "orbit": 4617, "orders_excluded": 303, "pivot": null, "search_seconds": 3.909, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 303}
+{"bounds": [], "mode": "wiring", "orbit": 4621, "orders": [], "orders_excluded": 450, "pivot": null, "search_seconds": 4.581, "search_status": "order_budget", "status": "order_budget", "target": 41}
+{"bounds": [], "mode": "wiring", "orbit": 4624, "orders": [], "orders_excluded": 450, "pivot": null, "search_seconds": 3.464, "search_status": "order_budget", "status": "order_budget", "target": 41}
+{"bounds": [], "mode": "wiring", "orbit": 4623, "orders": [], "orders_excluded": 450, "pivot": null, "search_seconds": 4.798, "search_status": "order_budget", "status": "order_budget", "target": 41}
+{"mode": "wiring", "orbit": 4619, "orders_excluded": 389, "pivot": null, "search_seconds": 4.177, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 389}
+{"mode": "wiring", "orbit": 4620, "orders_excluded": 405, "pivot": null, "search_seconds": 3.976, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 405}
+{"mode": "wiring", "orbit": 4622, "orders_excluded": 245, "pivot": null, "search_seconds": 3.716, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 245}
+{"bounds": [], "mode": "wiring", "orbit": 4625, "orders": [], "orders_excluded": 450, "pivot": null, "search_seconds": 4.052, "search_status": "order_budget", "status": "order_budget", "target": 41}
+{"mode": "wiring", "orbit": 4627, "orders_excluded": 218, "pivot": null, "search_seconds": 3.349, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 218}
+{"mode": "wiring", "orbit": 4626, "orders_excluded": 409, "pivot": null, "search_seconds": 4.374, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 409}
+{"bounds": [], "mode": "wiring", "orbit": 4631, "orders": [], "orders_excluded": 450, "pivot": null, "search_seconds": 4.283, "search_status": "order_budget", "status": "order_budget", "target": 41}
+{"mode": "wiring", "orbit": 4630, "orders_excluded": 314, "pivot": null, "search_seconds": 3.901, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 314}
+{"mode": "wiring", "orbit": 4628, "orders_excluded": 422, "pivot": null, "search_seconds": 4.669, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 422}
+{"mode": "wiring", "orbit": 4629, "orders_excluded": 358, "pivot": null, "search_seconds": 4.564, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 358}
+{"mode": "wiring", "orbit": 4633, "orders_excluded": 374, "pivot": null, "search_seconds": 4.558, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 374}
+{"mode": "wiring", "orbit": 4632, "orders_excluded": 352, "pivot": null, "search_seconds": 4.856, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 352}
+{"mode": "wiring", "orbit": 4634, "orders_excluded": 411, "pivot": null, "search_seconds": 4.791, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 411}
+{"mode": "wiring", "orbit": 4635, "orders_excluded": 294, "pivot": null, "search_seconds": 4.444, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 294}
+{"mode": "wiring", "orbit": 4637, "orders_excluded": 230, "pivot": null, "search_seconds": 3.714, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 230}
+{"mode": "wiring", "orbit": 4638, "orders_excluded": 203, "pivot": null, "search_seconds": 3.45, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 203}
+{"bounds": [], "mode": "wiring", "orbit": 4643, "orders": [], "orders_excluded": 450, "pivot": null, "search_seconds": 3.921, "search_status": "order_budget", "status": "order_budget", "target": 41}
+{"mode": "wiring", "orbit": 4642, "orders_excluded": 233, "pivot": null, "search_seconds": 2.939, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 233}
+{"mode": "wiring", "orbit": 4636, "orders_excluded": 447, "pivot": null, "search_seconds": 5.544, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 447}
+{"mode": "wiring", "orbit": 4639, "orders_excluded": 414, "pivot": null, "search_seconds": 4.891, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 414}
+{"mode": "wiring", "orbit": 4640, "orders_excluded": 423, "pivot": null, "search_seconds": 4.792, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 423}
+{"mode": "wiring", "orbit": 4641, "orders_excluded": 421, "pivot": null, "search_seconds": 4.587, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 421}
+{"mode": "wiring", "orbit": 4645, "orders_excluded": 316, "pivot": null, "search_seconds": 2.826, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 316}
+{"mode": "wiring", "orbit": 4646, "orders_excluded": 255, "pivot": null, "search_seconds": 3.603, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 255}
+{"mode": "wiring", "orbit": 4644, "orders_excluded": 357, "pivot": null, "search_seconds": 4.088, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 357}
+{"mode": "wiring", "orbit": 4650, "orders_excluded": 169, "pivot": null, "search_seconds": 2.309, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 169}
+{"mode": "wiring", "orbit": 4649, "orders_excluded": 160, "pivot": null, "search_seconds": 2.64, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 160}
+{"mode": "wiring", "orbit": 4651, "orders_excluded": 275, "pivot": null, "search_seconds": 2.679, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 275}
+{"mode": "wiring", "orbit": 4653, "orders_excluded": 146, "pivot": null, "search_seconds": 2.048, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 146}
+{"mode": "wiring", "orbit": 4648, "orders_excluded": 301, "pivot": null, "search_seconds": 4.014, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 301}
+{"mode": "wiring", "orbit": 4647, "orders_excluded": 324, "pivot": null, "search_seconds": 4.128, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 324}
+{"mode": "wiring", "orbit": 4652, "orders_excluded": 286, "pivot": null, "search_seconds": 2.8, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 286}
+{"mode": "wiring", "orbit": 4654, "orders_excluded": 172, "pivot": null, "search_seconds": 1.92, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 172}
+{"mode": "wiring", "orbit": 4655, "orders_excluded": 232, "pivot": null, "search_seconds": 2.352, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 232}
+{"mode": "wiring", "orbit": 4657, "orders_excluded": 174, "pivot": null, "search_seconds": 2.634, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 174}
+{"mode": "wiring", "orbit": 4656, "orders_excluded": 272, "pivot": null, "search_seconds": 3.131, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 272}
+{"mode": "wiring", "orbit": 4659, "orders_excluded": 237, "pivot": null, "search_seconds": 3.236, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 237}
+{"mode": "wiring", "orbit": 4663, "orders_excluded": 198, "pivot": null, "search_seconds": 2.427, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 198}
+{"mode": "wiring", "orbit": 4660, "orders_excluded": 255, "pivot": null, "search_seconds": 3.189, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 255}
+{"mode": "wiring", "orbit": 4662, "orders_excluded": 241, "pivot": null, "search_seconds": 3.134, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 241}
+{"mode": "wiring", "orbit": 4666, "orders_excluded": 239, "pivot": null, "search_seconds": 2.37, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 239}
+{"mode": "wiring", "orbit": 4661, "orders_excluded": 358, "pivot": null, "search_seconds": 3.694, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 358}
+{"mode": "wiring", "orbit": 4667, "orders_excluded": 229, "pivot": null, "search_seconds": 2.135, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 229}
+{"mode": "wiring", "orbit": 4664, "orders_excluded": 331, "pivot": null, "search_seconds": 3.7, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 331}
+{"mode": "wiring", "orbit": 4665, "orders_excluded": 352, "pivot": null, "search_seconds": 3.744, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 352}
+{"mode": "wiring", "orbit": 4668, "orders_excluded": 176, "pivot": null, "search_seconds": 2.446, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 176}
+{"mode": "wiring", "orbit": 4670, "orders_excluded": 164, "pivot": null, "search_seconds": 2.395, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 164}
+{"mode": "wiring", "orbit": 4672, "orders_excluded": 200, "pivot": null, "search_seconds": 2.737, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 200}
+{"mode": "wiring", "orbit": 4671, "orders_excluded": 308, "pivot": null, "search_seconds": 3.619, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 308}
+{"mode": "wiring", "orbit": 4673, "orders_excluded": 331, "pivot": null, "search_seconds": 3.389, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 331}
+{"mode": "wiring", "orbit": 4675, "orders_excluded": 363, "pivot": null, "search_seconds": 3.269, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 363}
+{"bounds": [], "mode": "wiring", "orbit": 4677, "orders": [], "orders_excluded": 450, "pivot": null, "search_seconds": 4.143, "search_status": "order_budget", "status": "order_budget", "target": 41}
+{"mode": "wiring", "orbit": 4676, "orders_excluded": 267, "pivot": null, "search_seconds": 2.981, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 267}
+{"mode": "wiring", "orbit": 4674, "orders_excluded": 367, "pivot": null, "search_seconds": 3.787, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 367}
+{"mode": "wiring", "orbit": 4678, "orders_excluded": 149, "pivot": null, "search_seconds": 2.32, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 149}
+{"bounds": [], "mode": "wiring", "orbit": 4681, "orders": [], "orders_excluded": 450, "pivot": null, "search_seconds": 3.179, "search_status": "order_budget", "status": "order_budget", "target": 41}
+{"mode": "wiring", "orbit": 4680, "orders_excluded": 305, "pivot": null, "search_seconds": 2.824, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 305}
+{"bounds": [], "mode": "wiring", "orbit": 4683, "orders": [], "orders_excluded": 450, "pivot": null, "search_seconds": 4.176, "search_status": "order_budget", "status": "order_budget", "target": 41}
+{"mode": "wiring", "orbit": 4679, "orders_excluded": 441, "pivot": null, "search_seconds": 4.614, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 441}
+{"mode": "wiring", "orbit": 4682, "orders_excluded": 243, "pivot": null, "search_seconds": 3.408, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 243}
+{"mode": "wiring", "orbit": 4684, "orders_excluded": 258, "pivot": null, "search_seconds": 3.374, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 258}
+{"mode": "wiring", "orbit": 4685, "orders_excluded": 365, "pivot": null, "search_seconds": 3.574, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 365}
+{"mode": "wiring", "orbit": 4686, "orders_excluded": 360, "pivot": null, "search_seconds": 4.025, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 360}
+{"mode": "wiring", "orbit": 4688, "orders_excluded": 325, "pivot": null, "search_seconds": 3.781, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 325}
+{"mode": "wiring", "orbit": 4687, "orders_excluded": 409, "pivot": null, "search_seconds": 4.545, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 409}
+{"mode": "wiring", "orbit": 4689, "orders_excluded": 272, "pivot": null, "search_seconds": 3.341, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 272}
+{"bounds": [], "mode": "wiring", "orbit": 4691, "orders": [], "orders_excluded": 450, "pivot": null, "search_seconds": 4.175, "search_status": "order_budget", "status": "order_budget", "target": 41}
+{"bounds": [], "mode": "wiring", "orbit": 4693, "orders": [], "orders_excluded": 450, "pivot": null, "search_seconds": 3.946, "search_status": "order_budget", "status": "order_budget", "target": 41}
+{"mode": "wiring", "orbit": 4692, "orders_excluded": 236, "pivot": null, "search_seconds": 2.725, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 236}
+{"mode": "wiring", "orbit": 4690, "orders_excluded": 254, "pivot": null, "search_seconds": 3.688, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 254}
+{"mode": "wiring", "orbit": 4694, "orders_excluded": 225, "pivot": null, "search_seconds": 3.055, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 225}
+{"bounds": [], "mode": "wiring", "orbit": 4698, "orders": [], "orders_excluded": 450, "pivot": null, "search_seconds": 3.042, "search_status": "order_budget", "status": "order_budget", "target": 41}
+{"mode": "wiring", "orbit": 4695, "orders_excluded": 257, "pivot": null, "search_seconds": 3.509, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 257}
+{"mode": "wiring", "orbit": 4699, "orders_excluded": 252, "pivot": null, "search_seconds": 3.14, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 252}
+{"mode": "wiring", "orbit": 4697, "orders_excluded": 394, "pivot": null, "search_seconds": 3.759, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 394}
+{"mode": "wiring", "orbit": 4696, "orders_excluded": 442, "pivot": null, "search_seconds": 4.448, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 442}
+{"mode": "wiring", "orbit": 4702, "orders_excluded": 204, "pivot": null, "search_seconds": 3.005, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 204}
+{"bounds": [], "mode": "wiring", "orbit": 4704, "orders": [], "orders_excluded": 450, "pivot": null, "search_seconds": 4.206, "search_status": "order_budget", "status": "order_budget", "target": 41}
+{"mode": "wiring", "orbit": 4700, "orders_excluded": 398, "pivot": null, "search_seconds": 4.061, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 398}
+{"mode": "wiring", "orbit": 4701, "orders_excluded": 295, "pivot": null, "search_seconds": 3.807, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 295}
+{"mode": "wiring", "orbit": 4703, "orders_excluded": 312, "pivot": null, "search_seconds": 3.594, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 312}
+{"bounds": [], "mode": "wiring", "orbit": 4706, "orders": [], "orders_excluded": 450, "pivot": null, "search_seconds": 3.806, "search_status": "order_budget", "status": "order_budget", "target": 41}
+{"mode": "wiring", "orbit": 4705, "orders_excluded": 424, "pivot": null, "search_seconds": 4.105, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 424}
+{"mode": "wiring", "orbit": 4707, "orders_excluded": 402, "pivot": null, "search_seconds": 3.642, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 402}
+{"mode": "wiring", "orbit": 4709, "orders_excluded": 329, "pivot": null, "search_seconds": 3.665, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 329}
+{"mode": "wiring", "orbit": 4708, "orders_excluded": 281, "pivot": null, "search_seconds": 3.699, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 281}
+{"bounds": [], "mode": "wiring", "orbit": 4713, "orders": [], "orders_excluded": 450, "pivot": null, "search_seconds": 4.211, "search_status": "order_budget", "status": "order_budget", "target": 41}
+{"mode": "wiring", "orbit": 4711, "orders_excluded": 259, "pivot": null, "search_seconds": 3.315, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 259}
+{"mode": "wiring", "orbit": 4710, "orders_excluded": 353, "pivot": null, "search_seconds": 3.655, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 353}
+{"mode": "wiring", "orbit": 4712, "orders_excluded": 302, "pivot": null, "search_seconds": 3.783, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 302}
+{"mode": "wiring", "orbit": 4714, "orders_excluded": 446, "pivot": null, "search_seconds": 4.088, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 446}
+{"mode": "wiring", "orbit": 4721, "orders_excluded": 180, "pivot": null, "search_seconds": 2.222, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 180}
+{"bounds": [], "mode": "wiring", "orbit": 4720, "orders": [], "orders_excluded": 450, "pivot": null, "search_seconds": 4.184, "search_status": "order_budget", "status": "order_budget", "target": 41}
+{"mode": "wiring", "orbit": 4715, "orders_excluded": 353, "pivot": null, "search_seconds": 4.105, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 353}
+{"mode": "wiring", "orbit": 4716, "orders_excluded": 277, "pivot": null, "search_seconds": 3.457, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 277}
+{"mode": "wiring", "orbit": 4719, "orders_excluded": 266, "pivot": null, "search_seconds": 2.919, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 266}
+{"mode": "wiring", "orbit": 4718, "orders_excluded": 311, "pivot": null, "search_seconds": 3.415, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 311}
+{"mode": "wiring", "orbit": 4717, "orders_excluded": 347, "pivot": null, "search_seconds": 3.618, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 347}
+{"mode": "wiring", "orbit": 4722, "orders_excluded": 376, "pivot": null, "search_seconds": 4.123, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 376}
+{"bounds": [], "mode": "wiring", "orbit": 4725, "orders": [], "orders_excluded": 450, "pivot": null, "search_seconds": 3.711, "search_status": "order_budget", "status": "order_budget", "target": 41}
+{"mode": "wiring", "orbit": 4723, "orders_excluded": 360, "pivot": null, "search_seconds": 3.661, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 360}
+{"mode": "wiring", "orbit": 4729, "orders_excluded": 328, "pivot": null, "search_seconds": 2.764, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 328}
+{"mode": "wiring", "orbit": 4724, "orders_excluded": 239, "pivot": null, "search_seconds": 3.416, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 239}
+{"mode": "wiring", "orbit": 4728, "orders_excluded": 296, "pivot": null, "search_seconds": 3.499, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 296}
+{"mode": "wiring", "orbit": 4727, "orders_excluded": 312, "pivot": null, "search_seconds": 3.524, "search_status": "unsat", "status": "unsat", "target": 41, "verified_orders": 312}

@@ -1,0 +1,4 @@
+row_index,support,symmetries,row_orders,checked,matching_excluded,wiring_excluded,unknown,possible
+4,3+5,60,1,20160,10340,9820,0,0
+232,3+5,60,1,20160,9020,11140,0,0
+319,3+5,60,1,20160,8871,11289,0,0

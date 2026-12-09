@@ -1,0 +1,3810 @@
+{
+  "target": 58,
+  "polar": true,
+  "groups": {
+    "Z20": [
+      {
+        "deleted": [
+          0,
+          1
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          0,
+          2
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          0,
+          3
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          0,
+          4
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          0,
+          5
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          0,
+          6
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          0,
+          7
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          0,
+          8
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          0,
+          9
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          0,
+          10
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 16,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          0,
+          11
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          0,
+          12
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          0,
+          13
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          0,
+          14
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          0,
+          15
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          0,
+          16
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          0,
+          17
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          0,
+          18
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          0,
+          19
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          1,
+          2
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          1,
+          3
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          1,
+          4
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          1,
+          5
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          1,
+          6
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          1,
+          7
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          1,
+          8
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          1,
+          9
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          1,
+          10
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          1,
+          11
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          1,
+          12
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          1,
+          13
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          1,
+          14
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          1,
+          15
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          1,
+          16
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          1,
+          17
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          1,
+          18
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 16,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          1,
+          19
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          2,
+          3
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          2,
+          4
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 96,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          2,
+          5
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          2,
+          6
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 40,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          2,
+          7
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          2,
+          8
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 54,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          2,
+          9
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 16,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          2,
+          10
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 16,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          2,
+          11
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          2,
+          12
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 124,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          2,
+          13
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          2,
+          14
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 40,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          2,
+          15
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          2,
+          16
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 14,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          2,
+          17
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          2,
+          18
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 28,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          2,
+          19
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 16,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          3,
+          4
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          3,
+          5
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          3,
+          6
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          3,
+          7
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          3,
+          8
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          3,
+          9
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          3,
+          10
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          3,
+          11
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          3,
+          12
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          3,
+          13
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          3,
+          14
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 16,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          3,
+          15
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          3,
+          16
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          3,
+          17
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          3,
+          18
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          3,
+          19
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          4,
+          5
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          4,
+          6
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 54,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          4,
+          7
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          4,
+          8
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 14,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          4,
+          9
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          4,
+          10
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 40,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          4,
+          11
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          4,
+          12
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 14,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          4,
+          13
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          4,
+          14
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 124,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          4,
+          15
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          4,
+          16
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 126,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          4,
+          17
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          4,
+          18
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 14,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          4,
+          19
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          5,
+          6
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          5,
+          7
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          5,
+          8
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          5,
+          9
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          5,
+          10
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 16,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          5,
+          11
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          5,
+          12
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          5,
+          13
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          5,
+          14
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          5,
+          15
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          5,
+          16
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          5,
+          17
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          5,
+          18
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          5,
+          19
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          6,
+          7
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 16,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          6,
+          8
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 14,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          6,
+          9
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          6,
+          10
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 16,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          6,
+          11
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          6,
+          12
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 96,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          6,
+          13
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          6,
+          14
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 28,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          6,
+          15
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          6,
+          16
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 124,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          6,
+          17
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 16,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          6,
+          18
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 40,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          6,
+          19
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          7,
+          8
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          7,
+          9
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          7,
+          10
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          7,
+          11
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          7,
+          12
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          7,
+          13
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          7,
+          14
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          7,
+          15
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          7,
+          16
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          7,
+          17
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          7,
+          18
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          7,
+          19
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          8,
+          9
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          8,
+          10
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 40,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          8,
+          11
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          8,
+          12
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 126,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          8,
+          13
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          8,
+          14
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 96,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          8,
+          15
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          8,
+          16
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 14,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          8,
+          17
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          8,
+          18
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 124,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          8,
+          19
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          9,
+          10
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          9,
+          11
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          9,
+          12
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          9,
+          13
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          9,
+          14
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          9,
+          15
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          9,
+          16
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          9,
+          17
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          9,
+          18
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          9,
+          19
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          10,
+          11
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          10,
+          12
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 40,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          10,
+          13
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          10,
+          14
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 16,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          10,
+          15
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 16,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          10,
+          16
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 40,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          10,
+          17
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          10,
+          18
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 16,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          10,
+          19
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          11,
+          12
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          11,
+          13
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          11,
+          14
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          11,
+          15
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          11,
+          16
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          11,
+          17
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          11,
+          18
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 16,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          11,
+          19
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          12,
+          13
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          12,
+          14
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 14,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          12,
+          15
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          12,
+          16
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 14,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          12,
+          17
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          12,
+          18
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 54,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          12,
+          19
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          13,
+          14
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 16,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          13,
+          15
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          13,
+          16
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          13,
+          17
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          13,
+          18
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          13,
+          19
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          14,
+          15
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          14,
+          16
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 54,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          14,
+          17
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          14,
+          18
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 40,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          14,
+          19
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          15,
+          16
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          15,
+          17
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          15,
+          18
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          15,
+          19
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          16,
+          17
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          16,
+          18
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 96,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          16,
+          19
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          17,
+          18
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          17,
+          19
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          18,
+          19
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      }
+    ],
+    "Z5 x Z2 x Z2": [
+      {
+        "deleted": [
+          0,
+          1
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 16,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          0,
+          2
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 16,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          0,
+          3
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 16,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          0,
+          4
+        ],
+        "seed_triples": 43,
+        "retained_tangents": 11,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          0,
+          5
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          0,
+          6
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          0,
+          7
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          0,
+          8
+        ],
+        "seed_triples": 43,
+        "retained_tangents": 11,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          0,
+          9
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          0,
+          10
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          0,
+          11
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          0,
+          12
+        ],
+        "seed_triples": 43,
+        "retained_tangents": 11,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          0,
+          13
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          0,
+          14
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          0,
+          15
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          0,
+          16
+        ],
+        "seed_triples": 43,
+        "retained_tangents": 11,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          0,
+          17
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          0,
+          18
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          0,
+          19
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 15,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          1,
+          2
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          1,
+          3
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          1,
+          4
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          1,
+          5
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          1,
+          6
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          1,
+          7
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          1,
+          8
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          1,
+          9
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          1,
+          10
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          1,
+          11
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          1,
+          12
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          1,
+          13
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          1,
+          14
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          1,
+          15
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          1,
+          16
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          1,
+          17
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          1,
+          18
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          1,
+          19
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          2,
+          3
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          2,
+          4
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          2,
+          5
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          2,
+          6
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          2,
+          7
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          2,
+          8
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          2,
+          9
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          2,
+          10
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          2,
+          11
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          2,
+          12
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          2,
+          13
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          2,
+          14
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          2,
+          15
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          2,
+          16
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          2,
+          17
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          2,
+          18
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          2,
+          19
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          3,
+          4
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          3,
+          5
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          3,
+          6
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          3,
+          7
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          3,
+          8
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          3,
+          9
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          3,
+          10
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          3,
+          11
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          3,
+          12
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          3,
+          13
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          3,
+          14
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          3,
+          15
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          3,
+          16
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          3,
+          17
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          3,
+          18
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          3,
+          19
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          4,
+          5
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          4,
+          6
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          4,
+          7
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          4,
+          8
+        ],
+        "seed_triples": 43,
+        "retained_tangents": 10,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          4,
+          9
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 14,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          4,
+          10
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 14,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          4,
+          11
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 14,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          4,
+          12
+        ],
+        "seed_triples": 43,
+        "retained_tangents": 10,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          4,
+          13
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          4,
+          14
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          4,
+          15
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          4,
+          16
+        ],
+        "seed_triples": 44,
+        "retained_tangents": 9,
+        "matchings": 204,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          4,
+          17
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          4,
+          18
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          4,
+          19
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          5,
+          6
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          5,
+          7
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          5,
+          8
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          5,
+          9
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          5,
+          10
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          5,
+          11
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          5,
+          12
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 14,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          5,
+          13
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          5,
+          14
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          5,
+          15
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          5,
+          16
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          5,
+          17
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          5,
+          18
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          5,
+          19
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          6,
+          7
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          6,
+          8
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          6,
+          9
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          6,
+          10
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          6,
+          11
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          6,
+          12
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 14,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          6,
+          13
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          6,
+          14
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          6,
+          15
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          6,
+          16
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          6,
+          17
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          6,
+          18
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          6,
+          19
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          7,
+          8
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          7,
+          9
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          7,
+          10
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          7,
+          11
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          7,
+          12
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 14,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          7,
+          13
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          7,
+          14
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          7,
+          15
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          7,
+          16
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          7,
+          17
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          7,
+          18
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          7,
+          19
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          8,
+          9
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          8,
+          10
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          8,
+          11
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          8,
+          12
+        ],
+        "seed_triples": 44,
+        "retained_tangents": 9,
+        "matchings": 204,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          8,
+          13
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          8,
+          14
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          8,
+          15
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          8,
+          16
+        ],
+        "seed_triples": 43,
+        "retained_tangents": 10,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          8,
+          17
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 14,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          8,
+          18
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 14,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          8,
+          19
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 14,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          9,
+          10
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          9,
+          11
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          9,
+          12
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          9,
+          13
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          9,
+          14
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          9,
+          15
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          9,
+          16
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          9,
+          17
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          9,
+          18
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          9,
+          19
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          10,
+          11
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          10,
+          12
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          10,
+          13
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          10,
+          14
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          10,
+          15
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          10,
+          16
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          10,
+          17
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          10,
+          18
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          10,
+          19
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          11,
+          12
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          11,
+          13
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          11,
+          14
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          11,
+          15
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          11,
+          16
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          11,
+          17
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          11,
+          18
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          11,
+          19
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          12,
+          13
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          12,
+          14
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          12,
+          15
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          12,
+          16
+        ],
+        "seed_triples": 43,
+        "retained_tangents": 10,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          12,
+          17
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          12,
+          18
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          12,
+          19
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          13,
+          14
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          13,
+          15
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          13,
+          16
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 14,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          13,
+          17
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          13,
+          18
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          13,
+          19
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          14,
+          15
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          14,
+          16
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 14,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          14,
+          17
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          14,
+          18
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          14,
+          19
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          15,
+          16
+        ],
+        "seed_triples": 41,
+        "retained_tangents": 14,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          15,
+          17
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          15,
+          18
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          15,
+          19
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          16,
+          17
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          16,
+          18
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          16,
+          19
+        ],
+        "seed_triples": 42,
+        "retained_tangents": 13,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          17,
+          18
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          17,
+          19
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      },
+      {
+        "deleted": [
+          18,
+          19
+        ],
+        "seed_triples": 40,
+        "retained_tangents": 17,
+        "matchings": 0,
+        "pairs": 0
+      }
+    ]
+  }
+}
