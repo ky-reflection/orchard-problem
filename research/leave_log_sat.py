@@ -16,13 +16,13 @@ from pysat.solvers import Solver
 
 from grid_affine_signs import affine_chart_formula
 from grid_cycle_cover_sat import closed_cycle_clauses, cycle_third_options
-from grid_incidence_obstructions import (excluded_four_cycles, excluded_three_cycles, excluded_two_disjoint_cycles,
-                                         same_neighbor_chart_cycles)
+from grid_incidence_obstructions import (conic_obstruction, excluded_four_cycles, excluded_three_cycles,
+                                         excluded_two_disjoint_cycles, same_neighbor_chart_cycles)
 from grid_log_distances import certificate_premises, equal_distance_obstruction
 from leave_axis_obstructions import axis_clauses
 from leave_chart_matchings import interchangeable_pairs, matchings
 from leave_affine_refutations import LearnedAffineCuts
-from leave_incidence_sat import checkpoint, incidence_clauses, initialize, leaf_chart_bound, model_cuts, model_table
+from leave_incidence_sat import checkpoint, conic_clause, incidence_clauses, initialize, leaf_chart_bound, model_cuts, model_table
 from leave_quadratic_gaps import find_certificate as find_quadratic_gap, quadratic_gap_clause
 
 
@@ -199,7 +199,7 @@ def write_terminal_cnf(path, clauses):
 def solve_case(task):
     (index, cube, graph, fixed, ordinary_orders, models, conflicts, name, exact, additive, quadratic,
      timeout, directory, degree_three_digest, four_cycle_digest, degree_one_digest, two_cycles, affine_signs,
-     affine_seeds, affine_incidence_symmetry, affine_core_transport, nine_point_cuts) = task
+     affine_seeds, affine_incidence_symmetry, affine_core_transport, nine_point_cuts, incidence_first) = task
     complete_degrees = tuple(degree for degree, digest in ((1, degree_one_digest), (3, degree_three_digest)) if digest)
     cycle_kind = "audited_three_cycle" if degree_one_digest else "degree_three_cycle"
     start = perf_counter()
@@ -226,8 +226,9 @@ def solve_case(task):
     choices, _ = leaf_chart_bound(graph)
     incidence_counts = Counter()
 
-    def derive(triples):
-        third = model_table(triples, variables, graph)
+    def derive(triples, third=None):
+        if third is None:
+            third = model_table(triples, variables, graph)
         if complete_degrees:
             shorter = {tuple(sorted(-variables[t] for t in premises))
                        for premises in islice(excluded_three_cycles(third, complete_degrees), 16)}
@@ -277,6 +278,8 @@ def solve_case(task):
         metadata["affine_core_transport"] = True
     if nine_point_cuts:
         metadata["nine_point_cuts"] = True
+    if incidence_first:
+        metadata["incidence_first"] = True
     if additive:
         metadata["additive"] = True
     if quadratic:
@@ -298,18 +301,25 @@ def solve_case(task):
             clauses.extend(affine.seeds)
 
         def cuts_for(triples, new):
+            third = model_table(triples, variables, graph) if nine_point_cuts or incidence_first else None
+            if incidence_first and (short := incidence_clauses(third, triples, variables, 16)):
+                incidence_counts.update(short.values())
+                return list(short)
             if nine_point_cuts:
-                third = model_table(triples, variables, graph)
                 if obstruction := find_nine_point_obstruction(third, triples):
                     kind, premises = obstruction
                     incidence_counts[kind] += 1
                     return [tuple(sorted(-variables[t] for t in premises))]
+            if incidence_first and graph["vertices"] == 20 and len(triples) == 58:
+                if conic := conic_obstruction(third, triples):
+                    incidence_counts["conic"] += 1
+                    return [conic_clause(variables, conic)]
             if affine and not affine_signs:
                 clause = affine.clause(triples, new)
                 if clause is not None:
                     incidence_counts["affine_core"] += 1
                     return [clause]
-            return derive(triples)
+            return derive(triples, third)
 
         for record in records:
             derived = cuts_for(tuple(map(tuple, json.loads(record))), False)
@@ -457,6 +467,7 @@ def main():
                         help="choose which point of the infinity triple has a fixed matching")
     parser.add_argument("--axis-pair-symmetry", action="store_true", help="normalize interchangeable pairs in a fixed matching")
     parser.add_argument("--nine-point-cuts", action="store_true", help="exclude two nine-point obstructions in a fixed matching")
+    parser.add_argument("--incidence-first", action="store_true", help="try short incidence and conic proofs before affine cores")
     parser.add_argument("--checkpoint-dir", type=Path)
     args = parser.parse_args()
     catalogue = json.loads(args.charts.read_text())["graphs"]
@@ -553,7 +564,7 @@ def main():
                           args.solver, args.exact, args.additive, args.quadratic_gaps, args.timeout, args.checkpoint_dir,
                           degree_three_digest, four_cycle_digest, degree_one_digest, args.two_cycle_cuts,
                           args.affine_signs, args.learn_affine, args.affine_signs and args.axis_pair_symmetry,
-                          args.transport_affine, args.nine_point_cuts))
+                          args.transport_affine, args.nine_point_cuts, args.incidence_first))
     with ProcessPoolExecutor(max_workers=args.jobs, **seed_arguments) as pool:
         for task in as_completed(pool.submit(solve_case, item) for item in tasks):
             print(json.dumps(task.result(), separators=(",", ":")), flush=True)
