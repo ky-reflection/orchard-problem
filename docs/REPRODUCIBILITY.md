@@ -39,7 +39,7 @@ Each check in [scripts/verify.py](../scripts/verify.py) either inspects archived
 
 | Invocation | Mode | What it checks |
 | --- | --- | --- |
-| `python scripts/verify.py` | Exact arithmetic | Checks the threshold arithmetic, including the 3,306 through 3,436 residual and charge bounds |
+| `python scripts/verify.py` | Exact arithmetic | Checks the threshold arithmetic, including the 3,305 through 3,436 residual and charge bounds |
 | `python scripts/verify.py` | Archived coverage check | Reads archived coverage and verdicts for 17, 19, and 20 points without repeating their full upstream enumerations |
 | `python scripts/verify.py` | Live exact recomputation | Recounts exact projective lines for the 19-point 52-line and 20-point 57-line constructions and rechecks a polynomial identity used at 20 points and 59 lines |
 | `--replay-18` | Live C++20 enumeration | Builds the C++20 checker and replays all seven supports (65,842,560 axis-order pairs per target) for both 47-line and 48-line targets at 18 points |

@@ -67,7 +67,7 @@ def read_csv(name):
 
 def verify_global_threshold():
     threshold = 3_426
-    lower_threshold = 3_306
+    lower_threshold = 3_305
     interval_budget = Fraction(102, 5)
     interval_rebate = Fraction(612, 5)
     partner_interval_weight = 9
@@ -1895,6 +1895,34 @@ def verify_smaller_anchored_covers(n, rich, available, deficit, conic_pairs, ind
                 raise RuntimeError(f"The small-cap anchors fit at n={n}, X={rich}, caps {first} and {anchor}")
 
 
+@lru_cache(maxsize=None)
+def rich_line_point_bound(pairs, maximum):
+    """Maximize the sum of rich-line sizes over exact pair partitions."""
+    if pairs == 0:
+        return 0
+    best = None
+    for size in range(5, maximum + 1):
+        cost = comb(size, 2)
+        if cost > pairs:
+            break
+        smaller = rich_line_point_bound(pairs - cost, size)
+        if smaller is not None:
+            best = max(best or 0, size + smaller)
+    return best
+
+
+def lower_rich_line_profiles(n):
+    for rich in (0, 10, *range(15, 285)):
+        if n != 3305 or rich == 0:
+            conic_pairs = max((k for k in range(6, 16) if comb(k, 2) <= rich), default=0)
+            yield rich, conic_pairs, rich // 2
+            continue
+        for longest in range(5, 1 + (1 + isqrt(1 + 8 * rich)) // 2):
+            remainder = rich_line_point_bound(rich - comb(longest, 2), longest)
+            if remainder is not None:
+                yield rich, longest if longest >= 6 else 0, longest + remainder
+
+
 def verify_lower_pencil_range(start, stop):
     for n in range(start, stop):
         verify_low_pivot(n, n + 1, group=2, cover_cap=700, strip_span=19,
@@ -1907,8 +1935,8 @@ def verify_lower_pencil_range(start, stop):
         if interval_and_partner_cost(n, 285, rebate)[1] >= 10 * minimum_charge * n:
             raise RuntimeError(f"The strip-charge bound fails at {n} points")
 
-        for rich in (0, 10, *range(15, 285)):
-            available = n - rich // 2
+        for rich, conic_pairs, ineligible in lower_rich_line_profiles(n):
+            available = n - ineligible
             _, partner_cost = interval_and_partner_cost(n, rich, rebate)
             if partner_cost < 10 * minimum_charge * n:
                 continue
@@ -1916,6 +1944,8 @@ def verify_lower_pencil_range(start, stop):
                 n, available, 18, 0, 37, 701, partner_cost, n - 4 - rebate, 0, n // 8 + 1,
             )
             weight = {3307: 2, 3314: 6, 3316: 4, 3318: 4, 3320: 4, 3321: 8, 3322: 4, 3323: 2, 3325: 2}.get(n, 0) if rich == 0 else 0
+            if n == 3305 and (rich == 0 or (rich, conic_pairs) == (91, 14)):
+                weight = 2
             cases = ((weight, None),)
             if n in (3311, 3313, 3315) and rich == 0:
                 cases = ((14, (0,)), (10, (2,)), (8, (4,)), (0, (6, 8)))
@@ -1931,7 +1961,6 @@ def verify_lower_pencil_range(start, stop):
                 cases = ((2, None),)
             elif n == 3306 and 15 <= rich <= 22:
                 cases = ((2, None),)
-            conic_pairs = max((k for k in range(6, 16) if comb(k, 2) <= rich), default=0)
             pairs_on_two = (pair_cut - 2) // 2
             pair_floor, odd_pair = divmod(pairs_on_two, 2)
             all_cubic = 18 * pair_floor + odd_pair
@@ -1945,7 +1974,7 @@ def verify_lower_pencil_range(start, stop):
             one_cubic = (individual - 1) // 2 + 18 * conic_pairs
             # At least four nontriple partners are uncovered at each pivot on a rich line.
             # The strip-charge floor then gives minimum charge 194 + parity at those pivots.
-            deficit = 1232 + 202 * rich - (12 - (n - 1) % 2) * (rich // 2) + 206 * rebate
+            deficit = 1232 + 202 * rich - (12 - (n - 1) % 2) * ineligible + 206 * rebate
             losses = {}
             for weight, _ in cases:
                 maximum_omissions = last + 10 + 2 * weight

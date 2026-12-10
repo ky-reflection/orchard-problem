@@ -1772,7 +1772,7 @@ This contradicts the assumed improvement in all cases.
 \section{An explicit threshold for arbitrary configurations}
 
 \begin{proposition}\label{prop:global-threshold}
-For every $n\ge N=3{,}306$, the maximum number of three-point
+For every $n\ge N=3{,}305$, the maximum number of three-point
 lines determined by $n$ distinct points of the real plane is $\F(n)$.
 \end{proposition}
 
@@ -2845,7 +2845,7 @@ points. Averaging bounds the total assigned to the $t$ components
 by $109ts_0/2000$, less than the retained count even at $t=18$
 because $(38/1000)s_0>68$.
 
-For $3306\le n<3650$, let
+For $3305\le n<3650$, let
 $s=\max(n-\lfloor X/2\rfloor,\lceil7n/12\rceil)\le s_0$.
 The two-cubic cutoff $Z_2$ follows from
 $10v(s+306-v)\le8B_R+B_J$. If one component is a conic,
@@ -5990,7 +5990,7 @@ by $M\le404-19k$. In turn $k\le5$ forces $M\ge345$
 and $k\le3$. The last inequality with $k\le3$ gives
 $M\ge416>385$. This excludes the last cover at $3427$.
 
-\paragraph{The sizes from $3306$ to $3436$.}
+\paragraph{The sizes from $3305$ to $3436$.}
 The two-component test gives $37r_p+u_p\ge701$, so
 $J_p\ge190+e$, where $e=(n-1)\bmod2$.
 The partner budget forces $X<285$. The two-cubic cutoff is
@@ -6688,7 +6688,7 @@ in that case. Add the large-cubic users of either
 anchor and at most six omissions. Both upper bounds
 are below the cap-five charge lower bound.
 
-\paragraph{The residual argument from $3306$ to $3436$.}
+\paragraph{The residual argument from $3305$ to $3436$.}
 We use the floor $37r_p+u_p\ge701$ and the corresponding
 eligible charge deficit throughout this range. For two
 twenty-cubic covers sharing just one cubic, use the notation
@@ -7057,7 +7057,7 @@ most $160$ units below charge $207$, or $180$ below $209$,
 and there are at most ten such pivots. The numerical checks
 use $s=n-\lfloor X/2\rfloor\le s_0$ on the right-hand sides.
 
-\paragraph{Using the smaller omission caps from $3306$ through $3341$.}
+\paragraph{Using the smaller omission caps from $3305$ through $3341$.}
 The charge coefficient of a four-point line in the
 estimate before \eqref{eq:threshold-extended-charge} is
 $108$, whereas its six pairs have allowance $6\cdot206$.
@@ -7068,7 +7068,7 @@ In particular $X=0$ then gives $L=3$ and $L_2=6$.
 
 Write $e=(n-1)\bmod 2$. Use the caps of parity $e$ from
 $e$ through $v=e+6$ for $3332\le n\le3341$, and through
-$v=e+8$ for $3306\le n\le3331$. In the latter range a pivot
+$v=e+8$ for $3305\le n\le3331$. In the latter range a pivot
 with at least twenty-one strips has charge at least
 $210+e$. A pivot with at most eighteen strips has charge
 at least $215$. Thus the charge calculation through $200+v$
@@ -7594,6 +7594,33 @@ the unweighted count at $3308$, $3309$, and $3310$.
 At $3306$ use weight two for $15\le X\le22$ and the
 unweighted count for the other rich-pair counts.
 
+\paragraph{The size $3305$.}
+Here retain the largest rich-line size $m$ together with the bound on
+the number of points lying on rich lines. For each $m\ge5$ with
+$\binom m2\le X$, choose one size-$m$ line and write
+$X-\binom m2$ as a sum of binomial pair counts $\binom k2$ with
+$5\le k\le m$. If there is no such partition, this pair-count case
+cannot occur. Otherwise let $U_m$ be $m$ plus the largest sum of the
+remaining sizes over these partitions. The actual union of the rich
+lines has at most $U_m$ points, including when rich lines intersect.
+Use $s=n-U_m$ in the lower bounds for eligible pivots and
+replace $\lfloor X/2\rfloor$ by $U_m$ in the ineligible contribution
+to $D$. In the conic-strip pair supply one may use $c=m$ if $m\ge6$
+and $c=0$ otherwise. In the branch $X=0$ use $U_m=c=0$.
+
+The verifier enumerates the partitions by subtracting the pair count
+of one line at each step. For example, at $X=78$ the admissible pairs
+$(m,U_m)$ are $(7,27),(8,33),(9,23),(13,13)$. Keeping the two
+parameters together avoids combining the conic supply of a 13-point
+line with the eligible-pivot bound for several smaller lines.
+Use the weight-two charge $K_p=J_p+2r_p-40$ at $X=0$ and at
+$(X,m)=(91,14)$, where the rich-line pairs come from a single line.
+For $r_p\le18$, the local floor $37r_p+u_p\ge701$ and even
+omission parity give $K_p\ge212$. For $r_p\ge21$ the strip count
+gives the same floor. The nineteen-strip checks use allowance
+$22$. The numerical tests compare the resulting weighted bounds
+in these two cases and the unweighted bounds in all other cases.
+
 The final-cover inequalities from $3437$ through $3810$
 use the larger-size bounds above, for $X=0$ or $10\le X\le108$ with
 $u_*\ge0$. They omit the impossible small values of $X$ at
@@ -7609,7 +7636,7 @@ Fix the resulting component. For $n\ge3437$, if any pivot has $J_p=10r_p+u_p<96$
 take instead a component from its cover. It retains at least
 $s_0-95$ points on at most nine components, so a component
 can be chosen with $16a\ge s_0+96$, since $s_0\ge7n/12$.
-Otherwise $J_p\ge96$ for every pivot. From $3306$ to $3436$,
+Otherwise $J_p\ge96$ for every pivot. From $3305$ to $3436$,
 use $150$ as the charge cutoff. A pivot with
 $J_p<150$ retains at least $s_0-149$ points on at most
 fourteen components, so choose a component with
@@ -7676,7 +7703,7 @@ so $n-a<241$. There are
 $m\ge a-1$ smooth points on the cubic and $k=n-m\le241$
 other points. Apply Proposition~\ref{prop:on-cubic} if $k=0$
 and Proposition~\ref{prop:near-cubic-parity} otherwise, since
-$3306\ge9\cdot241+36$.
+$3305\ge9\cdot241+36$.
 
 If the component is a conic, put $k_0=n-a$. A three-point line
 meeting the conic uses two pairs crossing between the conic and
@@ -7731,7 +7758,7 @@ This contradicts the conic bound.
 The file \texttt{orchard\_threshold.lean} in \texttt{research} checks
 the arithmetic inequalities for sizes from $3426$.
 The release verifier \texttt{scripts/verify.py} checks the
-residual and integer charge arguments from $3306$ through $3436$.
+residual and integer charge arguments from $3305$ through $3436$.
 
 \paragraph{A nineteen-strip exclusion at $3313$.}
 Consider the auxiliary exclusion at $n=3313$, $X=0$, and $b_0=w_0=0$.
