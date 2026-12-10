@@ -59,11 +59,13 @@ def check_audit(path, counts):
 
 
 def check_fifty_eight_ranges(folder, support, rows, signed_cases=None, degree=None, *,
-                             continuation=None, covered_rows=None):
+                             continuation=None, covered_rows=None, start_row=0):
     folders = (folder,) if continuation is None else (folder, continuation)
     covered_rows = rows if covered_rows is None else covered_rows
+    if not 0 <= start_row < covered_rows <= rows:
+        raise ValueError("The requested coverage is outside the row census")
     totals = Counter()
-    cursor = 0
+    cursor = start_row
     rechecked = 0
     width = factorial(9) // 2
     for source in folders:
@@ -113,7 +115,7 @@ def check_fifty_eight_ranges(folder, support, rows, signed_cases=None, degree=No
         if retained or certificate["monitored_rows"] != cursor - first or certificate["excluded"] != (cursor - first == rows):
             raise ValueError(f"Incomplete order coverage in {path}")
         rechecked += len(proof_records)
-    if cursor != covered_rows or totals["checked"] != covered_rows * width:
+    if cursor != covered_rows or totals["checked"] != (covered_rows - start_row) * width:
         raise ValueError(f"Incomplete coverage for {support} at row {cursor}")
     totals["recheck_excluded"] = rechecked
     return totals
