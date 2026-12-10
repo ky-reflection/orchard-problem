@@ -3,6 +3,8 @@
 from collections import Counter, defaultdict
 from itertools import combinations, permutations
 
+from grid_same_neighbor import certified_twenty_chart
+
 
 # A completed branch can only reuse certificates from earlier levels.
 EXCLUDED_LEAF_SUPPORTS = {(2, 2, 2, 3): 0, (3, 3, 3): 0, (2, 2, 5): 1, (2, 3, 4): 2}
@@ -48,18 +50,20 @@ def excluded_leaf_chart(third, checked_support=None):
 def same_neighbor_chart_cycles(third):
     if len(third) != 20:
         return
-    degrees = [row.count(-1) - 1 for row in third]
+    neighbors = [{p for p, mate in enumerate(row) if p != point and mate == -1}
+                 for point, row in enumerate(third)]
+    degrees = list(map(len, neighbors))
     if sum(degrees) != 32:
         return
     by_neighbor = defaultdict(list)
     for leaf, degree in enumerate(degrees):
         if degree == 1:
-            neighbor = next(p for p, other in enumerate(third[leaf]) if p != leaf and other == -1)
+            neighbor, = neighbors[leaf]
             by_neighbor[neighbor].append(leaf)
     for neighbor, leaves in by_neighbor.items():
         for first, second in combinations(leaves, 2):
             last = third[first][second]
-            if last < 0 or degrees[last] not in (1, 3):
+            if last < 0 or not certified_twenty_chart(neighbors, neighbor, first, second, last):
                 continue
             remaining = set(range(20)) - {first, second, last, neighbor}
             cycles = []
@@ -114,6 +118,13 @@ def excluded_four_cycles(third):
     for _, infinity, cycles in same_neighbor_chart_cycles(third):
         if tuple(len(cycle) // 2 for cycle in cycles) in ((4, 4), (2, 2, 4)):
             yield infinity, *next(cycle for cycle in cycles if len(cycle) == 8)
+
+
+def excluded_two_disjoint_cycles(third):
+    """Two 2-cycles leave four rows, whose partitions are 4 and 2+2."""
+    for _, infinity, cycles in same_neighbor_chart_cycles(third):
+        if len(cycles) >= 3 and len(cycles[0]) == len(cycles[1]) == 4:
+            yield infinity, *cycles[0], *cycles[1]
 
 
 def fano_plane(third):

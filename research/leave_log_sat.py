@@ -10,7 +10,7 @@ from time import perf_counter
 
 from pysat.solvers import Solver
 
-from grid_incidence_obstructions import excluded_four_cycles, excluded_three_cycles
+from grid_incidence_obstructions import excluded_four_cycles, excluded_three_cycles, excluded_two_disjoint_cycles
 from grid_log_distances import certificate_premises, equal_distance_obstruction
 from leave_axis_obstructions import axis_clauses
 from leave_chart_matchings import interchangeable_pairs, matchings
@@ -104,7 +104,7 @@ def log_cut(triples, graph, variables):
 
 def solve_case(task):
     (index, cube, graph, fixed, ordinary_orders, models, conflicts, name, exact, additive, quadratic,
-     timeout, directory, degree_three_digest, four_cycle_digest, degree_one_digest) = task
+     timeout, directory, degree_three_digest, four_cycle_digest, degree_one_digest, two_cycles) = task
     complete_degrees = tuple(degree for degree, digest in ((1, degree_one_digest), (3, degree_three_digest)) if digest)
     cycle_kind = "audited_three_cycle" if degree_one_digest else "degree_three_cycle"
     start = perf_counter()
@@ -115,7 +115,8 @@ def solve_case(task):
         early, axis_obstructions = axis_clauses(graph, variables, fixed, closed_charts=True,
                                                 degree_three_complete=bool(degree_three_digest),
                                                 degree_one_complete=bool(degree_one_digest),
-                                                four_cycles_closed=bool(four_cycle_digest))
+                                                four_cycles_closed=bool(four_cycle_digest),
+                                                two_cycles_closed=two_cycles)
         clauses.extend(early)
     choices, _ = leaf_chart_bound(graph)
     incidence_counts = Counter()
@@ -127,6 +128,12 @@ def solve_case(task):
                        for premises in islice(excluded_three_cycles(third, complete_degrees), 16)}
             if shorter:
                 incidence_counts[cycle_kind] += len(shorter)
+                return sorted(shorter)
+        if two_cycles:
+            shorter = {tuple(sorted(-variables[t] for t in premises))
+                       for premises in islice(excluded_two_disjoint_cycles(third), 16)}
+            if shorter:
+                incidence_counts["two_disjoint_cycles"] += len(shorter)
                 return sorted(shorter)
         if four_cycle_digest:
             shorter = {tuple(sorted(-variables[t] for t in premises))
@@ -149,7 +156,7 @@ def solve_case(task):
 
     suffix = "" if cube is None else f"-cube-{cube:05d}"
     path = None if directory is None else directory / f"case-{index:04d}{suffix}.jsonl"
-    metadata = dict(version=1, graph=graph, fixed=fixed, ordered_chart=ordinary_orders, exact=exact)
+    metadata = dict(version=2, graph=graph, fixed=fixed, ordered_chart=ordinary_orders, exact=exact)
     if additive:
         metadata["additive"] = True
     if quadratic:
@@ -158,6 +165,8 @@ def solve_case(task):
         metadata["degree_three_archive"] = degree_three_digest
     if four_cycle_digest:
         metadata["four_cycle_archive"] = four_cycle_digest
+    if two_cycles:
+        metadata["two_disjoint_cycles"] = True
     if degree_one_digest:
         metadata["degree_one_archive"] = degree_one_digest
     cuts = 0
@@ -186,7 +195,8 @@ def solve_case(task):
                 processed += 1
                 derived = derive(triples)
                 if not derived:
-                    return dict(index=index, cube=cube, status="candidate", models=processed, cuts=cuts, triples=triples,
+                    return dict(index=index, cube=cube, status="candidate", models=processed, replayed=replayed,
+                                cuts=cuts, triples=triples,
                                 eight_point_cuts=incidence_counts["eight_points"],
                                 incidence_cuts=dict(incidence_counts), axis_obstructions=axis_obstructions,
                                 seconds=perf_counter()-start)
@@ -284,6 +294,7 @@ def main():
     parser.add_argument("--degree-three-archive", type=Path, help="check this complete 3+5 archive before pruning degree-three cycles")
     parser.add_argument("--four-cycle-archive", type=Path, help="check both 4+4 and 2+2+4 at both degrees before pruning four-cycles")
     parser.add_argument("--degree-one-archive", type=Path, help="check this complete 3+5 archive before pruning degree-one cycles")
+    parser.add_argument("--two-cycle-cuts", action="store_true", help="also verify 2+2+2+2 at both degrees before pruning pairs of 2-cycles")
     parser.add_argument("--timeout", type=int, default=30000, help="SMT milliseconds per exact search iteration")
     parser.add_argument("--axis-cube", type=int, action="append", help="fix a representative matching for the first axis")
     parser.add_argument("--axis-pair-symmetry", action="store_true", help="normalize interchangeable pairs in a fixed matching")
@@ -291,6 +302,8 @@ def main():
     args = parser.parse_args()
     if args.additive and not args.exact:
         parser.error("The additive distance constraints require --exact")
+    if args.two_cycle_cuts and args.four_cycle_archive is None:
+        parser.error("The two-cycle cuts require --four-cycle-archive")
     catalogue = json.loads(args.charts.read_text())["graphs"]
     cases = args.case if args.case is not None else range(len(catalogue))
     if args.axis_cube is not None and (args.case is None or len(args.case) != 1 or min(args.axis_cube) < 0):
@@ -308,7 +321,7 @@ def main():
     if args.four_cycle_archive is not None:
         from grid_verify_windows_twenty import verify_four_cycle_archive
 
-        four_cycle_digest = verify_four_cycle_archive(args.four_cycle_archive)
+        four_cycle_digest = verify_four_cycle_archive(args.four_cycle_archive, two_cycles=args.two_cycle_cuts)
     degree_one_digest = None
     if args.degree_one_archive is not None:
         from grid_verify_windows_twenty import verify_degree_archive
@@ -332,7 +345,7 @@ def main():
                 fixed = [tuple(sorted((*pair, axis))) for pair in pairs]
             tasks.append((i, cube, graph, fixed, args.ordered_chart, args.models, args.conflicts,
                           args.solver, args.exact, args.additive, args.quadratic_gaps, args.timeout, args.checkpoint_dir,
-                          degree_three_digest, four_cycle_digest, degree_one_digest))
+                          degree_three_digest, four_cycle_digest, degree_one_digest, args.two_cycle_cuts))
     with ProcessPoolExecutor(max_workers=args.jobs) as pool:
         for task in as_completed(pool.submit(solve_case, item) for item in tasks):
             print(json.dumps(task.result(), separators=(",", ":")), flush=True)

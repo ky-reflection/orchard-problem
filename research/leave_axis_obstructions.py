@@ -1,7 +1,9 @@
 """Compile small forbidden configurations through a fixed axis point."""
 
-from collections import Counter, defaultdict
+from collections import Counter
 from itertools import combinations, permutations, product
+
+from grid_same_neighbor import certified_twenty_chart
 
 
 BITS = tuple(product((0, 1), repeat=3))
@@ -30,22 +32,21 @@ def shared_neighbor_pencils(graph, axis, rays):
     edges = graph.get("edges", ())
     if graph["vertices"] != 20 or len(edges) != 16 or len(rays) != 9:
         return
-    neighbors = defaultdict(list)
+    neighbors = [set() for _ in range(graph["vertices"])]
     for first, second in edges:
-        neighbors[first].append(second)
-        neighbors[second].append(first)
+        neighbors[first].add(second)
+        neighbors[second].add(first)
     if len(neighbors[axis]) != 1:
         return
 
     hub, = neighbors[axis]
-    for sibling in neighbors[hub]:
+    for sibling in sorted(neighbors[hub]):
         if sibling == axis or len(neighbors[sibling]) != 1:
             continue
         infinity_ray = next(ray for ray in rays if sibling in ray)
         last, = (point for point in infinity_ray if point != sibling)
-        degree = len(neighbors[last])
-        if degree in (1, 3):
-            yield sibling, degree, [ray for ray in rays if ray != infinity_ray]
+        if certified_twenty_chart(neighbors, hub, axis, sibling, last):
+            yield sibling, len(neighbors[last]), [ray for ray in rays if ray != infinity_ray]
 
 
 def ray_cycles(sibling, finite_rays, variables, length):
@@ -71,11 +72,12 @@ def ray_cycles(sibling, finite_rays, variables, length):
                     yield mask, tuple(-variables[t] for t in triples)
 
 
-def closed_axis_cycles(graph, variables, axis, rays, *, degree_three_complete=False, degree_one_complete=False):
+def closed_axis_cycles(graph, variables, axis, rays, *, degree_three_complete=False, degree_one_complete=False,
+                       two_cycles_closed=False):
     for sibling, degree, finite_rays in shared_neighbor_pencils(graph, axis, rays):
         twos = list(ray_cycles(sibling, finite_rays, variables, 2))
         threes = list(ray_cycles(sibling, finite_rays, variables, 3))
-        if degree == 3:
+        if degree == 3 or two_cycles_closed:
             for (first_mask, first), (second_mask, second) in combinations(twos, 2):
                 if first_mask & second_mask == 0:
                     yield tuple(sorted((*first, *second)))
@@ -88,13 +90,14 @@ def closed_axis_cycles(graph, variables, axis, rays, *, degree_three_complete=Fa
                 for second_mask, second in threes:
                     if first_mask & second_mask == 0:
                         yield tuple(sorted((*first, *second)))
-        for (first_mask, first), (second_mask, second), (third_mask, third) in combinations(twos, 3):
-            if (first_mask | second_mask | third_mask).bit_count() == 6:
-                yield tuple(sorted((*first, *second, *third)))
+        if not two_cycles_closed:
+            for (first_mask, first), (second_mask, second), (third_mask, third) in combinations(twos, 3):
+                if (first_mask | second_mask | third_mask).bit_count() == 6:
+                    yield tuple(sorted((*first, *second, *third)))
 
 
 def axis_clauses(graph, variables, fixed, *, closed_charts=False, degree_three_complete=False,
-                 degree_one_complete=False, four_cycles_closed=False):
+                 degree_one_complete=False, four_cycles_closed=False, two_cycles_closed=False):
     """Exclude these extensions once all triples through the first axis are fixed."""
     axis = graph["infinity_triple"][0]
     rays = [tuple(p for p in t if p != axis) for t in [graph["infinity_triple"], *fixed]]
@@ -109,7 +112,7 @@ def axis_clauses(graph, variables, fixed, *, closed_charts=False, degree_three_c
     if closed_charts:
         short_cycle = "audited_three_cycle" if degree_one_complete else "degree_three_cycle"
         for clause in closed_axis_cycles(graph, variables, axis, rays, degree_three_complete=degree_three_complete,
-                                         degree_one_complete=degree_one_complete):
+                                         degree_one_complete=degree_one_complete, two_cycles_closed=two_cycles_closed):
             clauses[clause] = short_cycle if len(clause) == 3 else "same_neighbor_chart"
         if four_cycles_closed:
             # A 4-cycle leaves four rows. Both completions, 4 and 2+2, are excluded.

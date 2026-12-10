@@ -3,12 +3,19 @@
 from collections import Counter
 from csv import reader, writer
 import argparse
+from functools import cache
 from math import comb, factorial, prod
 import sys
 
 from grid_direction_symmetry import supports
 from grid_six_direct_census import row_group, row_orbits
 from leave20_noleaf import CASES, attach_leaves, hub_graphs
+
+
+def degree_profile(degrees, hub, omitted):
+    inactive = Counter(degrees[p] for p in omitted)
+    active = Counter(degrees[p] for p in degrees.keys() - omitted)
+    return len(omitted), degrees[hub], inactive[2], inactive[4], active[3], active[5]
 
 
 def degree_signatures(target=58):
@@ -49,12 +56,29 @@ def degree_signatures(target=58):
                 if not omitted <= finite or any(d > (7 if large_hub and p == hub else limit)
                                                 for p, d in degrees.items()):
                     raise ValueError("This graph exceeds the finite degree cap")
-                inactive = Counter(degrees[p] for p in omitted)
-                active = Counter(degrees[p] for p in finite - omitted)
-                if set(inactive) - {0, 2, 4, 6} or set(active) - {1, 3, 5, 7}:
+                if any(degree % 2 != (p not in omitted) for p, degree in degrees.items()):
                     raise ValueError("Finite ordinary degrees have the wrong parity")
-                signatures.add((skip, degrees[hub], inactive[2], inactive[4], active[3], active[5]))
+                signatures.add(degree_profile(degrees, hub, omitted))
     return sorted(signatures)
+
+
+@cache
+def certified_twenty_profiles():
+    return frozenset(degree_signatures(58))
+
+
+def certified_twenty_chart(neighbors, hub, first, second, last):
+    """Check that a common-neighbor chart falls within the audited degree profiles."""
+    finite = set(range(len(neighbors))) - {first, second, last}
+    omitted = neighbors[last]
+    skip = len(omitted)
+    if skip not in (1, 3) or not omitted <= finite:
+        return False
+    cap = 5 if skip == 1 else 3
+    degrees = {p: len(neighbors[p] & finite) for p in finite}
+    if any(degree > cap or degree % 2 != (p not in omitted) for p, degree in degrees.items()):
+        return False
+    return degree_profile(degrees, hub, omitted) in certified_twenty_profiles()
 
 
 def verify_degree_profiles(path, target=58):

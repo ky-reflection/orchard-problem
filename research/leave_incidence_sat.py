@@ -360,7 +360,7 @@ def run_case(task):
                 cuts[name] += 1
 
     path = checkpoint_dir / f"case-{index:04}.jsonl" if checkpoint_dir is not None else None
-    metadata = dict(version=1, graph=graph, chart_test=chart_test, cuts_per_model=cuts_per_model)
+    metadata = dict(version=2, graph=graph, chart_test=chart_test, cuts_per_model=cuts_per_model)
     if ordered_chart:
         metadata["ordered_chart"] = True
     with checkpoint(path, metadata) as (stream, records), Solver(name=solver_name, bootstrap_with=clauses) as solver:

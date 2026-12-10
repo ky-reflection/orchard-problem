@@ -1,4 +1,4 @@
-"""Verify closed Windows 3+5 ranges against their census tables and signed ledger."""
+"""Verify closed Windows singleton ranges against their census tables and signed ledger."""
 
 import argparse
 from hashlib import sha256
@@ -9,7 +9,8 @@ import re
 from grid_verify_twenty_coverage import check_fifty_eight_ranges
 
 
-BATCH = re.compile(r"d([13])-(\d+)-(\d+)")
+BATCH = re.compile(r"(?:(2\+6|8)-)?d([13])-(\d+)-(\d+)")
+ROW_COUNTS = {"3+5": 3024, "2+6": 7592, "8": 11400}
 MAC_PREFIX = {1: 636, 3: 690}
 
 
@@ -17,8 +18,9 @@ def check_checkpoint(folder, signed_cases):
     match = BATCH.fullmatch(folder.name)
     if match is None:
         raise ValueError(f"Invalid Windows checkpoint name: {folder.name}")
-    degree, start, stop = map(int, match.groups())
-    counts = check_fifty_eight_ranges(folder, "3+5", 3024, signed_cases, degree,
+    support = match[1] or "3+5"
+    degree, start, stop = map(int, match.groups()[1:])
+    counts = check_fifty_eight_ranges(folder, support, ROW_COUNTS[support], signed_cases, degree,
                                     start_row=start, covered_rows=stop)
     return degree, start, stop, counts["checked"]
 
@@ -71,12 +73,15 @@ def verify_degree_three_archive(results):
     return verify_degree_archive(results, 3)
 
 
-def verify_four_cycle_archive(results):
+def verify_four_cycle_archive(results, *, two_cycles=False):
     ledger = (results / "grid-20-58-same-neighbor-sign.jsonl").read_bytes()
     signed = read_signed_cases(ledger)
     digest = sha256(ledger)
     root = results / "grid-20-58-same-neighbor-ranges"
-    for support, rows in (("4+4", 1443), ("2+2+4", 2862)):
+    supports = [("4+4", 1443), ("2+2+4", 2862)]
+    if two_cycles:
+        supports.append(("2+2+2+2", 485))
+    for support, rows in supports:
         for degree in (1, 3):
             folder = root / f"{support}-d{degree}"
             check_fifty_eight_ranges(folder, support, rows, signed, degree)
@@ -94,15 +99,18 @@ def main():
                         help="verify every row of this degree using both the Mac and Windows archives")
     args = parser.parse_args()
     signed_cases = read_signed_cases(args.ledger.read_bytes())
-    stop_by_degree = {}
+    stop_by_case = {}
     ranges = {1: [], 3: []}
     for folder in sorted(args.directory.iterdir()):
         degree, start, stop, count = check_checkpoint(folder, signed_cases)
-        if start < stop_by_degree.get(degree, 0):
+        support = BATCH.fullmatch(folder.name)[1] or "3+5"
+        case = support, degree
+        if start < stop_by_case.get(case, 0):
             raise ValueError(f"Overlapping Windows checkpoint at {folder}")
-        stop_by_degree[degree] = stop
-        ranges[degree].append((start, stop))
-        print(f"Degree {degree} [{start}, {stop}): {count:,} order pairs excluded", flush=True)
+        stop_by_case[case] = stop
+        if support == "3+5":
+            ranges[degree].append((start, stop))
+        print(f"{support}, degree {degree} [{start}, {stop}): {count:,} order pairs excluded", flush=True)
     for degree in args.require_complete_degree:
         check_complete_degree(results, degree, ranges[degree], signed_cases)
         print(f"Degree {degree}: all 3,024 rows excluded", flush=True)
