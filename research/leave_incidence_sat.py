@@ -7,6 +7,7 @@ from contextlib import contextmanager
 from itertools import combinations, permutations
 import json
 from math import comb
+import os
 from pathlib import Path
 from time import perf_counter
 
@@ -313,11 +314,17 @@ def checkpoint(path, metadata):
         yield None, ()
         return
 
-    import fcntl
-
     header = (json.dumps(metadata, sort_keys=True, separators=(",", ":")) + "\n").encode()
     with path.open("a+b") as stream:
-        fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if os.name == "nt":
+            import msvcrt
+
+            stream.seek(0)
+            msvcrt.locking(stream.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+
+            fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
         stream.seek(0)
         content = stream.read()
         complete = content.rfind(b"\n") + 1
