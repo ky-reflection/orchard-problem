@@ -5,6 +5,7 @@ from itertools import combinations
 from pysat.formula import IDPool
 
 from grid_rank_chirotope import orientation
+from leave_incidence_sat import initialize, ordered_chart_clauses
 
 
 def affine_sign_clauses(graph, collinear, comparisons, top_id):
@@ -64,3 +65,17 @@ def affine_sign_clauses(graph, collinear, comparisons, top_id):
                 clauses.extend([-value, *negatives] for value in positives)
                 clauses.extend([-value, *positives] for value in negatives)
     return clauses
+
+
+def affine_chart_formula(graph, fixed=(), *, incidence_symmetry=False):
+    if incidence_symmetry:
+        variables, clauses = initialize(graph, fixed=fixed)
+        # Incidence lex ordering has already chosen labels within the matching stabilizer.
+        graph = dict(graph, sorted_groups=())
+    else:
+        variables, clauses = initialize(dict(graph, sorted_groups=(), pair_swaps=()), fixed=fixed)
+    highest = max(abs(lit) for clause in clauses for lit in clause)
+    order_clauses, comparisons = ordered_chart_clauses(graph, variables, highest)
+    clauses.extend(order_clauses)
+    clauses.extend(affine_sign_clauses(graph, variables, comparisons, max(comparisons.values())))
+    return variables, clauses

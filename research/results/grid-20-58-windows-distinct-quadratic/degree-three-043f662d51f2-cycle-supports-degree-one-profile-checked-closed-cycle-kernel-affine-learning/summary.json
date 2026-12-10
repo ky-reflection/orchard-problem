@@ -1,0 +1,34 @@
+{
+  "status_file": "axis-case1-cubes-168-models512.jsonl",
+  "models": [
+    {
+      "index": 1,
+      "cube": 168,
+      "status": "budget",
+      "models": 291,
+      "replayed": 0,
+      "cuts": 291,
+      "eight_point_cuts": 0,
+      "incidence_cuts": {
+        "affine_core": 291
+      },
+      "axis_obstructions": {
+        "fano": 90,
+        "eight_points": 3509
+      },
+      "affine_outcomes": {
+        "seeded": 256,
+        "excluded": 291
+      },
+      "seconds": 490.778974199995
+    }
+  ],
+  "verified_witnesses": {
+    "case-0001-cube-00168-from0-quadratic-witnesses.jsonl": 18
+  },
+  "degree_three_proof": "043f662d51f21d6f43e16a96e88bb2c7dc7d9459",
+  "two_cycle_proof": "043f662d51f21d6f43e16a96e88bb2c7dc7d9459",
+  "degree_one_proof": "043f662d51f21d6f43e16a96e88bb2c7dc7d9459",
+  "closed_cycle_kernel": true,
+  "learned_affine_cores": true
+}

@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor, as_completed
+from contextlib import ExitStack
 from functools import cache
 from hashlib import sha256
 from itertools import combinations, islice, product
@@ -13,15 +14,15 @@ from time import perf_counter
 
 from pysat.solvers import Solver
 
-from grid_affine_signs import affine_sign_clauses
+from grid_affine_signs import affine_chart_formula
 from grid_cycle_cover_sat import closed_cycle_clauses, cycle_third_options
 from grid_incidence_obstructions import (excluded_four_cycles, excluded_three_cycles, excluded_two_disjoint_cycles,
                                          same_neighbor_chart_cycles)
 from grid_log_distances import certificate_premises, equal_distance_obstruction
 from leave_axis_obstructions import axis_clauses
 from leave_chart_matchings import interchangeable_pairs, matchings
-from leave_incidence_sat import (checkpoint, incidence_clauses, initialize, leaf_chart_bound, model_cuts,
-                                 model_table, ordered_chart_clauses)
+from leave_affine_refutations import LearnedAffineCuts
+from leave_incidence_sat import checkpoint, incidence_clauses, initialize, leaf_chart_bound, model_cuts, model_table
 from leave_quadratic_gaps import find_certificate as find_quadratic_gap, quadratic_gap_clause
 
 
@@ -178,18 +179,32 @@ def shifted_cycle_clauses(top_id):
              for lit in clause] for clause in CLOSED_CYCLES]
 
 
+def write_terminal_cnf(path, clauses):
+    target = path.with_suffix(".excluded.cnf")
+    temporary = target.with_suffix(".pending.cnf")
+    highest = max(abs(lit) for clause in clauses for lit in clause)
+    digest = sha256()
+    with temporary.open("wb") as stream:
+        header = f"p cnf {highest} {len(clauses)}\n".encode("ascii")
+        stream.write(header)
+        digest.update(header)
+        for clause in clauses:
+            line = (" ".join(map(str, (*clause, 0))) + "\n").encode("ascii")
+            stream.write(line)
+            digest.update(line)
+    temporary.replace(target)
+    return {"terminal_cnf": target.name, "terminal_cnf_sha256": digest.hexdigest()}
+
+
 def solve_case(task):
     (index, cube, graph, fixed, ordinary_orders, models, conflicts, name, exact, additive, quadratic,
-     timeout, directory, degree_three_digest, four_cycle_digest, degree_one_digest, two_cycles, affine_signs) = task
+     timeout, directory, degree_three_digest, four_cycle_digest, degree_one_digest, two_cycles, affine_signs,
+     affine_seeds, affine_incidence_symmetry) = task
     complete_degrees = tuple(degree for degree, digest in ((1, degree_one_digest), (3, degree_three_digest)) if digest)
     cycle_kind = "audited_three_cycle" if degree_one_digest else "degree_three_cycle"
     start = perf_counter()
     if affine_signs:
-        variables, clauses = initialize(dict(graph, sorted_groups=(), pair_swaps=()), fixed=fixed)
-        highest = max(abs(lit) for clause in clauses for lit in clause)
-        order_clauses, comparisons = ordered_chart_clauses(graph, variables, highest)
-        clauses.extend(order_clauses)
-        clauses.extend(affine_sign_clauses(graph, variables, comparisons, max(comparisons.values())))
+        variables, clauses = affine_chart_formula(graph, fixed, incidence_symmetry=affine_incidence_symmetry)
     else:
         variables, clauses = initialize(graph, ordered_chart=ordinary_orders, fixed=fixed)
     clauses.extend([variables[tuple(t)]] for t in fixed)
@@ -247,6 +262,11 @@ def solve_case(task):
         metadata["closed_cycle_kernel"] = True
     if affine_signs:
         metadata["affine_signs"] = True
+    if affine_incidence_symmetry:
+        metadata["affine_incidence_symmetry"] = True
+    seed_payload = affine_seeds.read_bytes() if affine_seeds else None
+    if seed_payload:
+        metadata["learned_affine_seeds"] = sha256(seed_payload).hexdigest()
     if additive:
         metadata["additive"] = True
     if quadratic:
@@ -260,9 +280,22 @@ def solve_case(task):
     if degree_one_digest:
         metadata["degree_one_archive"] = degree_one_digest
     cuts = 0
-    with checkpoint(path, metadata) as (stream, records):
+    with ExitStack() as stack:
+        stream, records = stack.enter_context(checkpoint(path, metadata))
+        affine = stack.enter_context(LearnedAffineCuts(graph, variables, seed_payload, path)) if seed_payload else None
+        if affine:
+            clauses.extend(affine.seeds)
+
+        def cuts_for(triples, new):
+            if affine and not affine_signs:
+                clause = affine.clause(triples, new)
+                if clause is not None:
+                    incidence_counts["affine_core"] += 1
+                    return [clause]
+            return derive(triples)
+
         for record in records:
-            derived = derive(tuple(map(tuple, json.loads(record))))
+            derived = cuts_for(tuple(map(tuple, json.loads(record))), False)
             if not derived:
                 raise ValueError(f"A checkpoint model has no reproducible cut: {path}")
             clauses.extend(derived)
@@ -286,24 +319,29 @@ def solve_case(task):
                     break
                 triples = tuple(t for t, v in variables.items() if result(v))
                 processed += 1
-                derived = derive(triples)
+                derived = cuts_for(triples, True)
                 if not derived:
                     return dict(index=index, cube=cube, status="candidate", models=processed, replayed=replayed,
                                 cuts=cuts, triples=triples,
                                 eight_point_cuts=incidence_counts["eight_points"],
                                 incidence_cuts=dict(incidence_counts), axis_obstructions=axis_obstructions,
+                                affine_outcomes=dict(affine.outcomes) if affine else {},
                                 seconds=perf_counter()-start)
                 add(derived)
+                if path is not None and not exact:
+                    clauses.extend(derived)
                 cuts += len(derived)
                 if stream is not None:
                     stream.write((json.dumps(triples, separators=(",", ":")) + "\n").encode())
                     stream.flush()
         finally:
             solver.close()
+    terminal = write_terminal_cnf(path, clauses) if status == "excluded" and path is not None and not exact else {}
     return dict(index=index, cube=cube, status=status, models=processed, replayed=replayed, cuts=cuts,
                 eight_point_cuts=incidence_counts["eight_points"],
                 incidence_cuts=dict(incidence_counts), axis_obstructions=axis_obstructions,
-                seconds=perf_counter()-start)
+                affine_outcomes=dict(affine.outcomes) if affine else {},
+                seconds=perf_counter()-start, **terminal)
 
 
 def parity_solver(clauses, name, conflicts):
@@ -381,6 +419,7 @@ def main():
     parser.add_argument("--conflicts", type=int, default=150000)
     parser.add_argument("--ordered-chart", action="store_true")
     parser.add_argument("--affine-signs", action="store_true", help="enforce determinant sign relations in the ordered projection chart")
+    parser.add_argument("--learn-affine", type=Path, help="recheck saved affine cores and learn more in the incidence-only search")
     parser.add_argument("--solver", default="cadical195")
     parser.add_argument("--exact", action="store_true", help="use rational log equations and singleton distance constraints")
     parser.add_argument("--additive", action="store_true", help="require a unique longest distance in each positive additive triple")
@@ -403,6 +442,8 @@ def main():
         parser.error("The additive distance constraints require --exact")
     if args.affine_signs and (not args.ordered_chart or args.exact):
         parser.error("Affine sign constraints require an ordered SAT chart")
+    if args.learn_affine and (args.exact or args.case is None or len(args.case) != 1):
+        parser.error("Using affine cores requires one SAT chart")
     if args.two_cycle_cuts and args.four_cycle_archive is None:
         parser.error("The two-cycle cuts require --four-cycle-archive")
     if args.seed_cycles and (args.case is None or len(args.case) != 1):
@@ -418,8 +459,8 @@ def main():
         parser.error("Axis cubes require one chart and nonnegative indices")
     if args.fixed_axis and args.axis_cube is None:
         parser.error("Choosing a fixed axis requires --axis-cube")
-    if args.axis_pair_symmetry and (args.axis_cube is None or args.ordered_chart):
-        parser.error("Pair symmetry requires a fixed axis matching without projected orders")
+    if args.axis_pair_symmetry and (args.axis_cube is None or (args.ordered_chart and not args.affine_signs)):
+        parser.error("Pair symmetry requires a fixed SAT axis matching with compatible order constraints")
     if args.checkpoint_dir is not None:
         args.checkpoint_dir.mkdir(parents=True, exist_ok=True)
     degree_three_digest = None
@@ -470,7 +511,7 @@ def main():
             tasks.append((i, cube, graph, fixed, args.ordered_chart, args.models, args.conflicts,
                           args.solver, args.exact, args.additive, args.quadratic_gaps, args.timeout, args.checkpoint_dir,
                           degree_three_digest, four_cycle_digest, degree_one_digest, args.two_cycle_cuts,
-                          args.affine_signs))
+                          args.affine_signs, args.learn_affine, args.affine_signs and args.axis_pair_symmetry))
     with ProcessPoolExecutor(max_workers=args.jobs, **seed_arguments) as pool:
         for task in as_completed(pool.submit(solve_case, item) for item in tasks):
             print(json.dumps(task.result(), separators=(",", ":")), flush=True)
