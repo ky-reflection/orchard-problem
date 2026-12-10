@@ -99,7 +99,7 @@ def closed_axis_cycles(graph, variables, axis, rays, *, degree_three_complete=Fa
 def axis_clauses(graph, variables, fixed, *, closed_charts=False, degree_three_complete=False,
                  degree_one_complete=False, four_cycles_closed=False, two_cycles_closed=False):
     """Exclude these extensions once all triples through the first axis are fixed."""
-    axis = graph["infinity_triple"][0]
+    axis = graph.get("fixed_axis", graph["infinity_triple"][0])
     rays = [tuple(p for p in t if p != axis) for t in [graph["infinity_triple"], *fixed]]
     count = sum(map(len, rays))
     if any(len(ray) != 2 for ray in rays) or len({p for ray in rays for p in ray}) != count:

@@ -3,22 +3,33 @@
 import argparse
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor, as_completed
+from functools import cache
+from hashlib import sha256
 from itertools import combinations, islice, product
 import json
 from pathlib import Path
+import sys
 from time import perf_counter
 
 from pysat.solvers import Solver
 
-from grid_incidence_obstructions import excluded_four_cycles, excluded_three_cycles, excluded_two_disjoint_cycles
+from grid_affine_signs import affine_sign_clauses
+from grid_cycle_cover_sat import closed_cycle_clauses, cycle_third_options
+from grid_incidence_obstructions import (excluded_four_cycles, excluded_three_cycles, excluded_two_disjoint_cycles,
+                                         same_neighbor_chart_cycles)
 from grid_log_distances import certificate_premises, equal_distance_obstruction
 from leave_axis_obstructions import axis_clauses
 from leave_chart_matchings import interchangeable_pairs, matchings
-from leave_incidence_sat import checkpoint, incidence_clauses, initialize, leaf_chart_bound, model_cuts, model_table
+from leave_incidence_sat import (checkpoint, incidence_clauses, initialize, leaf_chart_bound, model_cuts,
+                                 model_table, ordered_chart_clauses)
 from leave_quadratic_gaps import find_certificate as find_quadratic_gap, quadratic_gap_clause
 
 
 ODD_ASSIGNMENTS = [bits for bits in product((0, 1), repeat=4) if sum(bits) % 2]
+CYCLE_SEEDS = ()
+CYCLE_SEED_DIGEST = None
+CLOSED_CYCLES = ()
+CLOSED_CYCLE_TRIPLES = 0
 
 
 def chart_layout(graph):
@@ -102,14 +113,87 @@ def log_cut(triples, graph, variables):
     return tuple(sorted(-variables[t] for t in fixed_chart))
 
 
+def collect_cycle_seeds(directory, graph, complete_degrees, four_cycles, two_cycles, *, expand_thirds=False):
+    variables, _ = initialize(graph)
+    options = cycle_third_options(graph, variables) if expand_thirds else None
+    clauses = set()
+    models = 0
+    for path in sorted(directory.glob("case-*.jsonl")):
+        with path.open(encoding="utf-8") as stream:
+            recorded = json.loads(next(stream))["graph"]
+            if any(recorded.get(key) != graph.get(key) for key in ("vertices", "edges")):
+                continue
+            for record in stream:
+                if not record.endswith("\n"):
+                    continue
+                triples = tuple(map(tuple, json.loads(record)))
+                third = model_table(triples, variables, recorded)
+                models += 1
+                for degree, infinity, cycles in same_neighbor_chart_cycles(third):
+                    widths = tuple(len(cycle) // 2 for cycle in cycles)
+                    selected = []
+                    if degree in complete_degrees:
+                        selected.extend((cycle,) for size, cycle in zip(widths, cycles) if size == 3)
+                    if four_cycles:
+                        selected.extend((cycle,) for size, cycle in zip(widths, cycles) if size == 4)
+                    if two_cycles and len(widths) >= 3 and widths[:2] == (2, 2):
+                        selected.extend(combinations(cycles[:widths.count(2)], 2))
+                    for parts in selected:
+                        lines = [triple for cycle in parts for triple in cycle]
+                        literals = [-variables[triple] for triple in lines]
+                        if options is None:
+                            literals.append(-variables[infinity])
+                        else:
+                            # A cycle point is already paired with both leaves. The third
+                            # point of their line must be outside the cycle and use an open chart.
+                            cycle = parts[0]
+                            first, = set(cycle[0]).intersection(cycle[2])
+                            second, = set(cycle[1]).intersection(cycle[3])
+                            axis = tuple(sorted((first, second)))
+                            used = {p for line in lines for p in line}
+                            degrees = complete_degrees if len(parts) == 1 and len(cycle) == 6 else (1, 3)
+                            literals.extend(lit for last, lit, degree in options[axis][1]
+                                            if last not in used and degree not in degrees)
+                        clauses.add(tuple(sorted(literals)))
+    if not clauses:
+        raise ValueError(f"No valid shared cycle clauses were derived from {directory}")
+    clauses = tuple(sorted(clauses))
+    digest = sha256(json.dumps(clauses, separators=(",", ":")).encode()).hexdigest()
+    return clauses, digest, models
+
+
+def initialize_cycle_constraints(clauses, digest, cycle_graph):
+    global CYCLE_SEEDS, CYCLE_SEED_DIGEST, CLOSED_CYCLES, CLOSED_CYCLE_TRIPLES
+    CYCLE_SEEDS, CYCLE_SEED_DIGEST = clauses, digest
+    if cycle_graph:
+        variables, _ = initialize(cycle_graph)
+        CLOSED_CYCLE_TRIPLES = len(variables)
+        CLOSED_CYCLES = closed_cycle_clauses(cycle_graph, variables, CLOSED_CYCLE_TRIPLES)
+
+
+@cache
+def shifted_cycle_clauses(top_id):
+    extra = top_id - CLOSED_CYCLE_TRIPLES
+    return [[lit if abs(lit) <= CLOSED_CYCLE_TRIPLES else lit + (extra if lit > 0 else -extra)
+             for lit in clause] for clause in CLOSED_CYCLES]
+
+
 def solve_case(task):
     (index, cube, graph, fixed, ordinary_orders, models, conflicts, name, exact, additive, quadratic,
-     timeout, directory, degree_three_digest, four_cycle_digest, degree_one_digest, two_cycles) = task
+     timeout, directory, degree_three_digest, four_cycle_digest, degree_one_digest, two_cycles, affine_signs) = task
     complete_degrees = tuple(degree for degree, digest in ((1, degree_one_digest), (3, degree_three_digest)) if digest)
     cycle_kind = "audited_three_cycle" if degree_one_digest else "degree_three_cycle"
     start = perf_counter()
-    variables, clauses = initialize(graph, ordered_chart=ordinary_orders, fixed=fixed)
+    if affine_signs:
+        variables, clauses = initialize(dict(graph, sorted_groups=(), pair_swaps=()), fixed=fixed)
+        highest = max(abs(lit) for clause in clauses for lit in clause)
+        order_clauses, comparisons = ordered_chart_clauses(graph, variables, highest)
+        clauses.extend(order_clauses)
+        clauses.extend(affine_sign_clauses(graph, variables, comparisons, max(comparisons.values())))
+    else:
+        variables, clauses = initialize(graph, ordered_chart=ordinary_orders, fixed=fixed)
     clauses.extend([variables[tuple(t)]] for t in fixed)
+    clauses.extend(CYCLE_SEEDS)
     axis_obstructions = {}
     if fixed:
         early, axis_obstructions = axis_clauses(graph, variables, fixed, closed_charts=True,
@@ -157,6 +241,12 @@ def solve_case(task):
     suffix = "" if cube is None else f"-cube-{cube:05d}"
     path = None if directory is None else directory / f"case-{index:04d}{suffix}.jsonl"
     metadata = dict(version=2, graph=graph, fixed=fixed, ordered_chart=ordinary_orders, exact=exact)
+    if CYCLE_SEED_DIGEST:
+        metadata["cycle_seeds"] = CYCLE_SEED_DIGEST
+    if CLOSED_CYCLES:
+        metadata["closed_cycle_kernel"] = True
+    if affine_signs:
+        metadata["affine_signs"] = True
     if additive:
         metadata["additive"] = True
     if quadratic:
@@ -182,6 +272,9 @@ def solve_case(task):
         else:
             highest = max(abs(lit) for clause in clauses for lit in clause)
             clauses.extend(kernel_clauses(graph, variables, highest))
+            if CLOSED_CYCLES:
+                highest = max(abs(lit) for clause in clauses for lit in clause)
+                clauses.extend(shifted_cycle_clauses(highest))
             solver = parity_solver(clauses, name, conflicts)
         status = "model_budget"
         processed = replayed = len(records)
@@ -287,6 +380,7 @@ def main():
     parser.add_argument("--models", type=int, default=1000)
     parser.add_argument("--conflicts", type=int, default=150000)
     parser.add_argument("--ordered-chart", action="store_true")
+    parser.add_argument("--affine-signs", action="store_true", help="enforce determinant sign relations in the ordered projection chart")
     parser.add_argument("--solver", default="cadical195")
     parser.add_argument("--exact", action="store_true", help="use rational log equations and singleton distance constraints")
     parser.add_argument("--additive", action="store_true", help="require a unique longest distance in each positive additive triple")
@@ -295,28 +389,45 @@ def main():
     parser.add_argument("--four-cycle-archive", type=Path, help="check both 4+4 and 2+2+4 at both degrees before pruning four-cycles")
     parser.add_argument("--degree-one-archive", type=Path, help="check this complete 3+5 archive before pruning degree-one cycles")
     parser.add_argument("--two-cycle-cuts", action="store_true", help="also verify 2+2+2+2 at both degrees before pruning pairs of 2-cycles")
+    parser.add_argument("--seed-cycles", type=Path, help="rederive shared short cycle clauses from this chart's saved incidence models")
+    parser.add_argument("--cycle-third-options", action="store_true", help="seed clauses covering every possible third point of the leaf pair")
+    parser.add_argument("--closed-cycle-kernel", action="store_true", help="require support 8 or 2+6 in every qualifying common-neighbor chart")
     parser.add_argument("--timeout", type=int, default=30000, help="SMT milliseconds per exact search iteration")
     parser.add_argument("--axis-cube", type=int, action="append", help="fix a representative matching for the first axis")
+    parser.add_argument("--fixed-axis", type=int, choices=(0, 1, 2), default=0,
+                        help="choose which point of the infinity triple has a fixed matching")
     parser.add_argument("--axis-pair-symmetry", action="store_true", help="normalize interchangeable pairs in a fixed matching")
     parser.add_argument("--checkpoint-dir", type=Path)
     args = parser.parse_args()
     if args.additive and not args.exact:
         parser.error("The additive distance constraints require --exact")
+    if args.affine_signs and (not args.ordered_chart or args.exact):
+        parser.error("Affine sign constraints require an ordered SAT chart")
     if args.two_cycle_cuts and args.four_cycle_archive is None:
         parser.error("The two-cycle cuts require --four-cycle-archive")
+    if args.seed_cycles and (args.case is None or len(args.case) != 1):
+        parser.error("Cycle seeds require exactly one chart")
+    if args.cycle_third_options and args.seed_cycles is None:
+        parser.error("Third-point options require --seed-cycles")
+    if args.closed_cycle_kernel and (args.exact or args.case is None or len(args.case) != 1
+                                     or not all((args.degree_one_archive, args.degree_three_archive, args.two_cycle_cuts))):
+        parser.error("The closed-cycle kernel requires one SAT chart and all audited short-cycle supports")
     catalogue = json.loads(args.charts.read_text())["graphs"]
     cases = args.case if args.case is not None else range(len(catalogue))
     if args.axis_cube is not None and (args.case is None or len(args.case) != 1 or min(args.axis_cube) < 0):
         parser.error("Axis cubes require one chart and nonnegative indices")
+    if args.fixed_axis and args.axis_cube is None:
+        parser.error("Choosing a fixed axis requires --axis-cube")
     if args.axis_pair_symmetry and (args.axis_cube is None or args.ordered_chart):
         parser.error("Pair symmetry requires a fixed axis matching without projected orders")
     if args.checkpoint_dir is not None:
         args.checkpoint_dir.mkdir(parents=True, exist_ok=True)
     degree_three_digest = None
+    three_cycle_support = bool(args.seed_cycles or args.closed_cycle_kernel)
     if args.degree_three_archive is not None:
-        from grid_verify_windows_twenty import verify_degree_three_archive
+        from grid_verify_windows_twenty import verify_degree_archive
 
-        degree_three_digest = verify_degree_three_archive(args.degree_three_archive)
+        degree_three_digest = verify_degree_archive(args.degree_three_archive, 3, three_cycle_support=three_cycle_support)
     four_cycle_digest = None
     if args.four_cycle_archive is not None:
         from grid_verify_windows_twenty import verify_four_cycle_archive
@@ -326,14 +437,25 @@ def main():
     if args.degree_one_archive is not None:
         from grid_verify_windows_twenty import verify_degree_archive
 
-        degree_one_digest = verify_degree_archive(args.degree_one_archive, 1)
+        degree_one_digest = verify_degree_archive(args.degree_one_archive, 1, three_cycle_support=three_cycle_support)
+    seeds, digest = (), None
+    if args.seed_cycles:
+        degrees = tuple(degree for degree, digest in ((1, degree_one_digest), (3, degree_three_digest)) if digest)
+        seeds, digest, samples = collect_cycle_seeds(args.seed_cycles, catalogue[args.case[0]], degrees,
+                                                    bool(four_cycle_digest), args.two_cycle_cuts,
+                                                    expand_thirds=args.cycle_third_options)
+        print(f"Rebuilt {len(seeds)} shared cycle clauses from {samples} saved models ({digest})", file=sys.stderr, flush=True)
+    seed_arguments = {}
+    if seeds or args.closed_cycle_kernel:
+        cycle_graph = catalogue[args.case[0]] if args.closed_cycle_kernel else None
+        seed_arguments = dict(initializer=initialize_cycle_constraints, initargs=(seeds, digest, cycle_graph))
     tasks = []
     for i in cases:
         for cube in args.axis_cube if args.axis_cube is not None else (None,):
             graph = catalogue[i]
             fixed = []
             if cube is not None:
-                axis = graph["infinity_triple"][0]
+                axis = graph["infinity_triple"][args.fixed_axis]
                 pairs = next(islice(matchings(graph, axis), cube, None), None)
                 if pairs is None:
                     parser.error(f"The axis matching catalogue has no case {cube}")
@@ -342,11 +464,14 @@ def main():
                 if args.axis_pair_symmetry:
                     graph = dict(graph, pair_swaps=interchangeable_pairs(graph, pairs))
                 graph = dict(graph, sorted_groups=stable)
+                if args.fixed_axis:
+                    graph["fixed_axis"] = axis
                 fixed = [tuple(sorted((*pair, axis))) for pair in pairs]
             tasks.append((i, cube, graph, fixed, args.ordered_chart, args.models, args.conflicts,
                           args.solver, args.exact, args.additive, args.quadratic_gaps, args.timeout, args.checkpoint_dir,
-                          degree_three_digest, four_cycle_digest, degree_one_digest, args.two_cycle_cuts))
-    with ProcessPoolExecutor(max_workers=args.jobs) as pool:
+                          degree_three_digest, four_cycle_digest, degree_one_digest, args.two_cycle_cuts,
+                          args.affine_signs))
+    with ProcessPoolExecutor(max_workers=args.jobs, **seed_arguments) as pool:
         for task in as_completed(pool.submit(solve_case, item) for item in tasks):
             print(json.dumps(task.result(), separators=(",", ":")), flush=True)
 

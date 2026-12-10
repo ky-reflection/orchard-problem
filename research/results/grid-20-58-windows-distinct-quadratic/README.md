@@ -18,6 +18,8 @@ is fixed, the other five rows can only complete it to 3+5 or 2+3+3.
 Both supports are excluded at degree three by the cited commit.
 The four-cycle runs also verified 4+4 and 2+2+4 at both degrees.
 A fixed 4-cycle leaves four rows, which must form 4 or 2+2.
+Runs using the additional 2+2+2+2 archive can also exclude two fixed
+2-cycles, which leave the same four rows.
 
 Replay a witness archive with `python research/leave_quadratic_gaps.py
 PATH --verify`. The status file reports the bounded searches and their
