@@ -77,14 +77,16 @@ def main():
     mode.add_argument("--verify", action="store_true", help="replay the identities in the source file")
     mode.add_argument("--checkpoint", action="store_true", help="read a solver checkpoint with a chart header")
     parser.add_argument("--limit", type=int)
+    parser.add_argument("--start", type=int, default=0, help="skip this many incidence models")
     args = parser.parse_args()
-    if args.limit is not None and args.limit < 1:
-        parser.error("The model limit must be positive")
+    if args.start < 0 or (args.limit is not None and args.limit < 1):
+        parser.error("The model offset must be nonnegative and a supplied limit must be positive")
     checked = Counter()
     with args.source.open(encoding="utf-8") as stream, \
             (args.output.open("x", encoding="utf-8") if args.output else nullcontext()) as output:
         chart = json.loads(next(stream))["graph"] if args.checkpoint else None
-        for line in islice(stream, args.limit):
+        stop = None if args.limit is None else args.start + args.limit
+        for line in islice(stream, args.start, stop):
             record = json.loads(line)
             if chart is not None:
                 record = {"triples": record, "infinity": chart["infinity_triple"], "vertices": chart["vertices"]}

@@ -1,52 +1,53 @@
 {
-  "status_file": "axis-case1-models32.jsonl",
+  "status_file": "axis-case1-models256.jsonl",
   "models": [
-    {
-      "index": 1,
-      "cube": 3,
-      "status": "model_budget",
-      "models": 32,
-      "replayed": 0,
-      "cuts": 84,
-      "eight_point_cuts": 0,
-      "incidence_cuts": {
-        "same_neighbor_chart": 37,
-        "pappus": 34,
-        "desargues": 11,
-        "quadratic_gap": 1
-      },
-      "axis_obstructions": {
-        "fano": 92,
-        "eight_points": 3541,
-        "same_neighbor_chart": 12932
-      },
-      "seconds": 0.7465601999938372
-    },
     {
       "index": 1,
       "cube": 2,
       "status": "model_budget",
-      "models": 32,
-      "replayed": 0,
-      "cuts": 61,
-      "eight_point_cuts": 1,
+      "models": 256,
+      "replayed": 32,
+      "cuts": 528,
+      "eight_point_cuts": 3,
       "incidence_cuts": {
-        "same_neighbor_chart": 23,
-        "pappus": 21,
-        "desargues": 11,
-        "eight_points": 1,
-        "quadratic_gap": 5
+        "same_neighbor_chart": 230,
+        "pappus": 158,
+        "desargues": 88,
+        "eight_points": 3,
+        "quadratic_gap": 42
       },
       "axis_obstructions": {
         "fano": 82,
         "eight_points": 3429,
         "same_neighbor_chart": 11860
       },
-      "seconds": 0.885503500001505
+      "seconds": 12.922246800000721
+    },
+    {
+      "index": 1,
+      "cube": 3,
+      "status": "model_budget",
+      "models": 256,
+      "replayed": 32,
+      "cuts": 636,
+      "eight_point_cuts": 3,
+      "incidence_cuts": {
+        "same_neighbor_chart": 270,
+        "pappus": 219,
+        "desargues": 107,
+        "quadratic_gap": 16,
+        "eight_points": 3
+      },
+      "axis_obstructions": {
+        "fano": 92,
+        "eight_points": 3541,
+        "same_neighbor_chart": 12932
+      },
+      "seconds": 13.380556600001
     }
   ],
   "verified_witnesses": {
-    "case-0001-cube-00002-quadratic-witnesses.jsonl": 24,
-    "case-0001-cube-00003-quadratic-witnesses.jsonl": 16
+    "case-0001-cube-00002-from32-quadratic-witnesses.jsonl": 19,
+    "case-0001-cube-00003-from32-quadratic-witnesses.jsonl": 11
   }
 }
