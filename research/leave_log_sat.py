@@ -199,7 +199,7 @@ def write_terminal_cnf(path, clauses):
 def solve_case(task):
     (index, cube, graph, fixed, ordinary_orders, models, conflicts, name, exact, additive, quadratic,
      timeout, directory, degree_three_digest, four_cycle_digest, degree_one_digest, two_cycles, affine_signs,
-     affine_seeds, affine_incidence_symmetry, affine_core_transport) = task
+     affine_seeds, affine_incidence_symmetry, affine_core_transport, nine_point_cuts) = task
     complete_degrees = tuple(degree for degree, digest in ((1, degree_one_digest), (3, degree_three_digest)) if digest)
     cycle_kind = "audited_three_cycle" if degree_one_digest else "degree_three_cycle"
     start = perf_counter()
@@ -217,6 +217,12 @@ def solve_case(task):
                                                 four_cycles_closed=bool(four_cycle_digest),
                                                 two_cycles_closed=two_cycles)
         clauses.extend(early)
+        if nine_point_cuts:
+            from grid_nine_point_obstructions import find_nine_point_obstruction, fixed_nine_point_clauses
+
+            nine_point = fixed_nine_point_clauses(graph, variables, fixed)
+            clauses.extend(nine_point)
+            axis_obstructions.update(Counter(nine_point.values()))
     choices, _ = leaf_chart_bound(graph)
     incidence_counts = Counter()
 
@@ -269,6 +275,8 @@ def solve_case(task):
         metadata["learned_affine_seeds"] = sha256(seed_payload).hexdigest()
     if affine_core_transport:
         metadata["affine_core_transport"] = True
+    if nine_point_cuts:
+        metadata["nine_point_cuts"] = True
     if additive:
         metadata["additive"] = True
     if quadratic:
@@ -290,6 +298,12 @@ def solve_case(task):
             clauses.extend(affine.seeds)
 
         def cuts_for(triples, new):
+            if nine_point_cuts:
+                third = model_table(triples, variables, graph)
+                if obstruction := find_nine_point_obstruction(third, triples):
+                    kind, premises = obstruction
+                    incidence_counts[kind] += 1
+                    return [tuple(sorted(-variables[t] for t in premises))]
             if affine and not affine_signs:
                 clause = affine.clause(triples, new)
                 if clause is not None:
@@ -442,6 +456,7 @@ def main():
     parser.add_argument("--fixed-axis", type=int, choices=(0, 1, 2), default=0,
                         help="choose which point of the infinity triple has a fixed matching")
     parser.add_argument("--axis-pair-symmetry", action="store_true", help="normalize interchangeable pairs in a fixed matching")
+    parser.add_argument("--nine-point-cuts", action="store_true", help="exclude two nine-point obstructions in a fixed matching")
     parser.add_argument("--checkpoint-dir", type=Path)
     args = parser.parse_args()
     catalogue = json.loads(args.charts.read_text())["graphs"]
@@ -478,6 +493,8 @@ def main():
         parser.error("Axis cubes require one chart and nonnegative indices")
     if args.fixed_axis and args.axis_cube is None:
         parser.error("Choosing a fixed axis requires --axis-cube")
+    if args.nine_point_cuts and args.axis_cube is None:
+        parser.error("Nine-point clauses require a fixed axis matching")
     if args.axis_pair_symmetry and (args.axis_cube is None or (args.ordered_chart and not args.affine_signs)):
         parser.error("Pair symmetry requires a fixed SAT axis matching with compatible order constraints")
     if args.checkpoint_dir is not None:
@@ -536,7 +553,7 @@ def main():
                           args.solver, args.exact, args.additive, args.quadratic_gaps, args.timeout, args.checkpoint_dir,
                           degree_three_digest, four_cycle_digest, degree_one_digest, args.two_cycle_cuts,
                           args.affine_signs, args.learn_affine, args.affine_signs and args.axis_pair_symmetry,
-                          args.transport_affine))
+                          args.transport_affine, args.nine_point_cuts))
     with ProcessPoolExecutor(max_workers=args.jobs, **seed_arguments) as pool:
         for task in as_completed(pool.submit(solve_case, item) for item in tasks):
             print(json.dumps(task.result(), separators=(",", ":")), flush=True)
