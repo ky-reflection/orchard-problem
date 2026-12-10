@@ -1,0 +1,56 @@
+{
+  "status_file": "axis-case1-models128.jsonl",
+  "models": [
+    {
+      "index": 1,
+      "cube": 93,
+      "status": "model_budget",
+      "models": 128,
+      "replayed": 0,
+      "cuts": 277,
+      "eight_point_cuts": 0,
+      "incidence_cuts": {
+        "degree_three_cycle": 70,
+        "same_neighbor_chart": 96,
+        "pappus": 62,
+        "desargues": 43,
+        "quadratic_gap": 4
+      },
+      "axis_obstructions": {
+        "eight_points": 3328,
+        "fano": 82,
+        "same_neighbor_chart": 8446,
+        "degree_three_cycle": 349
+      },
+      "seconds": 4.162809800000105
+    },
+    {
+      "index": 1,
+      "cube": 94,
+      "status": "model_budget",
+      "models": 128,
+      "replayed": 0,
+      "cuts": 260,
+      "eight_point_cuts": 0,
+      "incidence_cuts": {
+        "pappus": 83,
+        "same_neighbor_chart": 95,
+        "degree_three_cycle": 37,
+        "desargues": 27,
+        "quadratic_gap": 7
+      },
+      "axis_obstructions": {
+        "eight_points": 2680,
+        "fano": 70,
+        "same_neighbor_chart": 8716,
+        "degree_three_cycle": 331
+      },
+      "seconds": 7.839790800004266
+    }
+  ],
+  "verified_witnesses": {
+    "case-0001-cube-00093-from0-quadratic-witnesses.jsonl": 16,
+    "case-0001-cube-00094-from0-quadratic-witnesses.jsonl": 12
+  },
+  "degree_three_proof": "a94b756950aefd84e664a1db03afbcfb5952531c"
+}

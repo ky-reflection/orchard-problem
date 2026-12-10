@@ -12,6 +12,11 @@ of squares. Either forces a contradiction without choosing a coordinate
 order. The clause retains both axis matchings and the incidences used
 by the identity.
 
+The degree-three subdirectories record searches that revalidated their
+complete 3+5 archive before using a shorter cycle clause. Once a 3-cycle
+is fixed, the other five rows can only complete it to 3+5 or 2+3+3.
+Both supports are excluded at degree three by the cited commit.
+
 Replay a witness archive with `python research/leave_quadratic_gaps.py
 PATH --verify`. The status file reports the bounded searches and their
 termination conditions. The witness files certify individual cuts.

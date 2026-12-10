@@ -10,6 +10,7 @@ from time import perf_counter
 
 from pysat.solvers import Solver
 
+from grid_incidence_obstructions import excluded_degree_three_cycles
 from grid_log_distances import certificate_premises, equal_distance_obstruction
 from leave_axis_obstructions import axis_clauses
 from leave_chart_matchings import interchangeable_pairs, matchings
@@ -102,19 +103,27 @@ def log_cut(triples, graph, variables):
 
 
 def solve_case(task):
-    index, cube, graph, fixed, ordinary_orders, models, conflicts, name, exact, additive, quadratic, timeout, directory = task
+    (index, cube, graph, fixed, ordinary_orders, models, conflicts, name, exact, additive, quadratic,
+     timeout, directory, degree_three_digest) = task
     start = perf_counter()
     variables, clauses = initialize(graph, ordered_chart=ordinary_orders, fixed=fixed)
     clauses.extend([variables[tuple(t)]] for t in fixed)
     axis_obstructions = {}
     if fixed:
-        early, axis_obstructions = axis_clauses(graph, variables, fixed, closed_charts=True)
+        early, axis_obstructions = axis_clauses(graph, variables, fixed, closed_charts=True,
+                                                degree_three_complete=bool(degree_three_digest))
         clauses.extend(early)
     choices, _ = leaf_chart_bound(graph)
     incidence_counts = Counter()
 
     def derive(triples):
         third = model_table(triples, variables, graph)
+        if degree_three_digest:
+            shorter = {tuple(sorted(-variables[t] for t in premises))
+                       for premises in islice(excluded_degree_three_cycles(third), 16)}
+            if shorter:
+                incidence_counts["degree_three_cycle"] += len(shorter)
+                return sorted(shorter)
         short = incidence_clauses(third, triples, variables, 16)
         if short:
             incidence_counts.update(short.values())
@@ -135,6 +144,8 @@ def solve_case(task):
         metadata["additive"] = True
     if quadratic:
         metadata["quadratic_gaps"] = True
+    if degree_three_digest:
+        metadata["degree_three_archive"] = degree_three_digest
     cuts = 0
     with checkpoint(path, metadata) as (stream, records):
         for record in records:
@@ -256,6 +267,7 @@ def main():
     parser.add_argument("--exact", action="store_true", help="use rational log equations and singleton distance constraints")
     parser.add_argument("--additive", action="store_true", help="require a unique longest distance in each positive additive triple")
     parser.add_argument("--quadratic-gaps", action="store_true", help="check order-independent quadratic gap identities")
+    parser.add_argument("--degree-three-archive", type=Path, help="check this complete 3+5 archive before pruning degree-three cycles")
     parser.add_argument("--timeout", type=int, default=30000, help="SMT milliseconds per exact search iteration")
     parser.add_argument("--axis-cube", type=int, action="append", help="fix a representative matching for the first axis")
     parser.add_argument("--axis-pair-symmetry", action="store_true", help="normalize interchangeable pairs in a fixed matching")
@@ -271,6 +283,11 @@ def main():
         parser.error("Pair symmetry requires a fixed axis matching without projected orders")
     if args.checkpoint_dir is not None:
         args.checkpoint_dir.mkdir(parents=True, exist_ok=True)
+    degree_three_digest = None
+    if args.degree_three_archive is not None:
+        from grid_verify_windows_twenty import verify_degree_three_archive
+
+        degree_three_digest = verify_degree_three_archive(args.degree_three_archive)
     tasks = []
     for i in cases:
         for cube in args.axis_cube if args.axis_cube is not None else (None,):
@@ -288,7 +305,8 @@ def main():
                 graph = dict(graph, sorted_groups=stable)
                 fixed = [tuple(sorted((*pair, axis))) for pair in pairs]
             tasks.append((i, cube, graph, fixed, args.ordered_chart, args.models, args.conflicts,
-                          args.solver, args.exact, args.additive, args.quadratic_gaps, args.timeout, args.checkpoint_dir))
+                          args.solver, args.exact, args.additive, args.quadratic_gaps, args.timeout, args.checkpoint_dir,
+                          degree_three_digest))
     with ProcessPoolExecutor(max_workers=args.jobs) as pool:
         for task in as_completed(pool.submit(solve_case, item) for item in tasks):
             print(json.dumps(task.result(), separators=(",", ":")), flush=True)

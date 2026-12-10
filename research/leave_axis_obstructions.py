@@ -26,7 +26,7 @@ def extensions(vertices, axis, pairs):
                 yield "eight_points", (*transversals, *second_rays)
 
 
-def closed_axis_cycles(graph, variables, axis, rays):
+def closed_axis_cycles(graph, variables, axis, rays, *, degree_three_complete=False):
     edges = graph.get("edges", ())
     if graph["vertices"] != 20 or len(edges) != 16 or len(rays) != 9:
         return
@@ -68,16 +68,21 @@ def closed_axis_cycles(graph, variables, axis, rays):
             for (first_mask, first), (second_mask, second) in combinations(twos, 2):
                 if first_mask & second_mask == 0:
                     yield tuple(sorted((*first, *second)))
-        for first_mask, first in twos:
-            for second_mask, second in threes:
-                if first_mask & second_mask == 0:
-                    yield tuple(sorted((*first, *second)))
+        if degree_three_complete and len(neighbors[last]) == 3:
+            # A 3-cycle leaves five rows. Their only partitions into cycles
+            # of length at least two are 5 and 2+3, both now excluded.
+            yield from (tuple(sorted(third)) for _, third in threes)
+        else:
+            for first_mask, first in twos:
+                for second_mask, second in threes:
+                    if first_mask & second_mask == 0:
+                        yield tuple(sorted((*first, *second)))
         for (first_mask, first), (second_mask, second), (third_mask, third) in combinations(twos, 3):
             if (first_mask | second_mask | third_mask).bit_count() == 6:
                 yield tuple(sorted((*first, *second, *third)))
 
 
-def axis_clauses(graph, variables, fixed, *, closed_charts=False):
+def axis_clauses(graph, variables, fixed, *, closed_charts=False, degree_three_complete=False):
     """Exclude these extensions once all triples through the first axis are fixed."""
     axis = graph["infinity_triple"][0]
     rays = [tuple(p for p in t if p != axis) for t in [graph["infinity_triple"], *fixed]]
@@ -90,5 +95,6 @@ def axis_clauses(graph, variables, fixed, *, closed_charts=False):
         if all(t in variables for t in extension):
             clauses[tuple(sorted(-variables[t] for t in extension))] = kind
     if closed_charts:
-        clauses.update((clause, "same_neighbor_chart") for clause in closed_axis_cycles(graph, variables, axis, rays))
+        for clause in closed_axis_cycles(graph, variables, axis, rays, degree_three_complete=degree_three_complete):
+            clauses[clause] = "degree_three_cycle" if len(clause) == 3 else "same_neighbor_chart"
     return list(clauses), dict(Counter(clauses.values()))

@@ -45,8 +45,7 @@ def excluded_leaf_chart(third, checked_support=None):
     return None
 
 
-def excluded_same_neighbor_charts(third):
-    """Find fixed triples forcing a closed 20-point support with a common singleton."""
+def same_neighbor_chart_cycles(third):
     if len(third) != 20:
         return
     degrees = [row.count(-1) - 1 for row in third]
@@ -78,19 +77,32 @@ def excluded_same_neighbor_charts(third):
                         break
                 cycles.append(cycle)
             cycles.sort(key=len)
-            widths = tuple(len(cycle) // 2 for cycle in cycles)
-            if widths == (2, 2, 2, 2):
-                selected = cycles[:3]
-            elif widths == (2, 2, 4) and degrees[last] == 3:
-                # After two fixed 2-cycles, either completion is excluded at degree three.
-                selected = cycles[:2]
-            elif widths == (2, 3, 3):
-                selected = cycles[:2]
-            elif widths == (4, 4) and degrees[last] == 3:
-                selected = cycles
-            else:
-                continue
-            yield (tuple(sorted((first, second, last))), *(triple for cycle in selected for triple in cycle))
+            yield degrees[last], tuple(sorted((first, second, last))), cycles
+
+
+def excluded_same_neighbor_charts(third):
+    """Find fixed triples forcing a closed 20-point support with a common singleton."""
+    for last_degree, infinity, cycles in same_neighbor_chart_cycles(third):
+        widths = tuple(len(cycle) // 2 for cycle in cycles)
+        if widths == (2, 2, 2, 2):
+            selected = cycles[:3]
+        elif widths == (2, 2, 4) and last_degree == 3:
+            # After two fixed 2-cycles, either completion is excluded at degree three.
+            selected = cycles[:2]
+        elif widths == (2, 3, 3):
+            selected = cycles[:2]
+        elif widths == (4, 4) and last_degree == 3:
+            selected = cycles
+        else:
+            continue
+        yield (infinity, *(triple for cycle in selected for triple in cycle))
+
+
+def excluded_degree_three_cycles(third):
+    """Use the closed 3+5 and 2+3+3 supports at degree three."""
+    for last_degree, infinity, cycles in same_neighbor_chart_cycles(third):
+        if last_degree == 3 and tuple(len(cycle) // 2 for cycle in cycles) in ((3, 5), (2, 3, 3)):
+            yield infinity, *next(cycle for cycle in cycles if len(cycle) == 6)
 
 
 def fano_plane(third):
