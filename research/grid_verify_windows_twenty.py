@@ -1,6 +1,7 @@
 """Verify closed Windows 3+5 ranges against their census tables and signed ledger."""
 
 import argparse
+from hashlib import sha256
 import json
 from pathlib import Path
 import re
@@ -40,6 +41,32 @@ def check_complete_degree(results, degree, ranges, signed_cases):
     check_fifty_eight_ranges(prefix, "3+5", 3024, signed_cases, degree, covered_rows=MAC_PREFIX[degree])
 
 
+def read_signed_cases(data):
+    records = [json.loads(line) for line in data.splitlines()]
+    signed_cases = {(r["support"], r["order"], r["degree"], r["slope"]): r for r in records}
+    if len(signed_cases) != len(records):
+        raise ValueError("The signed ledger contains duplicate entries")
+    return signed_cases
+
+
+def verify_degree_three_archive(results):
+    completion = (results / "grid-20-58-windows-3plus5-completion.json").read_bytes()
+    manifest = json.loads(completion)
+    ledger = (results / "grid-20-58-same-neighbor-sign.jsonl").read_bytes()
+    signed = read_signed_cases(ledger)
+    root = results / "grid-20-58-windows-3plus5-closed"
+    ranges = []
+    for folder in sorted(root.glob("d3-*")):
+        _, start, stop, _ = check_checkpoint(folder, signed)
+        ranges.append((start, stop))
+    expected = {"mac_prefix": [0, MAC_PREFIX[3]], "windows_ranges": [list(span) for span in ranges],
+                "excluded_rows": 3024}
+    if (manifest.get("support"), manifest.get("target"), manifest.get("complete_degrees", {}).get("3")) != ("3+5", 58, expected):
+        raise ValueError("The degree-three completion manifest does not match its audit ranges")
+    check_complete_degree(results, 3, ranges, signed)
+    return sha256(completion + ledger).hexdigest()
+
+
 def main():
     results = Path(__file__).resolve().parent / "results"
     parser = argparse.ArgumentParser(description=__doc__)
@@ -49,10 +76,7 @@ def main():
     parser.add_argument("--require-complete-degree", type=int, choices=(1, 3), action="append", default=[],
                         help="verify every row of this degree using both the Mac and Windows archives")
     args = parser.parse_args()
-    records = [json.loads(line) for line in args.ledger.read_text(encoding="utf-8").splitlines()]
-    signed_cases = {(r["support"], r["order"], r["degree"], r["slope"]): r for r in records}
-    if len(signed_cases) != len(records):
-        raise ValueError("The signed ledger contains duplicate entries")
+    signed_cases = read_signed_cases(args.ledger.read_bytes())
     stop_by_degree = {}
     ranges = {1: [], 3: []}
     for folder in sorted(args.directory.iterdir()):
