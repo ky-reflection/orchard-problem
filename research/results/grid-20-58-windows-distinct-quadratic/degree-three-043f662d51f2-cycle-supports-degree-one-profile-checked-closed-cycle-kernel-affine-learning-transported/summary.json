@@ -1,0 +1,105 @@
+{
+  "status_file": "axis-case1-cubes-188-170-201-197-models128.jsonl",
+  "models": [
+    {
+      "index": 1,
+      "cube": 188,
+      "status": "model_budget",
+      "models": 128,
+      "replayed": 0,
+      "cuts": 128,
+      "eight_point_cuts": 0,
+      "incidence_cuts": {
+        "affine_core": 128
+      },
+      "axis_obstructions": {
+        "fano": 90,
+        "eight_points": 3429
+      },
+      "affine_outcomes": {
+        "transported": 23,
+        "seeded": 129,
+        "excluded": 128
+      },
+      "seconds": 35.03768090000085
+    },
+    {
+      "index": 1,
+      "cube": 170,
+      "status": "model_budget",
+      "models": 128,
+      "replayed": 0,
+      "cuts": 128,
+      "eight_point_cuts": 0,
+      "incidence_cuts": {
+        "affine_core": 128
+      },
+      "axis_obstructions": {
+        "fano": 82,
+        "eight_points": 3313
+      },
+      "affine_outcomes": {
+        "transported": 19,
+        "seeded": 110,
+        "excluded": 128
+      },
+      "seconds": 41.41506000000663
+    },
+    {
+      "index": 1,
+      "cube": 201,
+      "status": "model_budget",
+      "models": 128,
+      "replayed": 0,
+      "cuts": 128,
+      "eight_point_cuts": 0,
+      "incidence_cuts": {
+        "affine_core": 128
+      },
+      "axis_obstructions": {
+        "fano": 90,
+        "eight_points": 3452
+      },
+      "affine_outcomes": {
+        "transported": 39,
+        "seeded": 89,
+        "excluded": 128
+      },
+      "seconds": 44.06478369999968
+    },
+    {
+      "index": 1,
+      "cube": 197,
+      "status": "model_budget",
+      "models": 128,
+      "replayed": 0,
+      "cuts": 128,
+      "eight_point_cuts": 0,
+      "incidence_cuts": {
+        "affine_core": 128
+      },
+      "axis_obstructions": {
+        "fano": 72,
+        "eight_points": 2720
+      },
+      "affine_outcomes": {
+        "transported": 44,
+        "seeded": 70,
+        "excluded": 128
+      },
+      "seconds": 45.04703989999689
+    }
+  ],
+  "verified_witnesses": {
+    "case-0001-cube-00188-from0-quadratic-witnesses.jsonl": 17,
+    "case-0001-cube-00170-from0-quadratic-witnesses.jsonl": 22,
+    "case-0001-cube-00201-from0-quadratic-witnesses.jsonl": 19,
+    "case-0001-cube-00197-from0-quadratic-witnesses.jsonl": 15
+  },
+  "degree_three_proof": "043f662d51f21d6f43e16a96e88bb2c7dc7d9459",
+  "two_cycle_proof": "043f662d51f21d6f43e16a96e88bb2c7dc7d9459",
+  "degree_one_proof": "043f662d51f21d6f43e16a96e88bb2c7dc7d9459",
+  "closed_cycle_kernel": true,
+  "learned_affine_cores": true,
+  "transported_affine_cores": true
+}
