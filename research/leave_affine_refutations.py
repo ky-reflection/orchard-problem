@@ -1,7 +1,7 @@
 """Obtain verified incidence cores from ordered affine sign constraints."""
 
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 from contextlib import ExitStack
 from hashlib import sha256
 import json
@@ -17,6 +17,58 @@ from leave_incidence_sat import model_table
 def ordinary_chart(graph):
     return {"vertices": graph["vertices"], "edges": [list(edge) for edge in graph["edges"]],
             "infinity_triple": list(graph["infinity_triple"])}
+
+
+def transport_seed_cores(cores, graph, fixed):
+    """Align each core's fixed-pencil incidences by permuting ordinary twins."""
+    axis = graph.get("fixed_axis", graph["infinity_triple"][0])
+    infinity = frozenset(graph["infinity_triple"])
+    pairs = {tuple(p for p in triple if p != axis) for triple in fixed}
+    if not pairs:
+        raise ValueError("Affine core transport requires a fixed pencil matching")
+    neighbors = [set() for _ in range(graph["vertices"])]
+    for a, b in graph["edges"]:
+        neighbors[a].add(b)
+        neighbors[b].add(a)
+    groups = defaultdict(list)
+    colors = {}
+    for p in sorted({p for pair in pairs for p in pair}):
+        color = tuple(sorted(neighbors[p]))
+        groups[color].append(p)
+        colors[p] = color
+
+    def buckets(selected):
+        result = defaultdict(list)
+        for pair in sorted(selected):
+            a, b = sorted(pair, key=lambda p: (colors[p], p))
+            result[colors[a], colors[b]].append((a, b))
+        return result
+
+    targets = buckets(pairs)
+    surviving = set()
+    moved = 0
+    for row in cores:
+        core = tuple(map(tuple, row))
+        requested = {tuple(p for p in t if p != axis) for t in core if axis in t and frozenset(t) != infinity}
+        if requested <= pairs:
+            surviving.add(core)
+            continue
+        points = {p for pair in requested for p in pair}
+        if len(points) != 2 * len(requested) or not points <= colors.keys():
+            continue
+        sources = buckets(requested)
+        if any(len(group) > len(targets[kind]) for kind, group in sources.items()):
+            continue
+        mapping = {}
+        for kind, group in sources.items():
+            for source, target in zip(group, targets[kind]):
+                mapping.update(zip(source, target))
+        used = set(mapping.values())
+        for group in groups.values():
+            mapping.update(zip((p for p in group if p not in mapping), (p for p in group if p not in used)))
+        surviving.add(tuple(sorted(tuple(sorted(mapping.get(p, p) for p in triple)) for triple in core)))
+        moved += 1
+    return sorted(surviving), moved
 
 
 class AffineRefutations:
@@ -77,8 +129,9 @@ class AffineRefutations:
 
 
 class LearnedAffineCuts:
-    def __init__(self, graph, variables, seed_payload, model_path):
+    def __init__(self, graph, variables, seed_payload, model_path, fixed=()):
         self.graph = graph
+        self.fixed = fixed
         self.variables = variables
         self.report = json.loads(seed_payload)
         self.model_path = model_path
@@ -95,7 +148,11 @@ class LearnedAffineCuts:
             self.oracle = stack.enter_context(AffineRefutations(self.graph, 10000))
             if self.oracle.variables != self.variables:
                 raise ValueError("Affine and incidence triple identifiers differ")
-            for record in self.report["cores"]:
+            records = self.report["cores"]
+            if self.fixed:
+                records, moved = transport_seed_cores(records, self.graph, self.fixed)
+                self.outcomes["transported"] = moved
+            for record in records:
                 core = tuple(self.variables[tuple(t)] for t in record)
                 if self.oracle.verify(core):
                     self.seeds.append(tuple(-lit for lit in core))

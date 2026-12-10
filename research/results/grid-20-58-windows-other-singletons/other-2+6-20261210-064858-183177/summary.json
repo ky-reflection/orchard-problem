@@ -1,0 +1,13 @@
+{
+  "support": "2+6",
+  "degrees": {
+    "3": {
+      "audited_rows": 1160,
+      "wiring_open_orders": 58,
+      "orders_to_check": 13
+    }
+  },
+  "proof_outcomes": {
+    "verified": 26
+  }
+}

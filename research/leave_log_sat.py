@@ -199,7 +199,7 @@ def write_terminal_cnf(path, clauses):
 def solve_case(task):
     (index, cube, graph, fixed, ordinary_orders, models, conflicts, name, exact, additive, quadratic,
      timeout, directory, degree_three_digest, four_cycle_digest, degree_one_digest, two_cycles, affine_signs,
-     affine_seeds, affine_incidence_symmetry) = task
+     affine_seeds, affine_incidence_symmetry, affine_core_transport) = task
     complete_degrees = tuple(degree for degree, digest in ((1, degree_one_digest), (3, degree_three_digest)) if digest)
     cycle_kind = "audited_three_cycle" if degree_one_digest else "degree_three_cycle"
     start = perf_counter()
@@ -267,6 +267,8 @@ def solve_case(task):
     seed_payload = affine_seeds.read_bytes() if affine_seeds else None
     if seed_payload:
         metadata["learned_affine_seeds"] = sha256(seed_payload).hexdigest()
+    if affine_core_transport:
+        metadata["affine_core_transport"] = True
     if additive:
         metadata["additive"] = True
     if quadratic:
@@ -282,7 +284,8 @@ def solve_case(task):
     cuts = 0
     with ExitStack() as stack:
         stream, records = stack.enter_context(checkpoint(path, metadata))
-        affine = stack.enter_context(LearnedAffineCuts(graph, variables, seed_payload, path)) if seed_payload else None
+        affine = (stack.enter_context(LearnedAffineCuts(graph, variables, seed_payload, path,
+                                                       fixed if affine_core_transport else ())) if seed_payload else None)
         if affine:
             clauses.extend(affine.seeds)
 
@@ -420,6 +423,7 @@ def main():
     parser.add_argument("--ordered-chart", action="store_true")
     parser.add_argument("--affine-signs", action="store_true", help="enforce determinant sign relations in the ordered projection chart")
     parser.add_argument("--learn-affine", type=Path, help="recheck saved affine cores and learn more in the incidence-only search")
+    parser.add_argument("--transport-affine", action="store_true", help="align saved affine cores to each fixed matching by relabeling twins")
     parser.add_argument("--solver", default="cadical195")
     parser.add_argument("--exact", action="store_true", help="use rational log equations and singleton distance constraints")
     parser.add_argument("--additive", action="store_true", help="require a unique longest distance in each positive additive triple")
@@ -444,6 +448,8 @@ def main():
         parser.error("Affine sign constraints require an ordered SAT chart")
     if args.learn_affine and (args.exact or args.case is None or len(args.case) != 1):
         parser.error("Using affine cores requires one SAT chart")
+    if args.transport_affine and (args.learn_affine is None or args.axis_cube is None):
+        parser.error("Affine core transport requires saved cores and fixed matching orbits")
     if args.two_cycle_cuts and args.four_cycle_archive is None:
         parser.error("The two-cycle cuts require --four-cycle-archive")
     if args.seed_cycles and (args.case is None or len(args.case) != 1):
@@ -511,7 +517,8 @@ def main():
             tasks.append((i, cube, graph, fixed, args.ordered_chart, args.models, args.conflicts,
                           args.solver, args.exact, args.additive, args.quadratic_gaps, args.timeout, args.checkpoint_dir,
                           degree_three_digest, four_cycle_digest, degree_one_digest, args.two_cycle_cuts,
-                          args.affine_signs, args.learn_affine, args.affine_signs and args.axis_pair_symmetry))
+                          args.affine_signs, args.learn_affine, args.affine_signs and args.axis_pair_symmetry,
+                          args.transport_affine))
     with ProcessPoolExecutor(max_workers=args.jobs, **seed_arguments) as pool:
         for task in as_completed(pool.submit(solve_case, item) for item in tasks):
             print(json.dumps(task.result(), separators=(",", ":")), flush=True)
