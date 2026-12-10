@@ -12,6 +12,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 from grid_same_neighbor_sign import build, fixed_order
+from grid_positive_gaps import positive_gap_clause
 from leave_incidence_sat import implications, model_table
 
 
@@ -103,6 +104,10 @@ def verify(task):
         ranks = fixed_order(cycles, row["rows"], row["columns"], singleton=row.get("target", 58) == 58)
         for line in (folder / row["algebraic_witnesses"]).read_text().splitlines():
             clauses.append(algebraic_gap_clause(json.loads(line), *ranks, slope, variables))
+    if "positive_gap_witnesses" in row:
+        ranks = fixed_order(cycles, row["rows"], row["columns"], singleton=row.get("target", 58) == 58)
+        for line in (folder / row["positive_gap_witnesses"]).read_text().splitlines():
+            clauses.append(positive_gap_clause(json.loads(line), *ranks, slope, variables))
     with TemporaryDirectory(prefix="orchard-sign-check-") as path:
         cnf = Path(path) / "case.cnf"
         with cnf.open("w", encoding="ascii", newline="\n") as stream:
