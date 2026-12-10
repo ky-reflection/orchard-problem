@@ -67,6 +67,19 @@ def verify_degree_three_archive(results):
     return sha256(completion + ledger).hexdigest()
 
 
+def verify_four_cycle_archive(results):
+    ledger = (results / "grid-20-58-same-neighbor-sign.jsonl").read_bytes()
+    signed = read_signed_cases(ledger)
+    digest = sha256(ledger)
+    root = results / "grid-20-58-same-neighbor-ranges"
+    for support, rows in (("4+4", 1443), ("2+2+4", 2862)):
+        for degree in (1, 3):
+            folder = root / f"{support}-d{degree}"
+            check_fifty_eight_ranges(folder, support, rows, signed, degree)
+            digest.update((folder / "audit.json").read_bytes())
+    return digest.hexdigest()
+
+
 def main():
     results = Path(__file__).resolve().parent / "results"
     parser = argparse.ArgumentParser(description=__doc__)
