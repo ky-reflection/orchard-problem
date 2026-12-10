@@ -68,17 +68,81 @@ def interchangeable_pairs(graph, pairs):
     return [tuple(zip(first, second)) for bucket in by_type.values() for first, second in zip(bucket, bucket[1:])]
 
 
+def verify_orbit_cover(graph, axis, rows):
+    """Check each reduction witness directly on the ordinary graph and the two matchings."""
+    matches = list(matchings(graph, axis))
+    if len(rows) != len(matches):
+        raise ValueError("The orbit cover must give one row per matching")
+    vertices = set(range(graph["vertices"]))
+    infinity = set(graph["infinity_triple"])
+    ordinary = set(map(tuple, graph["edges"]))
+    representatives = set()
+    for index, (representative, image) in enumerate(rows):
+        if representative == index:
+            representatives.add(index)
+        if representative not in representatives:
+            raise ValueError(f"Matching {index} refers to a missing representative")
+        if (len(image) != len(vertices) or set(image) != vertices or image[axis] != axis
+                or {image[p] for p in infinity} != infinity):
+            raise ValueError(f"Matching {index} has a permutation that changes the chart")
+        if {tuple(sorted((image[a], image[b]))) for a, b in ordinary} != ordinary:
+            raise ValueError(f"Matching {index} has a permutation that changes ordinary edges")
+        if {tuple(sorted((image[a], image[b]))) for a, b in matches[index]} != set(matches[representative]):
+            raise ValueError(f"Matching {index} does not map to representative {representative}")
+    return sorted(representatives)
+
+
+def orbit_cover(graph, axis):
+    """Generate permutations carrying each matching to the first member of its chart orbit."""
+    from igraph import Graph
+
+    n = graph["vertices"]
+    infinity = set(graph["infinity_triple"])
+    colors = [int(p in infinity) for p in range(n)]
+    colors[axis] = 2
+    ordinary = list(map(tuple, graph["edges"]))
+    representatives = {}
+    rows = []
+    for index, pairs in enumerate(matchings(graph, axis)):
+        # A separately colored vertex per matching edge lets canonical labeling
+        # distinguish those edges from the ordinary ones while allowing pair swaps.
+        edges = ordinary + [(p, n + j) for j, pair in enumerate(pairs) for p in pair]
+        marked = colors + [3] * len(pairs)
+        normalized = Graph(n=len(marked), edges=edges).canonical_permutation(color=marked)
+        positions = {old: new for new, old in enumerate(normalized)}
+        signature = (tuple(marked[p] for p in normalized),
+                     tuple(sorted(tuple(sorted((positions[a], positions[b]))) for a, b in edges)))
+        if signature not in representatives:
+            representatives[signature] = index, normalized
+        representative, labels = representatives[signature]
+        rows.append((representative, tuple(labels[positions[p]] for p in range(n))))
+    verify_orbit_cover(graph, axis, rows)
+    return rows
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("charts", type=Path)
     parser.add_argument("--case", type=int, required=True)
     parser.add_argument("--axis", type=int, choices=(0, 1, 2), default=0)
-    parser.add_argument("--list", action="store_true", help="print all matchings instead of the count")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--list", action="store_true", help="print all matchings instead of the count")
+    mode.add_argument("--orbit-cover", action="store_true", help="write explicit permutations for the full chart symmetry reduction")
+    mode.add_argument("--verify-orbit-cover", type=Path, help="replay an orbit cover without canonical labeling")
     args = parser.parse_args()
     graph = json.loads(args.charts.read_text())["graphs"][args.case]
     axis = graph["infinity_triple"][args.axis]
     matches = matchings(graph, axis)
-    if args.list:
+    if args.orbit_cover:
+        rows = orbit_cover(graph, axis)
+        print(json.dumps(dict(case=args.case, fixed_axis=args.axis, rows=rows), separators=(",", ":")))
+    elif args.verify_orbit_cover:
+        report = json.loads(args.verify_orbit_cover.read_bytes())
+        if (report["case"], report["fixed_axis"]) != (args.case, args.axis):
+            parser.error("The recorded case and fixed axis must match the selected chart")
+        reduced = verify_orbit_cover(graph, axis, report["rows"])
+        print(f"Verified {len(report['rows'])} matchings with {len(reduced)} representatives")
+    elif args.list:
         for matching in matches:
             print(json.dumps(matching, separators=(",", ":")))
     else:

@@ -436,12 +436,26 @@ def main():
     parser.add_argument("--cycle-third-options", action="store_true", help="seed clauses covering every possible third point of the leaf pair")
     parser.add_argument("--closed-cycle-kernel", action="store_true", help="require support 8 or 2+6 in every qualifying common-neighbor chart")
     parser.add_argument("--timeout", type=int, default=30000, help="SMT milliseconds per exact search iteration")
-    parser.add_argument("--axis-cube", type=int, action="append", help="fix a representative matching for the first axis")
+    fixed_matchings = parser.add_mutually_exclusive_group()
+    fixed_matchings.add_argument("--axis-cube", type=int, action="append", help="fix a representative matching for the first axis")
+    fixed_matchings.add_argument("--axis-orbit-cover", type=Path, help="replay a chart orbit cover and search its representatives")
     parser.add_argument("--fixed-axis", type=int, choices=(0, 1, 2), default=0,
                         help="choose which point of the infinity triple has a fixed matching")
     parser.add_argument("--axis-pair-symmetry", action="store_true", help="normalize interchangeable pairs in a fixed matching")
     parser.add_argument("--checkpoint-dir", type=Path)
     args = parser.parse_args()
+    catalogue = json.loads(args.charts.read_text())["graphs"]
+    if args.axis_orbit_cover is not None:
+        from leave_chart_matchings import verify_orbit_cover
+
+        if args.case is None or len(args.case) != 1 or not 0 <= args.case[0] < len(catalogue):
+            parser.error("A matching orbit cover requires one chart")
+        report = json.loads(args.axis_orbit_cover.read_bytes())
+        if (report["case"], report["fixed_axis"]) != (args.case[0], args.fixed_axis):
+            parser.error("The matching orbit cover names a different chart or fixed axis")
+        graph = catalogue[args.case[0]]
+        axis = graph["infinity_triple"][args.fixed_axis]
+        args.axis_cube = verify_orbit_cover(graph, axis, report["rows"])
     if args.additive and not args.exact:
         parser.error("The additive distance constraints require --exact")
     if args.affine_signs and (not args.ordered_chart or args.exact):
@@ -459,9 +473,8 @@ def main():
     if args.closed_cycle_kernel and (args.exact or args.case is None or len(args.case) != 1
                                      or not all((args.degree_one_archive, args.degree_three_archive, args.two_cycle_cuts))):
         parser.error("The closed-cycle kernel requires one SAT chart and all audited short-cycle supports")
-    catalogue = json.loads(args.charts.read_text())["graphs"]
     cases = args.case if args.case is not None else range(len(catalogue))
-    if args.axis_cube is not None and (args.case is None or len(args.case) != 1 or min(args.axis_cube) < 0):
+    if args.axis_cube is not None and (args.case is None or len(args.case) != 1 or min(args.axis_cube, default=0) < 0):
         parser.error("Axis cubes require one chart and nonnegative indices")
     if args.fixed_axis and args.axis_cube is None:
         parser.error("Choosing a fixed axis requires --axis-cube")
@@ -498,12 +511,17 @@ def main():
         seed_arguments = dict(initializer=initialize_cycle_constraints, initargs=(seeds, digest, cycle_graph))
     tasks = []
     for i in cases:
+        if args.axis_cube is not None:
+            chart = catalogue[i]
+            axis = chart["infinity_triple"][args.fixed_axis]
+            cubes = set(args.axis_cube)
+            by_cube = {index: pairs for index, pairs in enumerate(islice(matchings(chart, axis), max(cubes, default=-1) + 1))
+                       if index in cubes}
         for cube in args.axis_cube if args.axis_cube is not None else (None,):
             graph = catalogue[i]
             fixed = []
             if cube is not None:
-                axis = graph["infinity_triple"][args.fixed_axis]
-                pairs = next(islice(matchings(graph, axis), cube, None), None)
+                pairs = by_cube.get(cube)
                 if pairs is None:
                     parser.error(f"The axis matching catalogue has no case {cube}")
                 group = {point: i for i, members in enumerate(graph.get("sorted_groups", ())) for point in members}
