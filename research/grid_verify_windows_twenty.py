@@ -51,7 +51,7 @@ def read_signed_cases(data):
     return signed_cases
 
 
-def verify_degree_archive(results, degree):
+def verify_degree_archive(results, degree, *, three_cycle_support=False):
     completion = (results / "grid-20-58-windows-3plus5-completion.json").read_bytes()
     manifest = json.loads(completion)
     ledger = (results / "grid-20-58-same-neighbor-sign.jsonl").read_bytes()
@@ -66,7 +66,15 @@ def verify_degree_archive(results, degree):
     if (manifest.get("support"), manifest.get("target"), manifest.get("complete_degrees", {}).get(str(degree))) != ("3+5", 58, expected):
         raise ValueError(f"The degree {degree} completion manifest does not match its audit ranges")
     check_complete_degree(results, degree, ranges, signed)
-    return sha256(completion + ledger).hexdigest()
+    digest = sha256(completion + ledger)
+    if three_cycle_support:
+        folder = results / "grid-20-58-same-neighbor-ranges" / f"2+3+3-d{degree}"
+        continuation = folder / "checkpoint" if degree == 3 else None
+        check_fifty_eight_ranges(folder, "2+3+3", 1268, signed, degree, continuation=continuation)
+        digest.update((folder / "audit.json").read_bytes())
+        if continuation:
+            digest.update((continuation / "audit.json").read_bytes())
+    return digest.hexdigest()
 
 
 def verify_degree_three_archive(results):
