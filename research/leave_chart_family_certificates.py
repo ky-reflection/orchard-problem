@@ -59,10 +59,15 @@ def generate(graphs):
             raise ArithmeticError("The full chart family has no positive lower bound")
 
 
-def generate_by_cost(graphs, costs):
+def matching_cost_catalogues(graphs, costs):
     catalogues = [chart_orbits(graph) for graph in graphs]
     if len(costs) != sum(count for _, count in catalogues) or any(type(cost) is not int or cost < 1 for cost in costs):
         raise ValueError("Supply one positive matching cost per catalogue chart")
+    return catalogues
+
+
+def generate_by_cost(graphs, costs):
+    catalogues = matching_cost_catalogues(graphs, costs)
     offset = 0
     for index, (graph, (orbits, count)) in enumerate(zip(graphs, catalogues)):
         candidates = []
@@ -83,6 +88,47 @@ def generate_by_cost(graphs, costs):
         offset += count
 
 
+def verify_incidence_cover(triples, nonordinary):
+    triangles = [tuple(t) for t in triples]
+    if len(triangles) != 58 or any(len(t) != 3 or not 0 <= t[0] < t[1] < t[2] < 20 for t in triangles):
+        raise ValueError("A witness must contain 58 triples on the twenty points")
+    pairs = [p for t in triangles for p in combinations(t, 2)]
+    if len(pairs) != len(set(pairs)) or set(pairs) != nonordinary:
+        raise ValueError("A witness must cover every nonordinary pair exactly once")
+    return triangles
+
+
+def verify_cost_minimality(graphs, records, costs, witnesses):
+    catalogues = matching_cost_catalogues(graphs, costs)
+    if len(records) != len(graphs):
+        raise ValueError("Matching cost records must cover every ordinary graph")
+    avoided = [[] for _ in graphs]
+    nonordinary = [set(allowed_pairs_and_triples(graph)[0]) for graph in graphs]
+    for witness in witnesses:
+        index = witness["index"]
+        if type(index) is not int or not 0 <= index < len(graphs):
+            raise ValueError("The witness names an unknown ordinary graph")
+        orbits, count = catalogues[index]
+        triangles = verify_incidence_cover(witness["triples"], nonordinary[index])
+        used = {orbits[t] for t in triangles if t in orbits}
+        avoided[index].append(set(range(count)) - used)
+    offset = 0
+    checked = 0
+    for index, ((_, count), record) in enumerate(zip(catalogues, records)):
+        if record["index"] != index:
+            raise ValueError("Matching cost records must be ordered by ordinary graph")
+        local = costs[offset:offset + count]
+        incumbent = sum(local[j] for j in record["chosen"])
+        for size in range(count + 1):
+            for chosen in combinations(range(count), size):
+                if sum(local[j] for j in chosen) < incumbent:
+                    if not any(set(chosen) <= absent for absent in avoided[index]):
+                        raise ValueError(f"Graph {index} has a cheaper family without an avoidance witness: {chosen}")
+                    checked += 1
+        offset += count
+    return checked
+
+
 def verify_minimality(graphs, records, witnesses):
     expected = set()
     orbits = []
@@ -99,12 +145,7 @@ def verify_minimality(graphs, records, witnesses):
         key = (i, excluded)
         if key in seen or key not in expected:
             raise ValueError("Unexpected or repeated avoided chart family")
-        triangles = [tuple(t) for t in witness["triples"]]
-        if len(triangles) != 58 or any(len(t) != 3 or not 0 <= t[0] < t[1] < t[2] < 20 for t in triangles):
-            raise ValueError("A witness must contain 58 triples on the twenty points")
-        pairs = [p for t in triangles for p in combinations(t, 2)]
-        if len(pairs) != len(set(pairs)) or set(pairs) != nonordinary[i]:
-            raise ValueError("A witness must cover every nonordinary pair exactly once")
+        triangles = verify_incidence_cover(witness["triples"], nonordinary[i])
         if any(orbits[i].get(triple) in excluded for triple in triangles):
             raise ValueError("A witness uses a chart family it was meant to avoid")
         seen.add(key)
@@ -118,15 +159,21 @@ def main():
     parser.add_argument("--verify", type=Path)
     parser.add_argument("--witnesses", type=Path, help="also verify that pair coverage alone needs this many charts")
     parser.add_argument("--indices", action="store_true", help="print the selected indices in the 23-chart catalogue")
-    parser.add_argument("--costs", type=Path, help="generate a cover with low matching cost using this JSON array")
+    parser.add_argument("--costs", type=Path, help="matching costs as a JSON array or as an axis survey")
+    parser.add_argument("--cost-witnesses", type=Path, help="verify that every cheaper cover has an incidence avoidance witness")
     args = parser.parse_args()
     if args.witnesses is not None and args.verify is None:
         parser.error("Avoidance witnesses require a verified chart-family certificate")
-    if args.costs is not None and args.verify is not None:
-        parser.error("Matching costs are only used when generating a cover")
+    if args.cost_witnesses is not None and (args.verify is None or args.costs is None):
+        parser.error("Cost avoidance witnesses require --verify and --costs")
+    costs = None
+    if args.costs is not None:
+        costs = json.loads(args.costs.read_bytes())
+        if costs and isinstance(costs[0], dict):
+            costs = [row["costs"][row["selected_axis"]]["representatives"] for row in costs]
     graphs = [make_graph(*case) for case in CASES]
     if args.verify is None:
-        records = generate_by_cost(graphs, json.loads(args.costs.read_bytes())) if args.costs else generate(graphs)
+        records = generate_by_cost(graphs, costs) if costs is not None else generate(graphs)
         for record in records:
             print(json.dumps(record, separators=(",", ":")), flush=True)
         return
@@ -147,6 +194,10 @@ def main():
         with args.witnesses.open() as stream:
             count = verify_minimality(graphs, records, map(json.loads, stream))
         print(f"Verified {count} avoidance witnesses for smaller subsets")
+    if args.cost_witnesses is not None:
+        with args.cost_witnesses.open() as stream:
+            count = verify_cost_minimality(graphs, records, costs, map(json.loads, stream))
+        print(f"Verified incidence avoidance for {count} cheaper chart families")
 
 
 if __name__ == "__main__":
