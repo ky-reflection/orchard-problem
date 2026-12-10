@@ -49,22 +49,26 @@ def read_signed_cases(data):
     return signed_cases
 
 
-def verify_degree_three_archive(results):
+def verify_degree_archive(results, degree):
     completion = (results / "grid-20-58-windows-3plus5-completion.json").read_bytes()
     manifest = json.loads(completion)
     ledger = (results / "grid-20-58-same-neighbor-sign.jsonl").read_bytes()
     signed = read_signed_cases(ledger)
     root = results / "grid-20-58-windows-3plus5-closed"
     ranges = []
-    for folder in sorted(root.glob("d3-*")):
+    for folder in sorted(root.glob(f"d{degree}-*")):
         _, start, stop, _ = check_checkpoint(folder, signed)
         ranges.append((start, stop))
-    expected = {"mac_prefix": [0, MAC_PREFIX[3]], "windows_ranges": [list(span) for span in ranges],
+    expected = {"mac_prefix": [0, MAC_PREFIX[degree]], "windows_ranges": [list(span) for span in ranges],
                 "excluded_rows": 3024}
-    if (manifest.get("support"), manifest.get("target"), manifest.get("complete_degrees", {}).get("3")) != ("3+5", 58, expected):
-        raise ValueError("The degree-three completion manifest does not match its audit ranges")
-    check_complete_degree(results, 3, ranges, signed)
+    if (manifest.get("support"), manifest.get("target"), manifest.get("complete_degrees", {}).get(str(degree))) != ("3+5", 58, expected):
+        raise ValueError(f"The degree {degree} completion manifest does not match its audit ranges")
+    check_complete_degree(results, degree, ranges, signed)
     return sha256(completion + ledger).hexdigest()
+
+
+def verify_degree_three_archive(results):
+    return verify_degree_archive(results, 3)
 
 
 def verify_four_cycle_archive(results):

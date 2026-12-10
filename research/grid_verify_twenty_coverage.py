@@ -188,9 +188,19 @@ def main():
         ((2, 2, 4), 1, None), ((2, 2, 4), 3, None),
         ((3, 5), 1, 636), ((3, 5), 3, 690),
     )
+    completion = root / "grid-20-58-windows-3plus5-completion.json"
+    complete_degrees = json.loads(completion.read_bytes())["complete_degrees"] if completion.exists() else {}
     for cycles, degree, verified_rows in singleton_coverage:
         support = "+".join(map(str, cycles))
         singleton_rows = sum(1 for _ in row_orbits(cycles, singleton=True))
+        if cycles == (3, 5) and str(degree) in complete_degrees:
+            from grid_verify_windows_twenty import verify_degree_archive
+
+            verify_degree_archive(root, degree)
+            checked = singleton_rows * factorial(9) // 2
+            print(f"58 lines, 3+5 singleton support at degree {degree}: "
+                  f"{singleton_rows:,}/{singleton_rows:,} rows and {checked:,} order pairs excluded")
+            continue
         covered_rows = singleton_rows if verified_rows is None else verified_rows
         folder = root / "grid-20-58-same-neighbor-ranges" / f"{support}-d{degree}"
         counts = check_fifty_eight_ranges(folder, support, singleton_rows, signed_cases, degree,
