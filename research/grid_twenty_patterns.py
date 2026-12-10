@@ -48,7 +48,7 @@ def incidence_obstruction(finite_triples, fixed_triples, point_count, checked_su
             return dict(pappus=None, excluded_chart=chart)
         if (conic := conic_obstruction(third, triples)) is not None:
             return dict(pappus=None, conic=conic)
-        if (cubic := forcing_cubic(third, triples)) is not None:
+        if (cubic := forcing_cubic(third, triples, no_four=True)) is not None:
             return dict(pappus=None, cubic=cubic)
         try:
             from grid_log_distances import equal_distance_obstruction

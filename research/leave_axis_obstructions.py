@@ -1,6 +1,6 @@
 """Compile small forbidden configurations through a fixed axis point."""
 
-from collections import Counter
+from collections import Counter, defaultdict
 from itertools import combinations, product
 
 
@@ -26,7 +26,58 @@ def extensions(vertices, axis, pairs):
                 yield "eight_points", (*transversals, *second_rays)
 
 
-def axis_clauses(graph, variables, fixed):
+def closed_axis_cycles(graph, variables, axis, rays):
+    edges = graph.get("edges", ())
+    if graph["vertices"] != 20 or len(edges) != 16 or len(rays) != 9:
+        return
+    neighbors = defaultdict(list)
+    for first, second in edges:
+        neighbors[first].append(second)
+        neighbors[second].append(first)
+    if len(neighbors[axis]) != 1:
+        return
+
+    hub, = neighbors[axis]
+    for sibling in neighbors[hub]:
+        if sibling == axis or len(neighbors[sibling]) != 1:
+            continue
+        infinity_ray = next(ray for ray in rays if sibling in ray)
+        last, = (point for point in infinity_ray if point != sibling)
+        if len(neighbors[last]) not in (1, 3):
+            continue
+        finite_rays = [ray for ray in rays if ray != infinity_ray]
+
+        def cycles(length):
+            for indices in combinations(range(len(finite_rays)), length):
+                rows = [finite_rays[i] for i in indices]
+                orientations = product((0, 1), repeat=length)
+                if length == 2:
+                    # Reversing both choices gives the same two triples.
+                    orientations = ((0, last_choice) for last_choice in (0, 1))
+                for choices in orientations:
+                    pairs = zip(
+                        (ray[bit] for ray, bit in zip(rows, choices)),
+                        (ray[1 - bit] for ray, bit in zip(rows[1:] + rows[:1], choices[1:] + choices[:1])),
+                    )
+                    triples = [tuple(sorted((sibling, a, b))) for a, b in pairs]
+                    if all(triple in variables for triple in triples):
+                        yield sum(1 << i for i in indices), tuple(-variables[t] for t in triples)
+
+        twos, threes = list(cycles(2)), list(cycles(3))
+        if len(neighbors[last]) == 3:
+            for (first_mask, first), (second_mask, second) in combinations(twos, 2):
+                if first_mask & second_mask == 0:
+                    yield tuple(sorted((*first, *second)))
+        for first_mask, first in twos:
+            for second_mask, second in threes:
+                if first_mask & second_mask == 0:
+                    yield tuple(sorted((*first, *second)))
+        for (first_mask, first), (second_mask, second), (third_mask, third) in combinations(twos, 3):
+            if (first_mask | second_mask | third_mask).bit_count() == 6:
+                yield tuple(sorted((*first, *second, *third)))
+
+
+def axis_clauses(graph, variables, fixed, *, closed_charts=False):
     """Exclude these extensions once all triples through the first axis are fixed."""
     axis = graph["infinity_triple"][0]
     rays = [tuple(p for p in t if p != axis) for t in [graph["infinity_triple"], *fixed]]
@@ -38,4 +89,6 @@ def axis_clauses(graph, variables, fixed):
     for kind, extension in extensions(graph["vertices"], axis, rays):
         if all(t in variables for t in extension):
             clauses[tuple(sorted(-variables[t] for t in extension))] = kind
+    if closed_charts:
+        clauses.update((clause, "same_neighbor_chart") for clause in closed_axis_cycles(graph, variables, axis, rays))
     return list(clauses), dict(Counter(clauses.values()))

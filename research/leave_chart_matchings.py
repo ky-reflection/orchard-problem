@@ -59,6 +59,15 @@ def matchings(graph, axis):
     yield from complete(groups, 0)
 
 
+def interchangeable_pairs(graph, pairs):
+    groups = {p: i for i, members in enumerate(graph.get("sorted_groups", ())) for p in members}
+    by_type = defaultdict(list)
+    for pair in pairs:
+        labeled = sorted((groups.get(point, graph["vertices"] + point), point) for point in pair)
+        by_type[tuple(color for color, _ in labeled)].append(tuple(point for _, point in labeled))
+    return [tuple(zip(first, second)) for bucket in by_type.values() for first, second in zip(bucket, bucket[1:])]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("charts", type=Path)

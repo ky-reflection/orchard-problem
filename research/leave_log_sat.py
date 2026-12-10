@@ -1,6 +1,7 @@
 """Require a nonconstant log-distance kernel over the field of two elements."""
 
 import argparse
+from collections import Counter
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from itertools import combinations, islice, product
 import json
@@ -9,11 +10,10 @@ from time import perf_counter
 
 from pysat.solvers import Solver
 
-from grid_incidence_obstructions import eight_point_obstruction
 from grid_log_distances import certificate_premises, equal_distance_obstruction
 from leave_axis_obstructions import axis_clauses
-from leave_chart_matchings import matchings
-from leave_incidence_sat import checkpoint, initialize, leaf_chart_bound, model_cuts, model_table
+from leave_chart_matchings import interchangeable_pairs, matchings
+from leave_incidence_sat import checkpoint, incidence_clauses, initialize, leaf_chart_bound, model_cuts, model_table
 
 
 ODD_ASSIGNMENTS = [bits for bits in product((0, 1), repeat=4) if sum(bits) % 2]
@@ -103,20 +103,21 @@ def log_cut(triples, graph, variables):
 def solve_case(task):
     index, cube, graph, fixed, ordinary_orders, models, conflicts, name, exact, additive, timeout, directory = task
     start = perf_counter()
-    variables, clauses = initialize(graph, ordered_chart=ordinary_orders)
+    variables, clauses = initialize(graph, ordered_chart=ordinary_orders, fixed=fixed)
     clauses.extend([variables[tuple(t)]] for t in fixed)
     axis_obstructions = {}
     if fixed:
-        early, axis_obstructions = axis_clauses(graph, variables, fixed)
+        early, axis_obstructions = axis_clauses(graph, variables, fixed, closed_charts=True)
         clauses.extend(early)
     choices, _ = leaf_chart_bound(graph)
-    eight_point_cuts = 0
+    incidence_counts = Counter()
 
     def derive(triples):
-        nonlocal eight_point_cuts
-        if (eight := eight_point_obstruction(model_table(triples, variables, graph))) is not None:
-            eight_point_cuts += 1
-            return [tuple(sorted(-variables[tuple(sorted(t))] for t in eight))]
+        third = model_table(triples, variables, graph)
+        short = incidence_clauses(third, triples, variables, 16)
+        if short:
+            incidence_counts.update(short.values())
+            return list(short)
         reason = log_cut(triples, graph, variables)
         if reason is not None:
             return [reason]
@@ -154,7 +155,8 @@ def solve_case(task):
                 derived = derive(triples)
                 if not derived:
                     return dict(index=index, cube=cube, status="candidate", models=processed, cuts=cuts, triples=triples,
-                                eight_point_cuts=eight_point_cuts, axis_obstructions=axis_obstructions,
+                                eight_point_cuts=incidence_counts["eight_points"],
+                                incidence_cuts=dict(incidence_counts), axis_obstructions=axis_obstructions,
                                 seconds=perf_counter()-start)
                 add(derived)
                 cuts += len(derived)
@@ -164,7 +166,8 @@ def solve_case(task):
         finally:
             solver.close()
     return dict(index=index, cube=cube, status=status, models=processed, replayed=replayed, cuts=cuts,
-                eight_point_cuts=eight_point_cuts, axis_obstructions=axis_obstructions,
+                eight_point_cuts=incidence_counts["eight_points"],
+                incidence_cuts=dict(incidence_counts), axis_obstructions=axis_obstructions,
                 seconds=perf_counter()-start)
 
 
@@ -247,6 +250,7 @@ def main():
     parser.add_argument("--additive", action="store_true", help="require a unique longest distance in each positive additive triple")
     parser.add_argument("--timeout", type=int, default=30000, help="SMT milliseconds per exact search iteration")
     parser.add_argument("--axis-cube", type=int, action="append", help="fix a representative matching for the first axis")
+    parser.add_argument("--axis-pair-symmetry", action="store_true", help="normalize interchangeable pairs in a fixed matching")
     parser.add_argument("--checkpoint-dir", type=Path)
     args = parser.parse_args()
     if args.additive and not args.exact:
@@ -255,6 +259,8 @@ def main():
     cases = args.case if args.case is not None else range(len(catalogue))
     if args.axis_cube is not None and (args.case is None or len(args.case) != 1 or min(args.axis_cube) < 0):
         parser.error("Axis cubes require one chart and nonnegative indices")
+    if args.axis_pair_symmetry and (args.axis_cube is None or args.ordered_chart):
+        parser.error("Pair symmetry requires a fixed axis matching without projected orders")
     if args.checkpoint_dir is not None:
         args.checkpoint_dir.mkdir(parents=True, exist_ok=True)
     tasks = []
@@ -269,6 +275,8 @@ def main():
                     parser.error(f"The axis matching catalogue has no case {cube}")
                 group = {point: i for i, members in enumerate(graph.get("sorted_groups", ())) for point in members}
                 stable = [pair for pair in pairs if pair[0] in group and group[pair[0]] == group.get(pair[1])]
+                if args.axis_pair_symmetry:
+                    graph = dict(graph, pair_swaps=interchangeable_pairs(graph, pairs))
                 graph = dict(graph, sorted_groups=stable)
                 fixed = [tuple(sorted((*pair, axis))) for pair in pairs]
             tasks.append((i, cube, graph, fixed, args.ordered_chart, args.models, args.conflicts,

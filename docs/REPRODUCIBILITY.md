@@ -19,7 +19,13 @@ Use an existing Lean toolchain with the standard library. From the repository ro
 lean research/orchard_threshold.lean
 ```
 
-The file proves the integer inequalities for the vertex, face, and pair budgets, the internal marked-vertex, pivot, point-assignment, and line-component bounds, the successive low-charge cover bounds, the bounds on unions of two through five components, the long-strip cover inequality, the weighted pivot bounds, cancellation of the incoming-miss term, and endpoint inequalities, and the final cubic and conic estimates at the global threshold of 5,666. The file also checks the arithmetic of the near-cubic exclusion criterion `n >= 9k + 36`, where `k` counts the points outside the smooth real locus of the cubic. The statements take the geometric incidence counts, strip-cover bounds, and cleared denominators as hypotheses. The manuscript gives those reductions. [Lean proof](../research/orchard_threshold.lean) · [Mathematical derivations](derivations.tex)
+The file checks the vertex, face, and point-pair budgets, the extended-strip partner budget, the average pivot charge, the bounds on unions of up to fourteen components, the assigned-point bounds, the finite pair checks at sizes 3,426 through 3,649, finite checks for pivots with nineteen or fewer strips at sizes 3,426 through 3,463, finite triple checks at sizes 3,464 through 3,721, the final component-group checks at sizes 3,426 through 3,810, and the final cubic and conic estimates. The file also checks the arithmetic of the near-cubic exclusion criterion `n >= 9k + 36`, where `k` counts the points outside the smooth real locus of the cubic. The statements take the geometric incidence counts, strip-cover bounds, and cleared denominators as hypotheses. The manuscript gives those reductions. [Lean proof](../research/orchard_threshold.lean) · [Mathematical derivations](derivations.tex)
+
+The same Lean file checks the cyclic parity calculation and the pair-count implications for the small conic bounds. The manuscript proves the projection argument and records the occupancy ranges for sizes 20–23. [Conic bounds](derivations.tex)
+
+## Eight replacements on the acnodal cubic
+
+Run `python research/singular20_eight_replacements.py` from the repository root to replay the finite exclusion for configurations retaining twelve points of a closed twenty-point coset. The calculation uses the outside-concurrence result that can be reproduced with `python research/singular20_coset.py --reverse-pivot`. [Derivations for finite cosets](derivations.tex)
 
 ## Python Environment Setup
 
@@ -39,12 +45,12 @@ Each check in [scripts/verify.py](../scripts/verify.py) either inspects archived
 
 | Invocation | Mode | What it checks |
 | --- | --- | --- |
-| `python scripts/verify.py` | Exact arithmetic | Checks the numerical inequalities at the endpoint of the global orchard threshold in the manuscript |
-| `python scripts/verify.py` | Archived coverage check | Reads archived coverage and verdicts for 17, 19, and 20 points without repeating their full upstream enumerations |
+| `python scripts/verify.py` | Exact arithmetic | Checks the threshold arithmetic, including the 3,306 through 3,436 residual and charge bounds |
+| `python scripts/verify.py` | Archived coverage check | Reads archived coverage and verdicts for 17, 19, 20, and 22 points without repeating their full upstream enumerations |
 | `python scripts/verify.py` | Live exact recomputation | Recounts exact projective lines for the 19-point 52-line and 20-point 57-line constructions and rechecks a polynomial identity used at 20 points and 59 lines |
 | `--replay-18` | Live C++20 enumeration | Builds the C++20 checker and replays all seven supports (65,842,560 axis-order pairs per target) for both 47-line and 48-line targets at 18 points |
 | `--replay-17-final` | Live exact algebra replay | Replays the last 41-line reflected-grid case at 17 points using the alternate normalization and exact algebra |
-| `--drat-trim PATH` | Live CNF regeneration and proof check | Regenerates both CNF sets, checks original CNF hashes, and verifies all 70 archived DRAT certificates with `drat-trim` |
+| `--drat-trim PATH` | Live CNF regeneration and proof check | Regenerates both CNF sets, checks original CNF hashes, and verifies all 6,838 archived DRAT certificates with `drat-trim` |
 
 ## Running the Release Verifier
 
@@ -74,7 +80,7 @@ CXX=g++ python scripts/verify.py --replay-18 --jobs 2
 
 Each 18-point target covers 65,842,560 axis-order pairs. The replay verifies coverage and final verdicts. The current matcher can distribute exclusions differently between the matching and wiring stages.
 
-## Verifying the 70 Archived DRAT Certificates
+## Verifying the 6,838 Archived DRAT Certificates
 
 Check out the tested upstream revision of [marijnheule/drat-trim](https://github.com/marijnheule/drat-trim) in a sibling directory and compile it inside that checked-out directory.
 
@@ -93,7 +99,7 @@ From the repository root, pass the compiled binary to `--drat-trim`.
 python scripts/verify.py --drat-trim ../drat-trim/drat-trim --jobs 2
 ```
 
-This step regenerates both sets of CNFs, verifies their hashes against the originals, and checks all 70 archived DRAT files. Of the 70 files, 68 cover selected subcases at 20 points and 58 lines, and 2 cover one retained order at 21 points and 65 lines with one file per slope.
+This step regenerates both sets of CNFs, verifies their hashes against the originals, and checks all 6,838 archived DRAT files. Of the 6,838 files, 6,836 cover selected subcases at 20 points and 58 lines, and 2 cover one retained order at 21 points and 65 lines with one file per slope. The verifier also recomputes the exact polynomial membership used in the positive-slope certificate for order 184360373.
 
 ## Combined Verification Command
 
@@ -114,6 +120,6 @@ tectonic --outdir build docs/derivations.tex
 
 ## Tested Baseline and Known Limits
 
-The archive checks, both 18-point enumerations, the final 17-point case, and all 70 DRAT checks have been run on macOS with Python 3.12. A clean end-to-end regeneration of every exclusion at 17, 19, and 20 points remains to be demonstrated. The historical log records the searches behind the archives. [Historical research log](REPRODUCE.txt)
+The archive checks, both 18-point enumerations, and the final 17-point case have run on macOS with Python 3.12. All 6,838 DRAT certificates have been replayed there across the successive checkpoints. A clean end-to-end regeneration of every exclusion at 17, 19, and 20 points remains to be demonstrated. The historical log records the searches behind the archives. [Historical research log](REPRODUCE.txt)
 
 The DRAT checker establishes unsatisfiability of the regenerated formulas for the listed subcases. The manuscript contains the geometric reductions and the arguments that justify the case splits. Other exclusions use exact algebra and the C++ enumeration. [Mathematical derivations](derivations.tex)

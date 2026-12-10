@@ -1,6 +1,6 @@
 """Find small projective contradictions and cubic closure in triple lists."""
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 from itertools import combinations, permutations
 
 
@@ -36,8 +36,61 @@ def ordinary_leaf_supports(third):
 
 def excluded_leaf_chart(third, checked_support=None):
     level = EXCLUDED_LEAF_SUPPORTS.get(checked_support, len(EXCLUDED_LEAF_SUPPORTS))
-    return next(((pair, support) for pair, support in ordinary_leaf_supports(third)
-                 if EXCLUDED_LEAF_SUPPORTS.get(support, level) < level), None)
+    for pair, support in ordinary_leaf_supports(third):
+        if EXCLUDED_LEAF_SUPPORTS.get(support, level) < level:
+            return pair, support
+        # These three branches were closed without borrowing from support 9.
+        if checked_support == (9,) and support in {(2, 7), (3, 6), (4, 5)}:
+            return pair, support
+    return None
+
+
+def excluded_same_neighbor_charts(third):
+    """Find fixed triples forcing a closed 20-point support with a common singleton."""
+    if len(third) != 20:
+        return
+    degrees = [row.count(-1) - 1 for row in third]
+    if sum(degrees) != 32:
+        return
+    by_neighbor = defaultdict(list)
+    for leaf, degree in enumerate(degrees):
+        if degree == 1:
+            neighbor = next(p for p, other in enumerate(third[leaf]) if p != leaf and other == -1)
+            by_neighbor[neighbor].append(leaf)
+    for neighbor, leaves in by_neighbor.items():
+        for first, second in combinations(leaves, 2):
+            last = third[first][second]
+            if last < 0 or degrees[last] not in (1, 3):
+                continue
+            remaining = set(range(20)) - {first, second, last, neighbor}
+            cycles = []
+            while remaining:
+                start = point = min(remaining)
+                cycle = []
+                while True:
+                    mate = third[first][point]
+                    successor = third[second][mate]
+                    cycle.extend((tuple(sorted((first, point, mate))), tuple(sorted((second, mate, successor)))))
+                    remaining.remove(point)
+                    remaining.remove(mate)
+                    point = successor
+                    if point == start:
+                        break
+                cycles.append(cycle)
+            cycles.sort(key=len)
+            widths = tuple(len(cycle) // 2 for cycle in cycles)
+            if widths == (2, 2, 2, 2):
+                selected = cycles[:3]
+            elif widths == (2, 2, 4) and degrees[last] == 3:
+                # After two fixed 2-cycles, either completion is excluded at degree three.
+                selected = cycles[:2]
+            elif widths == (2, 3, 3):
+                selected = cycles[:2]
+            elif widths == (4, 4) and degrees[last] == 3:
+                selected = cycles
+            else:
+                continue
+            yield (tuple(sorted((first, second, last))), *(triple for cycle in selected for triple in cycle))
 
 
 def fano_plane(third):
@@ -138,7 +191,7 @@ def conic_obstruction(third, triples):
             seen.add(points)
             if collinear := next((t for t in triples if set(t) <= points), None):
                 return dict(steps=steps, anchor=anchor, collinear=tuple(sorted(collinear)))
-            if len(third) == 20 and len(triples) == 58 and len(points) >= 12:
+            if len(third) == 20 and len(triples) == 58 and len(points) >= 11:
                 return dict(steps=steps, anchor=anchor, point_count=len(points))
             attachments = (entry for shared in combinations(sorted(points), 5) for entry in by_five[shared])
             extension = next(((others, step) for others, step in attachments if not others <= points), None)
@@ -187,10 +240,13 @@ def cubic_grids(third, triples):
     return grids
 
 
-def cubic_closure(grids, target):
-    """Return a Cayley--Bacharach proof for the given set of point labels."""
+def cubic_closure(grids, target, minimum=None, *, reject_eighteen=None):
+    """Find the target closure or an earlier contradiction on eighteen labels."""
+    if minimum is None:
+        minimum = target.bit_count()
     grids = {mask: grid for mask, grid in grids.items() if mask & target == mask}
-    if len(grids) < target.bit_count() - 9:
+    first_count = minimum if reject_eighteen is None else min(minimum, 18)
+    if len(grids) < first_count - 9:
         return None
     indices = tuple(i for i in range(target.bit_length()) if target & (1 << i))
     visited = set()
@@ -201,7 +257,19 @@ def cubic_closure(grids, target):
                 continue
             known = start | bit
             steps = [grids[start]]
-            while known != target and known not in visited:
+            while known not in visited:
+                size = known.bit_count()
+                obstruction = reject_eighteen(known) if size == 18 and reject_eighteen is not None else None
+                if size >= minimum or obstruction is not None:
+                    omitted = rows[0][0]
+                    seed = [i for i in indices if (start ^ (1 << omitted)) & (1 << i)]
+                    proof = dict(seed=(*seed, extra), steps=steps)
+                    remaining = target ^ known
+                    if remaining.bit_count() == 1:
+                        proof["deleted"] = remaining.bit_length() - 1
+                    if obstruction is not None:
+                        proof.update(obstruction)
+                    return proof
                 visited.add(known)
                 for mask, grid in grids.items():
                     missing = mask & ~known
@@ -211,21 +279,90 @@ def cubic_closure(grids, target):
                         break
                 else:
                     break
-            if known == target:
-                omitted = rows[0][0]
-                seed = [i for i in indices if (start ^ (1 << omitted)) & (1 << i)]
-                return dict(seed=(*seed, extra), steps=steps)
     return None
 
 
-def forcing_cubic(third, triples):
-    """Test all twenty points, or the nineteen left after deleting a degree-seven point."""
+def cyclic_nineteen_labelings(third, points, triples):
+    """Label the 43-line subset as the order-19 coset with label 1 deleted."""
+    triple_degrees = Counter(point for triple in triples for point in triple)
+    leaves = sorted(point for point in points if triple_degrees[point] == 8)
+    if len(leaves) != 3:
+        return
+
+    # Starting from 0, 9 and 17, each pair forces its third label -a-b.
+    forcing_pairs = ((0, 9), (0, 17), (9, 17), (0, 12), (9, 2), (17, 10), (17, 7),
+                     (9, 7), (10, 12), (0, 14), (10, 3), (0, 6), (17, 3), (2, 13), (0, 4))
+    for assignment in permutations(leaves):
+        representatives = dict(zip((0, 9, 17), assignment))
+        used = set(assignment)
+        for a, b in forcing_pairs:
+            point = third[representatives[a]][representatives[b]]
+            if point not in points or point in used:
+                break
+            representatives[(-a - b) % 19] = point
+            used.add(point)
+        else:
+            labels = {point: label for label, point in representatives.items()}
+            if all(sum(labels[point] for point in triple) % 19 == 0 for triple in triples):
+                yield labels
+
+
+def cyclic_nineteen_extension(third, points, labels):
+    """Check the chord and polar-conic conditions at both exterior points."""
+    first, second = sorted(set(range(len(third))) - points)
+    if third[first][second] not in points:
+        return False
+    for exterior in (first, second):
+        sources = []
+        chords = 0
+        for point in points:
+            partner = third[exterior][point]
+            if partner <= point or partner not in points:
+                continue
+            a, b = labels[point], labels[partner]
+            completion = (-a - b) % 19
+            if completion == 1:
+                chords += 1
+            elif completion in (a, b):
+                sources.append(completion)
+            else:
+                return False
+        if chords != 1 or len(sources) != 6 or sum(sources) % 19:
+            return False
+    return True
+
+
+def eighteen_cubic_obstruction(third, triples, mask):
+    """Find a contradiction on eighteen forced cubic points in a complete triple list."""
+    points = frozenset(i for i in range(len(third)) if mask & (1 << i))
+    internal = tuple(t for t in triples if all(point in points for point in t))
+    count = len(internal)
+    if count == 42 or count >= 44:
+        return dict(points=sorted(points), internal_count=count)
+    if count != 43:
+        return None
+
+    labelings = tuple(cyclic_nineteen_labelings(third, points, internal))
+    if not labelings:
+        return dict(points=sorted(points), internal_count=count, premises=internal)
+    if any(cyclic_nineteen_extension(third, points, labels) for labels in labelings):
+        return None
+    return dict(points=sorted(points), internal_count=count, premises=triples)
+
+
+def forcing_cubic(third, triples, *, no_four=False):
+    """Find a cubic contradiction, using exact interior counts when no four are collinear."""
     grids = cubic_grids(third, triples)
-    full = (1 << len(third)) - 1
-    proof = cubic_closure(grids, full)
-    if proof is not None or len(third) != 20 or len(triples) != 58:
-        return proof
-    for point, row in enumerate(third):
-        if row.count(-1) == 8 and (proof := cubic_closure(grids, full ^ (1 << point))) is not None:
-            return dict(proof, deleted=point)
-    return None
+    count = len(third)
+    target = (1 << count) - 1
+    if count != 20 or len(triples) != 58:
+        return cubic_closure(grids, target)
+    if not no_four:
+        return cubic_closure(grids, target, 19)
+
+    triples = tuple(sorted(tuple(sorted(t)) for t in triples))
+
+    def reject_eighteen(mask):
+        return eighteen_cubic_obstruction(third, triples, mask)
+
+    return cubic_closure(grids, target, 19, reject_eighteen=reject_eighteen)

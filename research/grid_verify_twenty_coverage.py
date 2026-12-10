@@ -58,48 +58,64 @@ def check_audit(path, counts):
         raise ValueError(f"The audit and summary disagree about retained orders in {path}")
 
 
-def check_fifty_eight_ranges(folder, support, rows, signed_cases=None, degree=None):
-    path = folder / "audit.json"
-    certificate = json.loads(path.read_text())
-    if (certificate["target"] != 58 or certificate["support"] != support or
-            certificate.get("singleton_degree") != degree or
-            certificate["monitored_rows"] != rows or certificate["total_rows"] != rows):
-        raise ValueError(f"Wrong target or row coverage in {path}")
+def check_fifty_eight_ranges(folder, support, rows, signed_cases=None, degree=None, *,
+                             continuation=None, covered_rows=None):
+    folders = (folder,) if continuation is None else (folder, continuation)
+    covered_rows = rows if covered_rows is None else covered_rows
     totals = Counter()
-    retained = {r["order"]: r for r in certificate["certificates"]}
+    cursor = 0
+    rechecked = 0
     width = factorial(9) // 2
-    for entry in certificate["results"]:
-        start, stop = entry["start"], entry["stop"]
-        name = f"rows-{start:05d}-{stop:05d}"
-        with (folder / (name + ".csv")).open() as stream:
-            summary, = DictReader(stream)
-        checked = (stop - start) * width
-        verdicts = sum(int(summary.get(key, 0)) for key in (*VERDICTS, *SYMMETRIES))
-        if (summary != entry["summary"] or int(summary["checked"]) != checked or
-                verdicts != checked):
-            raise ValueError(f"Range counts disagree in {folder / name}")
-        totals.update({key: int(value) for key, value in summary.items() if key not in ("support", "symmetries")})
-        candidates = folder / (name + ".candidates.csv")
-        records = []
-        if candidates.exists():
-            with candidates.open() as stream:
-                records = list(DictReader(stream))
-        expected = Counter(budget=int(summary["unknown"]), possible=int(summary["possible"]))
-        if Counter(r["status"] for r in records) != expected:
-            raise ValueError(f"Wrong retained order count in {folder / name}")
-        for order in records:
-            index = int(order["order"])
-            proof = retained.pop(index, None)
-            placement = [list(map(int, order[key].split())) for key in ("rows", "columns")]
-            if proof is None or not start * width <= index < stop * width or placement != [
-                    proof["rows"], proof["columns"]]:
-                raise ValueError(f"Unmatched retained order {index} in {folder / name}")
-            if signed_cases is not None:
-                check_signed_order(proof, signed_cases, support, degree)
-    if retained or totals["checked"] != rows * width:
-        raise ValueError(f"Incomplete order coverage in {path}")
-    totals["recheck_excluded"] = len(certificate["certificates"])
-    check_audit(path, totals)
+    for source in folders:
+        path = source / "audit.json"
+        certificate = json.loads(path.read_text())
+        entries = certificate["results"]
+        proof_records = certificate["certificates"]
+        retained = {proof["order"]: proof for proof in proof_records}
+        if (certificate["target"] != 58 or certificate["support"] != support
+                or certificate.get("singleton_degree") != degree or certificate["total_rows"] != rows
+                or certificate["unresolved_orders"] or len(retained) != len(proof_records)
+                or any(proof["status"] != "excluded" for proof in proof_records)):
+            raise ValueError(f"Wrong target or unresolved candidates in {path}")
+        first = cursor
+        for entry in entries:
+            start, stop = entry["start"], entry["stop"]
+            if start != cursor or not start < stop <= rows or entry["open"] or entry["missing_candidates"]:
+                raise ValueError(f"Gap or unresolved candidates in {path} at row {cursor}")
+            cursor = stop
+            name = f"rows-{start:05d}-{stop:05d}"
+            with (source / (name + ".csv")).open() as stream:
+                summary, = DictReader(stream)
+            checked = (stop - start) * width
+            verdicts = sum(int(summary.get(key, 0)) for key in (*VERDICTS, *SYMMETRIES))
+            if (summary["support"] != support or summary != entry["summary"]
+                    or int(summary["row_orders"]) != stop - start or int(summary["checked"]) != checked
+                    or verdicts != checked):
+                raise ValueError(f"Range counts disagree in {source / name}")
+            totals.update({key: int(value) for key, value in summary.items() if key not in ("support", "symmetries")})
+            candidates = source / (name + ".candidates.csv")
+            records = []
+            if candidates.exists():
+                with candidates.open() as stream:
+                    records = list(DictReader(stream))
+            expected = Counter(budget=int(summary["unknown"]), possible=int(summary["possible"]))
+            if Counter(record["status"] for record in records) != expected:
+                raise ValueError(f"Wrong retained order count in {source / name}")
+            for order in records:
+                index = int(order["order"])
+                proof = retained.pop(index, None)
+                placement = [list(map(int, order[key].split())) for key in ("rows", "columns")]
+                if proof is None or not start * width <= index < stop * width or placement != [
+                        proof["rows"], proof["columns"]]:
+                    raise ValueError(f"Unmatched retained order {index} in {source / name}")
+                if signed_cases is not None:
+                    check_signed_order(proof, signed_cases, support, degree)
+        if retained or certificate["monitored_rows"] != cursor - first or certificate["excluded"] != (cursor - first == rows):
+            raise ValueError(f"Incomplete order coverage in {path}")
+        rechecked += len(proof_records)
+    if cursor != covered_rows or totals["checked"] != covered_rows * width:
+        raise ValueError(f"Incomplete coverage for {support} at row {cursor}")
+    totals["recheck_excluded"] = rechecked
     return totals
 
 
@@ -137,6 +153,13 @@ def main():
         support = "+".join(map(str, cycles))
         counts = check_fifty_eight_ranges(root / "grid-20-58-order-ranges" / support, support, rows[support])
         print(f"58 lines, {support} support: {counts['checked']:,} order pairs excluded")
+    for support in ("4+5", "3+6", "2+7", "9"):
+        counts = check_fifty_eight_ranges(
+            root / "grid-20-58-order-ranges" / support, support, rows[support],
+            continuation=root / "grid-20-58-completed-checkpoint" / support,
+        )
+        print(f"58 lines, {support} support: all {rows[support]:,} rows and "
+              f"{counts['checked']:,} order pairs excluded")
     ledger = root / "grid-20-58-same-neighbor-sign.jsonl"
     proofs = [json.loads(line) for line in ledger.read_text().splitlines()]
     signed_cases = {(p["support"], p["order"], p["degree"], p["slope"]): p for p in proofs}
@@ -148,6 +171,30 @@ def main():
         folder = root / "grid-20-58-same-neighbor-ranges" / f"2+2+2+2-d{degree}"
         counts = check_fifty_eight_ranges(folder, "2+2+2+2", singleton_rows, signed_cases, degree)
         print(f"58 lines, 2+2+2+2 singleton support at degree {degree}: {counts['checked']:,} order pairs excluded")
+    singleton_rows = sum(1 for _ in row_orbits((2, 3, 3), singleton=True))
+    for degree, covered_rows in ((1, singleton_rows), (3, singleton_rows)):
+        folder = root / "grid-20-58-same-neighbor-ranges" / f"2+3+3-d{degree}"
+        continuation = folder / "checkpoint" if degree == 3 else None
+        counts = check_fifty_eight_ranges(
+            folder, "2+3+3", singleton_rows, signed_cases, degree,
+            continuation=continuation, covered_rows=covered_rows,
+        )
+        print(f"58 lines, 2+3+3 singleton support at degree {degree}: "
+              f"{covered_rows:,}/{singleton_rows:,} rows and {counts['checked']:,} order pairs excluded")
+    singleton_coverage = (
+        ((4, 4), 1, None), ((4, 4), 3, None),
+        ((2, 2, 4), 1, None), ((2, 2, 4), 3, None),
+        ((3, 5), 1, 636), ((3, 5), 3, 690),
+    )
+    for cycles, degree, verified_rows in singleton_coverage:
+        support = "+".join(map(str, cycles))
+        singleton_rows = sum(1 for _ in row_orbits(cycles, singleton=True))
+        covered_rows = singleton_rows if verified_rows is None else verified_rows
+        folder = root / "grid-20-58-same-neighbor-ranges" / f"{support}-d{degree}"
+        counts = check_fifty_eight_ranges(folder, support, singleton_rows, signed_cases, degree,
+                                          covered_rows=covered_rows)
+        print(f"58 lines, {support} singleton support at degree {degree}: "
+              f"{covered_rows:,}/{singleton_rows:,} rows and {counts['checked']:,} order pairs excluded")
     print("Exact construction: 20 distinct points and 57 three-point lines")
 
 

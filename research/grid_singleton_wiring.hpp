@@ -162,15 +162,13 @@ private:
                                                         : CrossingProfile{full, skipped == 3 ? Mask{} : full};
         if (p_required.impossible || !p_required.extra.fits(p_cap)) return Verdict::impossible;
         std::array<std::optional<SectorProfiles::Result>, Order{}.size() / 3 + 1> plain_profiles;
-        bool any_plain = false;
+        Mask possible_plain = 0;
         for (int left = p_residue; left <= std::min(ordinary - pairs, p_inversions - p_base); left += 3) {
             if (left < p_required.extra.count() || (!left && !gp.ordinary_matching(size))) continue;
-            graph_passed = true;
-            auto& result = plain_profiles[left / 3];
-            result = profiles.collect(plain, 0, left, p_cap, p_required.extra);
-            any_plain |= result->budget || !result->extras.empty();
+            possible_plain |= 1U << left;
         }
-        if (!any_plain) return Verdict::impossible;
+        if (!possible_plain) return Verdict::impossible;
+        graph_passed = true;
 
         const auto b_forced = gb.forced_degrees(size);
         const auto active = required(bundled, b_forced, full ^ mismatch, true);
@@ -202,8 +200,11 @@ private:
             for (int left = p_residue; left <= excess; left += 3) {
                 const int right = excess - left;
                 if (right % 3 != b_residue || right < b_required.count() || right > allowed_b.count()) continue;
-                const auto& pr = plain_profiles[left / 3];
-                if (!pr) continue;
+                if (!(possible_plain & (1U << left))) continue;
+                // A plain sector is only needed once a bundled budget can use it.
+                auto& pr = plain_profiles[left / 3];
+                if (!pr) pr = profiles.collect(plain, 0, left, p_cap, p_required.extra);
+                if (pr->extras.empty() && !pr->budget) continue;
                 std::vector<CrossingProfile> usable;
                 for (auto extra : pr->extras) {
                     const CrossingProfile translated{to_bundle[extra.once], to_bundle[extra.twice]};

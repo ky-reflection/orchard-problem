@@ -14,39 +14,42 @@ from pysat.card import CardEnc, EncType
 from pysat.solvers import Solver
 
 from grid_incidence_obstructions import (
-    conic_obstruction, eight_point_obstruction, excluded_leaf_chart, fano_plane, forcing_cubic, pascal_sides,
+    conic_obstruction, eight_point_obstruction, excluded_leaf_chart, excluded_same_neighbor_charts,
+    fano_plane, forcing_cubic, pascal_sides,
 )
 from grid_six_models import desargues_violations, pappus_violations
 
 
-def symmetry_clauses(edges, variables, groups):
+def symmetry_clauses(edges, variables, groups, pair_swaps=(), fixed=()):
     clauses = []
     next_id = len(variables)
-    for group in groups:
-        for left, right in zip(group, group[1:]):
-            def send(point):
-                return right if point == left else left if point == right else point
+    swaps = [((left, right),) for group in groups for left, right in zip(group, group[1:])]
+    swaps.extend(pair_swaps)
+    for transpositions in swaps:
+        send = {a: b for left, right in transpositions for a, b in ((left, right), (right, left))}
 
-            def image(points):
-                return tuple(sorted(map(send, points)))
+        def image(points):
+            return tuple(sorted(send.get(point, point) for point in points))
 
-            if {image(edge) for edge in edges} != edges:
-                raise ValueError("The listed swap does not preserve the ordinary graph")
-            prefix = []
-            for triple, a in variables.items():
-                b = variables[image(triple)]
-                if a >= b:
-                    continue
-                # Given equality on preceding positions, the first difference
-                # must have a false and b true.
-                clauses.append([*prefix, -a, b])
-                next_id += 1
-                same = next_id
-                if prefix:
-                    clauses.append([-same, -prefix[0]])
-                clauses.extend(([-same, -a, b], [-same, a, -b],
-                                [*prefix, -a, -b, same], [*prefix, a, b, same]))
-                prefix = [-same]
+        if len(send) != 2 * len(transpositions) or {image(edge) for edge in edges} != edges:
+            raise ValueError("The listed swaps must be disjoint and preserve the ordinary graph")
+        if {image(triple) for triple in fixed} != set(fixed):
+            raise ValueError("The listed swaps must preserve the fixed triples")
+        prefix = []
+        for triple, a in variables.items():
+            b = variables[image(triple)]
+            if a >= b:
+                continue
+            # Given equality on preceding positions, the first difference
+            # must have a false and b true.
+            clauses.append([*prefix, -a, b])
+            next_id += 1
+            same = next_id
+            if prefix:
+                clauses.append([-same, -prefix[0]])
+            clauses.extend(([-same, -a, b], [-same, a, -b],
+                            [*prefix, -a, -b, same], [*prefix, a, b, same]))
+            prefix = [-same]
     return clauses
 
 
@@ -135,7 +138,7 @@ def ordered_chart_clauses(graph, variables, top_id):
     return clauses, comparisons
 
 
-def initialize(graph, ordered_chart=False):
+def initialize(graph, ordered_chart=False, fixed=()):
     n = graph["vertices"]
     edges = {tuple(edge) for edge in graph["edges"]}
     variables = {}
@@ -156,7 +159,12 @@ def initialize(graph, ordered_chart=False):
         clauses.append(options)
         clauses.extend([-a, -b] for a, b in combinations(options, 2))
     if not ordered_chart:
-        clauses.extend(symmetry_clauses(edges, variables, graph.get("sorted_groups", ())))
+        required = [tuple(t) for t in fixed]
+        if "infinity_triple" in graph:
+            required.append(tuple(graph["infinity_triple"]))
+        clauses.extend(symmetry_clauses(
+            edges, variables, graph.get("sorted_groups", ()), graph.get("pair_swaps", ()), required,
+        ))
     if "infinity_triple" in graph:
         clauses.append([variables[tuple(graph["infinity_triple"])]])
     choices, minimum = leaf_chart_bound(graph)
@@ -235,9 +243,12 @@ def model_table(triples, variables, graph):
     return third
 
 
-def model_cuts(triples, variables, graph, cuts_per_model, chart_test, chart_choices):
-    third = model_table(triples, variables, graph)
+def incidence_clauses(third, triples, variables, limit):
     clauses = {}
+    for premises in excluded_same_neighbor_charts(third):
+        clauses[tuple(sorted(-variables[t] for t in premises))] = "same_neighbor_chart"
+        if len(clauses) == limit:
+            return clauses
     for name, positive_premises, negative_premises, conclusion in implications(third, triples):
         clause = {-variables[tuple(sorted(t))] for t in positive_premises}
         conclusions = negative_premises if conclusion is None else (*negative_premises, conclusion)
@@ -245,8 +256,14 @@ def model_cuts(triples, variables, graph, cuts_per_model, chart_test, chart_choi
             if (variable := variables.get(tuple(sorted(triple)))) is not None:
                 clause.add(variable)
         clauses.setdefault(tuple(sorted(clause)), name)
-        if len(clauses) == cuts_per_model:
+        if len(clauses) == limit:
             break
+    return clauses
+
+
+def model_cuts(triples, variables, graph, cuts_per_model, chart_test, chart_choices):
+    third = model_table(triples, variables, graph)
+    clauses = incidence_clauses(third, triples, variables, cuts_per_model)
     if clauses:
         return clauses
 
@@ -260,9 +277,10 @@ def model_cuts(triples, variables, graph, cuts_per_model, chart_test, chart_choi
             return block("excluded_chart", (t for t in triples if first in t or last in t))
         if (conic := conic_obstruction(third, triples)) is not None:
             return {tuple(sorted(conic_clause(variables, conic))): "conic"}
-        if (cubic := forcing_cubic(third, triples)) is not None:
-            # The fixed ordinary graph also fixes how many triples survive any deletion.
+        if (cubic := forcing_cubic(third, triples, no_four=True)) is not None:
+            # For any fixed pair of exterior labels, the ordinary graph fixes the interior count.
             premises = {t for partitions in cubic["steps"] for partition in partitions for t in partition}
+            premises.update(cubic.get("premises", ()))
             return block("cubic", premises)
     if chart_test:
         from grid_leaf_chart import leaf_chart_obstruction

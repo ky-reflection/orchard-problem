@@ -213,7 +213,18 @@ on the normalized acnodal cubic. Each has 76 determined lines and
 1,860 intersection points outside the coset. Each such point lies
 on exactly two of the lines. Both normalization choices give
 results/grid-20-singular-coset-concurrences.json. The proof uses
-this to rule out an improvement from replacing up to seven points.
+this to rule out an improvement from replacing up to seven points by
+counting. For eight replacements run the following command from the
+same research directory.
+
+  python singular20_eight_replacements.py
+
+The replay checks all 125,970 twelve-point subsets per coset. Of these,
+1,768 reach the retained-triple threshold for the graph filter. Across
+these subsets it excludes all 1,896 cases for each of the three shifts
+by testing the possible numbers of outside intersections contributing
+two lines through retained pairs. The modular graph includes every
+pair allowed by exact collinearity.
 
 Eighteen retained points of a closed 19-point cubic coset
 
@@ -1121,9 +1132,113 @@ emit the signed formulas for its remaining orders. The archived
 audit entries that carry sign_refutations match the corresponding
 formula hashes in the proof ledger. The coverage verifier checks
 the complete row ranges and those links for both singleton degrees.
-The degree-three 2+3+3 audit covers 112 of 1,268 canonical rows.
-Wiring replay excludes 398 orders, with signed refutations for both
-slopes of orders 11979573, 13069444, 15609698 and 15977437.
+The degree-three 2+3+3 audit covers all 1,268 canonical rows.
+The first 112 rows have 398 wiring exclusions and signed refutations
+for both slopes of orders 11979573, 13069444, 15609698 and 15977437.
+The migration checkpoint extension [112,360) has another 171 wiring
+exclusions and nine orders with signed refutations for both slopes.
+The local continuation [360,1268) excludes another 777 orders by
+wiring and 25 by signed refutations for both slopes.
+The extension summaries and audit are under
+results/grid-20-58-same-neighbor-ranges/2+3+3-d3/checkpoint.
+Replay the wiring part with a 5,000,000-state cap, then verify the
+68 additional DRAT files through the same proof ledger. The positive
+slope at order 138003071 uses --sign-width 4 --all-fixed-pappus.
+
+  P=results/grid-20-58-same-neighbor-ranges/2+3+3-d3/checkpoint
+  python grid_audit_twenty_ranges.py 2+3+3 "$P" --target 58 \
+    --singleton-degree 3 --degree-profiles results/grid-20-58-same-neighbor-degrees.csv \
+    --wiring-replay /tmp/orchard-recheck --replay-states 5000000 \
+    --output /tmp/orchard-20-58-2+3+3-d3-checkpoint-audit.json
+  python grid_verify_twenty_coverage.py
+
+The [360,1268) 2+3+3 continuation uses the following scan. The start
+and stop columns in the summaries identify each rechecked batch.
+
+  python -u grid_order_ranges.py results/grid-20-58-same-neighbor-rows.csv 2+3+3 \
+    /tmp/orchard-20-58-2+3+3-d3-scan --executable /tmp/orchard-perfect \
+    --singleton-degree 3 --degree-profiles results/grid-20-58-same-neighbor-degrees.csv \
+    --axis-exchange --column-twins --states 12000 --retain \
+    --jobs 5 --chunks 57 --row-range 360 1268
+
+The degree-one continuation for 2+3+3 excludes all 1,268 canonical
+rows. The wiring replay with a 250,000-state cap excludes 6,544
+retained orders. The signed ledger records 1,482 DRAT refutations for
+the two slopes of the other 741 orders. At order 85856605 the positive slope uses
+sign constraints through width four and Pappus at every fixed line. The archived proofs use
+core binary DRAT from drat-trim -l -C, with each core rechecked
+against its original CNF.
+The first-pass search uses the same settings as the degree-three
+continuation with --singleton-degree 1 --jobs 5 --chunks 80
+--row-range 0 1268. For the bundled replay, use --singleton-degree 1
+--replay-states 250000 and the audit directory
+results/grid-20-58-same-neighbor-ranges/2+3+3-d1.
+
+The degree-three 4+4 singleton audit covers [0,1443), all canonical
+rows. With 5,000,000 replay states it excludes 2,361 retained orders.
+The 250 signed DRAT refutations exclude the 125 remaining orders.
+The first pass uses the same parameters as the degree-three
+2+3+3 continuation, with support 4+4 and --jobs 2 --chunks 120
+--row-range 0 1443. The complete audit is under
+results/grid-20-58-same-neighbor-ranges/4+4-d3.
+
+The degree-one 4+4 singleton audit covers [0,1443), all canonical rows.
+With 250,000 replay states it excludes 13,443 retained orders.
+The 1,674 signed DRAT refutations exclude the other 837 orders.
+The positive slope of order 8170103 uses --sign-width 4
+and --all-fixed-pappus.
+The audit is under results/grid-20-58-same-neighbor-ranges/4+4-d1.
+
+The degree-three 2+2+4 singleton audit covers [0,2862), all canonical rows.
+With 5,000,000 replay states it excludes 1,580 retained orders.
+The remaining 89 orders have signed DRAT refutations for both slopes.
+For the positive slopes at orders 122478942 and 128103576, the checker
+regenerates width-four sign constraints, Pappus at every fixed line,
+and a Desargues clause from each archived incidence witness.
+The positive slope at order 251318765 uses a Pappus clause from
+an incidence witness in addition to the fixed-line Pappus constraints.
+The audit is under results/grid-20-58-same-neighbor-ranges/2+2+4-d3.
+
+The degree-one 2+2+4 singleton audit covers [0,2862), all canonical rows.
+With 250,000 replay states it excludes 8,514 retained orders.
+The 1,862 signed DRAT refutations exclude the other 931 orders.
+The positive slope at order 184360373 uses a width-five sign formula
+and an exact zero-gap witness regenerated over the rationals.
+The audit is under results/grid-20-58-same-neighbor-ranges/2+2+4-d1.
+Use the degree-one 2+3+3 scan and replay settings above with
+support 2+2+4 and --jobs 3. Replay the scanned sections
+with --chunks 32 --row-range 0 192, --chunks 48 --row-range 192 480
+--chunks 48 --row-range 480 768, --chunks 48 --row-range 768 1056,
+--chunks 48 --row-range 1056 1344, and --chunks 38 --row-range 1344 1572.
+The continuation scans [1572,1632) in ten batches and [1632,2862)
+in 205 batches with eight workers. Replay all the batches in both scans.
+
+The degree-three 3+5 singleton audit covers [0,690) of 3024 rows.
+The first scan uses --jobs 3 --chunks 24 --row-range 0 144 and the
+degree-three 2+3+3 scan and replay settings above. The continuation
+uses --jobs 3 --chunks 32 --row-range 144 336. The next scan uses
+--jobs 3 --chunks 32 --row-range 336 528. Replay all batches of
+the first three scans. The next range uses --jobs 3 --chunks 64
+--row-range 528 912. Replay its first 27 batches.
+The audit under results/grid-20-58-same-neighbor-ranges/3+5-d3
+excludes 1,975 retained orders by wiring. The other 64 orders each
+have signed DRAT refutations for both slopes.
+
+The degree-one 3+5 singleton audit covers [0,636) of 3024 rows.
+It excludes 8,257 retained orders by wiring and 563 by paired signed
+refutations. Use the same scan with --singleton-degree 1 and
+--jobs 7 --chunks 32 --row-range 0 192. Replay all 32 batches
+at 250,000 states using the audit under
+results/grid-20-58-same-neighbor-ranges/3+5-d1.
+
+The degree-one continuation uses --jobs 7 --chunks 48 --row-range 192 480.
+Replay all 48 batches of the continuation at 250,000 states.
+The next range uses --jobs 7 --chunks 80 --row-range 480 960.
+Replay its first 26 batches at 250,000 states.
+The bundled search now expands the plain-side wiring profiles only when
+a bundled omission can use the corresponding budget split. Four full
+3+5 row comparisons (degree-one rows 120 and 150 and degree-three rows
+190 and 217) produced byte-identical scan summaries and candidate CSVs.
 
 The bundled search updates the permutation's Lehmer code after each
 pair or triple reversal. In a comparison using 220 retained orders
@@ -1224,10 +1339,27 @@ the three singleton projections. Both searches permit checkpoints.
 
 Fix an axis matching using --axis-cube to add all Fano and
 eight-point exclusions through the first axis point up front.
+When a sibling leaf of that axis gives an eligible same-neighbor
+chart, the fixed matching also allows the closed supports to be
+excluded before the search. Fix a cycle of length two and one
+of length three to force 2+3+3, or three cycles of length two
+to force 2+2+2+2. When the third infinity point has degree
+three, two length-two cycles suffice because both completions
+2+2+2+2 and 2+2+4 have been excluded at that degree.
 The output field axis_obstructions counts the added clauses.
+The search tries up to sixteen Fano, eight-point, Pappus and
+Desargues clauses and clauses from excluded same-neighbor charts
+before trying a log-distance certificate. The output field
+incidence_cuts counts these clauses by source, including clauses
+regenerated from checkpoints.
 
   python leave_log_sat.py results/grid-20-58-noleaf-leaf-charts.json \
     --case 1 --axis-cube 0 --models 512 --conflicts 250000
+
+The option --axis-pair-symmetry also normalizes the order of
+interchangeable pairs in the fixed matching. Each swap preserves
+the ordinary graph and the fixed triples. Use a separate checkpoint
+directory for runs with this option.
 
 With --exact, the option --additive also requires a unique largest
 positive distance in each projected triangle and in each triple of
@@ -1398,6 +1530,50 @@ sorting tests. The coverage count agrees with an independent Burnside
 count using the dihedral actions on individual cycles and permutations
 of equal cycles. No search reaches the recursion cutoff.
 
+Twenty-point migration checkpoint replays
+
+The archive under results/grid-20-58-completed-checkpoint contains the
+original first-pass summaries and candidate tables from the migration
+checkpoint for revision d2266c6. Its manifest has SHA-256
+f1a2eae7a4642bd5631a76ab7b2d941564a944ccd17dfe607e2dd0d8b8114c84.
+The archived per-support audits cover half-open row ranges
+[1280,2304) at 4+5, [1311,2552) at 3+6, [1446,2053) at 2+7
+and [775,1031) at 9. Local scans complete all 6,528 rows of 2+7 and all
+10,176 rows of support 9.
+Every retained order in the archived ranges is excluded after replay.
+The start and stop columns identify the ranges in the scan summaries.
+
+  clang++ -O3 -DNDEBUG -std=c++20 grid_perfect_ordinary.cpp -o /tmp/orchard-perfect
+  python grid_order_ranges.py results/grid-even20-perfect-ordinary.csv 2+7 \
+    /tmp/orchard-20-58-2+7-scan-02053-02693 --executable /tmp/orchard-perfect \
+    --excess 6 --states 12000 --axis-exchange --column-twins --retain \
+    --jobs 4 --chunks 40 --row-range 2053 2693
+  python grid_order_ranges.py results/grid-even20-perfect-ordinary.csv 2+7 \
+    /tmp/orchard-20-58-2+7-scan-02693-06528 --executable /tmp/orchard-perfect \
+    --excess 6 --states 12000 --axis-exchange --column-twins --retain \
+    --jobs 6 --chunks 120 --row-range 2693 6528
+  python grid_order_ranges.py results/grid-even20-perfect-ordinary.csv 9 \
+    /tmp/orchard-20-58-9-scan-01031-10176 --executable /tmp/orchard-perfect \
+    --excess 6 --states 12000 --axis-exchange --column-twins --retain \
+    --jobs 6 --chunks 512 --row-range 1031 10176
+
+  clang++ -O3 -DNDEBUG -std=c++20 grid_recheck_unbundled.cpp -o /tmp/orchard-recheck
+  clang++ -O3 -DNDEBUG -std=c++20 grid_pattern_replay.cpp -o /tmp/orchard-pattern-replay
+  for support in 4+5 3+6 2+7 9; do
+    python grid_audit_twenty_ranges.py "$support" \
+      "results/grid-20-58-completed-checkpoint/$support" --target 58 \
+      --wiring-replay /tmp/orchard-recheck --replay-states 5000000 \
+      --pattern-replay /tmp/orchard-pattern-replay --algebra --states 16000000 --patterns 3500 \
+      --output "/tmp/orchard-20-58-$support-checkpoint-audit.json"
+  done
+  python grid_verify_twenty_coverage.py
+
+The last command verifies the original prefix and checkpoint ranges
+together. The supports 4+5, 3+6, 2+7, and 9 have complete coverage.
+A replay of support 9 can therefore reject a crossing list if an
+alternate ordinary-leaf chart has any of these three supports.
+Replays of the closed supports keep their original dependency order.
+
 The 73-line chart at 22 points
 
 The common-neighbor chart now has 19 finite points. Each of the 18
@@ -1416,9 +1592,32 @@ conditions specialize the bundled search to zero excess.
 
 The archive under results/grid-22-73-order-ranges contains complete
 audits of 2+2+2+3 and 3+3+3. Deeper wiring replay excludes the only
-two orders retained at the original limit, both in 2+2+2+3. The
-partial 2+2+5 and 2+3+4 audits cover 6,600 and 3,100 rows. Wiring
-replay excludes both retained orders, in 2+2+5.
+two orders retained at the original limit, both in 2+2+2+3.
+
+Twenty-two-point migration checkpoint replays
+
+The compact archive under results/grid-22-73-completed-checkpoint
+combines the previous partial runs for 2+2+5 and 2+3+4 with the remaining
+first-pass rows from the migration checkpoint for revision d2266c6.
+The checkpoint manifest SHA-256 is
+f1a2eae7a4642bd5631a76ab7b2d941564a944ccd17dfe607e2dd0d8b8114c84.
+The unmerged ranges were checked for contiguous coverage and audited
+before consolidation. Rebuilding the two retained checkpoint batches
+of 2+2+5 and the first checkpoint batch of 2+3+4 reproduced their
+summary and candidate CSVs byte for byte. The first-pass census uses
+the options above with the corresponding support and full row range.
+
+The following audit reconstructs symmetry counts and replays each
+retained order against the compact archive. The four candidates in
+2+2+5 are all excluded at a 5,000,000-state limit. The 2+3+4 archive
+contains no candidates.
+
+  for support in 2+2+5 2+3+4; do
+    python grid_audit_twenty_ranges.py "$support" \
+      "results/grid-22-73-completed-checkpoint/$support" --target 73 --singleton-22 \
+      --wiring-replay /tmp/orchard-recheck --replay-states 5000000 \
+      --output "/tmp/orchard-22-73-$support-complete-audit.json"
+  done
 
 The 19-wire replay has a positive control consisting of nine
 adjacent ordinary swaps in one sector and nine adjacent bundled

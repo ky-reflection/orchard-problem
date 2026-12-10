@@ -55,8 +55,8 @@ def verify(record):
         if not set(hexagon) <= on_conic or tuple(sorted(intersections)) in incidence:
             raise ValueError("The last hexagon must be on the conic and lack a Pascal line")
         return "missing Pascal line"
-    if proof.get("point_count") == len(on_conic) and len(on_conic) >= 12:
-        return "conic with at least 12 points"
+    if proof.get("point_count") == len(on_conic) and len(on_conic) >= 11:
+        return "conic with at least 11 points"
     raise ValueError("A certificate must conclude with a contradiction")
 
 
