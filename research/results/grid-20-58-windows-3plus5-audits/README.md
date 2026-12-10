@@ -1,9 +1,9 @@
 # Windows continuation of the 20-point 3+5 search
 
-The audit files record degree 1 rows [960, 3024) and degree 3 rows
-[912, 3024), using zero-based row indices. They retain the unresolved
-orders from the wiring audit. Gaps before these ranges and unresolved
-orders within them still require exclusion work.
+Each audit filename specifies a degree and its half-open range of
+zero-based canonical row indices. The audit records retain unresolved
+orders from the wiring replay. The published contiguous Mac prefixes
+cover [0, 636) at degree 1 and [0, 690) at degree 3.
 
 Independently replayed signed refutations are appended to
 `../grid-20-58-same-neighbor-sign.jsonl`. The ledger identifies the
