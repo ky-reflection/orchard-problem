@@ -39,8 +39,15 @@ def equation(triple, gap, x, y, slope):
     raise ValueError("Expected a finite determinant or a diagonal multiplied by one gap")
 
 
-def positive_gap_clause(witness, x, y, slope, variables):
-    """Replay an integer identity in the strictly positive coordinate gaps."""
+def contradicts_gaps(polynomial, ordered):
+    terms = {monomial: value for monomial, value in polynomial.items() if value}
+    if not terms or any(value < 0 for value in terms.values()):
+        return False
+    return ordered or len(terms) == 1 or all(i == j for i, j in terms)
+
+
+def positive_gap_clause(witness, x, y, slope, variables, *, ordered=True):
+    """Replay an integer identity in positive gaps or in gaps known only to be nonzero."""
     polynomial = defaultdict(int)
     triples = set()
     for term in witness:
@@ -51,12 +58,12 @@ def positive_gap_clause(witness, x, y, slope, variables):
         for monomial, value in equation(triple, term.get("gap"), x, y, slope).items():
             polynomial[monomial] += coefficient * value
         triples.add(triple)
-    if not any(value > 0 for value in polynomial.values()) or any(value < 0 for value in polynomial.values()):
-        raise ValueError("The incidence combination is not strictly positive on positive gaps")
+    if not contradicts_gaps(polynomial, ordered):
+        raise ValueError("The incidence combination does not contradict the coordinate gaps")
     return [-variables[triple] for triple in sorted(triples)]
 
 
-def find_positive_gap_witness(triples, x, y, slope):
+def find_positive_gap_witness(triples, x, y, slope, *, ordered=True):
     """Search the quadratic consequences of the model's incidences by exact elimination."""
     finite = len(x)
     gap_count = max(x) + max(y)
@@ -94,6 +101,8 @@ def find_positive_gap_witness(triples, x, y, slope):
         if min(polynomial) < 0 < max(polynomial):
             continue
         sign = 1 if max(polynomial) > 0 else -1
+        if not contradicts_gaps({term: sign * value for term, value in zip(monomials, polynomial)}, ordered):
+            continue
         witnesses.append([dict(triple=triple, gap=gap, coefficient=sign * coefficient)
                           for (triple, gap), coefficient in zip(sources, row[width:]) if coefficient])
     return min(witnesses, key=lambda witness: (len({term["triple"] for term in witness}), len(witness)), default=None)
