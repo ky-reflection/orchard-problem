@@ -59,6 +59,30 @@ def generate(graphs):
             raise ArithmeticError("The full chart family has no positive lower bound")
 
 
+def generate_by_cost(graphs, costs):
+    catalogues = [chart_orbits(graph) for graph in graphs]
+    if len(costs) != sum(count for _, count in catalogues) or any(type(cost) is not int or cost < 1 for cost in costs):
+        raise ValueError("Supply one positive matching cost per catalogue chart")
+    offset = 0
+    for index, (graph, (orbits, count)) in enumerate(zip(graphs, catalogues)):
+        candidates = []
+        for size in range(1, count + 1):
+            for chosen in combinations(range(count), size):
+                candidates.append((sum(costs[offset + j] for j in chosen), chosen))
+        for _, chosen in sorted(candidates, key=lambda item: (item[0], len(item[1]), item[1])):
+            selected = set(chosen)
+            included = {t for t, j in orbits.items() if j in selected}
+            proof = find_certificate(graph, included)
+            if proof["lower"] > 0:
+                record = dict(proof, index=index, chosen=chosen)
+                verify(graph, record)
+                yield record
+                break
+        else:
+            raise ArithmeticError("The full chart family has no positive lower bound")
+        offset += count
+
+
 def verify_minimality(graphs, records, witnesses):
     expected = set()
     orbits = []
@@ -94,12 +118,16 @@ def main():
     parser.add_argument("--verify", type=Path)
     parser.add_argument("--witnesses", type=Path, help="also verify that pair coverage alone needs this many charts")
     parser.add_argument("--indices", action="store_true", help="print the selected indices in the 23-chart catalogue")
+    parser.add_argument("--costs", type=Path, help="generate a cover with low matching cost using this JSON array")
     args = parser.parse_args()
     if args.witnesses is not None and args.verify is None:
         parser.error("Avoidance witnesses require a verified chart-family certificate")
+    if args.costs is not None and args.verify is not None:
+        parser.error("Matching costs are only used when generating a cover")
     graphs = [make_graph(*case) for case in CASES]
     if args.verify is None:
-        for record in generate(graphs):
+        records = generate_by_cost(graphs, json.loads(args.costs.read_bytes())) if args.costs else generate(graphs)
+        for record in records:
             print(json.dumps(record, separators=(",", ":")), flush=True)
         return
     records = sorted(map(json.loads, args.verify.read_text().splitlines()), key=lambda r: r["index"])
