@@ -98,11 +98,22 @@ def excluded_same_neighbor_charts(third):
         yield (infinity, *(triple for cycle in selected for triple in cycle))
 
 
-def excluded_degree_three_cycles(third):
-    """Use the closed 3+5 and 2+3+3 supports at degree three."""
+def excluded_three_cycles(third, complete_degrees):
+    """Use the closed 3+5 and 2+3+3 supports at the verified degrees."""
     for last_degree, infinity, cycles in same_neighbor_chart_cycles(third):
-        if last_degree == 3 and tuple(len(cycle) // 2 for cycle in cycles) in ((3, 5), (2, 3, 3)):
+        if last_degree in complete_degrees and tuple(len(cycle) // 2 for cycle in cycles) in ((3, 5), (2, 3, 3)):
             yield infinity, *next(cycle for cycle in cycles if len(cycle) == 6)
+
+
+def excluded_degree_three_cycles(third):
+    yield from excluded_three_cycles(third, (3,))
+
+
+def excluded_four_cycles(third):
+    """Use the closed 4+4 and 2+2+4 supports at either singleton degree."""
+    for _, infinity, cycles in same_neighbor_chart_cycles(third):
+        if tuple(len(cycle) // 2 for cycle in cycles) in ((4, 4), (2, 2, 4)):
+            yield infinity, *next(cycle for cycle in cycles if len(cycle) == 8)
 
 
 def fano_plane(third):

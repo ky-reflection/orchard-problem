@@ -16,6 +16,8 @@ The degree-three subdirectories record searches that revalidated their
 complete 3+5 archive before using a shorter cycle clause. Once a 3-cycle
 is fixed, the other five rows can only complete it to 3+5 or 2+3+3.
 Both supports are excluded at degree three by the cited commit.
+The four-cycle runs also verified 4+4 and 2+2+4 at both degrees.
+A fixed 4-cycle leaves four rows, which must form 4 or 2+2.
 
 Replay a witness archive with `python research/leave_quadratic_gaps.py
 PATH --verify`. The status file reports the bounded searches and their

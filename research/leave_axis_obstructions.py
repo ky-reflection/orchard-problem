@@ -1,7 +1,7 @@
 """Compile small forbidden configurations through a fixed axis point."""
 
 from collections import Counter, defaultdict
-from itertools import combinations, product
+from itertools import combinations, permutations, product
 
 
 BITS = tuple(product((0, 1), repeat=3))
@@ -26,7 +26,7 @@ def extensions(vertices, axis, pairs):
                 yield "eight_points", (*transversals, *second_rays)
 
 
-def closed_axis_cycles(graph, variables, axis, rays, *, degree_three_complete=False):
+def shared_neighbor_pencils(graph, axis, rays):
     edges = graph.get("edges", ())
     if graph["vertices"] != 20 or len(edges) != 16 or len(rays) != 9:
         return
@@ -43,32 +43,43 @@ def closed_axis_cycles(graph, variables, axis, rays, *, degree_three_complete=Fa
             continue
         infinity_ray = next(ray for ray in rays if sibling in ray)
         last, = (point for point in infinity_ray if point != sibling)
-        if len(neighbors[last]) not in (1, 3):
-            continue
-        finite_rays = [ray for ray in rays if ray != infinity_ray]
+        degree = len(neighbors[last])
+        if degree in (1, 3):
+            yield sibling, degree, [ray for ray in rays if ray != infinity_ray]
 
-        def cycles(length):
-            for indices in combinations(range(len(finite_rays)), length):
-                rows = [finite_rays[i] for i in indices]
-                orientations = product((0, 1), repeat=length)
-                if length == 2:
-                    # Reversing both choices gives the same two triples.
-                    orientations = ((0, last_choice) for last_choice in (0, 1))
-                for choices in orientations:
-                    pairs = zip(
-                        (ray[bit] for ray, bit in zip(rows, choices)),
-                        (ray[1 - bit] for ray, bit in zip(rows[1:] + rows[:1], choices[1:] + choices[:1])),
-                    )
-                    triples = [tuple(sorted((sibling, a, b))) for a, b in pairs]
-                    if all(triple in variables for triple in triples):
-                        yield sum(1 << i for i in indices), tuple(-variables[t] for t in triples)
 
-        twos, threes = list(cycles(2)), list(cycles(3))
-        if len(neighbors[last]) == 3:
+def ray_cycles(sibling, finite_rays, variables, length):
+    for indices in combinations(range(len(finite_rays)), length):
+        orders = (indices,)
+        if length == 4:
+            # Fix the starting ray and retain one orientation of each cycle.
+            orders = ((indices[0], *tail) for tail in permutations(indices[1:]) if tail[0] < tail[-1])
+        mask = sum(1 << i for i in indices)
+        for order in orders:
+            rows = [finite_rays[i] for i in order]
+            orientations = product((0, 1), repeat=length)
+            if length == 2:
+                # Reversing both choices gives the same two triples.
+                orientations = ((0, last_choice) for last_choice in (0, 1))
+            for choices in orientations:
+                pairs = zip(
+                    (ray[bit] for ray, bit in zip(rows, choices)),
+                    (ray[1 - bit] for ray, bit in zip(rows[1:] + rows[:1], choices[1:] + choices[:1])),
+                )
+                triples = [tuple(sorted((sibling, a, b))) for a, b in pairs]
+                if all(triple in variables for triple in triples):
+                    yield mask, tuple(-variables[t] for t in triples)
+
+
+def closed_axis_cycles(graph, variables, axis, rays, *, degree_three_complete=False, degree_one_complete=False):
+    for sibling, degree, finite_rays in shared_neighbor_pencils(graph, axis, rays):
+        twos = list(ray_cycles(sibling, finite_rays, variables, 2))
+        threes = list(ray_cycles(sibling, finite_rays, variables, 3))
+        if degree == 3:
             for (first_mask, first), (second_mask, second) in combinations(twos, 2):
                 if first_mask & second_mask == 0:
                     yield tuple(sorted((*first, *second)))
-        if degree_three_complete and len(neighbors[last]) == 3:
+        if (degree_three_complete and degree == 3) or (degree_one_complete and degree == 1):
             # A 3-cycle leaves five rows. Their only partitions into cycles
             # of length at least two are 5 and 2+3, both now excluded.
             yield from (tuple(sorted(third)) for _, third in threes)
@@ -82,7 +93,8 @@ def closed_axis_cycles(graph, variables, axis, rays, *, degree_three_complete=Fa
                 yield tuple(sorted((*first, *second, *third)))
 
 
-def axis_clauses(graph, variables, fixed, *, closed_charts=False, degree_three_complete=False):
+def axis_clauses(graph, variables, fixed, *, closed_charts=False, degree_three_complete=False,
+                 degree_one_complete=False, four_cycles_closed=False):
     """Exclude these extensions once all triples through the first axis are fixed."""
     axis = graph["infinity_triple"][0]
     rays = [tuple(p for p in t if p != axis) for t in [graph["infinity_triple"], *fixed]]
@@ -95,6 +107,13 @@ def axis_clauses(graph, variables, fixed, *, closed_charts=False, degree_three_c
         if all(t in variables for t in extension):
             clauses[tuple(sorted(-variables[t] for t in extension))] = kind
     if closed_charts:
-        for clause in closed_axis_cycles(graph, variables, axis, rays, degree_three_complete=degree_three_complete):
-            clauses[clause] = "degree_three_cycle" if len(clause) == 3 else "same_neighbor_chart"
+        short_cycle = "audited_three_cycle" if degree_one_complete else "degree_three_cycle"
+        for clause in closed_axis_cycles(graph, variables, axis, rays, degree_three_complete=degree_three_complete,
+                                         degree_one_complete=degree_one_complete):
+            clauses[clause] = short_cycle if len(clause) == 3 else "same_neighbor_chart"
+        if four_cycles_closed:
+            # A 4-cycle leaves four rows. Both completions, 4 and 2+2, are excluded.
+            for sibling, _, finite_rays in shared_neighbor_pencils(graph, axis, rays):
+                for _, clause in ray_cycles(sibling, finite_rays, variables, 4):
+                    clauses[tuple(sorted(clause))] = "four_cycle"
     return list(clauses), dict(Counter(clauses.values()))
