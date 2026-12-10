@@ -105,7 +105,7 @@ def verify(task):
             clauses.append(algebraic_gap_clause(json.loads(line), *ranks, slope, variables))
     with TemporaryDirectory(prefix="orchard-sign-check-") as path:
         cnf = Path(path) / "case.cnf"
-        with cnf.open("w") as stream:
+        with cnf.open("w", encoding="ascii", newline="\n") as stream:
             stream.write(f"p cnf {nvars} {len(clauses)}\n")
             for clause in clauses:
                 stream.write(" ".join(map(str, (*clause, 0))) + "\n")
