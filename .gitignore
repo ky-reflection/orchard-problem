@@ -4,3 +4,7 @@ __pycache__/
 .DS_Store
 build/
 .handoff/
+*.olean
+*.olean.*
+*.ilean
+research/triples/orchard-*/

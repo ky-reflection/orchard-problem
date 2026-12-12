@@ -1,0 +1,6 @@
+near 270 281 {'uniform': 538, 'coset': 175, 'parameters': 38592, 'admissible pairs': 61412, 'payment': 625}
+least positive differences {'outliers': (89, 271, 64), 'closure': (29642, 271, 64), 'profit': (90, 271, 64, 69), 'middle': (27, 271, 49, 84), 'translation': (18, 271, 64, 138), 'reinsertion': (90, 271, 64, 0, 69), 'payment': (34060, 271, 65)}
+near 282 558 {'uniform': 20014, 'coset': 188, 'parameters': 44752, 'admissible pairs': 55385, 'payment': 7221}
+least positive differences {'outliers': (198, 283, 61), 'closure': (35191, 283, 61), 'profit': (5000, 283, 61, 64), 'middle': (974, 283, 50, 88), 'translation': (162, 283, 61, 214), 'reinsertion': (5000, 283, 61, 0, 64), 'payment': (353970, 285, 60)}
+near 267 269 {'uniform': 130, 'coset': 49, 'parameters': 10486, 'admissible pairs': 17678, 'payment': 133}
+least positive differences {'outliers': (95, 268, 63), 'closure': (29065, 268, 63), 'profit': (276, 268, 63, 68), 'middle': (63, 268, 48, 83), 'translation': (24, 268, 63, 197), 'reinsertion': (276, 268, 63, 0, 68), 'payment': (50670, 268, 64)}

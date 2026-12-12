@@ -1,0 +1,4 @@
+n,rows,cases,reserves,quadratics,zero,minimum_demand,result
+267,140,9178,37521,3449,0,8,PASS
+268,140,9178,37521,3449,0,8,PASS
+269,140,9178,37521,3449,0,1512/5,PASS
