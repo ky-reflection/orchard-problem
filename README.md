@@ -2,7 +2,11 @@
 
 Write `t3(n)` for the maximum number of lines containing exactly three of `n` distinct points in the real plane. This repository contains a quantitative threshold for the orchard formula, working proofs for small values of `n`, and archived computations.
 
-## Results
+## Proposed threshold and Lean verification
+
+The [weighted incidence draft](docs/descent/README.md) proposes the formula for every **n ≥ 574**. [Lean 4](research/orchard_descent.lean) proves that the resulting system of numerical inequalities is impossible throughout that range. The theorem `conditional_upper` assumes the reduction from a real point configuration to those inequalities. The geometric reduction and the lower construction still require a mathematical argument outside Lean. The draft is awaiting independent review.
+
+## Earlier manuscript results
 
 The working proof gives `t3(n) = floor(n(n-3)/6) + 1` for every `n >= 3,306`. Extending triangular strips recovers only regular triple points. The upper bound combines a charge for nontriple pairs with intersection counts between the cubic covers of different pivots. At the lower end, Cayley–Bacharach constrains the common intersections. For a pair of covers sharing one cubic, ideal membership forces a cap-four pivot on a nonshared cubic to use that cubic when the off-shared intersection has at most nine unused slots. With ten unused slots, the same argument allows at most one exceptional pivot. The degree-57 products associated with a shared cubic give linear series that bound the number of pivots using it. The release verifier checks the residual and charge inequalities from 3,306 through 3,436. The larger-size arithmetic is also covered by the Lean check. If `k >= 1` points lie outside the smooth real locus of an irreducible cubic and `n >= 9k + 36`, the number of three-point lines is strictly below the formula. [Mathematical derivations](docs/derivations.tex) · [Lean proof](research/orchard_threshold.lean)
 
@@ -33,7 +37,9 @@ At 19 points the formula gives 51 and the maximum is 52. The least threshold for
 | [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md) | Verification commands, replay scope, and build steps |
 | [docs/REPRODUCE.txt](docs/REPRODUCE.txt) | Historical research log with commands run from `research/` |
 | [scripts/verify.py](scripts/verify.py) | Release verification script run from the repository root |
-| [research/orchard_threshold.lean](research/orchard_threshold.lean) | Lean proofs of the general threshold's arithmetic bounds |
+| [research/orchard_descent.lean](research/orchard_descent.lean) | Lean arithmetic for the proposed 574 threshold |
+| [docs/descent/](docs/descent/) | Derivations, assumptions and checks for the weighted incidence method |
+| [research/orchard_threshold.lean](research/orchard_threshold.lean) | Earlier arithmetic checks including the main ranges starting at 3,426 |
 | [requirements.txt](requirements.txt) | Eight pinned Python packages smoke-tested on Python 3.12 |
 | [research/](research/) | Python and C++ research sources |
 | [research/results/](research/results/) | Archived verdicts, tables, and DRAT certificates |

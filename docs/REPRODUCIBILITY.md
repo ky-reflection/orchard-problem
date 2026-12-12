@@ -11,7 +11,11 @@ Run the verification commands below from the repository root. The historical res
 
 Some exploratory probes require SciPy or the cited external `orchard-15` code. The release verifier uses the pinned Python environment above. [Historical research log](REPRODUCE.txt)
 
-## Lean Check for the Global Threshold
+## Proposed threshold of 574
+
+Run `lean research/orchard_descent.lean` from the repository root with Lean 4.36.0 and the standard library. The file prints the axioms of the numerical exclusion and conditional upper bound. See the [formal interface and reproduction steps](descent/README.md) for the four ranges, geometric hypotheses and six independent Python commands. Neither the historical release verifier nor this Lean file formalizes the entire real-plane theorem.
+
+## Lean checks for the earlier manuscript
 
 Use an existing Lean toolchain with the standard library. From the repository root, run the following command, tested with Lean 4.34.1.
 

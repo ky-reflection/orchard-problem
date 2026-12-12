@@ -1,0 +1,51 @@
+# Switching sides and using transverse singleton runs
+
+Research draft, 12 December 2026. We work under a violation of the real orchard formula. Use the good stars, four-row strip lemma, factor tests and mutual proposals in [one-sided strips](one-sided-strips.md). Each dual support has at least fifteen vertices. Write $J=10b+u$ for the strip cost at a pivot. Until the final summation we work in half units of $J$, before the multiplicity correction. The construction below replaces the cuts and the allocation of the corner reserves. No previous gap rebate is included.
+
+## Keep only conflicts
+
+On a maximal G run, flag the sides of G-G edges with D apices, and form the same tokens (one flag or a pair of consecutive flags on the same side) as in the proposal rule. Retain a flag only if an opposite flag occurs on its edge or a neighboring edge of this run. Call a token active if it contains a retained flag. On the side with fewer **active tokens**, cut once per active token at a vertex incident to all its edges. Keep endpoints on both paths as before.
+
+Any two consecutive interior edges in a remaining path have a common good side. Otherwise there were two conflicting flags, and a cut on the chosen side made at least one of their edges noninterior. The common good side can change at every step of the strip lemma. As before, allow five per run plus $5/2$ per active token. For a wholly G line with an unflagged edge use that edge as a seam. Pairs using the seam only require eliminating double flags on a single edge, already included. Zero or one cuts would give a path through all vertices, excluded by the all-on-cubic argument. If every edge of a wholly G line is flagged, skip the entire line, charging at most two per token since there are at least half as many tokens as edges. Wholly D lines and repeated endpoints follow the earlier rule.
+
+**Every paired token can now be discounted by another $1/2$ globally.** Start with the old $5/2$ per token, including inactive tokens. The claim already holds for inactive tokens and wholly G lines skipped above. For any other active pair there is a conflict on two adjacent edges involving one of its flags. Even a double flag on a single edge gives this by using the other flag of the pair. Choose one such conflict.
+
+At the common G vertex $v$ the cyclic neighbors have order $g,a,b,h,c,d$, with $g,h$ the central directions. The two D apices of an adjacent conflict are either $a,c$ or $b,d$. They are opposite on another support. Hence on that transverse support we have a singleton G run D-G-D. Its base charge of five suffices with two to spare since the three vertices are skipped, with no internal flags or cuts. For fixed $v$ and fixed transverse support, each of the other two supports supplies just one pair of flags with those specified apices, hence at most two paired tokens. The two spare units cover all four possible half-unit claims. Each singleton pays only at its own center on its own support. This proves the simultaneous discount, even when some skipped endpoints coincide.
+
+## Corner requests
+
+Keep the old costs $c$ including the original proposal discounts. Spend the new half units separately below. A regular D vertex with no exceptional neighbors costs at most 15, or at most $27/2$ with at least three D neighbors. With an exceptional neighbor it costs at most 10, falling to $17/2,7,3$ with at least four, five, six D neighbors respectively. Two exceptional neighbors force at least four D neighbors. These are the six-letter bounds in the original proposal proof.
+
+Reserve 15 per failed (nontriangular) corner. A regular D vertex with no failed sector divides its cost among its exceptional neighbors equally. Regular vertices with failed sectors pay from their own reserves. Use the [corner conventions](corners-948.md) with these requests from ordinary vertices **without high neighbors**.
+
+* A special center (one failed sector, four regular neighbors) takes 6 at each boundary neighbor.
+* With one failed sector and just one ordinary neighbor take $17/4$ at the regular boundary neighbor.
+* With no failed sectors all neighbors are regular. For each side of the inner quadrilateral with failed exterior face take 2 at each endpoint, increased to $27/4$ at an endpoint where both adjacent exterior faces fail. The increase applies to both requests there.
+* Make no other requests.
+
+At a fixed regular corner at most one request comes along each side. Boundary and apex requests exclude each other. With $f\ge2$ failed sectors the reserve $15f$ covers the cost and requests and leaves $1/2$ per unused side. Here is a finite check of the full rule. Index rays modulo six, and sector $i$ between $i,i+1$. Mark as D both ends of every failure and each exceptional ray with its two neighbors. For a failed sector $i$ visit $(t,\sigma)=(i,-1),(i+1,1)$. Allow 6 if $t$ is exceptional and the next sector $i+\sigma$ is triangular. Otherwise an apex request requires $t$ regular, $t+\sigma$ exceptional and both sectors $i+\sigma,i+2\sigma$ triangular, by the inner triangles at the requester. Allow $27/4$ if $i+3\sigma$ fails and 2 otherwise. Fill every unused position with $1/2$. These are upper bounds even when a permitted request is absent. The [enumeration](check_switching.py) uses all pairs of six-bit masks. Without exceptional neighbors $15+f\le15f$ suffices.
+
+For $f=1$ an apex request is at most 2. Two apex requests force six D neighbors. A mixed pair forces five, so $7+6+2=15$ suffices. Two boundary requests leave at most $17/2+12-15=11/2$ unpaid. One request fits except possibly a single special request with just three D neighbors, leaving at most one unpaid. On a face of length $j\ge5$ the Euler surplus $15(3j-12)$ covers even $11j/2$.
+
+On a quadrilateral $x,w,y,z$ with two boundary requests at $w$, if $z$ is regular both $x,y$ are special. The [opposite-center obstruction](quadrilateral-1022.md#2-the-two-opposite-special-centers-cannot-both-be-extremal) frees both ten-unit allowances at one of them. Use at most eleven of the twenty for the combined deficits at $w,z$. If $z$ is ordinary, the requests are $17/4$ each and the deficit at most two. As in [the three-ordinary case](corners-948.md#the-quadrilateral-with-three-ordinary-corners), $z$ has at least two failed sectors and pays two per such corner. No high $z$ is possible.
+
+## Where the extra half units go
+
+Write the three triangular sectors of a special $x$ as $xwr,xrs,xsz$, the failed sector between $w,z$. Budget ten for each of $r,s$. Call one of them tight if it has no failed sector and exactly three D neighbors. Its D neighbors are then $x$ and the two rays next to $x$. Otherwise its allowance has at least $3/2$ spare, since its cost is either paid at its own face or at most $17/2$. Use up to one of this spare allowance per loose neighbor for the following tasks, separately for each special center. Even after the opposite-center payment above there is room since that payment uses two completely unused allowances.
+
+1. Save $1/2$ at $x$ itself. Use a loose neighbor if present. Otherwise use the paired token along $rs$.
+2. At $w$ on a quadrilateral with a single special request and a shortfall, its three D neighbors are $r,x,y$. Save $1/2$ using $r$ if loose, and otherwise using the paired token along $wr$. Apply the reflected rule at $z$.
+3. For the other $1/2$ at $w$, the neighbor $y$ must be regular since a second exceptional neighbor would force four D neighbors. The triangle across $wy$ has G apex by the three-D pattern at $w$. If $y$ has only two D neighbors, use the paired token along $wy$. Otherwise the side toward $w$ at $y$ receives no request since $w$ is regular and the apex is G. Use the unused-side allowance if $f_y\ge2$. For $f_y=1$ without exceptional neighbors $c(y)\le27/2$, enough for both sides. With an exceptional neighbor $c(y)\le10$ and the other side goes to the regular $z$, so can receive at most an apex request of two. This too leaves room.
+
+In all three paired cases the indicated D-D edge has a G third vertex on one side and a failed face or the exceptional $x$ on the other. At both ends there is a single G block of length at least three ending at that third vertex. Thus both proposals are made and are mutual. The charged D-D edge specifies the token uniquely and conversely the token specifies the edge between its two apices. In the first two cases the triangle with $x$ determines the special center uniquely, and the failed sectors distinguish the two tasks. In the last case the ends have three and two D neighbors, and the former has the unique exceptional neighbor $x$. Hence no token is spent twice.
+
+## Total
+
+For ordinary centers without high neighbors the target is $-11/2$. Special centers cost $2-15+20-12-1/2=-11/2$. With no failed sector at least two adjacent exterior sides fail by the opposite-side obstruction. Two failures give at most $2+10-2(2)-2(27/4)=-11/2$, and further failures only decrease it. With one failed sector and one or two ordinary neighbors the bounds before transfers are $-3,-9/2$ as in the original corner calculation. Take $5/2$ from one adjacent ordinary neighbor. It has at least two failures by the [adjacent ordinary obstruction](ordinary-gaps-858.md#two-local-reserves), since the requester has no high neighbor. With $f\ge2$ an ordinary vertex costs at most $2-15f+10+2f\le-14$ including the quadrilateral payments. It can fund three transfers. With four ordinary neighbors drop the ten and it can fund four.
+
+For an ordinary vertex with a high neighbor the bounds for zero or positive failures are $41/2$ and 7, including any transfers just described. Assign its excess over $-11/2$ to one high neighbor. By the [nonconsecutive ray argument](ordinary-gaps-858.md#high-vertices-and-positive-x) at multiplicity $i$ at most $i$ rays cost 26, all others at most $25/2$ including regular shares. Including the high vertex itself gives $79i/2$.
+
+Use Euler, double, and restore the partner corrections $\sum i(i-3)t_i$. With $y=t_4$, $X=\sum_{i\ge5}\binom i2t_i$, $\delta=2[3\mid n]$ this gives
+$$\sum J\le107t_2-360+\sum_{i\ge4}(i^2-44i+360)t_i.$$
+The coefficient at four is 200 and for $i\ge5$ it is at most $17\binom i2$. The violation inequality $t_2+6y+X\le n-\delta-4$ now gives
+$$\boxed{\sum J\le107(n-\delta)-788-90X-442y.}$$
