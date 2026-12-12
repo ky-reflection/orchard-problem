@@ -7,6 +7,33 @@ Research draft, 12 December 2026. This is an intermediate reduction for the desc
 
 Write $F(n)=\lfloor n(n-3)/6\rfloor+1$. All estimates below assume $L_3(P)\ge F(n)+1$. The conclusions concern original points, before removing any points on rich lines. The [reference derivations](../derivations.tex) supply the real cubic group law, coset formula, polar bound and the all-smooth case.
 
+## A translation estimate using symmetry
+
+For a finite set $A$ of size $m$ in an abelian group let
+$F(S,T)$ count pairs $(x,y)\in S\times T$ with
+$\kappa-x-y\notin A$, where $S,T\subseteq A$.
+Put $D=F(A,A)$ and $d_x=F(\{x\},A)$. For a translation $g$ set
+$B=\{x\in A:x+g\in A\}$, $C=B+g$ and $\lambda=m-|B|$.
+Then
+$$
+\boxed{\lambda(m-\lambda)\le F(B,A)+F(A,C)-F(B,C)\le D.}
+$$
+
+Indeed $R_x=\kappa-x-A$ satisfies $|A\setminus R_x|=d_x$ and
+$R_x\cap R_{x+g}=\kappa-x-C$. Hence for an arrow $x\to x+g$
+inside $A$ the exact identity is
+$$
+d_x+d_{x+g}=\lambda+F(\{x\},C)+|A\setminus(R_x\cup R_{x+g})|.
+$$
+Sum over $B$, using symmetry for the second term on the left.
+The difference of the three counts in the box is exactly the number
+of failures in $(B\times A)\cup(A\times C)$. This works with diagonal
+pairs, including in groups with two-torsion. In the orchard application
+if each row contains at most $k+1$ failures other than the nontriple
+directions, the same holds for each column. If the number of those
+nontriple directions is at most $E$, the union therefore also gives
+$ (m-\lambda)(\lambda-2k-2)\le E. $
+
 ## 1. Count translations of the holes as well as the retained set
 
 Let $A$ be the $m=n-k$ original points on the smooth locus. A singular point in the configuration belongs to the $k$ others. In the group law put
@@ -26,14 +53,34 @@ Also $u\ge25t/6+11$, so $D_B<u^2/4$.
 
 Here is the useful complementary calculation. For $g\in H$ the losses of $B$ and $R$ are identical, say $\mu(g)$, since translation permutes $C$. Moreover $\mu(g)\le J_0$ by restriction to this coset. Summing over $H$ gives $\sum\mu=ur$ and hence $ur/(u+r)\le J_0<u/2$, so $r<u$.
 
-For each hole $z$ the number of representations $-z=b+b'$ in $B$ is $u-r$ plus the number of representations $-z=c+c'$ in $R$. This follows by expanding the two complements inside $C$. Summation over holes gives the exact identity
-$$D_B=r(u-r)+D_R.$$
-Apply the same translation triangle inequality now to pairs **of holes**. Each $g$ has $r-\mu(g)$ such ordered pairs, so
-$$2rD_R\ge\sum_{g\in H}\mu(g)(r-\mu(g))\ge (r-J_0)ur.$$
-Indeed the two endpoint costs summed over all ordered pairs in $R^2$ equal $2rD_R$. If $r\ge u/2$, these bounds give
-$$D_B\ge r(u-r)+u(r-J_0)/2
-=u^2/4+(r-u/2)(u-r)+u(u/2-J_0)/2>u^2/4,$$
-a contradiction. This removes the large root of the missing-pair quadratic. For $0\le r<u/2$ the quadratic is increasing and
+For each hole $z$ the number of representations $\kappa-z=b+b'$ in
+$B$ is $u-r$ plus the number of representations $\kappa-z=c+c'$ in
+$R$. Summing the latter counts **successful** pairs of holes. Thus
+$$D_B=r(u-r)+(r^2-D_R)=ur-D_R\ge r(u-r).$$
+This corrects the sign in the previous draft. A lower bound on $D_R$
+cannot be used as a lower bound on $D_B$.
+
+Here is a way to exclude the large root using only the displayed
+lower bound and Cauchy's inequality. By the
+[translation estimate](#a-translation-estimate-using-symmetry),
+$\lambda(m-\lambda)\le D\le m(k+4)\le 6m^2/25$.
+In $H$ we have $\lambda<m/2$, hence $\mu\le\lambda\le 2m/5\le9u/20$
+since $m\ge37$ and $u\ge m-4$. Suppose $r\ge u/2$. Put
+$z=r/u$ and $b=D_B/u^2$. Then $z(1-z)\le b<6/25$ gives $z>3/5$.
+
+Count ordered quadruples in $B$ with equal pair sums.
+By differences the count is $\sum_{g\in H}(u-\mu_g)^2$, at most
+$u^3-(11u/20)ur$ since $\sum\mu_g=ur$ and
+$\sum(u-\mu_g)=u^2$. By sums, Cauchy on the completions in $B$ and
+in $R$ gives at least $(u^2-D_B)^2/u+D_B^2/r$. Consequently
+$$\frac{11z}{20}\le 2b-(1+1/z)b^2
+   \le \frac{12}{25}-(1+1/z)\frac{36}{625}.$$
+The second inequality uses $b\le6/25<z/(1+z)$.
+At $z=3/5$ the left side already exceeds the right by $9/2500$.
+Its slope is $11/20$, while the slope on the right is at most
+$4/25$. This excludes $r\ge u/2$.
+
+For $0\le r<u/2$ the quadratic is increasing and
 $$(5t/3)(u-5t/3)\ge ut.$$
 Hence $r<5t/3$. The estimate for the holes uses no enumeration and no structural classification of finite subgroups.
 

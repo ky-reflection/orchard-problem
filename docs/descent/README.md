@@ -9,6 +9,29 @@ The [Lean file](../../research/orchard_descent.lean) proves `OrchardDescent.no_o
 3. The [weighted incidence proof](moment-648.md) treats 648 and above, including reducible strips. The [shifted proof](shift-593.md) gives the per-class saving for the next interval. The [diagonal chord](chord-574.md) treats 574 through 592. The chord estimate itself applies throughout 574 through 647 once the cap of 105 has been obtained in the two separate intervals. Lean uses this common estimate.
 4. See the [reference manuscript](../derivations.tex) for the earlier construction, the smooth-cubic result and the underlying arrangement and hexagon arguments.
 
+## Extensions and a correction
+
+The [492–573 calculation](oval-492.md) and [469–491 calculation](mesh-469.md)
+extend this numerical route. Their [oval module](../../research/orchard_492.lean)
+and [mesh module](../../research/orchard_469.lean) use the same Lean toolchain
+and retain the geometric reduction as an explicit premise. The
+[529–573 calculation](slope-529.md) is an overlapping argument.
+
+The [complement count](descent-376.md#1-count-translations-of-the-holes-as-well-as-the-retained-set)
+corrects a sign error in the earlier draft. When $D_R$ counts failures
+among the holes, the identity is $D_B=ur-D_R$. The argument for
+excluding large hole counts now uses a separate Cauchy estimate.
+The archived arithmetic theorem at 574 is unchanged.
+
+Run the additional exact arithmetic checks from the repository root.
+
+```sh
+python docs/descent/check_slope.py
+python docs/descent/check_oval.py
+python docs/descent/check_mesh.py
+python docs/descent/check_469.py
+```
+
 ## Formal interface
 
 In `Accounts`, t, r and x are the ordinary-line count, four-point-line count and rich-line pair sum. B and U are the total strip and omission counts. Its final inequality counts directed partners with the reducible excess already bounded. The theorem `charge` derives the demand at each of five prices. The two budgets and the direction count are hypotheses.
