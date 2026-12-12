@@ -2,7 +2,33 @@
 
 Run the verification commands below from the repository root. The historical research log records the individual searches and their intermediate inputs. Run its commands from `research/`. [Historical research log](REPRODUCE.txt)
 
-## Software Requirements
+## Conditional threshold of 258
+
+Use Lean 4.36.0 with its standard library and a Python environment with
+NumPy and SciPy. The [verification guide](../research/triples/README.md)
+gives the expected totals and the [audit guide](../research/triples/geometry-audit.md)
+identifies the remaining assumptions. The following commands start
+at the repository root and use a separate environment from the earlier
+small-case verifier.
+
+```sh
+uv venv --python 3.13
+source .venv/bin/activate
+uv pip install -r research/triples/requirements.txt
+python -B -u research/triples/verify.py --part quick
+bash research/triples/verify_lean.sh --history
+python -B -u research/triples/verify.py --part allocations
+python -B -u research/triples/verify.py --part reverse
+```
+
+The quick pass refreshes the five per-size CSV reports. The two
+allocation passes take longer and include the comparison of newly
+generated tables with the checked-in files. On Windows with Lean in
+WSL and Python on the host, the complete run is
+`pwsh -NoProfile -File research/triples/verify.ps1 -History`.
+The historical verifier in `scripts/` has a different scope.
+
+## Software Requirements for the Earlier Manuscript
 
 - Python 3.12 with the eight pinned packages in [requirements.txt](../requirements.txt) (smoke-tested on Python 3.12).
 - A C++20 compiler for `--replay-18`. The default compiler is `clang++`, and `CXX` overrides it.

@@ -1,0 +1,11 @@
+cap 149 175 30 0 35
+cap 126 148 30 0 -3116
+cap 126 148 60 510 154
+two largest curves, margin 675
+reducible 424 22 308 allowances 1260 261
+reducible 468 25 340 allowances 13707/10 285
+reducible 485 28 345 allowances 7407/5 309
+reducible 573 31 384 allowances 15921/10 333
+windows 37 positive residual comparisons 2476
+minimum polynomial, n,p,a,lo,hi,t 708489/12500 385 551/20 60 1396/25 284/5 284/5
+384..573 exact comparisons OK

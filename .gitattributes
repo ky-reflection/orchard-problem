@@ -1,2 +1,6 @@
 research/results/** -text
 *.gz binary
+research/triples/** text eol=lf
+research/orchard_469.lean text eol=lf
+research/orchard_492.lean text eol=lf
+docs/descent/*.log text eol=lf

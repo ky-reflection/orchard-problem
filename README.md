@@ -4,7 +4,24 @@ Write `t3(n)` for the maximum number of lines containing exactly three of `n` di
 
 ## Proposed threshold and Lean verification
 
-The [weighted incidence draft](docs/descent/README.md) proposes the formula for every **n ≥ 574**. [Lean 4](research/orchard_descent.lean) proves that the resulting system of numerical inequalities is impossible throughout that range. The theorem `conditional_upper` assumes the reduction from a real point configuration to those inequalities. The geometric reduction and the lower construction still require a mathematical argument outside Lean. The draft is awaiting independent review.
+The [current research draft](research/triples/README.md) proposes
+`t3(n) = floor(n(n-3)/6) + 1` for **every integer n ≥ 258**.
+The [Lean 4 theorem](research/triples/orchard_258.lean) excludes the
+specified numerical input on this entire range. This is a conditional
+result. A real configuration violating the bound must first be shown
+to supply the input. The [audit guide](research/triples/geometry-audit.md)
+identifies the geometric, combinatorial and computational steps that
+still need independent review. The equality also requires the
+[real construction](research/triples/cubic.md).
+
+The finite checks cover each of the 1,142 integers from 258 through
+1399. The [infinite tail](research/triples/orchard_all.lean) is a
+separate proof for arbitrary integers from 1400 on. The
+[reproduction instructions](docs/REPRODUCIBILITY.md#conditional-threshold-of-258)
+include the generation and independent recheck of the profile tables.
+The earlier [574 comparison](docs/descent/README.md) and
+[469 extension](docs/descent/mesh-469.md) are available as overlapping
+checks. The least possible continuous threshold remains open.
 
 ## Earlier manuscript results
 
@@ -37,6 +54,8 @@ At 19 points the formula gives 51 and the maximum is 52. The least threshold for
 | [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md) | Verification commands, replay scope, and build steps |
 | [docs/REPRODUCE.txt](docs/REPRODUCE.txt) | Historical research log with commands run from `research/` |
 | [scripts/verify.py](scripts/verify.py) | Release verification script run from the repository root |
+| [research/triples/](research/triples/) | Proposed threshold 258, geometric derivations, Lean proofs and exact verification scripts |
+| [research/triples/verify.py](research/triples/verify.py) | Finite checks, table reconstruction and reverse allocations |
 | [research/orchard_descent.lean](research/orchard_descent.lean) | Lean arithmetic for the proposed 574 threshold |
 | [docs/descent/](docs/descent/) | Derivations, assumptions and checks for the weighted incidence method |
 | [research/orchard_threshold.lean](research/orchard_threshold.lean) | Earlier arithmetic checks including the main ranges starting at 3,426 |
@@ -45,6 +64,9 @@ At 19 points the formula gives 51 and the maximum is 52. The least threshold for
 | [research/results/](research/results/) | Archived verdicts, tables, and DRAT certificates |
 
 ## Quick Verification
+
+For the current threshold use the [separate verification suite](research/triples/README.md#reproduce).
+The following commands run the earlier manuscript and archived small-case checks.
 
 Set up Python 3.12 with `uv` and run the default verifier from the repository root.
 

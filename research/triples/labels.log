@@ -1,0 +1,3 @@
+complete pairs and multiple classes OK, minimum slack /500 (2500, 50)
+checked allocations {'arc': 384, 'split_orbit': 8290, 'additional low': 472, 'additional': 1543, 'one_run': 58, 'two_runs': 1302} minimum extra slack /500 (240, ('arc', 63, 63, 0))
+All individual demands and all load caps verified.
