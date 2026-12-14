@@ -10,6 +10,9 @@ when $m\ge52$. In the dual arrangement the only possible
 nontriangular faces are 61 quadrilaterals, or 59 quadrilaterals
 and a pentagon. For $m\ge51$ only the first option survives.
 
+The [strengthened corner test](corner68.md) uses this intermediate
+bound to rule out equality for all seven populations.
+
 ## Prices and the equality case
 
 Put $e=\binom{68}2-3t_3$. Under a violation $e\le64$, and every

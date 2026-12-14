@@ -105,7 +105,7 @@ def rim_ordinary(w, sectors, data, valid):
 
 
 def main(
-    rim=False, double=False, half=False, compact=False, order=False, boundary=False
+    rim=False, double=False, half=False, compact=False, order=False, boundary=False, corner=None
 ):
     original = {
         key: getattr(direct, key)
@@ -124,11 +124,16 @@ def main(
     }
 
     def star(w, f, flags, tag, ends):
+        if corner and "H" in w:
+            return
+
         def extended(data, word, bits, labels, opposite, fail):
             original["local_rules"](data, word, bits, labels, opposite, fail)
             corners(data, word, bits, fail)
             if rim:
                 rim_regular(data, word, labels, opposite, fail)
+            if corner:
+                corner.regular(data, word, labels, opposite, fail)
             if boundary:
                 # At a single flag, count the two endpoint runs from the
                 # adjacent flags and the tag for the end under consideration.
@@ -188,11 +193,15 @@ def main(
             # The independent orientation check subtracts 3 per medium
             # incidence at P=48. Restore half a unit of each deduction.
             kwargs["base"] += Fraction(kwargs["medium"], 2)
+        if corner and kind == "R":
+            data["medium_restoration"] -= kwargs["medium"]
         original["check"](kind, data, *args, **kwargs)
 
     try:
         columns, direct.DEN, direct.TABLE = read(
-            "boundary60.csv"
+            "corner68.csv"
+            if corner
+            else "boundary60.csv"
             if boundary
             else "order61.csv"
             if order
@@ -206,6 +215,9 @@ def main(
             if rim
             else "polyfan_side.csv"
         )
+        if corner:
+            require(columns == [(48, 4), (48, 5)])
+            direct.TABLE["medium_restoration"] = (0, direct.DEN[1] // 2)
         direct.P4 = tuple(p for p, _ in columns)
         direct.USED, direct.COUNT = set(), Counter()
         direct.star, direct.check = star, compare
@@ -225,11 +237,15 @@ def main(
             direct.good = good
             direct.ordinary = lambda: original["ordinary"](
                 lambda w, sectors, data: rim_ordinary(w, sectors, data, valid)
+                if not corner else corner.ordinary(w, sectors, data, valid)
             )
             for a, b, c in product("GXRHQ", repeat=3):
                 keys = [direct.sk("tri", x, y) for x, y in ((a, b), (a, c), (b, c))]
                 direct.check("triangle", Counter({k: -keys.count(k) for k in keys}))
-        direct.main()
+        if corner:
+            corner.replay(direct)
+        else:
+            direct.main()
     finally:
         for key, value in original.items():
             setattr(direct, key, value)

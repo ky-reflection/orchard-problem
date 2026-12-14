@@ -295,6 +295,8 @@ def small_prices():
                         deg = boxes.degrees(set(pts))
                         edges = sum(a * b for a, b in deg.items()) // 2
                         amount = 2 * (12 * edges - 30 * v + 66) + 5 * min(6, deg[5])
+                        # The same subset at the mark price 2.
+                        check(amount - min(6, deg[5]) <= (0 if m == 21 else 12))
                         if amount <= 0:
                             continue
                         check(v >= 23 and amount <= (3 if m == 21 else 15))

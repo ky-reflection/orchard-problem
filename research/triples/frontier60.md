@@ -16,17 +16,17 @@ $t_3\le\lfloor n(n-3)/6\rfloor+1$ must be in the last column.
 | 65 | 25 | | | [26](compact60.md), [27](boundary60.md) | 53 | 28–52 |
 | 66 | 33 | 35 | [46](marks66.md) | [47](chords66.md) | 53 | 48–52 |
 | 67 | 28 | | [42](polyfan_rim.md) | [43](packing67.md) | 55 | 44–54 |
-| 68 | 32 | 34 | [46](double68.md) | | 54 | 47–53 |
+| 68 | 32 | 34 | [46](double68.md) | [47–53](corner68.md) | 54 | None |
 | 69 | 37 | 48 | 50 | [51–55](middle60.md) | 56 | None |
 | 70 | 35 | 43 | 48 | [49–55](even70.md) | 56 | None |
 | 71 | 35 | 47 | 50 | [51–56](middle60.md) | 57 | None |
 
-The [machine-readable ranges](frontier60.csv) count 644 covered
-and 154 open pairs, including formal sizes 1 through 11 in each
+The [machine-readable ranges](frontier60.csv) count 651 covered
+and 147 open pairs, including formal sizes 1 through 11 in each
 row. The fourth field lists excluded sizes within the open span,
 separated by slashes, with zero denoting an empty list.
 Zero open pairs are recorded with both endpoints zero. This
-extends the continuous conditional range to 69. An open pair need
+extends the continuous conditional range to 68. An open pair need
 not correspond to a configuration.
 
 The [small-support calculation](compact60.md) uses higher
@@ -65,8 +65,9 @@ $t_3\le738$. A violation requires equality, 64 ordinary lines,
 no high lines and a second integral cubic carrying at least 22
 smooth originals (23 for $m\ge52$). All dual nontriangular faces
 are quadrilaterals except for at most one pentagon, which can
-occur only for $m\le50$. The target is 737, so all seven sizes
-47 through 53 remain open.
+occur only for $m\le50$. The [strengthened quadrilateral argument](corner68.md)
+excludes equality for all seven remaining sizes. Thus $t_3(68)=737$
+under these hypotheses.
 
 ## Sharing the quadrilateral payment
 

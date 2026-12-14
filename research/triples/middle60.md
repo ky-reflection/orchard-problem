@@ -2,7 +2,7 @@
 
 Use the geometric hypotheses and prices in [the 60–71 calculation](frontier60.md).
 The following rows close the middle ranges at 69, 70 and 71. The
-continuous conditional threshold is 69. The [extra tests at 70](even70.md)
+extension to 68 uses a [separate corner test](corner68.md). The [extra tests at 70](even70.md)
 use parity and the intersection of the two largest cubics.
 
 At $P=48$ and $\lambda=3/2$ write $D=6v-12j+66$ for the
