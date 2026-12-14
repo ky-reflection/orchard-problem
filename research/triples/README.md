@@ -1,11 +1,14 @@
-# The real orchard problem from 75
+# The real orchard problem and a conditional threshold of 72
 
 The proposed formula for the maximum number of lines containing
 exactly three points of an $n$-point real set is
 $$t_3(n)=\lfloor n(n-3)/6\rfloor+1.$$
 
-**Status.** The [real-plane Lean proof](../../docs/formalization/RIMS.md)
-now establishes the exact maximum from 986. This includes the full infinite tail of the
+**Status.** The [conditional calculation at 72–74](threshold-72.md)
+extends the numerical range to 72 under the stated geometric assumptions.
+Run `python -B triples/verify_72.py` from `research/` to check the extension.
+The [real-plane Lean proof](../../docs/formalization/REVERSE.md)
+establishes the exact maximum from 875. This includes the full infinite tail of the
 numerical work below.
 [The numerical theorem](orchard_75.lean) holds for every
 integer $n\ge75$. Turning it into the real-plane result requires the
@@ -14,8 +17,8 @@ geometric and combinatorial reduction. The
 the verification. In particular the claims about the arrangement,
 the simultaneous charges and the interpretation of the integer
 labels require mathematical review. The [real construction](cubic.md) now has an
-[unconditional Lean proof](../../Orchard/Lower.lean). Neither the largest uncovered value
-74 nor the proposed optimal threshold is settled by this argument.
+[unconditional Lean proof](../../Orchard/Lower.lean). At [71 points](frontier71.md), the conditional calculation leaves
+maximum smooth populations 46 through 57 open.
 
 ## Formalization and independent lemmas
 
@@ -59,6 +62,7 @@ are retained to allow separate checks.
 
 | Actual integer sizes | Derivation | Numerical entry | Every-size checks |
 |---|---|---|---|
+| 72–74 | [Flex charges and joint counts](threshold-72.md) | [Python](verify_72.py) | [129 slices](descent72_scalar.csv), [18 middle rows](descent72_middle.csv) and [angular extension](deep_cut_72.md) |
 | 75–79 | [Real path order, classes and overlap](threshold-75.md) | [75](orchard_75.lean) | [5 rows](every-path-n.csv), [16 middle cases](path_middle.csv) and [41 angular cases](audit_fibre.py) |
 | 80–89 | [Boundary curvature and angular fibres](threshold-80.md) | [80](orchard_80.lean) | [10 rows](every-curve-n.csv) and [17 angular cases](audit_fibre.py) |
 | 90–119 | [Sector completion and paired ears](threshold-90.md) | [90](orchard_90.lean) | [30 rows](every-close-n.csv) |
