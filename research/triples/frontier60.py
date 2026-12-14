@@ -13,6 +13,7 @@ import audit_fibre
 import circle68
 import deep_cut_64 as large
 import descent72 as calc
+import double68
 import exclusive68
 import marks66
 import middle60
@@ -33,7 +34,7 @@ BANDS = {
     65: (25, 25, 25, 53),
     66: (33, 35, 46, 53),
     67: (28, 28, 42, 55),
-    68: (32, 34, 45, 54),
+    68: (32, 34, 46, 54),
     69: (37, 48, 50, 56),
     70: (35, 43, 48, 56),
     71: (35, 47, 50, 57),
@@ -249,6 +250,15 @@ def lower(n):
     check(cover(n, 0, 0, first, 0, 0), n, first)
     for m in range(first + 1, two + 1):
         U = min(audit.path.pure(m), audit.K(n, m)) // 6
+        if (n, m) == (68, 46):
+            check(
+                rim.COLUMNS[1:3]
+                == (side.COLUMNS[3], side.COLUMNS[5])
+                == ((49, 3), (50, 3))
+            )
+            circle68.verify(demand, charges, exclude, RIM_DEN, RIM)
+            double68.verify()
+            continue
         if (n, m) == (66, 46):
             marks66.verify(demand, charges)
             continue
@@ -279,8 +289,6 @@ def main():
     audit.weights()
     small_check()
     middle60.verify(demand, charges)
-    check(rim.COLUMNS[2] == side.COLUMNS[5] == (50, 3))
-    circle68.verify(demand, charges, exclude, RIM_DEN, RIM)
     angular, independent = Counter(), Counter()
     total = 0
     with Path(__file__).with_suffix(".csv").open(encoding="ascii") as source:
