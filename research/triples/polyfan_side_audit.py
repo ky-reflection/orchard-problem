@@ -22,7 +22,9 @@ def read(filename):
     den = table.pop("den")
     for i, (p, r) in enumerate(columns):
         require(
-            48 <= p <= 64 and (r in (0, 3) or (p == 48 and r in (4, 5))) and den[i] > 0
+            48 <= p <= 64
+            and (r in (0, 3) or (p == 48 and r in (4, 5)) or (p in (54, 56) and r == 5))
+            and den[i] > 0
         )
         require(table["+flex"][i] * 2 == r * den[i] and table["xb"][i] <= 0)
         require(2 * den[i] + table["X"][i] + 4 * table["E"][i] > 0)
@@ -92,7 +94,7 @@ def rim_ordinary(w, sectors, data, valid):
         yield row
 
 
-def main(rim=False, double=False, half=False):
+def main(rim=False, double=False, half=False, compact=False):
     original = {
         key: getattr(direct, key)
         for key in (
@@ -159,7 +161,9 @@ def main(rim=False, double=False, half=False):
 
     try:
         columns, direct.DEN, direct.TABLE = read(
-            "half66.csv"
+            "compact60.csv"
+            if compact
+            else "half66.csv"
             if half
             else "double68.csv"
             if double
@@ -201,3 +205,4 @@ if __name__ == "__main__":
     main(rim=True)
     main(rim=True, double=True)
     main(rim=True, half=True)
+    main(rim=True, compact=True)
