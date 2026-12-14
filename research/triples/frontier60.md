@@ -60,6 +60,14 @@ close $(63,38),(63,39)$ and $(67,43)$. The
 [chord and exterior triple bounds](chords66.md) close $(66,47)$
 using a new price of $5/2$ per mark for secondary sizes 26 to 28.
 
+At 68 the [49-point tests and class prices](tracks68.md) give
+$t_3\le738$. A violation requires equality, 64 ordinary lines,
+no high lines and a second integral cubic carrying at least 22
+smooth originals (23 for $m\ge52$). All dual nontriangular faces
+are quadrilaterals except for at most one pentagon, which can
+occur only for $m\le50$. The target is 737, so all seven sizes
+47 through 53 remain open.
+
 ## Sharing the quadrilateral payment
 
 Use the [quadrilateral test](polyfan_peak.md#the-xext-entry) with
