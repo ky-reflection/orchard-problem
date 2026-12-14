@@ -143,10 +143,9 @@ unmarked price at 26 and are impossible at 23. One class has at
 most 51 or 35 sites, respectively, and the two-class limits are
 49 and 34. Three contributing classes would spend at least
 $3(19+15+3)$ triples, above the all-smooth bound. Thus at most
-two pieces need be combined. For $D=0$ and width sum at most 18
-one can cap the extra cost at six. If the actual $j$ is larger
-than the width sum, the strict loss in $D$ already suffices.
-Otherwise apply the [zero-cost argument](polyfan_flex.md#a-useful-zero-cost-test).
+two pieces need be combined. For $D=0$ and $v\le25$ the actual chain count
+$j=(v+11)/2$ is at most 18. One can cap the extra cost at six.
+Apply the [zero-cost argument](polyfan_flex.md#a-useful-zero-cost-test).
 Without degree two there are at most four degree-five vertices.
 With degree two retain the ear surplus, at least four also at
 $p=12.5$, and pay for all six marks directly.
@@ -172,6 +171,6 @@ are distinct originals outside the intersection, giving a forbidden
 four-point line. But adding the two enumerated inequalities gives
 $B_1+B_2<36-3T$, a contradiction.
 
-This leaves $a\in\{24,25,30,31\}$. The argument gives no full
-exclusion of $(68,46)$. All calculations here retain the geometric
+This leaves $a\in\{24,25,30,31\}$. The [remaining cases](double68.md)
+complete the exclusion of $(68,46)$. All calculations here retain the geometric
 assumptions of the range calculation and have no Lean reduction.

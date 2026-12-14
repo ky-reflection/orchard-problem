@@ -1,6 +1,6 @@
-"""Partial exclusions one step beyond the certified bands. See marks66.md."""
+"""Small secondaries at (68,46). See marks66.md and double68.md."""
 
-from itertools import combinations_with_replacement
+from itertools import combinations, combinations_with_replacement, product
 from math import comb
 
 import audit72 as audit
@@ -11,19 +11,19 @@ import polyfan_flex_boxes as boxes
 from audit_120 import check
 
 
-def shared(n):
-    # Sum zero by translation. Add residues in increasing order, counting
-    # triples when their last vertex arrives. need[x] counts earlier pairs
+def shared(n, residue=0):
+    # Add residues in increasing order. need[x] counts earlier pairs
     # with completion x. Count tangent pairs in both directions.
-    check(n in (23, 26) and n % 3)
     tangents = [0] * n
-    for i in range(1, n):
-        y = (-2 * i) % n
-        tangents[i] |= 1 << y
-        tangents[y] |= 1 << i
+    for i in range(n):
+        y = (residue - 2 * i) % n
+        if y != i:
+            tangents[i] |= 1 << y
+            tangents[y] |= 1 << i
     need = [0] * n
     selected = []
     count = peak = 0
+    ties = []
 
     def visit(start, mask, score):
         nonlocal count, peak
@@ -33,18 +33,78 @@ def shared(n):
             if left == 1:
                 count += 1
                 peak = max(peak, gain)
+                if gain >= 36:
+                    ties.append((*selected, i))
                 continue
             for j in selected:
-                need[(-i - j) % n] += 1
+                need[(residue - i - j) % n] += 1
             selected.append(i)
             visit(i + 1, mask | (1 << i), gain)
             selected.pop()
             for j in selected:
-                need[(-i - j) % n] -= 1
+                need[(residue - i - j) % n] -= 1
 
     visit(0, 0, 0)
-    check(count == comb(n, 9) and peak < 36, n, count, peak)
-    return peak
+    check(count == comb(n, 9) and peak <= 36, n, count, peak)
+    return peak, ties
+
+
+def circle_graph(row):
+    # The equality cases all have sum 1 modulo 24.
+    lines = {frozenset(t) for t in combinations(row, 3) if sum(t) % 24 == 1}
+    tangent = {frozenset((x, (1 - 2 * x) % 24)) for x in row if (1 - 2 * x) % 24 in row}
+    check(len(lines) == 6 and len(tangent) == 9)
+    degree = {x: sum(x in t for t in lines) for x in row}
+    return lines, tangent, degree
+
+
+def compatible(left, right):
+    A, B, d = left
+    C, D, e = right
+    if sorted(d.values()) != sorted(e.values()):
+        return False
+    order = sorted(d, key=lambda x: list(d.values()).count(d[x]))
+    image = {}
+
+    def visit():
+        if len(image) == 9:
+            return True
+        x = order[len(image)]
+        for y in e:
+            if d[x] != e[y] or y in image.values():
+                continue
+            # Tangent pairs must be disjoint, and all triples must agree.
+            if any(
+                frozenset((x, u)) in B and frozenset((y, v)) in D
+                for u, v in image.items()
+            ):
+                continue
+            if any(
+                (frozenset((x, u, v)) in A) != (frozenset((y, image[u], image[v])) in C)
+                for u, v in combinations(image, 2)
+            ):
+                continue
+            image[x] = y
+            if visit():
+                return True
+            del image[x]
+        return False
+
+    return visit()
+
+
+def circles():
+    peaks = []
+    for n, r in [(23, 0), (24, 0), (24, 1), (25, 0), (26, 0)]:
+        peak, rows = shared(n, r)
+        peaks.append(peak)
+        if rows:
+            check((n, r) == (24, 1))
+            graphs = [circle_graph(v) for v in rows]
+            for a, b in combinations_with_replacement(graphs, 2):
+                check(not compatible(a, b))
+            print("PASS nine-point equality cases", len(rows))
+    print("PASS circle scores", peaks)
 
 
 def high_line(den, table, demand):
@@ -69,19 +129,78 @@ def proper(a, S):
     cap = max(S, max(sizes.values()))
     check(cap == audit.labels.capacities(a, a - 1)[-1] and cap < 3 * 19)
     check(3 * boxes.expansion(19) > audit.path.pure(a) // 6)
-    pair = audit.path.full(68, a)[audit.labels.PRICES.index(50)]
-    check(pair == 0)
-    best = 18 if a % 2 == 0 else 0
-    for v, j, d, s in opts:
-        if d == 0 and j <= 18:
-            # Curvature with no degree two, or keep the ear surplus.
-            check(j >= 15)
-            s = min(s, 4)
-        best = max(best, 2 * d + 3 * s - j + 9)
-    for (v, j, d, s), (w, k, e, t) in combinations_with_replacement(opts, 2):
-        if v + w <= cap:
-            best = max(best, 2 * (d + e) + 3 * min(6, s + t) - j - k + 18)
-    return best
+    ans = []
+    for P in (49, 50):
+        check(audit.path.full(68, a)[audit.labels.PRICES.index(P)] == 0)
+        best = 144 if a % 2 == 0 else 0
+        for v, j, d, t in opts:
+            # The stored width can be below the actual chain count.
+            # At D=0 that count is (v+11)/2.
+            if d == 0 and v <= 25:
+                check(j >= 15)
+                t = min(t, 4)
+            best = max(best, 16 * d + 24 * t - 4 * (P - 48) * (j - 9))
+        for (v, j, d, t), (w, k, e, r) in combinations_with_replacement(opts, 2):
+            if v + w <= cap:
+                best = max(
+                    best,
+                    16 * (d + e) + 24 * min(6, t + r) - 4 * (P - 48) * (j + k - 18),
+                )
+        ans.append(best)
+    return tuple(ans)
+
+
+def excess(seq):
+    q = len(seq)
+    return (
+        9 * comb(q, 2)
+        - sum(i // 46 for i in range(9 * q))
+        - sum(i // 22 for i in range(sum(seq) - 9 * q))
+    )
+
+
+def packing(demand, charges):
+    # All amounts in sixteenths. Count rows >=23, then bound any extra
+    # 22s in the 49 column with the same intersection constraints.
+    full = {s: charges(68, s, audit.path.pure(s))[3:6:2] for s in range(22, 26)}
+    cheap = {s: proper(s, S) for s, S in ((23, 34), (24, 39), (25, 45))}
+    check(cheap == {23: (104, 64), 24: (216, 168), 25: (384, 336)})
+    check(full[22] == (32, 0))
+    check(excess((23,) * 8) < 0)
+    check(2 * charges(68, 46, 1584)[2] == 16 * 1059)
+    room = (demand(68)[3] - 8568, demand(68)[5] - 16 * 525)
+    check(8568 == 16 * 534 + 24 == charges(68, 46, 1584)[2] + 16 * 6)
+    check(16 * (534 + 9) - 4 * 36 <= 8568)
+    seen = 0
+    for q in range(1, 8):
+        for seq in combinations_with_replacement(range(23, 26), q):
+            if any(excess(seq[-i:]) < 0 for i in range(1, q + 1)):
+                continue
+            if seq[-1] < 24:
+                continue
+            # High lines ruled out before imposing the circle intersection test.
+            check(sum(full[s][1] for s in seq) < room[1] + 1600)
+            for count in product(*(range(seq.count(s) + 1) for s in range(23, 26))):
+                loss = comb(sum(count), 2)
+                if loss > excess(seq):
+                    continue
+                cost = [
+                    sum(
+                        k * full[s][i] + (seq.count(s) - k) * cheap[s][i]
+                        for s, k in enumerate(count, 23)
+                    )
+                    for i in range(2)
+                ]
+                if cost[1] < room[1]:
+                    continue
+                for h in range(1, 69):
+                    if excess(seq + (22,) * h) < loss:
+                        break
+                else:
+                    raise ArithmeticError(seq)
+                check(cost[0] + 32 * (h - 1) < room[0], seq, count, h, cost)
+                seen += 1
+    print("PASS sizes 24,25. Branches needing the 49 column", seen)
 
 
 def primary(charges):
@@ -125,11 +244,8 @@ def verify(demand, charges, exclude, den, table):
         > 9 * comb(6, 2)
     )
     check(16 * (p + 38 + 4 * 6) < demand(68)[5] + 16 * 100)
-    check(proper(26, 49) <= 60 and proper(23, 34) <= 8)
+    check(proper(26, 49)[1] <= 16 * 30 and proper(23, 34)[1] <= 16 * 4)
     check(30 + 4 * 6 == 38 + 4 * 4 == 54)
     check(26 + 23 - 22 - 2 * 9 == 9)
-    scores = [shared(n) for n in (23, 26)]
-    print(
-        "PASS partial 68,46: remaining secondary sizes 24,25,30,31. Circle scores",
-        scores,
-    )
+    circles()
+    packing(demand, charges)

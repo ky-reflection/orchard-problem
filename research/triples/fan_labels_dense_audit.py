@@ -131,7 +131,7 @@ def priced(rows, M):
 
 
 @cache
-def path_prices(m, M, length, omit=()):
+def path_prices(m, M, length, omit=(), aab_limits=()):
     T = defaultdict(list)
     for i, j, k in combinations(range(1, min(m, length) - 1), 3):
         if j - i >= 3 and k - j >= 3:
@@ -139,6 +139,7 @@ def path_prices(m, M, length, omit=()):
     for t, row in T.items():
         if t not in omit:
             check(priced(tuple(row), M), m, "AAA price")
+    limits = dict(aab_limits)
     for x in range(8, m - 3):
         y = m - x
         T.clear()
@@ -146,8 +147,9 @@ def path_prices(m, M, length, omit=()):
             if j - i >= 3:
                 for k in range(1, y - 1):
                     T[i + j + k].append((k, j, i))
-        for row in T.values():
-            check(priced(tuple(row), M), m, x, "AAB price")
+        for t, row in T.items():
+            limit = limits.get((x, y, t), M)
+            check(priced(tuple(row), limit), m, x, "AAB price")
 
 
 @cache
@@ -245,12 +247,12 @@ def outside(N, x, count):
 
 
 def verify(n, m, single, pair, M, length=53, chord_cap=outside,
-           profile=None, omitted=(), omit_sums=(), split_prices=None):
+           profile=None, omitted=(), omit_sums=(), split_prices=None, aab_limits=()):
     f = n - 4 - 2 * (n % 3 == 0)
     if omit_sums:
-        path_prices(m, M, length - 1)
+        path_prices(m, M, length - 1, aab_limits=aab_limits)
     if profile is None:
-        path_prices(m, M, length, omit_sums)
+        path_prices(m, M, length, omit_sums, aab_limits)
     else:
         profile.path_prices(length, omit_sums)
 
