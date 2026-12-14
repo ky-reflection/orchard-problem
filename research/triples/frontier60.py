@@ -13,6 +13,7 @@ import audit_fibre
 import boundary60
 import chords66
 import circle68
+import corner68
 import compact60
 import deep_cut_64 as large
 import descent72 as calc
@@ -282,6 +283,7 @@ def lower(n):
                 circle68.verify(demand, charges, exclude, RIM_DEN, RIM)
                 double68.verify()
                 tracks68.verify(demand, charges)
+                corner68.verify(charges)
             else:
                 packing67.verify(n, m, demand, charges, exclude, RIM_DEN, RIM)
             continue
@@ -335,6 +337,8 @@ def main():
         first, arc = lower(n), first_large(n)
         interval = set(range(first, arc))
         removed = {m for size, m in middle60.ROWS if size == n}
+        if n == 68:
+            removed.update(tracks68.BOUNDS)
         check(removed <= interval)
         remaining = sorted(interval - removed)
         gaps = set(map(int, extra.split("/"))) if extra != "0" else set()

@@ -212,6 +212,9 @@ def small_boxes():
                                     continue
                                 j = 3 * v - sum(deg) // 2
                                 val = 12 * (v - 2 * j + 11) + 5 * min(6, deg.count(5))
+                                check(
+                                    val - min(6, deg.count(5)) <= (0 if m == 21 else 12)
+                                )
                                 peak = max(peak, val)
                                 if val > 0:
                                     check(v >= 23)
