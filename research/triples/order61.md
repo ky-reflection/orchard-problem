@@ -171,7 +171,8 @@ All three are included in [the frontier replay](verify_frontier60.py).
 
 ## A restriction at (62,25)
 
-The following is **only a necessary condition**. Under the same
+This necessary condition precedes the [boundary exclusion](boundary60.md).
+Under the same
 hypotheses with $n=62,m=25$, a violation requires at least four
 contributing nonfull rows of size 25 at the new price. Here full
 means that the positive piece uses a closed single circle of the
