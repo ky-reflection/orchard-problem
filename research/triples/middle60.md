@@ -1,15 +1,17 @@
 # The middle populations at 69 through 71
 
 Use the geometric hypotheses and prices in [the 60–71 calculation](frontier60.md).
-The following rows close the middle ranges at 69 and 71. The
-continuous conditional threshold is 71, with a separate conclusion at 69.
-At 70 this also excludes a largest population of 53.
+The following rows close the middle ranges at 69, 70 and 71. The
+continuous conditional threshold is 69. The [extra tests at 70](even70.md)
+use parity and the intersection of the two largest cubics.
 
 At $P=48$ and $\lambda=3/2$ write $D=6v-12j+66$ for the
 unmarked allowance of a piece. The primary column below bounds
 the sum of the positive $D$ on a largest integral cubic. Add nine
-for its marks, once per cubic. The secondary column already
-includes marks. The gap is demand minus these three amounts.
+for its marks, once per cubic, except at $(70,49)$ where we add six.
+The secondary column includes marks. At $(70,49)$ and $(70,50)$
+the entries bound the joint total, allowing compensation between
+the two columns and marks. The gap is demand minus the total.
 
 | $n$ | $m$ | Primary | Secondary | Gap |
 |---:|---:|---:|---:|---:|
@@ -18,7 +20,13 @@ includes marks. The gap is demand minus these three amounts.
 | 69 | 53 | 780 | 33 | 117/22 |
 | 69 | 54 | 786 | 22.5 | 108/11 |
 | 69 | 55 | 798 | 12 | 183/22 |
+| 70 | 49 | 672 | 93 | 72/77 |
+| 70 | 50 | 672 | 87 | 303/77 |
+| 70 | 51 | 684 | 75 | 303/77 |
+| 70 | 52 | 696 | 63 | 303/77 |
 | 70 | 53 | 714 | 45 | 303/77 |
+| 70 | 54 | 726 | 33 | 303/77 |
+| 70 | 55 | 738 | 22.5 | 375/154 |
 | 71 | 51 | 744 | 93 | 227/154 |
 | 71 | 52 | 762 | 75 | 227/154 |
 | 71 | 53 | 768 | 63 | 1151/154 |
@@ -28,10 +36,12 @@ includes marks. The gap is demand minus these three amounts.
 
 The [integer check](middle60.py) uses the [class calculation](threshold-75.md#the-class-calculation)
 and [dense class tests](fan-labels-dense.md). Use the ordinary cut
-budget with $w=0$ except at $(71,56)$ where $k=15$ and $w=117$.
+budget with $w=0$ except at $(70,55)$ and $(71,56)$ where $k=15$
+and $w=96,117$ respectively.
 The [loss check](deep_cut_base.py) repeats the two rectangles,
 outlier and hole inequalities of [the loss argument](deep-cut.md)
-at $(M,H,s)=(20,53,1)$. Here $3k\le m<4k+14$. The check enumerates
+at $(M,H,s)=(19,52,1),(20,53,1)$ respectively. Here $3k\le m<4k+14$.
+The check enumerates
 all outlier counts directly and uses $u\ge4$ in the restoration step.
 The complete-pair alternative is checked separately in every row.
 
@@ -43,7 +53,9 @@ For $r$ rows with total size $22r+z$, sum the balanced unordered
 pair counts at loads $9r$ on $m$ originals and $13r+z$ on $k$.
 Moving load from inside to outside cannot lower the sum since
 $9k\le13m$. The total is at most $9\binom r2$. The check maximizes
-the prices by a partition of $z$ at each feasible $r$. The first
+the prices by a partition of $z$ at each feasible $r$. Sort the
+sizes in decreasing order. Apply the same test to every prefix
+by keeping the last size and accumulated excess in the state. The first
 impossible count excludes larger families by taking a subfamily.
 
 ## Sharing the available chords of a segment
@@ -184,7 +196,13 @@ to the pair test.
 |69|53|242|246|762||
 |69|54|242|246|762||
 |69|55|242|245|792||
+|70|49|221|222|672||
+|70|50|224|226|672||
+|70|51|228|228|684||
+|70|52|228|226|696|696|
 |70|53|231|228|714|714|
+|70|54|231|230|726|726|
+|70|55|235|230|738|738|
 |71|51|242|224|744||
 |71|52|242|236|762||
 |71|53|242|246|762||
@@ -197,7 +215,7 @@ contributing class has at least 24 vertices and consumes at least
 44 internal triples. If the largest two sizes sum to at most $S$,
 all pairs pass the test and the ordinary class calculation applies.
 The [dense enumeration](fan_labels_dense_audit.py) covers all the
-comparisons in the earlier argument. In the four rows with a target, allow
+comparisons in the earlier argument. In the rows with a target, allow
 exceptions only for two literal sums on two paths and for a split
 with one of its listed companions. Every such comparison with
 capacity sum above $S$ which survives the geometric tests must
@@ -223,7 +241,7 @@ size cap, in which case retain $M$ when it is the largest.
 This avoids combining the largest possible piece on one support
 with a companion available only on a different support.
 
-Eight comparisons at $m=55$ need a further observation. The
+Eight comparisons at $(71,55)$ need a further observation. The
 paths have lengths 31 and 24 and exhaust the smooth population.
 The classes have multiplicities 1 and 3 on the second path and
 sums $i,j$. Another step has only the four endpoints available.

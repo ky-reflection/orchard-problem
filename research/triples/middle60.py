@@ -7,6 +7,7 @@ from itertools import combinations
 import audit72 as audit
 import audit_segment
 import deep_cut_base
+import even70
 import fan_labels_dense_audit as dense
 import oval_ends
 from audit_120 import check
@@ -19,7 +20,13 @@ ROWS = {
     (69, 53): (50, 242, 246, 762),
     (69, 54): (50, 242, 246, 762),
     (69, 55): (50, 242, 245, 792),
+    (70, 49): (49, 221, 222, 672),
+    (70, 50): (50, 224, 226, 672),
+    (70, 51): (50, 228, 228, 684),
+    (70, 52): (50, 228, 226, 696),
     (70, 53): (50, 231, 228, 714),
+    (70, 54): (50, 231, 230, 726),
+    (70, 55): (50, 235, 230, 738),
     (71, 51): (51, 242, 224, 744),
     (71, 52): (51, 242, 236, 762),
     (71, 53): (51, 242, 246, 762),
@@ -27,7 +34,15 @@ ROWS = {
     (71, 55): (51, 245, 248, 792),
     (71, 56): (51, 245, 245, 810),
 }
-TARGETS = {(70, 53): 714, (71, 54): 792, (71, 55): 804, (71, 56): 810}
+TARGETS = {
+    (70, 52): 696,
+    (70, 53): 714,
+    (70, 54): 726,
+    (70, 55): 738,
+    (71, 54): 792,
+    (71, 55): 804,
+    (71, 56): 810,
+}
 
 
 @cache
@@ -83,36 +98,31 @@ def chords(N, x, paths):
     return max(p + q for p, q, _ in options(N, x, paths))
 
 
-def secondaries(n, m, charges):
+def secondaries(n, m, charges, top=None):
     k = n - m
     prices = {a: charges(n, a, audit.path.pure(a))[1] for a in range(22, k + 10)}
+    if top is not None:
+        prices[k + 9] = min(prices[k + 9], top)
     best = max(prices.values())
     # At least 13 points outside the primary per contributing row.
     # Use the balanced pair count separately inside and outside.
-    for q in range(2, 101):
-        limit = k + 5
-        if limit < 22:
+    check(9 * k <= 13 * m)
+    dp = {(k + 5, 0): 0}
+    for q in range(1, 101):
+        # Enforce the balanced pair bound on every decreasing prefix.
+        inside = sum(i // m for i in range(9 * q))
+        nxt = {}
+        for (last, z), amount in dp.items():
+            for a in range(22, last + 1):
+                w = z + a - 22
+                pairs = inside + sum(i // k for i in range(13 * q + w))
+                if pairs > 9 * q * (q - 1) // 2:
+                    break
+                nxt[a, w] = max(nxt.get((a, w), 0), amount + prices[a])
+        if not nxt:
             return best
-        check(9 * k <= 13 * m)
-        pairs = sum(i // m for i in range(9 * q)) + sum(i // k for i in range(13 * q))
-        if pairs > 9 * q * (q - 1) // 2:
-            return best
-        # Maximize over the sum of the sizes in excess of 22.
-        dp = [0]
-        for _ in range(q):
-            dp = [
-                max(
-                    dp[z - t] + prices[22 + t]
-                    for t in range(limit - 21)
-                    if 0 <= z - t < len(dp)
-                )
-                for z in range(len(dp) + limit - 22)
-            ]
-        for z, amount in enumerate(dp):
-            if pairs > 9 * q * (q - 1) // 2:
-                break
-            best = max(best, amount)
-            pairs += (13 * q + z) // k
+        best = max(best, max(nxt.values()))
+        dp = nxt
     raise ArithmeticError((n, m))
 
 
@@ -124,6 +134,9 @@ def verify(demand, charges):
             audit_segment.verify(n, m, length + 1, stats, combined)
         check(not any(audit.path.full(n, m)))
         w = 0
+        if (n, m) == (70, 55):
+            w = 96
+            deep_cut_base.audit_rows([(n, m, n - m, w, 19, 52, 1)])
         if (n, m) == (71, 56):
             w = 117
             deep_cut_base.audit_rows([(n, m, n - m, w, 20, 53, 1)])
@@ -132,6 +145,9 @@ def verify(demand, charges):
         target = TARGETS.get((n, m))
         profile = Profile(n, m, one, budget, limit, target) if target else None
         omitted = sums = ()
+        if n == 70 and 50 <= m <= 52:
+            omitted = even70.splits(m, options)
+            sums = even70.segments(m, layers)
         if (n, m) == (71, 51):
             omitted = oval_ends.exclude(options)
             sums = oval_ends.central_sums(combined)
@@ -147,8 +163,14 @@ def verify(demand, charges):
                 profile.rejected,
             )
             primary = max(primary, 16 * target)
-        other = secondaries(n, m, charges)
-        gap = demand(n)[1] - primary - 144 - other
+        marks = 144
+        top = None
+        if n == 70 and m in (49, 50):
+            top, marks = even70.joint(
+                m, chords, omitted, sums, one, budget, primary, charges
+            )
+        other = secondaries(n, m, charges, top)
+        gap = demand(n)[1] - primary - marks - other
         check(gap > 0, n, m, primary, other, gap)
         print(
             "PASS middle", n, m, primary / 16, other / 16, "gap", gap / 16, flush=True
