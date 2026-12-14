@@ -12,7 +12,7 @@ import polyfan_flex_boxes as boxes
 from audit_120 import check
 
 
-def shared(n, residue=0):
+def shared(n, residue=0, size=9, threshold=36):
     # Add residues in increasing order. need[x] counts earlier pairs
     # with completion x. Count tangent pairs in both directions.
     tangents = [0] * n
@@ -28,13 +28,13 @@ def shared(n, residue=0):
 
     def visit(start, mask, score):
         nonlocal count, peak
-        left = 9 - len(selected)
+        left = size - len(selected)
         for i in range(start, n - left + 1):
             gain = score + 3 * need[i] + 2 * (mask & tangents[i]).bit_count()
             if left == 1:
                 count += 1
                 peak = max(peak, gain)
-                if gain >= 36:
+                if gain >= threshold:
                     ties.append((*selected, i))
                 continue
             for j in selected:
@@ -46,7 +46,7 @@ def shared(n, residue=0):
                 need[(residue - i - j) % n] -= 1
 
     visit(0, 0, 0)
-    check(count == comb(n, 9) and peak <= 36, n, count, peak)
+    check(count == comb(n, size) and peak <= 36, n, count, peak)
     return peak, ties
 
 
@@ -68,7 +68,7 @@ def compatible(left, right):
     image = {}
 
     def visit():
-        if len(image) == 9:
+        if len(image) == len(d):
             return True
         x = order[len(image)]
         for y in e:

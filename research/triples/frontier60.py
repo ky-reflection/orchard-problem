@@ -12,9 +12,11 @@ import audit72 as audit
 import audit_fibre
 import chords66
 import circle68
+import compact60
 import deep_cut_64 as large
 import descent72 as calc
 import double68
+import eight61
 import exclusive68
 import marks66
 import middle60
@@ -28,12 +30,12 @@ from audit_120 import check
 
 # Last unremoved, last one-row, last prefix, first angular.
 BANDS = {
-    60: (24, 24, 24, 49),
+    60: (24, 24, 25, 49),
     61: (23, 23, 23, 50),
-    62: (23, 23, 23, 50),
+    62: (23, 23, 24, 50),
     63: (26, 26, 39, 52),
-    64: (25, 25, 25, 51),
-    65: (25, 25, 25, 53),
+    64: (25, 25, 26, 51),
+    65: (25, 25, 26, 53),
     66: (33, 35, 47, 53),
     67: (28, 28, 43, 55),
     68: (32, 34, 46, 54),
@@ -250,8 +252,13 @@ def lower(n):
         and 9 * n < 26**2
     )
     check(cover(n, 0, 0, first, 0, 0), n, first)
+    if n == 61:
+        eight61.verify()  # A necessary condition only. Keep 24 open.
     for m in range(first + 1, two + 1):
         U = min(audit.path.pure(m), audit.K(n, m)) // 6
+        if compact60.LIMITS.get(n) == m:
+            compact60.verify(n, m)
+            continue
         if (n, m) in ((63, 38), (63, 39), (67, 43), (68, 46)):
             check(
                 rim.COLUMNS[1:3]
