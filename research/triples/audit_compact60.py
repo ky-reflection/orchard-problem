@@ -53,6 +53,15 @@ def replay(m):
             if kind == "mixed":
                 N = m // 2
                 total = min(total, N * (N - 5) // 2)
+            if m == 25:
+                unmarked = 24 * total - 54 * (j - 9) - 168
+                check(unmarked <= 24)
+                if kind == "circle" and unmarked > 12:
+                    # After an omission the unmarked amount is already <= 0.
+                    deg = alt.degree_five(
+                        list(pts), [(min(c), max(c)) for c in zip(*pts)], total, j
+                    )
+                    check(deg is None or unmarked + 10 * min(6, deg) <= 52)
             # A threshold on the minimum number of marks needed to violate
             # any column. Test distances directly after deleting each candidate.
             for v in range(total, 29, -1):

@@ -2,6 +2,7 @@
 
 import csv
 from collections import Counter
+from fractions import Fraction
 from itertools import product
 from pathlib import Path
 
@@ -13,7 +14,11 @@ def read(filename):
     with Path(__file__).with_name(filename).open(encoding="ascii") as source:
         reader = csv.reader(source)
         key, *labels = next(reader)
-        columns = [tuple(map(int, t.split("/"))) for t in labels]
+        if filename == "order61.csv":
+            require(labels == ["595/11/19/4"])
+            columns = [(Fraction(595, 11), Fraction(19, 4))]
+        else:
+            columns = [tuple(map(int, t.split("/"))) for t in labels]
         require(key == "key" and len(columns) == len(set(columns)))
         table = {}
         for k, *values in reader:
@@ -23,7 +28,12 @@ def read(filename):
     for i, (p, r) in enumerate(columns):
         require(
             48 <= p <= 64
-            and (r in (0, 3) or (p == 48 and r in (4, 5)) or (p in (54, 56) and r == 5))
+            and (
+                r in (0, 3)
+                or (p == 48 and r in (4, 5))
+                or (p in (54, 56) and r == 5)
+                or (p, r) == (Fraction(595, 11), Fraction(19, 4))
+            )
             and den[i] > 0
         )
         require(table["+flex"][i] * 2 == r * den[i] and table["xb"][i] <= 0)
@@ -94,7 +104,7 @@ def rim_ordinary(w, sectors, data, valid):
         yield row
 
 
-def main(rim=False, double=False, half=False, compact=False):
+def main(rim=False, double=False, half=False, compact=False, order=False):
     original = {
         key: getattr(direct, key)
         for key in (
@@ -154,14 +164,14 @@ def main(rim=False, double=False, half=False, compact=False):
         if half and kind == "R":
             # The independent orientation check subtracts 3 per medium
             # incidence at P=48. Restore half a unit of each deduction.
-            from fractions import Fraction
-
             kwargs["base"] += Fraction(kwargs["medium"], 2)
         original["check"](kind, data, *args, **kwargs)
 
     try:
         columns, direct.DEN, direct.TABLE = read(
-            "compact60.csv"
+            "order61.csv"
+            if order
+            else "compact60.csv"
             if compact
             else "half66.csv"
             if half
@@ -206,3 +216,4 @@ if __name__ == "__main__":
     main(rim=True, double=True)
     main(rim=True, half=True)
     main(rim=True, compact=True)
+    main(rim=True, order=True)
