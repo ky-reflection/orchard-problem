@@ -1,10 +1,10 @@
 """Conditional partial coverage at 60..71. See frontier60.md."""
 
 import csv
-from itertools import combinations_with_replacement
 from collections import Counter
 from fractions import Fraction as F
 from functools import cache
+from itertools import combinations_with_replacement
 from math import lcm
 from pathlib import Path
 
@@ -12,30 +12,32 @@ import audit72 as audit
 import audit_fibre
 import deep_cut_64 as large
 import descent72 as calc
+import exclusive68
 import middle60
 import oval68
+import polyfan_flex_boxes as marked
+import polyfan_rim as rim
 import polyfan_side as side
 import side_boxes
-import polyfan_flex_boxes as marked
 from audit_120 import check
 
-# Last unremoved, last one-row, last two-row, first angular.
+# Last unremoved, last one-row, last prefix, first angular.
 BANDS = {
     60: (24, 24, 24, 49),
     61: (23, 23, 23, 50),
     62: (23, 23, 23, 50),
-    63: (26, 26, 26, 52),
+    63: (26, 26, 37, 52),
     64: (25, 25, 25, 51),
     65: (25, 25, 25, 53),
     66: (33, 35, 45, 53),
-    67: (28, 28, 28, 55),
-    68: (32, 34, 44, 54),
+    67: (28, 28, 41, 55),
+    68: (32, 34, 45, 54),
     69: (37, 48, 50, 56),
     70: (35, 43, 48, 56),
     71: (35, 47, 50, 57),
 }
-ISOLATED = {63: (34, 35), 67: (36, 37, 38, 39, 40)}
 DEN, TABLE = side.read()
+RIM_DEN, RIM = side.read(rim.TABLE, rim.COLUMNS)
 STATS = Counter()
 # Sixteenths at lambda=3/2, checked with the small marked boxes.
 SMALL = {
@@ -66,10 +68,19 @@ def small_check():
 @cache
 def demand(n):
     f = audit.defect(n)
-    return tuple(
+    values = [
         16 * F((n * (n - 1) - 2 * f) * d - x * f - 4 * (f - 3) * e, d)
         for d, x, e in zip(DEN, TABLE["X"], TABLE["E"], strict=True)
-    )
+    ]
+
+    if n in (63, 67, 68):
+        for col, d, x, e in zip(rim.COLUMNS, RIM_DEN, RIM["X"], RIM["E"], strict=True):
+            i = side.COLUMNS.index(col)
+            values[i] = max(
+                values[i],
+                16 * F((n * (n - 1) - 2 * f) * d - x * f - 4 * (f - 3) * e, d),
+            )
+    return tuple(values)
 
 
 @cache
@@ -95,15 +106,23 @@ def charges(n, a, U):
     return oval68.refine(n, a, U, prices, side.COLUMNS)
 
 
-def cover(n, m, a, top, lo, hi):
-    # Removed rows have sizes m and (optionally) a. For any remaining
+def cover(n, m, a, top, lo, hi, tail=()):
+    # Remove a decreasing prefix of sizes. For any remaining
     # positive charge h, require room*(h-t)^2 > cost*(h-9)*B(t).
-    removed = [x for x in (m, a) if x]
-    check(all(x >= 26 for x in removed))
+    removed = [x for x in (m, a, *tail) if x]
+    end = min([26, *removed])
+    if end < 26:
+        check(
+            m > end
+            and (9 * n < end**2 or (9 * n - end**2) * (m - 9) < 9 * (m - end) ** 2)
+        )
     D = lcm(9, *(x - 9 for x in removed))
     A = D // 9 + sum(D // (x - 9) for x in removed)
     B = sum(x * (D // (x - 9)) for x in removed)
     C = n * D - sum(x * x * (D // (x - 9)) for x in removed)
+
+    if A * C + B * B < 0:
+        return True
 
     # D times residual capacity is C + 2Bt - At^2.
     def quote(h):
@@ -126,6 +145,8 @@ def cover(n, m, a, top, lo, hi):
         z - x - y
         for z, x, y in zip(demand(n), charges(n, m, 6 * hi), quote(a), strict=True)
     ]
+    for b in tail:
+        room = [r - z for r, z in zip(room, quote(b), strict=True)]
     remaining = [(h, quote(h)) for h in range(22, top + 1)]
     tests = []
     for i, r in enumerate(room):
@@ -175,7 +196,29 @@ def cover(n, m, a, top, lo, hi):
             return False
         return visit(2 * left, left + u, 2 * s) and visit(left + u, 2 * u, 2 * s)
 
-    return visit(0, 26, 1)
+    return visit(0, end, 1)
+
+
+def extend(n, m, a, top, u, tail=()):
+    # Split only unresolved singleton budgets. The last branch leaves
+    # every smaller size in the simultaneous incidence test.
+    bottom = {63: 24, 67: 25, 68: 22}[n]
+    k = n - m
+    check(9 * k <= 13 * m)
+    prefix = ((a,) if a else ()) + tail
+    count = len(prefix)
+    inside = sum(i // m for i in range(9 * count))
+    outside = sum(i // k for i in range(sum(prefix) - 9 * count))
+    if inside + outside > 9 * count * (count - 1) // 2:
+        return True
+    if cover(n, m, a, top, u, u, tail):
+        return True
+    if top < bottom or count >= 50:
+        return False
+    STATS["prefixes"] += 1
+    return cover(n, m, a, bottom - 1, u, u, tail) and all(
+        extend(n, m, a, b, u, tail + (b,)) for b in range(bottom, top + 1)
+    )
 
 
 def exclude(n, m, a, top, lo, hi):
@@ -185,7 +228,7 @@ def exclude(n, m, a, top, lo, hi):
     if cover(n, m, a, top, lo, hi):
         return True
     if lo == hi:
-        return False
+        return n in (63, 67, 68) and extend(n, m, a, top, lo)
     mid = (lo + hi) // 2
     return exclude(n, m, a, top, lo, mid) and exclude(n, m, a, top, mid + 1, hi)
 
@@ -202,9 +245,7 @@ def lower(n):
         and 9 * n < 26**2
     )
     check(cover(n, 0, 0, first, 0, 0), n, first)
-    extra = ISOLATED.get(n, ())
-    check(all(two < m < arc for m in extra))
-    for m in [*range(first + 1, two + 1), *extra]:
+    for m in range(first + 1, two + 1):
         U = min(audit.path.pure(m), audit.K(n, m)) // 6
         if (n, m) == (66, 45):
             check(
@@ -221,6 +262,9 @@ def lower(n):
             # to that size. Otherwise remove it and apply inclusion-exclusion.
             check(exclude(n, m, 0, min(25, top), 0, U), n, m, "small")
             for a in range(26, top + 1):
+                if (n, m, a) in exclusive68.TARGETS:
+                    exclusive68.verify(n, m, a, demand)
+                    continue
                 check(exclude(n, m, a, min(a, n - m - a + 27), 0, U), n, m, a)
     return two + 1
 
@@ -247,7 +291,6 @@ def main():
         first, arc = lower(n), first_large(n)
         interval = set(range(first, arc))
         removed = {m for size, m in middle60.ROWS if size == n}
-        removed.update(ISOLATED.get(n, ()))
         check(removed <= interval)
         remaining = sorted(interval - removed)
         gaps = set(map(int, extra.split("/"))) if extra != "0" else set()

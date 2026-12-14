@@ -6,11 +6,13 @@ from verify import run
 if __name__ == "__main__":
     for part in (
         "polyfan_side",
+        "polyfan_rim",
         "polyfan_side_audit",
         "polyfan_flex_boxes",
         "side_boxes_audit",
         "audit_middle60",
         "audit_oval68",
+        "audit_exclusive68",
         "frontier60",
     ):
         run(part)
