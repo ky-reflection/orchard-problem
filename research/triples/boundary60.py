@@ -1,8 +1,8 @@
-"""Charge consecutive boundary degrees. Exact arithmetic for (60,26), (62,25) and (65,27)."""
+"""Charge consecutive boundary degrees. See boundary60.md and pencil64.md."""
 
 import argparse
 from fractions import Fraction as F
-from functools import cache
+from functools import cache, partial
 from itertools import combinations
 from math import comb, isqrt
 from pathlib import Path
@@ -41,7 +41,7 @@ def rows():
         yield name, data, c, s
 
 
-def shapes(box, J, marks, cap, peak=False):
+def shapes(box, J, marks, cap, peak=False, record=None):
     # Only the exact projection intervals of the selected sites matter.
     if sum(len(set(col)) for col in zip(*box)) != J:
         return
@@ -76,7 +76,9 @@ def shapes(box, J, marks, cap, peak=False):
             # previously counted edges meet the two endpoints.
             check(2 * 10 + 7 * 3 < 54)
             charge = raw + 10 * min(marks, five) - 3 * boundary
-            if charge > cap:
+            if record is not None and charge > cap:
+                record(sites)
+            if charge > (128 if record is not None else cap):
                 check(
                     peak and (charge, v, j, five, boundary) == (132, 52, 27, 6, 12),
                     charge,
@@ -86,12 +88,14 @@ def shapes(box, J, marks, cap, peak=False):
                     boundary,
                 )
                 check(all(max(map(abs, p)) <= 4 for p in selected))
-                check(132 - (54 - 20 - 21) <= cap)
+                check(132 - (54 - 20 - 21) <= 128)
 
             yield charge
 
 
-def scan(m):
+def scan(m, report=None):
+    check(report is None or m == 27)
+    limit27 = 82 if report is not None else 128
     best = [0, 0]
     for kind, z, cells in base.boxes.domains(m):
         if len(cells) < 30 or kind == "pair":
@@ -102,7 +106,7 @@ def scan(m):
                 continue  # Translate the indices to a sum in {0,1,2}.
             if z[0] < 24:
                 continue
-        cap = 128 if m == 27 else CAPS[m][full]
+        cap = limit27 if m == 27 else CAPS[m][full]
         marks = {24: 3, 25: 4, 26: 3, 27: 6}[z[0]] if kind == "circle" else 6
         A, B, C = (
             [t for t in masks(col) if t[1].bit_count() >= 30] for col in zip(*cells)
@@ -119,11 +123,13 @@ def scan(m):
                         continue
                     box = [p for i, p in enumerate(cells) if mask >> i & 1]
                     peak = full and z == (27, 0)
+                    record = None if report is None else partial(report, kind, z)
                     best[full] = max(
-                        best[full], max(shapes(box, J, marks, cap, peak), default=0)
+                        best[full],
+                        max(shapes(box, J, marks, cap, peak, record), default=0),
                     )
     if m == 27:
-        check(best[0] <= 128 and best[1] == 132)
+        check(best[0] <= limit27 and best[1] == 132)
     else:
         check(tuple(best) == CAPS[m], m, best)
     print("PASS boundary quarter units", m, best, flush=True)
@@ -136,10 +142,10 @@ def local():
     den, t = base.side.read(TABLE, COLUMNS)
     d = den[0]
     x, e, a = (F(t[k][0], d) for k in ("X", "E", "A"))
-    # Reserve twenty units per high line, including those not used by pieces.
+    # Reserve 80 for (60,27), covering the 70 needed at (64,27).
     for r in range(4, 14):
         limit = r * (89 - r) // 2
-        spare = (x + 4 * e) * comb(r, 2) + 4 * e * (r - 3) - 2 * r * a - 20
+        spare = (x + 4 * e) * comb(r, 2) + 4 * e * (r - 3) - 2 * r * a - 80
         check(spare > 0)
         for v in range(8, limit + 1):
             j = min(h + (2 * v + h - 1) // h for h in range(2, r - 1))

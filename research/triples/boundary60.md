@@ -72,9 +72,11 @@ The [integer column](boundary60.csv) has denominator 11584 and
 $(X,E,A)$ numerators $(-44824,201856,457568)$. Use the usual demand
 $n(n-1)-(2+X+4E)f+12E$ with $f=n-4-2[3\mid n]$.
 As in the [high-line test](marks66.md#forcing-two-full-circles-at-26),
-reserve 20 units per high line before checking the reducible
-budget. In every row the gross bound is below demand plus 20,
-so a violation would have no four collinear originals.
+20 units per high line suffice for the three cases in the table.
+Each gross bound is below demand plus 20, so a violation would
+have no four collinear originals. The checker reserves 80 units
+before paying for reducible pieces to cover the additional
+[comparisons at $(64,27)$ and $(60,27)$](pencil64.md).
 
 ## Counting the edges in the label grids
 

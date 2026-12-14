@@ -23,6 +23,7 @@ import middle60
 import order61
 import oval68
 import packing67
+import pencil64
 import polyfan_flex_boxes as marked
 import polyfan_rim as rim
 import polyfan_side as side
@@ -36,7 +37,7 @@ BANDS = {
     61: (23, 23, 24, 50),
     62: (23, 23, 25, 50),
     63: (26, 26, 39, 52),
-    64: (25, 25, 26, 51),
+    64: (25, 25, 27, 51),
     65: (25, 25, 27, 53),
     66: (33, 35, 47, 53),
     67: (28, 28, 43, 55),
@@ -256,6 +257,9 @@ def lower(n):
     check(cover(n, 0, 0, first, 0, 0), n, first)
     for m in range(first + 1, two + 1):
         U = min(audit.path.pure(m), audit.K(n, m)) // 6
+        if (n, m) == (64, 27):
+            pencil64.verify()
+            continue
         if (n, m) == (61, 24):
             order61.verify()
             continue
