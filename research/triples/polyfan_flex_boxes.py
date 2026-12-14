@@ -77,11 +77,13 @@ def degrees(cells):
     return Counter(sum((a + i, b + j, c + k) in cells for i, j, k in MOVES) for a, b, c in cells)
 
 
-def interval_scan(m):
+def interval_scan(m, *, proper=False):
     examined, zeroes = Counter(), set()
     near, best = None, None
     sizes, options = Counter(), set()
     for kind, parameter, points in domains(m):
+        if proper and (kind == "pair" or (kind == "circle" and parameter[0] == m)):
+            continue
         if kind != "pair":
             sizes[kind] = max(sizes[kind], len(points))
         if len(points) < 19:
