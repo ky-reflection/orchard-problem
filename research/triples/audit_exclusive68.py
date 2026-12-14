@@ -84,8 +84,8 @@ def check_degrees(m):
 @cache
 def budgets(n, m):
     check_degrees(m)
-    if (n, m) == (67, 42):
-        check_degrees(41)
+    if (n, m) in ((67, 42), (67, 43), (63, 39)):
+        check_degrees(m - 1)
     _, S = ex.LIMITS[n, m]
     upper = min(audit.K(n, m), audit.path.pure(m)) // 6
     idx = audit.labels.PRICES.index(48)
@@ -121,6 +121,12 @@ def budgets(n, m):
 def peaks():
     # Rebuild endpoint thresholds with the forward class calculation.
     for m, h, S, U, caps in (
+        (43, 35, 190, 231, (420, 426)),
+        (47, 34, 210, 278, (564, 570, 576, 582)),
+        (47, 34, 210, 255, (540,)),
+        (27, 26, 56, 109, (36,)),
+        (28, 26, 60, 117, (36,)),
+        (28, 27, 60, 117, (54,)),
         (46, 34, 195, 265, (534, 540)),
         (46, 35, 195, 264, (534, 540)),
         (46, 34, 195, 241, (516, 522)),
@@ -178,7 +184,7 @@ def peaks():
 
 def main():
     peaks()
-    for (n, m, a), expected in ex.TARGETS.items():
+    for (n, m, a), expected in (ex.TARGETS | ex.DOUBLE_TARGETS).items():
         # At most nine common points. Test each possible intersection.
         best = 0
         for z in range(m + a - n, 10):
@@ -192,10 +198,17 @@ def main():
                     if m + a - z == n and 2 * d + 2 * e + x * y > ceiling:
                         continue
                     best = p + q
-        check(
-            best == expected and 16 * (best + 18) < frontier.demand(n)[1], n, m, a, best
-        )
-        print("PASS exclusive", n, m, a, best + 18)
+        check(best == expected, n, m, a, best)
+        if (n, m, a) in ex.DOUBLE_TARGETS:
+            f = audit.defect(n)
+            check(
+                304 * (best + 24)
+                < 304 * (n * (n - 1) - 2 * f) + 776 * f - 4916 * (4 * f - 12)
+            )
+            print("PASS exclusive double", n, m, a, best + 24)
+        else:
+            check(16 * (best + 18) < frontier.demand(n)[1])
+            print("PASS exclusive", n, m, a, best + 18)
     j = frontier.side.COLUMNS.index((49, 3))
     bill = sum(
         frontier.charges(68, a, audit.path.pure(a))[j] for a in (45, 25, 24, 24, 24, 24)

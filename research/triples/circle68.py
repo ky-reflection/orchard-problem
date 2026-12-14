@@ -1,5 +1,6 @@
 """Small secondaries at (68,46). See marks66.md and double68.md."""
 
+from functools import cache
 from itertools import combinations, combinations_with_replacement, product
 from math import comb
 
@@ -93,6 +94,7 @@ def compatible(left, right):
     return visit()
 
 
+@cache
 def circles():
     peaks = []
     for n, r in [(23, 0), (24, 0), (24, 1), (25, 0), (26, 0)]:
@@ -107,12 +109,14 @@ def circles():
     print("PASS circle scores", peaks)
 
 
-def high_line(den, table, demand):
+def high_line(den, table, demand, n=68):
     i = 2
     d = den[i]
     x, e, a = (table[k][i] for k in ("X", "E", "A"))
-    f = audit.defect(68)
-    check(d * demand(68)[5] == 16 * ((68 * 67 - 2 * f) * d - x * f - 4 * (f - 3) * e))
+    f = audit.defect(n)
+    check(
+        d * demand(n)[5] == 16 * ((n * (n - 1) - 2 * f) * d - x * f - 4 * (f - 3) * e)
+    )
     for r in range(4, 14):
         cap = r * (89 - r) // 2
         pay = (x + 4 * e) * comb(r, 2) + 4 * e * (r - 3) - 2 * r * a - 100 * d
@@ -122,16 +126,17 @@ def high_line(den, table, demand):
             check(4 * v * pay >= cap * d * max(0, 24 * v - 50 * (j - 9) - 168))
 
 
-def proper(a, S):
+@cache
+def proper(a, S, n=68):
     # No contributing full single circle. Handle complete pairs separately.
-    middle60.dense.verify(68, a, 200, S, 500, a, middle60.chords)
+    middle60.dense.verify(n, a, 200, S, 500, a, middle60.chords)
     *_, opts, sizes = boxes.interval_scan(a, proper=True)
     cap = max(S, max(sizes.values()))
     check(cap == audit.labels.capacities(a, a - 1)[-1] and cap < 3 * 19)
     check(3 * boxes.expansion(19) > audit.path.pure(a) // 6)
     ans = []
     for P in (49, 50):
-        check(audit.path.full(68, a)[audit.labels.PRICES.index(P)] == 0)
+        check(audit.path.full(n, a)[audit.labels.PRICES.index(P)] == 0)
         best = 144 if a % 2 == 0 else 0
         for v, j, d, t in opts:
             # The stored width can be below the actual chain count.
@@ -224,7 +229,6 @@ def primary(charges):
 
 
 def verify(demand, charges, exclude, den, table):
-    ex.verify(67, 43, 31, demand)
     ex.verify(68, 46, 29, demand)
     check(exclude(68, 46, 28, 21, 0, 264))
     check(exclude(68, 46, 0, 23, 0, 264))

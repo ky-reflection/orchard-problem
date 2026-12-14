@@ -1,6 +1,7 @@
 """Forward partitions, unforced edge counts and a second packing replay."""
 
-from itertools import combinations
+from functools import cache
+from itertools import combinations, combinations_with_replacement, product
 from math import comb
 
 import frontier60 as front
@@ -87,7 +88,74 @@ def pack():
     print("PASS packing with 22s through", best, "rows")
 
 
+def other_sizes():
+    # Sixteenths at 49 and 50. Generate multisets with no recursive
+    # pruning and minimize over every possible inside incidence count.
+    general = [
+        (32, 0),
+        (144, 96),
+        (312, 264),
+        (464, 400),
+        (664, 608),
+        (936, 864),
+        (1128, 1056),
+    ]
+    proper = {23: (104, 64), 24: (216, 168), 25: (384, 336), 26: (516, 456)}
+
+    def pairs(s, z):
+        q, r = divmod(z, s)
+        return s * comb(q, 2) + r * q
+
+    for n, m, top, P, Q, count in (
+        (63, 38, 26, 4404, 4248, 161),
+        (63, 39, 27, 4720, 4592, 112),
+        (67, 43, 28, 6760, 6608, 149),
+        (66, 47, 24, 9232, 9104, None),
+    ):
+
+        @cache
+        def free(q, H):
+            return 9 * comb(q, 2) - min(
+                pairs(m, z) + pairs(n - m, H - z) for z in range(9 * q + 1)
+            )
+
+        low, stop = (22, 7) if n == 66 else (23, 14)
+        check(free(stop, low * stop) < 0)
+        passed = 0
+        for q in range(stop):
+            for row in combinations_with_replacement(range(low, top + 1), q):
+                if q > 1 and row[-1] + row[-2] > n - m + 27:
+                    continue
+                if any(free(i, sum(row[-i:])) < 0 for i in range(1, q + 1)):
+                    continue
+                passed += 1
+                if Q + sum(general[a - 22][1] for a in row) < front.demand(n)[5]:
+                    continue
+                check((n, m) != (63, 38))
+                for flags in product(*[(0, 1) if a in proper else (0,) for a in row]):
+                    loss = comb(sum(flags), 2)
+                    if loss > free(q, sum(row)):
+                        continue
+                    prices = [
+                        general[a - 22] if b or a not in proper else proper[a]
+                        for a, b in zip(row, flags)
+                    ]
+                    if Q + sum(y for x, y in prices) < front.demand(n)[5]:
+                        continue
+                    if n != 66:
+                        check(loss > free(q + 1, sum(row) + 22))
+                    saving = (
+                        32
+                        if n == 66 and any(b and a == 24 for a, b in zip(row, flags))
+                        else 0
+                    )
+                    check(P - saving + sum(x for x, y in prices) < front.demand(n)[3])
+        check(count is None or passed == count)
+        print("PASS multiset packing", n, m, passed)
+
+
 def main():
+    other_sizes()
     edges()
     pack()
     for m, h, S, U, M, cap in (

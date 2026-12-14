@@ -15,17 +15,25 @@ from audit_120 import check
 
 # piece limit for the ordinary cases, two-class size limit
 LIMITS = {
+    (66, 47): (540, 210),
+    (66, 28): (48, 60),
+    (66, 27): (42, 56),
     (68, 46): (504, 195),
     (68, 29): (60, 66),
     (68, 30): (84, 76),
-    (67, 43): (390, 190),
+    (67, 43): (360, 190),
+    (67, 32): (108, 87),
+    (63, 38): (240, 140),
+    (63, 39): (240, 149),
+    (63, 31): (102, 80),
+    (63, 32): (108, 87),
+    (63, 33): (120, 100),
     (67, 31): (102, 80),
     (68, 45): (462, 180),
     (68, 32): (108, 87),
     (68, 31): (102, 80),
     (66, 46): (504, 195),
     (66, 29): (60, 66),
-    (66, 28): (48, 60),
     (67, 42): (336, 178),
     (67, 34): (144, 105),
     (67, 33): (120, 100),
@@ -100,7 +108,23 @@ def exceptions(n, m):
     for (N, _), M in limits.items():
         if M > base:
             options.add((M, (N * (N - 3) + 5) // 6, 0))
-    length = m - int((n, m) == (67, 42))
+    aab_limits = ()
+    if (n, m) == (63, 39):
+        # Paths of combined size <=38 also fit the padded size-38 test.
+        # Thus every exception below uses all 39 points.
+        dense.path_prices(38, base, 0)
+        aab_limits = tuple(
+            ((x, 39 - x, t), 246) for x, t in ((24, 30), (25, 30), (25, 31))
+        )
+        for (x, y, t), M in aab_limits:
+            deg = Counter(
+                i
+                for a, b in combinations(range(x), 2)
+                if 0 <= t - a - b < y
+                for i in (a, b, x + t - a - b)
+            )
+            options.add((M, *profile([deg[i] for i in range(m)])))
+    length = m - int((n, m) in ((67, 42), (67, 43), (63, 39)))
     for size in range(length, m + 1):
         for kind, label, M, t, g in models(size, base):
             if kind == "split":
@@ -120,6 +144,7 @@ def exceptions(n, m):
         # above. The dense verifier still checks all shorter paths.
         omit_sums=tuple(range(3 * m)),
         split_prices=limits,
+        aab_limits=aab_limits,
     )
     return sorted(options)
 
@@ -181,7 +206,19 @@ def bound(n, m, a):
     return max(result)
 
 
+# Use the stronger price at lambda=2 only if all other sets have size <=19.
+DOUBLE_TARGETS = {
+    (63, 38, 33): 420,
+    (63, 38, 34): 420,
+    (63, 39, 32): 414,
+    (63, 39, 33): 420,
+    (67, 43, 32): 546,
+    (67, 43, 33): 546,
+}
+
+
 TARGETS = {
+    (63, 39, 31): 396,
     (63, 36, 36): 396,
     (63, 37, 34): 402,
     (63, 37, 35): 402,

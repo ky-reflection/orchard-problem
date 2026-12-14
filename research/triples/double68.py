@@ -1,6 +1,8 @@
 """Two large curves at (68,46). All bills here use P=48 and lambda=2."""
 
 from collections import Counter
+from fractions import Fraction
+from functools import cache
 from itertools import combinations
 from math import isqrt
 from pathlib import Path
@@ -19,13 +21,12 @@ TABLE = Path(__file__).with_suffix(".csv")
 COLUMNS = ((48, 4),)
 
 
+@cache
 def price():
     side.audit(rim.rows, TABLE, COLUMNS)
     den, table = side.read(TABLE, COLUMNS)
     d = den[0]
-    f = audit.defect(68)
-    value = (68 * 67 - 2 * f) * d - f * table["X"][0] - 4 * (f - 3) * table["E"][0]
-    check(f == 64 and 19 * value == 12267 * d and value > 644 * d)
+
     # No third curve has size above 19. Check even boxes with D=-6.
     for m in range(12, 20):
         for kind, z, cells in boxes.domains(m):
@@ -34,6 +35,14 @@ def price():
             elif len(cells) >= 19:
                 check(no_small_charge(cells))
     check(all(6 * v - 12 * (isqrt(12 * v - 4) + 1) + 66 <= -6 for v in range(8, 19)))
+
+    return d, table["X"][0], table["E"][0]
+
+
+def demand(n):
+    d, x, e = price()
+    f = audit.defect(n)
+    return Fraction((n * (n - 1) - 2 * f) * d - f * x - 4 * (f - 3) * e, d)
 
 
 def no_small_charge(cells):
@@ -248,7 +257,7 @@ def final_pair():
 
 
 def verify():
-    price()
+    check(19 * demand(68) == 12267 and demand(68) > 644)
     check(ex.bound(68, 46, 30) == 624)
     check(ex.LIMITS[68, 30] == (84, 76))
     check(audit.K(68, 46) + 3 * 9 * 21 + 72 == 2223)

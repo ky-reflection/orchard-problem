@@ -11,18 +11,18 @@ $t_3\le\lfloor n(n-3)/6\rfloor+1$ must be in the last column.
 | 60 | 24 | | | | 49 | 25–48 |
 | 61 | 23 | | | | 50 | 24–49 |
 | 62 | 23 | | | | 50 | 24–49 |
-| 63 | 26 | | 37 | | 52 | 38–51 |
+| 63 | 26 | | 37 | [38–39](packing67.md) | 52 | 40–51 |
 | 64 | 25 | | | | 51 | 26–50 |
 | 65 | 25 | | | | 53 | 26–52 |
-| 66 | 33 | 35 | [46](marks66.md) | | 53 | 47–52 |
-| 67 | 28 | | [42](polyfan_rim.md) | | 55 | 43–54 |
+| 66 | 33 | 35 | [46](marks66.md) | [47](chords66.md) | 53 | 48–52 |
+| 67 | 28 | | [42](polyfan_rim.md) | [43](packing67.md) | 55 | 44–54 |
 | 68 | 32 | 34 | [46](double68.md) | | 54 | 47–53 |
 | 69 | 37 | 48 | 50 | [51–55](middle60.md) | 56 | None |
 | 70 | 35 | 43 | 48 | [49–55](even70.md) | 56 | None |
 | 71 | 35 | 47 | 50 | [51–56](middle60.md) | 57 | None |
 
-The [machine-readable ranges](frontier60.csv) count 631 covered
-and 167 open pairs, including formal sizes 1 through 11 in each
+The [machine-readable ranges](frontier60.csv) count 635 covered
+and 163 open pairs, including formal sizes 1 through 11 in each
 row. The fourth field lists excluded sizes within the open span,
 separated by slashes, with zero denoting an empty list.
 Zero open pairs are recorded with both endpoints zero. This
@@ -32,8 +32,10 @@ not correspond to a configuration.
 The [endpoint and circle tests](marks66.md) close $(66,46)$.
 They also restrict the largest secondary size at $(68,46)$ to
 $24,25,30,31$. The [circle and exterior pair checks](double68.md)
-exclude these four cases. At $(67,43)$ the [two-curve test](polyfan_rim.md)
-excludes size 31. This last pair still counts as open.
+exclude these four cases. The [packing and exclusive tests](packing67.md)
+close $(63,38),(63,39)$ and $(67,43)$. The
+[chord and exterior triple bounds](chords66.md) close $(66,47)$
+using a new price of $5/2$ per mark for secondary sizes 26 to 28.
 
 ## Sharing the quadrilateral payment
 
