@@ -18,6 +18,7 @@ if __name__ == "__main__":
         "audit_order61",
         "audit_boundary60",
         "audit_pencil64",
+        "audit_tracks68",
         "frontier60",
     ):
         run(part)

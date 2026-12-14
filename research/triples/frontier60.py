@@ -29,6 +29,7 @@ import polyfan_rim as rim
 import polyfan_side as side
 import side_boxes
 import support25
+import tracks68
 from audit_120 import check
 
 # Last unremoved, last one-row, last prefix, first angular.
@@ -280,6 +281,7 @@ def lower(n):
             if n == 68:
                 circle68.verify(demand, charges, exclude, RIM_DEN, RIM)
                 double68.verify()
+                tracks68.verify(demand, charges)
             else:
                 packing67.verify(n, m, demand, charges, exclude, RIM_DEN, RIM)
             continue

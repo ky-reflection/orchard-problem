@@ -247,7 +247,8 @@ def outside(N, x, count):
 
 
 def verify(n, m, single, pair, M, length=53, chord_cap=outside,
-           profile=None, omitted=(), omit_sums=(), split_prices=None, aab_limits=()):
+           profile=None, omitted=(), omit_sums=(), split_prices=None, aab_limits=(),
+           max_split=None):
     f = n - 4 - 2 * (n % 3 == 0)
     if omit_sums:
         path_prices(m, M, length - 1, aab_limits=aab_limits)
@@ -311,8 +312,14 @@ def verify(n, m, single, pair, M, length=53, chord_cap=outside,
                 simple(w)
                 if large(w, t, 2):
                     extra = max(H, repeat(x), repeat(t), separate(t), (x - 2) * (t - 2))
-                    check(w + extra <= pair, n, m, N, x, y, "separate")
+                    if w + extra > pair:
+                        check(profile is not None, n, m, N, x, y, "separate")
+                        check(profile.score(w, extra, M) <= profile.target)
+                        check(profile.score(extra, w, M) <= profile.target)
             if N < 8:
+                continue
+            # Only after a separate exclusion including the closed case.
+            if max_split is not None and L > max_split:
                 continue
             if (N, x) in omitted:
                 check(not same, n, m, "closed split", N, x)
@@ -402,7 +409,10 @@ def verify(n, m, single, pair, M, length=53, chord_cap=outside,
                     continue
                 check(s < z, n, m, x, y, z)
                 R = windows(x, y, z)
-                w = max(min((x - 2) * (y - 2), apart(R, R, z, z)), v + top(layers(z)[0]))
+                # At least two paths share a component. Their disjoint
+                # spans have total length at least x+y-2 in step units.
+                gap = max(z, x + y - 1) if n == 68 else z
+                w = max(min((x - 2) * (y - 2), apart(R, R, gap, gap)), v + top(layers(z)[0]))
                 for a, b, c in permutations((x, y, z)):
                     if a >= 8:
                         w = max(w, apart(windows(a, b), windows(a, b, c), a, c))
