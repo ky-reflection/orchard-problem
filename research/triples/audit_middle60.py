@@ -163,6 +163,11 @@ if __name__ == "__main__":
     for (n, m), (length, *_) in middle60.ROWS.items():
         if m > length:
             audit_segment.verify(n, m, length + 1, stats, aggregate)
+    for t in range(66, 70):
+        bound = aggregate(t - 46, 92 - t, 19)
+        u = sum(sum(r) == t for r in combinations(range(47), 3))
+        tangents = sum(t - i == 2 * j and i != j for i in range(47) for j in range(47))
+        check(bound + u + tangents <= 541)
     oval_ends.central_sums(aggregate)
     for m in (50, 51, 52):
         middle60.even70.segments(m, peel)

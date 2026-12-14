@@ -10,6 +10,7 @@ from pathlib import Path
 
 import audit72 as audit
 import audit_fibre
+import chords66
 import circle68
 import deep_cut_64 as large
 import descent72 as calc
@@ -18,6 +19,7 @@ import exclusive68
 import marks66
 import middle60
 import oval68
+import packing67
 import polyfan_flex_boxes as marked
 import polyfan_rim as rim
 import polyfan_side as side
@@ -29,11 +31,11 @@ BANDS = {
     60: (24, 24, 24, 49),
     61: (23, 23, 23, 50),
     62: (23, 23, 23, 50),
-    63: (26, 26, 37, 52),
+    63: (26, 26, 39, 52),
     64: (25, 25, 25, 51),
     65: (25, 25, 25, 53),
-    66: (33, 35, 46, 53),
-    67: (28, 28, 42, 55),
+    66: (33, 35, 47, 53),
+    67: (28, 28, 43, 55),
     68: (32, 34, 46, 54),
     69: (37, 48, 50, 56),
     70: (35, 43, 48, 56),
@@ -250,14 +252,20 @@ def lower(n):
     check(cover(n, 0, 0, first, 0, 0), n, first)
     for m in range(first + 1, two + 1):
         U = min(audit.path.pure(m), audit.K(n, m)) // 6
-        if (n, m) == (68, 46):
+        if (n, m) in ((63, 38), (63, 39), (67, 43), (68, 46)):
             check(
                 rim.COLUMNS[1:3]
                 == (side.COLUMNS[3], side.COLUMNS[5])
                 == ((49, 3), (50, 3))
             )
-            circle68.verify(demand, charges, exclude, RIM_DEN, RIM)
-            double68.verify()
+            if n == 68:
+                circle68.verify(demand, charges, exclude, RIM_DEN, RIM)
+                double68.verify()
+            else:
+                packing67.verify(n, m, demand, charges, exclude, RIM_DEN, RIM)
+            continue
+        if (n, m) == (66, 47):
+            chords66.verify(demand, charges, RIM_DEN, RIM)
             continue
         if (n, m) == (66, 46):
             marks66.verify(demand, charges)

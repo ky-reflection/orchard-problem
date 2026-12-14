@@ -21,7 +21,9 @@ def read(filename):
             table[k] = tuple(map(int, values))
     den = table.pop("den")
     for i, (p, r) in enumerate(columns):
-        require(48 <= p <= 64 and (r in (0, 3) or (p,r)==(48,4)) and den[i] > 0)
+        require(
+            48 <= p <= 64 and (r in (0, 3) or (p == 48 and r in (4, 5))) and den[i] > 0
+        )
         require(table["+flex"][i] * 2 == r * den[i] and table["xb"][i] <= 0)
         require(2 * den[i] + table["X"][i] + 4 * table["E"][i] > 0)
     for k, v in table.items():
@@ -90,7 +92,7 @@ def rim_ordinary(w, sectors, data, valid):
         yield row
 
 
-def main(rim=False, double=False):
+def main(rim=False, double=False, half=False):
     original = {
         key: getattr(direct, key)
         for key in (
@@ -147,11 +149,23 @@ def main(rim=False, double=False):
             regular_rays = sum(n for k, n in data.items() if k.startswith("e"))
             if regular_rays == 3 and data["E"] < 2:
                 data["+flex"] -= 1
+        if half and kind == "R":
+            # The independent orientation check subtracts 3 per medium
+            # incidence at P=48. Restore half a unit of each deduction.
+            from fractions import Fraction
+
+            kwargs["base"] += Fraction(kwargs["medium"], 2)
         original["check"](kind, data, *args, **kwargs)
 
     try:
         columns, direct.DEN, direct.TABLE = read(
-            "double68.csv" if double else "polyfan_rim.csv" if rim else "polyfan_side.csv"
+            "half66.csv"
+            if half
+            else "double68.csv"
+            if double
+            else "polyfan_rim.csv"
+            if rim
+            else "polyfan_side.csv"
         )
         direct.P4 = tuple(p for p, _ in columns)
         direct.USED, direct.COUNT = set(), Counter()
@@ -186,3 +200,4 @@ if __name__ == "__main__":
     main()
     main(rim=True)
     main(rim=True, double=True)
+    main(rim=True, half=True)
