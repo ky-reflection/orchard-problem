@@ -4,17 +4,37 @@ The proposed formula for the maximum number of lines containing
 exactly three points of an $n$-point real set is
 $$t_3(n)=\lfloor n(n-3)/6\rfloor+1.$$
 
-**Status.** [The numerical theorem](orchard_75.lean) holds for every
+**Status.** The [real-plane Lean proof](../../docs/formalization/RIMS.md)
+now establishes the exact maximum from 986. This includes the full infinite tail of the
+numerical work below.
+[The numerical theorem](orchard_75.lean) holds for every
 integer $n\ge75$. Turning it into the real-plane result requires the
 geometric and combinatorial reduction. The
 [review guide](geometry-audit.md) gives the obligations and the limits of
 the verification. In particular the claims about the arrangement,
-projections on a real cubic and the interpretation of the integer
-labels require mathematical review. The lower bound comes from the
-[real construction](cubic.md). Neither the largest uncovered value
+the simultaneous charges and the interpretation of the integer
+labels require mathematical review. The [real construction](cubic.md) now has an
+[unconditional Lean proof](../../Orchard/Lower.lean). Neither the largest uncovered value
 74 nor the proposed optimal threshold is settled by this argument.
 
+## Formalization and independent lemmas
+
+The [proof map](../../docs/formalization/PROOF_MAP.md) links the
+[geometric inputs](../../docs/formalization/GEOMETRY.md) and
+[finite certificates](../../docs/formalization/FINITE.md) to their
+consumers. Run `python -B triples/verify_auxiliary.py` from
+`research/` to check the [single-cover tail](orchard_tail_bridge.lean),
+[folded order](orchard_arc_gap.lean) and [additive transform](orchard_transform.lean).
+The single-cover argument derives the existing tail input from
+price-eight pivot counts, classifications and local payments.
+Those counts and payments still need a real geometric derivation.
+
 ## Separate regional results
+
+The real Lean proof now supplies [the angular tests](../../docs/formalization/SMOOTH.md#additional-angular-ranges)
+and the [actual input to the deep cut](../../Orchard/DeepReal.lean) for each
+line-free cubic. The complete inventory and allocation on the common
+family at 75 remain open.
 
 The [exterior-pencil estimates](pencil-grid.md) treat a closed grid
 and an arbitrary large subset separately. At total size 96, for
@@ -24,7 +44,10 @@ The [large-cubic test](deep_cut_96.md) and
 Those numerical ranges are independent of the main certificate.
 The arguments at [80–89](fibres-80.md) and [75–79](fibres-75.md)
 use the same closed-grid projection with their own character and
-defect bounds.
+defect bounds. The [mean value proof](pencil-mean.md) now supplies
+this projection on an arbitrary full real cubic with no line component.
+The [real Lean theorem](../../Orchard/PencilProjection.lean) applies
+when the minimum smooth population at that size is reached.
 
 ## Reading the proof
 
@@ -73,7 +96,8 @@ onwards, with the same finite-family argument also used in the
 earlier groups of sizes. The main entry is
 `OrchardScale.exclude_from_75`. The theorems
 `conditional_upper_75` and `conditional_maximum_75`
-make the remaining assumptions explicit. A successful build of these
+make the assumptions of the Std route explicit. The [Mathlib entry](../../Orchard.lean)
+provides the real witness separately. A successful build of these
 files alone does not establish that real configurations provide the
 input. The [smooth alternatives](orchard_branches.lean) connect the
 all-smooth, small-complement and earlier large-curve counts to this

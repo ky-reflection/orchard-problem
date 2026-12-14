@@ -2,7 +2,30 @@
 
 Run the verification commands below from the repository root. The historical research log records the individual searches and their intermediate inputs. Run its commands from `research/`. [Historical research log](REPRODUCE.txt)
 
+## Real point sets and the cyclic lower bound
+
+Use the pinned `lean-toolchain`, Lake and Python 3.12 or newer. The
+[real verifier](../scripts/verify_real.py) needs no Python packages.
+From the repository root run
+
+```sh
+python -B scripts/verify_real.py --cache
+```
+
+This command obtains the Mathlib dependencies listed by the imported
+sources, builds [the entry](../Orchard.lean), and starts a new Lean
+process to inspect definitions, theorem types and transitive axioms.
+After the first fetch omit `--cache` to reuse the external dependencies.
+See the [real proof guide](formalization/REAL.md) and [audit](formalization/AUDIT.md).
+The numerical Std verification below has a different scope.
+
 ## Conditional threshold of 75
+
+The [formalization audit](formalization/AUDIT.md) includes tracked-source
+rebuilds, independent targets and the axiom allowlist. The
+[small-case register](formalization/SMALL_CASES.md) identifies the precise
+scope of the C++ and DRAT replays. The two DIMACS writers explicitly
+use LF to preserve the archived hashes on Windows.
 
 Use Lean 4.36.0 with its standard library and a Python environment with
 NumPy and SciPy. The [verification guide](../research/triples/README.md)

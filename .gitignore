@@ -8,3 +8,4 @@ build/
 *.olean.*
 *.ilean
 research/triples/orchard-*/
+/.lake/

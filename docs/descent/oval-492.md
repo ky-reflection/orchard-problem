@@ -87,7 +87,8 @@ We have $M\le62.5V$ and $g_{33}(2.4n)>150n$, hence $V>2.4n$. For $V\le B_0$ take
 From this directory with Lean 4.36.0 on Linux or WSL, run
 
 ~~~sh
-lean -R github/research -o orchard_descent.olean ../../research/orchard_descent.lean
+cd ../../research
+lean -o orchard_descent.olean orchard_descent.lean
 LEAN_PATH=. lean orchard_492.lean
 ~~~
 

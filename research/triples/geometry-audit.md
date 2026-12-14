@@ -8,13 +8,15 @@ zero. The [entry module](orchard_75.lean) applies to integers and
 finite incidence data. It proves that the numerical alternatives in
 its input cannot occur. To use it one must derive those alternatives
 from every real configuration that violates the formula. A separate
-hypothesis supplies the lower witness. The research claim is conditional
+hypothesis supplies the lower witness in that Std interface. The
+[Mathlib construction](../../Orchard/Lower.lean) now proves its existence
+independently for positive sizes. The upper-bound claim is conditional
 on that reduction. This audit is a review of the derivation and a set
 of reproducible checks, without independent peer review.
 
 | Step | Evidence in this directory | Remaining obligation |
 |---|---|---|
-| Lower bound | [Abstract determinant](orchard_determinant.lean), [integer expansion](check_determinant.py) and [count modulo six](orchard_components.lean) | Real projective points, trigonometric specialisation, exact triples and affine chart |
+| Lower bound | [Real construction](../../Orchard/Lower.lean), [chart](../../Orchard/Chart.lean), [trigonometry](../../Orchard/CyclicPoints.lean) and [exact triples](../../Orchard/PairCount.lean) | Proved separately for every positive size. The upper reduction is independent. |
 | Local strips and crossings | [Index check](audit_geometry.py), [ray and cut tests](audit_stars.py) | Incidence, distinctness, coverage and order of genuine neighbors in an arrangement |
 | Ordinary centers | [Rational corner checks](check_corners6.py), [polynomial expansion](check_pentagon.py), [independent Sylvester comparison](audit_pentagon.py) | The classification of geometric cases, placement of the two rings and disjointness of the credits |
 | Integral cubic and coset | [Finite relation counts](orchard_losses.lean), [uniform](orchard_uniform.lean), [near](orchard_near_proof.lean) and [augmented](orchard_augment.lean) inequalities | Group law, closure, projections, Melchior and reinsertion on the real set |
@@ -318,8 +320,8 @@ its assumptions. The entry theorem now calls each numerical exclusion.
   still need their real interpretation. The largest endpoint exception
   uses a missing point of a translated coset.
 * The numerical checks do not construct real configurations.
-  A formal maximum theorem also needs the cyclic witness and the
-  reduction for all the earlier ranges.
+  The [real cyclic witness](../../Orchard/Lower.lean) is available. A
+  formal maximum theorem still needs the reduction for all the earlier ranges.
 
 ## Additional checks for 80 through 89
 

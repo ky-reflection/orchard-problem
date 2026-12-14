@@ -51,7 +51,7 @@ def verify(task):
         apply_witnesses(clauses, variables, folder / row["desargues_witnesses"])
     with TemporaryDirectory(prefix="orchard-sign-check-") as path:
         cnf = Path(path) / "case.cnf"
-        with cnf.open("w") as stream:
+        with cnf.open("w", newline="\n") as stream:
             stream.write(f"p cnf {nvars} {len(clauses)}\n")
             for clause in clauses:
                 stream.write(" ".join(map(str, (*clause, 0))) + "\n")

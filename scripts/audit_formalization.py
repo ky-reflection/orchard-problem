@@ -1,0 +1,149 @@
+"""Check local references, legacy Std import closures and optional axiom logs.
+
+No build artifacts, private drafts or access to a network are needed.
+Run this from a source checkout or an extracted Git archive.
+"""
+from argparse import ArgumentParser
+from collections import Counter
+from functools import cache
+from pathlib import Path
+import re
+from urllib.parse import unquote, urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+RESEARCH = ROOT / "research"
+TRIPLES = RESEARCH / "triples"
+ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
+ENTRY = "triples.orchard_75"
+REPORTS = {
+    "OrchardScale.exclude_from_75",
+    "OrchardScale.conditional_upper_75",
+    "OrchardScale.conditional_maximum_75",
+    "OrchardRange.tail_exclusion",
+}
+
+
+def read(file):
+    return file.read_text(encoding="utf-8-sig")
+
+
+def check(ok, *args):
+    if not ok:
+        raise ValueError(*args)
+
+
+def links():
+    """Check inline repository paths and ordinary Markdown heading anchors."""
+    count = 0
+    for file in (ROOT / "README.md", *(ROOT / "docs").rglob("*.md"),
+                 *RESEARCH.rglob("*.md")):
+        for link in re.findall(r"\]\(([^\s)]+)\)", read(file)):
+            url = urlsplit(link)
+            if url.scheme or url.netloc:
+                continue
+            target = (file.parent / unquote(url.path)).resolve() if url.path else file
+            check(target.is_relative_to(ROOT) and target.exists(), file, link)
+            if target.suffix == ".md" and url.fragment:
+                heads = re.findall(r"^#+ (.+)$", read(target), re.M)
+                anchors = {re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-")
+                           for h in heads}
+                check(unquote(url.fragment) in anchors, file, link)
+            count += 1
+    print(f"PASS {count} inline local Markdown links")
+
+
+def code(path):
+    """For the conventions in the Std files. Lean is the authoritative parser."""
+    text = read(path)
+    text = re.sub(r"/-.*?-/", "", text, flags=re.S)
+    return re.sub(r"--[^\n]*", "", text)
+
+
+def std_graph():
+    files = {p.relative_to(RESEARCH).with_suffix("").as_posix().replace("/", "."): p
+             for directory in [RESEARCH, TRIPLES] for p in directory.glob("*.lean")}
+    graph = {}
+    for name, path in files.items():
+        body = code(path)
+        imports = set(re.findall(r"^import\s+(\S+)", body, re.M))
+        check(imports and imports <= files.keys() | {"Std"}, name, imports - files.keys())
+        graph[name] = imports - {"Std"}
+        if name != "orchard_threshold":
+            shortcut = re.search(r"\b(sorry|admit|axiom|sorryAx|native_decide|Lean\.ofReduce\w*)\b", body)
+            check(not shortcut, path, shortcut)
+
+    @cache
+    def closure(name):
+        check(name not in active, "import cycle", name)
+        active.add(name)
+        result = {name}.union(*(closure(m) for m in graph[name]))
+        active.remove(name)
+        return result
+
+    active = set()
+    for name in graph:
+        closure(name)
+    main = re.search(r"^main=\(([^)]+)\)", read(TRIPLES / "verify_lean.sh"), re.M)
+    ordered = ["triples.orchard_" + x for x in main.group(1).split()]
+    covered = set()
+    for name in ordered:
+        check(name not in covered and graph[name] <= covered, name, graph[name] - covered)
+        covered.add(name)
+    check(closure(ENTRY) <= covered and "orchard_threshold" not in covered, ENTRY)
+    independent = set()
+    for suite in ["defect", "regions", "plane", "auxiliary"]:
+        modules = read(TRIPLES / f"verify_{suite}.py")
+        names = re.findall(r'"(orchard_\w+)"', modules)
+        check(names, suite)
+        seen = set()
+        for n in names:
+            name = "triples." + n
+            check(graph[name] <= seen, name, graph[name] - seen)
+            seen.add(name)
+        independent.update(seen)
+    section = read(TRIPLES / "verify_lean.sh").split("if ((history)); then", 1)[1]
+    old_routes = re.findall(r"^  compile (orchard_\w+) ", section, re.M)
+    parts = re.search(r"for part in ([\d ]+); do", section).group(1).split()
+    history = set()
+    for name in old_routes + ["triples.orchard_" + x for x in parts]:
+        check(graph[name] <= covered | history, name, graph[name] - covered - history)
+        history.add(name)
+    check(len(history) == 9, history)
+    other = set(files) - covered - independent - history
+    check(other == {"orchard_threshold"}, "unclassified Lean modules", other)
+    print("PASS Std graph", len(files), "sources,", len(closure(ENTRY)),
+          "imported including the entry,", len(covered), "on main list")
+    print("Compiled separately in main list:", ", ".join(sorted(covered - closure(ENTRY))))
+    print("Independent additions", len(independent - covered), "overlapping history", len(history))
+    print("Archived outside proof path: orchard_threshold",
+          code(files["orchard_threshold"]).count("native_decide"), "native decisions")
+    return files, ordered, history
+
+
+def axiom_log(log, files, ordered, history):
+    text = read(log)
+    passed = re.findall(r"^PASS ([\w/]+)\.lean$", text, re.M)
+    names = {s.replace("/", ".") for s in passed}
+    check("PASS from source." in text and len(passed) == len(names), "incomplete run", log)
+    check(names == set(ordered) or names == set(ordered) | history, "unexpected files", names)
+    counts = Counter()
+    for name, axioms in re.findall(
+            r"'([^\n]+?)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)",
+            text):
+        used = {s.strip() for s in axioms.split(",") if s.strip()}
+        check(used <= ALLOWED, name, used)
+        counts[name] += 1
+    check(REPORTS <= counts.keys(), "missing key reports", REPORTS - counts.keys())
+    expected = sum(code(files[n]).count("#print axioms") for n in names)
+    check(counts.total() == expected, "axiom report count", counts.total(), expected)
+    print("PASS axiom allowlist", counts.total(), "reports across", len(names), "modules")
+
+
+if __name__ == "__main__":
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--std-log", type=Path, help="output from a successful verify_lean.py run")
+    args = parser.parse_args()
+    links()
+    index = std_graph()
+    if args.std_log:
+        axiom_log(args.std_log, *index)

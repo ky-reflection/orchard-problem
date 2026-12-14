@@ -25,8 +25,11 @@ Of the $n^2$ ordered solutions, inclusion-exclusion removes
 $3n-2\gcd(3,n)$ with a repeated index. Hence the construction has
 $$\frac{n^2-3n+2\gcd(3,n)}6=F(n)$$
 exact three-point lines. [The Lean arithmetic](orchard_components.lean)
-proves the equality including all six residues. The determinant,
-choice of affine chart and count of solutions are separate arguments.
+proves the equality including all six residues. The [real Lean proof](../../Orchard/Lower.lean)
+connects the [finite chart](../../Orchard/Chart.lean), [determinant](../../Orchard/CyclicPoints.lean),
+[ordered count](../../Orchard/CycleCount.lean) and [line fibres](../../Orchard/PairCount.lean).
+It proves the lower bound for every positive size, independently of
+any general cubic group law.
 
 ## Full cosets
 

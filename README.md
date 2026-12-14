@@ -2,6 +2,65 @@
 
 Write `t3(n)` for the maximum number of lines containing exactly three of `n` distinct points in the real plane. This repository contains a quantitative threshold for the orchard formula, working proofs for small values of `n`, and archived computations.
 
+## Formalization
+
+**Lean proves the exact real-plane maximum for every integer `n ≥ 986`.**
+[The proof](docs/formalization/RIMS.md) counts both missing sides of
+broken triangles and the partners that each pivot must omit. Its
+[maximum theorem](Orchard/RimUpper.lean) has only the size hypothesis.
+[The least threshold](Orchard/Threshold.lean) lies between 20 and
+986. Its exact value is open. The [first proof](docs/formalization/CONTINUOUS.md)
+explains the common construction of the paths.
+
+[Lean now proves the real lower bound](Orchard/Lower.lean) for every
+positive size. A [separate real example](Orchard/NineteenResult.lean)
+attains 52 lines on 19 points, proving that every continuous threshold
+is at least 20. The [real proof guide](docs/formalization/REAL.md)
+explains the exact line count. The [defect and edit lemmas](docs/formalization/DEFECTS.md)
+prove the residue budget for every real violation. For 20-point sets
+retaining at least 16 points of a projective image of the 19-point
+example, Lean gives an exact maximum of 55. For arbitrary sets the
+[ordinary matching argument](Orchard/KMGraphBound.lean) gives upper
+bounds of 47 at 18 points and 59 at 20 points. The [odd case](Orchard/OddHalf.lean)
+gives 52 to 53 at 19 points together with the construction. A set attaining 53
+would have [seven to nine isolated points](Orchard/WiringSharp.lean) with
+no three collinear.
+
+The [dual arrangement proof](docs/formalization/ARRANGEMENT.md) counts real
+chambers and sides, with an exact Melchior error for noncollinear sets.
+The [charged path theorem](Orchard/StripCover.lean) derives the upper
+bound at sizes from 1400 given the specified paths and their joint budget.
+The [integer strip argument](docs/formalization/WHOLE.md) now covers this
+entire range with a different allowance. The original sharper budget
+remains a separate question.
+
+There are [real upper bounds on and near a cubic](Orchard/CubicUpper.lean).
+For a real cubic without a line component, let `m` count the original
+smooth points on it and `k` all other originals, including a possible
+singular point. The formula is an upper bound if `k = 0` and `m ≥ 17`,
+or if `m ≥ 161` and `64(k + 4) ≤ 15(m − 4)`. The
+[proof guide](docs/formalization/SMOOTH.md) traces the projective group,
+finite losses and exterior lines. These conditions concern the chosen
+cubic. [Restoring a closed coset](Orchard/RestoreUpper.lean) also proves the
+upper bound for `m ≥ 70` and `m ≥ 4k + 14`, or for `70m ≥ 239k + 10200`.
+
+At sizes 75–89 [the angular theorem](Orchard/PencilProjection.lean) uses
+only the degree, absence of a line component and the specified minimum
+smooth population. For instance, 61 smooth originals suffice at size 75.
+At [90–323](Orchard/ArcRangeWide.lean) the condition is `m ≥ 3k + 14` for
+even sizes and `m ≥ 3k + 21` for odd sizes. [From 282](Orchard/ArcRangeReal.lean)
+`k ≤ 62` also suffices.
+
+Run `python -B scripts/verify_real.py --cache`
+with Lean 4.36.0 and Lake to build and inspect the declarations.
+
+The [proof map](docs/formalization/PROOF_MAP.md) traces the proposed
+maximum theorem back to its mathematical inputs. The
+[current status](docs/formalization/STATUS.md), [open obligations](docs/formalization/OBLIGATIONS.md)
+and [rebuild instructions](docs/formalization/AUDIT.md) distinguish
+the numerical theorem, the real-plane reduction and the independent
+[small-case evidence](docs/formalization/SMALL_CASES.md).
+
 ## Proposed threshold and Lean verification
 
 The [current research draft](research/triples/README.md) proposes
@@ -11,8 +70,8 @@ specified numerical input on this entire range. This is a conditional
 result. A real configuration violating the bound must first be shown
 to supply the input. The [audit guide](research/triples/geometry-audit.md)
 identifies the geometric, combinatorial and computational steps that
-still need independent review. The equality also requires the
-[real construction](research/triples/cubic.md).
+still need independent review. The separate
+[real construction](research/triples/cubic.md) supplies the lower bound.
 
 The [75–79 argument](research/triples/threshold-75.md) splits
 350 size pairs into [293 incidence cases](research/triples/every-path-n.csv),
@@ -83,7 +142,7 @@ The working proof derives exact values for 17, 18, and 19 points by excluding co
 | 19 | `t3(19) = 52` | 53 and 54 |
 | 20 | `57 <= t3(20) <= 58` | 59 and 60 |
 
-At 19 points the formula gives 51 and the maximum is 52. The least threshold for the formula to hold at every subsequent size is therefore at least 20.
+At 19 points the formula gives 51. The [Lean witness of 52](Orchard/NineteenResult.lean) suffices to certify the lower limit of 20 on a continuous threshold. The exclusion of 53 at 19 still depends on the working proof.
 
 ## Repository Layout
 
