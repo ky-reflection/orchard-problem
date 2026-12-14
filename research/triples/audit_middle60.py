@@ -75,12 +75,17 @@ def gap_lists(N, q):
     return set(visit(q - 1, N, (3, 1), 0, 0))
 
 
-def oval():
+def oval(size):
     total = 0
-    for N in range(28, 32):
-        x = 51 - N
+    for N in range(size - 23, 32):
+        x = size - N
         H = N - x
-        high = [(p, q, d) for p, q, d in middle60.options(N, x, 1) if p + q >= 16]
+        threshold = 15 if size == 50 and N <= 28 else 16
+        high = [
+            (p, q, d)
+            for p, q, d in middle60.options(N, x, 1)
+            if p + q >= threshold or (size == 50 and N == 29 and (p, q, d) == (8, 7, 2))
+        ]
         inventories = {}
         for q in {q for _, q, _ in high}:
             data = gap_lists(N, q)
@@ -100,6 +105,7 @@ def oval():
                     for e in {(i - j) % N, (j - i) % N}:
                         records.append((z, e, i, j))
             first, last, tangent = set(), set(), set()
+            plain_left, plain_right, extra = set(), set(), set()
             for u, v in combinations(records, 2):
                 for (z, e, i, j), (w, f, a, b) in ((u, v), (v, u)):
                     # Only an initial tangent is lifted before hole zero.
@@ -117,6 +123,15 @@ def oval():
                             for s, travel, jump in inventories[q]
                         ):
                             continue
+                        if p + q < threshold:
+                            check(i == j and a == b)
+                            extra.update((i, a))
+                            continue
+                        check(p + q == threshold)
+                        if size == 50 and not d:
+                            plain_left.add((i, j))
+                            plain_right.add((a, b))
+                            continue
                         first.add((i, j))
                         last.add((a, b))
                         if i == j:
@@ -124,11 +139,23 @@ def oval():
                         if a == b:
                             tangent.add(a)
             bound = min(len(first), len(last))
+            if size == 50:
+                bound = min(bound, len(tangent)) + min(
+                    len(plain_left), len(plain_right)
+                )
+                check(
+                    bound <= (1, 8, 1, 4, 9)[N - 27] and len(extra) <= 2,
+                    N,
+                    sigma,
+                    bound,
+                    extra,
+                )
+                continue
             if all(d for _, _, d in high):
                 bound = min(bound, len(tangent))
             needed = 1275 - 3 * ((N * x - x + 1) // 2) + 640 - 67
             check(3 * (300 + bound) < needed, N, sigma, bound)
-    print("PASS oval inventories", total, "gap summaries")
+    print("PASS oval inventories", size, total, "gap summaries")
 
 
 if __name__ == "__main__":
@@ -137,5 +164,8 @@ if __name__ == "__main__":
         if m > length:
             audit_segment.verify(n, m, length + 1, stats, aggregate)
     oval_ends.central_sums(aggregate)
+    for m in (50, 51, 52):
+        middle60.even70.segments(m, peel)
     print("PASS chord layers", peel.cache_info().currsize, "orders")
-    oval()
+    oval(50)
+    oval(51)

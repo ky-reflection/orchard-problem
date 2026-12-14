@@ -191,7 +191,10 @@ def impossible(n, m, x, y, a, i, b, j):
         if abs(scale * t + p * off - center) >= H or
         (scale * t + p * off == center and (not overlap or (p - a) % 2 == 0))
     ]
-    need = sum(max(0, 2 * u - n - 1 - sum(col)) for col in zip(*available))
+    deficits = [2 * u - n - 1 - sum(col) for col in zip(*available)]
+    if n % 2 == 0 and n - u + sum(max(1, z) for z in deficits) > 2 * f:
+        return True
+    need = sum(max(0, z) for z in deficits)
     if need > 2 * f or m == u:
         return need > 2 * f
 
@@ -244,13 +247,12 @@ def outside(N, x, count):
 def verify(n, m, single, pair, M, length=53, chord_cap=outside,
            profile=None, omitted=(), omit_sums=()):
     f = n - 4 - 2 * (n % 3 == 0)
+    if omit_sums:
+        path_prices(m, M, length - 1)
     if profile is None:
-        if omit_sums:
-            check(length == m)
-            path_prices(m - 1, M, m - 1)
         path_prices(m, M, length, omit_sums)
     else:
-        profile.path_prices(length)
+        profile.path_prices(length, omit_sums)
 
     def simple(price):
         for v in range(8, price + 1):
@@ -276,14 +278,17 @@ def verify(n, m, single, pair, M, length=53, chord_cap=outside,
         H = nominal(N) if (n - N) * (2 * N - n) <= 3 * N + f - n else 0
         simple(H)
         if large(H, m - N, 0):
-            check(H + separate(min(N + 1, m - N)) <= pair, n, m, N, "circle")
+            extra = separate(min(N + 1, m - N))
+            check(not extra or H + extra <= pair, n, m, N, "circle")
         for x in range(4, min(N, m - N) + 1):
             L = N + x
             s, k = m - L, n - L
             same = closed(L, 2 * N)
             if same or N * (N - k - 1) <= 2 * f:
                 u = repeat(x)
-                simple(u)
+                cells = tuple((i, j, i + j) for i in range(1, x - 1)
+                              for j in range(i + 3, x - 1))
+                check(not u or (len(cells) == u and priced(cells, M)), n, m, "repeat", x)
                 if same:
                     check(H + u <= pair, n, m, N, x, "circle repeat")
                 if large(u, s, 1):
@@ -335,6 +340,8 @@ def verify(n, m, single, pair, M, length=53, chord_cap=outside,
 
     for x in range(12, min(length, m) + 1):
         T = layers(x)[0]
+        if x == length and omit_sums:
+            T = Counter({i: v for i, v in T.items() if i not in omit_sums})
         s = m - x
         if large(top(T), s, 1):
             check(s < x and (s < 8 or top(T) + repeat(s) <= pair), n, m, x, "AAA")

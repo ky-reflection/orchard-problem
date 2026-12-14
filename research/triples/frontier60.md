@@ -18,15 +18,15 @@ $t_3\le\lfloor n(n-3)/6\rfloor+1$ must be in the last column.
 | 67 | 28 | | | 37 | 55 | 29–36, 38–54 |
 | 68 | 32 | 34 | 41 | 43 | 55 | 42, 44–54 |
 | 69 | 37 | 48 | 50 | [51–55](middle60.md) | 56 | None |
-| 70 | 35 | 43 | 48 | [53](middle60.md) | 56 | 49–52, 54–55 |
+| 70 | 35 | 43 | 48 | [49–55](even70.md) | 56 | None |
 | 71 | 35 | 47 | 50 | [51–56](middle60.md) | 57 | None |
 
-The [machine-readable ranges](frontier60.csv) count 593 covered
-and 205 open pairs, including formal sizes 1 through 11 in each
+The [machine-readable ranges](frontier60.csv) count 599 covered
+and 199 open pairs, including formal sizes 1 through 11 in each
 row. Zero in the fourth field denotes no isolated exclusion.
 Zero open pairs are recorded with both endpoints zero. This
-extends the continuous conditional range to 71 and covers 69
-separately. An open pair need not correspond to a configuration.
+extends the continuous conditional range to 69. An open pair need
+not correspond to a configuration.
 
 ## Sharing the quadrilateral payment
 
@@ -97,7 +97,7 @@ surplus used by the flex calculation.
 For $f=n-4-2[3\mid n]$ the required total is
 $n(n-1)-(2+X+4E)f+12E$. At $P=48$, $\lambda=3/2$ the new
 prices are $X=-461/154$, $E=180/11$ and the support price
-is $3/154$. The demands are $18201/22$ at 69 and $130511/154$
+is $3/154$. The demands are $18201/22$ at 69, $59439/77$ at 70 and $130511/154$
 at 71. The [middle calculation](middle60.md) uses this column.
 
 ## Piece and curve bounds

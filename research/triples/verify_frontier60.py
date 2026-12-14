@@ -13,4 +13,4 @@ if __name__ == "__main__":
         "frontier60",
     ):
         run(part)
-    print("PASS conditional arithmetic at 69 and 71, partial at 60..68 and 70.")
+    print("PASS conditional arithmetic at 69..71, partial at 60..68.")

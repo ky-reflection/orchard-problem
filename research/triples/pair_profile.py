@@ -19,8 +19,9 @@ def sites(x, y, a, t):
 
 
 def no_mixed(n, m, x, y, t):
-    """A full two-path support carrying the proposed AAB sum t."""
-    check(x + y == m and min(x, y) >= 4)
+    """Two paths carrying the proposed AAB sum t, with at most one spare."""
+    u = x + y
+    check(u <= m <= u + 1 and x >= y >= 4)
     used = dense.completions(x, y)[1]
     for b, j in used:
         if b == 0:
@@ -30,9 +31,15 @@ def no_mixed(n, m, x, y, t):
     # Now only AAB sums remain. A period longer than the whole
     # sum range represents the infinite-order case too.
     f = n - 4 - 2 * (n % 3 == 0)
-    for h in range(max(x, y) + 1, 2 * x + y + 1):
+    parity = int(n % 2 == 0)
+    for h in range(x + int(u == m), 2 * x + y + 1):
         rows = [v for (b, j), v in used.items() if b == 1 and (t - j) % h == 0]
-        need = sum(max(0, 2 * m - n - 1 - sum(col)) for col in zip(*rows))
+        need = sum(max(parity, 2 * u - n - 1 - sum(col)) for col in zip(*rows))
+        need += (n - u) * parity
+        if h == x:
+            # The single additional smooth point interrupts the closing
+            # gap of the full oval grid and completes no selected pair.
+            need += max(0, 2 * u - n + 1 - parity)
         check(need > 2 * f, x, y, t, h, need)
 
 
@@ -48,18 +55,19 @@ class Profile:
         self.budget = budget
         self.count = self.rejected = self.two = 0
 
-    def path_prices(self, length):
-        if self.m != 56:
-            dense.path_prices(self.m, self.limit, length)
-            return
-        dense.path_prices(self.m - 1, self.limit, length)
-        check(length < self.m)
-        for x in range(8, self.m - 3):
-            y = self.m - x
-            for t in dense.windows(x, y):
-                if not dense.priced(sites(x, y, 1, t), self.limit):
-                    no_mixed(self.n, self.m, x, y, t)
-                    self.rejected += 1
+    def path_prices(self, length, omit_sums):
+        padded = {(70, 54): 53, (70, 55): 53, (71, 56): 55}.get(
+            (self.n, self.m), self.m
+        )
+        check(length <= padded)
+        dense.path_prices(padded, self.limit, length, omit_sums)
+        for u in range(padded + 1, self.m + 1):
+            for x in range(8, u - 3):
+                y = u - x
+                for t in dense.windows(x, y):
+                    if not dense.priced(sites(x, y, 1, t), self.limit):
+                        no_mixed(self.n, self.m, x, y, t)
+                        self.rejected += 1
 
     @cache
     def fee(self, v, limit):
