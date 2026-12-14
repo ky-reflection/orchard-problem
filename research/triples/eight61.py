@@ -1,4 +1,4 @@
-"""Necessary circle structure for (61,24). This case remains open."""
+"""Necessary circle structure for (61,24)."""
 
 from itertools import combinations, combinations_with_replacement
 from math import comb
@@ -123,9 +123,7 @@ def verify():
             if 30 * a + 6 * b + 2 * (top - q) >= goal:
                 allowed.add(a)
     check(allowed == set(range(5, 11)), allowed)
-    print(
-        "PASS partial 61,24 requires 5 to 10 full circles with sum zero after translation"
-    )
+    print("PASS 61,24 requires 5 to 10 full circles with sum zero after translation")
 
 
 if __name__ == "__main__":

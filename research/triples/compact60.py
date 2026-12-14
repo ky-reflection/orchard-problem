@@ -117,6 +117,12 @@ def curves(m):
                         continue
                     check(kind != "pair", m, z, v, j)
                     box = [pt for i, pt in enumerate(cells) if mask >> i & 1]
+                    if m == 25:
+                        unmarked = 24 * v - 54 * (j - 9) - 168
+                        check(unmarked <= 24)
+                        if full and unmarked > 12:
+                            # Otherwise four possible marks already give <=52.
+                            check_box(box, j, 54, 5, 52)
                     for p, r, cap in tests:
                         check_box(box, j, p, r, cap)
 

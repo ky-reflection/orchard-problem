@@ -9,7 +9,7 @@ $t_3\le\lfloor n(n-3)/6\rfloor+1$ must be in the last column.
 | $n$ | No removal through | One removal through | Prefix test through | Additional exclusion | Large cubic from | Still open |
 |---:|---:|---:|---:|---:|---:|---|
 | 60 | 24 | | | [25](compact60.md) | 49 | 26–48 |
-| 61 | 23 | | | | 50 | 24–49 |
+| 61 | 23 | | | [24](order61.md) | 50 | 25–49 |
 | 62 | 23 | | | [24](compact60.md) | 50 | 25–49 |
 | 63 | 26 | | 37 | [38–39](packing67.md) | 52 | 40–51 |
 | 64 | 25 | | | [26](compact60.md) | 51 | 27–50 |
@@ -21,8 +21,8 @@ $t_3\le\lfloor n(n-3)/6\rfloor+1$ must be in the last column.
 | 70 | 35 | 43 | 48 | [49–55](even70.md) | 56 | None |
 | 71 | 35 | 47 | 50 | [51–56](middle60.md) | 57 | None |
 
-The [machine-readable ranges](frontier60.csv) count 639 covered
-and 159 open pairs, including formal sizes 1 through 11 in each
+The [machine-readable ranges](frontier60.csv) count 640 covered
+and 158 open pairs, including formal sizes 1 through 11 in each
 row. The fourth field lists excluded sizes within the open span,
 separated by slashes, with zero denoting an empty list.
 Zero open pairs are recorded with both endpoints zero. This
@@ -36,7 +36,11 @@ often the points of a full 25-set occur in the other rows.
 
 At $(61,24)$ the [eight-point test](compact60.md#a-necessary-condition-at-61)
 requires five to ten contributing full 24-circles with sum zero
-after translation. This population remains open.
+after translation. [Projection order and common G stars](order61.md)
+force exactly five and exclude this case with a new price column.
+At $(62,25)$ the [same prices](order61.md#a-restriction-at-6225)
+require at least four contributing nonfull rows of size 25.
+This pair remains open.
 
 The [endpoint and circle tests](marks66.md) close $(66,46)$.
 They also restrict the largest secondary size at $(68,46)$ to

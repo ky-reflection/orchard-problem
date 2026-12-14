@@ -16,22 +16,23 @@ import compact60
 import deep_cut_64 as large
 import descent72 as calc
 import double68
-import eight61
 import exclusive68
 import marks66
 import middle60
+import order61
 import oval68
 import packing67
 import polyfan_flex_boxes as marked
 import polyfan_rim as rim
 import polyfan_side as side
 import side_boxes
+import support25
 from audit_120 import check
 
 # Last unremoved, last one-row, last prefix, first angular.
 BANDS = {
     60: (24, 24, 25, 49),
-    61: (23, 23, 23, 50),
+    61: (23, 23, 24, 50),
     62: (23, 23, 24, 50),
     63: (26, 26, 39, 52),
     64: (25, 25, 26, 51),
@@ -252,12 +253,15 @@ def lower(n):
         and 9 * n < 26**2
     )
     check(cover(n, 0, 0, first, 0, 0), n, first)
-    if n == 61:
-        eight61.verify()  # A necessary condition only. Keep 24 open.
     for m in range(first + 1, two + 1):
         U = min(audit.path.pure(m), audit.K(n, m)) // 6
+        if (n, m) == (61, 24):
+            order61.verify()
+            continue
         if compact60.LIMITS.get(n) == m:
             compact60.verify(n, m)
+            if n == 62:
+                support25.verify()  # Necessary only. Keep 25 open.
             continue
         if (n, m) in ((63, 38), (63, 39), (67, 43), (68, 46)):
             check(

@@ -160,7 +160,7 @@ geometric inputs of the frontier calculation.
 
 ## A necessary condition at 61
 
-The case $(61,24)$ remains open. Here is a restriction verified by
+The [exclusion of $(61,24)$](order61.md) starts with a restriction verified by
 [eight61.py](eight61.py). Use only rows contributing at $P=54$
 and $\lambda=5/2$. A full 24-circle has a collinear sum modulo
 24, equivalent by translation and reflection to 0 or 1. Call
