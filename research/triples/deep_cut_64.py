@@ -5,7 +5,9 @@ from fractions import Fraction
 from math import ceil
 
 
-FIRST = (52, 53, 53, 55, 55, 57, 56, 58)
+FIRST = (51, 53, 53, 55, 54, 57, 56, 58)
+
+MATCHING = {(64, 51): (84, 21), (68, 54): (91, 23)}
 
 
 def first(n):
@@ -23,6 +25,8 @@ EXTRA = {
 
 
 def params(n, m):
+    if (n, m) in MATCHING:
+        return MATCHING[n, m]
     if (n, m) in EXTRA:
         return EXTRA[n, m][:2]
     if n < 64:
@@ -96,7 +100,7 @@ def angular(n, m, stats):
     )
     require(all((x - 2 * c) * (m - x) > G for x in range(M + 1, H)), n, m)
 
-    constant = 75 if (n, m) == (71, 57) else 87
+    constant = 75 if (n, m) == (71, 57) or (n, m) in MATCHING else 87
     for y in (0, 1):
         u = m - y
         ell = k + y
@@ -201,6 +205,13 @@ def angular(n, m, stats):
                     ):
                         w = 0
                     cross = s * max(0, A - w - k) + r * max(0, A - r - k)
+                    if (n, m) in MATCHING:
+                        # Distinct partners in the L fibre complete outside I.
+                        # Each possible third original uses a matching on B.
+                        degree = max(B * par(u), B * (B - 1) - (k + s) * (B - B % 2))
+                        degree += max(A * eps, cross) + max(s * par(z) + r * eps, cross)
+                        require(degree > G, n, m, s, t, A, B)
+                        continue
                     require(2 * cross + B * par(u) > G, n, m, s, t, A, B)
             for A in range(v, (m - s - h) // 2 + 1):
                 for B in range(A, m - s - h - A + 1):

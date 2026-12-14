@@ -11,19 +11,20 @@ $t_3\le\lfloor n(n-3)/6\rfloor+1$ must be in the last column.
 | 60 | 24 | | | | 49 | 25–48 |
 | 61 | 23 | | | | 50 | 24–49 |
 | 62 | 23 | | | | 50 | 24–49 |
-| 63 | 26 | | | 35 | 52 | 27–34, 36–51 |
-| 64 | 25 | | | | 52 | 26–51 |
+| 63 | 26 | | | 34–35 | 52 | 27–33, 36–51 |
+| 64 | 25 | | | | 51 | 26–50 |
 | 65 | 25 | | | | 53 | 26–52 |
-| 66 | 33 | 35 | 43 | | 53 | 44–52 |
-| 67 | 28 | | | 37 | 55 | 29–36, 38–54 |
-| 68 | 32 | 34 | 41 | 43 | 55 | 42, 44–54 |
+| 66 | 33 | 35 | 45 | | 53 | 46–52 |
+| 67 | 28 | | | 36–40 | 55 | 29–35, 41–54 |
+| 68 | 32 | 34 | 44 | | 54 | 45–53 |
 | 69 | 37 | 48 | 50 | [51–55](middle60.md) | 56 | None |
 | 70 | 35 | 43 | 48 | [49–55](even70.md) | 56 | None |
 | 71 | 35 | 47 | 50 | [51–56](middle60.md) | 57 | None |
 
-The [machine-readable ranges](frontier60.csv) count 599 covered
-and 199 open pairs, including formal sizes 1 through 11 in each
-row. Zero in the fourth field denotes no isolated exclusion.
+The [machine-readable ranges](frontier60.csv) count 610 covered
+and 188 open pairs, including formal sizes 1 through 11 in each
+row. The fourth field lists excluded sizes within the open span,
+separated by slashes, with zero denoting an empty list.
 Zero open pairs are recorded with both endpoints zero. This
 extends the continuous conditional range to 69. An open pair need
 not correspond to a configuration.
@@ -148,7 +149,7 @@ inequality gives $D_{48}\le-6$ and the
 Retain the same [incidence parameter](threshold-282.md#incidence-bound-and-reserve)
 $t$ for all prices. The inequality implies $0\le t\le\sqrt{9n}<26$.
 Remove a largest row of size $m$ where indicated. In the two-row
-ranges, including the isolated exclusions at 63, 67 and 68, first cover the case
+ranges, including the additional exclusions at 63 and 67, first cover the case
 where all other rows have size at most 25. Otherwise remove a
 second largest row of size $a\ge26$, for every possible
 $a\le\min(m,n-m+9)$. Any remaining size $h$ satisfies
@@ -160,7 +161,10 @@ $$B(t)=n-t^2/9-\sum_{x\in L}(x-t)^2/(x-9).$$
 All removed sizes exceed $t$. Use the
 [joint nominal count](frontier71.md#joint-counts-below-half)
 against the primary for both the second row and every remaining
-row. Split the primary nominal interval only when needed.
+row. Intersect every nominal ceiling with that row's own cut bound.
+The [oval projection and joint prices](oval68.md) give extra
+restrictions at 63 and 66–68, including the prefix packing test
+at $(66,45)$. Split the primary nominal interval only when needed.
 
 On each closed dyadic subinterval of $[0,26]$, either the residual
 capacity is strictly negative throughout or some price has positive
@@ -196,7 +200,8 @@ directly with each $g$.
 | $(69,56)$ | 98 | 25 | 5 |
 | $(71,57)$ | $199/2$ | 25 | 6 |
 
-Only at $(71,57)$ use the
+At $(71,57)$ and the two [endpoint matching cases](oval68.md#matching-at-an-endpoint)
+$(64,51),(68,54)$ use the
 [marked tangent comparison](deep_cut_72.md#a-spectral-estimate-using-the-marked-tangents)
 with 75 in place of 81. In the five-step grid calculation the
 equal positive jumps $(1,1),(2,2)$ together occur at most three
@@ -217,7 +222,8 @@ This gives $10T_X\le h+75+D_X$ with marked tangent count $D_X$.
 The independent check tries every total tangent count from zero
 through $u$ at each ordered chord count.
 
-In all three cases defect degrees are even. Let $s$ count omitted
+In the three rows of the displayed table defect degrees are even.
+Let $s$ count omitted
 points and $\pi$ round up to even. The degree lower bound
 $\pi(b+1-c)$ on each omission implies
 $$s\pi(b+1-c)-\binom{s}{2}\le f$$
@@ -263,9 +269,11 @@ The [orientation replay](polyfan_side_audit.py) checks 1,594,296.
 Each also checks 79,440 high-line inequalities. The
 [range check](frontier60.py) uses [the angular scan](deep_cut_64.py)
 and [the independent heavy-count enumeration](audit_fibre.py).
-They cover 124 angular pairs with 1,642 surviving arc cases before
+They cover 126 angular pairs with 1,672 surviving arc cases before
 the endpoint and interior tests. The independent enumeration
-checks 24,471 ordered chord counts and 26,342 tangent counts.
+checks 25,323 ordered chord counts and 71,610 tangent counts.
+The [forward partition replay](audit_oval68.py) checks the additional
+class prices, grid counts and the two maximal-secondary comparisons.
 These are arithmetic checks under the stated geometry and incidence
 hypotheses. The corresponding real-plane reduction and these new
 numerical steps have not been formalized in Lean.

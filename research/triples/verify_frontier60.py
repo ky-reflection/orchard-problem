@@ -10,6 +10,7 @@ if __name__ == "__main__":
         "polyfan_flex_boxes",
         "side_boxes_audit",
         "audit_middle60",
+        "audit_oval68",
         "frontier60",
     ):
         run(part)
