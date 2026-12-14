@@ -4,8 +4,9 @@ For 71 originals the proposed maximum is 805. Let $m$ be the largest
 smooth population in the integral cubic family of [the 72 calculation](threshold-72.md).
 Under the same geometric inputs, the [incidence certificate](frontier71.csv)
 excludes $0\le m\le45$. The [large cubic argument](deep_cut_64.md)
-excludes $58\le m\le71$. The twelve values $46,\ldots,57$ are open in
-this calculation. This does not lower the continuous threshold to 71.
+excludes $58\le m\le71$. The [later calculation](frontier60.md)
+excludes 46 through 50 and 57 as well. This leaves 51 through 56
+open at 71.
 
 ## A smaller upper bound at higher prices
 

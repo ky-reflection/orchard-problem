@@ -1,4 +1,4 @@
-"""Large cubics at sizes 64 through 71. See deep_cut_64.md."""
+"""Large cubics at sizes 60 through 71. See deep_cut_64.md and frontier60.md."""
 
 from collections import Counter
 from fractions import Fraction
@@ -14,7 +14,26 @@ def first(n):
     return FIRST[n - 64]
 
 
+# Smaller loss gaps and the asymmetric check are used only here.
+EXTRA = {
+    (61, 50): (Fraction(849, 10), 22, 5),
+    (69, 56): (98, 25, 5),
+    (71, 57): (Fraction(199, 2), 25, 6),
+}
+
+
 def params(n, m):
+    if (n, m) in EXTRA:
+        return EXTRA[n, m][:2]
+    if n < 64:
+        if (n, m) == (62, 50):
+            return 79, 19
+        if m == 49:
+            return 81, 21
+        if m == 50:
+            return 91, 21
+        if m <= 52:
+            return (89 if (n, m) == (62, 51) else 90), 22
     if (n, m) in ((64, 52), (66, 53)):
         return 87, 22
     if (n, m) == (71, 58):
@@ -29,14 +48,14 @@ def require(ok, *vals):
 
 def near_full(n, m, stats):
     k = n - m
-    require(k in (1, 2) and m >= 62)
+    require(k in (1, 2) and m >= 58)
     cap = m * (k + 3) + 2 * k - 8
     require(cap <= 5 * m - 4 < 6 * (m - 6) and 10 < m - 5)
     require(3 * (m - 12) > 2 * n - 8)
     for s in range(3):
         u = m - s
         inserted = k + s
-        require(u >= 60 and u * (u - s) > cap and 6 * (u - 5) > 5 * u)
+        require(u >= 56 and u * (u - s) > cap and 6 * (u - 5) > 5 * u)
         for r in range(6):
             lower = (
                 2 * inserted * (u - inserted - 18) - 4 + r * (u - r - 6 * inserted - 12)
@@ -54,8 +73,10 @@ def angular(n, m, stats):
     D = c * m + G - k * (m % 2)
     rr, b = params(n, m)
     R = Fraction(rr, 3)
-    M = 2 * c + 6
-    H = m - 6
+    sharp = (n, m) in EXTRA
+    gap = EXTRA[n, m][2] if sharp else 6
+    M = 2 * c + gap
+    H = m - gap
     a = m - M
     d = b + 1 - c
 
@@ -64,7 +85,7 @@ def angular(n, m, stats):
 
     require(
         k >= 3
-        and m >= 52
+        and m >= 49
         and 0 < R < m - 1
         and c <= b < R
         and 2 * b < H
@@ -75,15 +96,22 @@ def angular(n, m, stats):
     )
     require(all((x - 2 * c) * (m - x) > G for x in range(M + 1, H)), n, m)
 
+    constant = 75 if (n, m) == (71, 57) else 87
     for y in (0, 1):
         u = m - y
         ell = k + y
         lo = ell * (u - ell + 1) - f
         hi = k * (u - u % 2)
         g = min(2 * f - eps * ell, 2 * (f - y * (u - ell)))
-        require(u >= 51 and 0 < lo <= hi and 0 <= g and 5 * lo > k * (u + 87), n, m)
+        require(
+            u >= 48 and 0 < lo <= hi and 0 <= g and 5 * lo > k * (u + constant), n, m
+        )
+        if constant == 75:
+            require(
+                2 * (5 * lo - k * (constant + u)) >= u + hi + g and hi >= u and g > 0
+            )
         for B in (lo, hi, min(hi, lo + Fraction(g, 2))):
-            h = 5 * B - 87 * k
+            h = 5 * B - constant * k
             failure = u + B + min(g, 2 * (B - lo))
             require((3 * u - rr) * u * (h - u * k) >= 3 * failure * h, n, m, y, B)
             stats["spectral endpoints"] += 1
@@ -106,7 +134,12 @@ def angular(n, m, stats):
             (m - s) * (m - 2 * s) > D and (s < 2 or s * (m - k - 2 * s) > f), n, m, s
         )
         rest = G - s * par(d) - (m - s) * eps
-        if 2 * s >= a:
+        if sharp:
+            require(eps == 0)
+            if 2 * s * par(d) - s * (s - 1) > 2 * f:
+                continue
+            require(2 * s < a)
+        elif 2 * s >= a:
             top = min(b, c + rest + eps)
             require(top * top + (b + 1) ** 2 < R * R, n, m, s, top)
             extra = par(d + 1) - par(d)
@@ -118,7 +151,11 @@ def angular(n, m, stats):
             v0 = max(1, a - 2 * s)
             if v0 * par(t - c) + (m - s - v0) * eps + s * par(z) > G:
                 continue
-            h = m - 2 * (s + t)
+            other = t
+            if sharp:
+                spare = G - v0 * par(t - c) - s * par(z)
+                other = min(t, c + 2 * (spare // (2 * v0)))
+            h = m - 2 * s - t - other
             require(h > s, n, m, s, t)
             stats["arcs"] += 1
             v = max(h, v0)
@@ -136,6 +173,25 @@ def angular(n, m, stats):
                         + s * (c + z)
                     )
                     if fail > D:
+                        continue
+                    if sharp:
+                        for e in range(u, t - c + 1):
+                            forced = max(0, B - c - e)
+                            if forced > s:
+                                continue
+                            pairs = s * s
+                            tail = r + s - forced
+                            norm = (
+                                A * A
+                                + B * B
+                                + forced * forced
+                                - A * B
+                                - (A + B) * forced
+                            )
+                            if R > tail and norm < (R - tail) ** 2:
+                                pairs = min(pairs, 2 * s * (s - forced))
+                            charge = max(0, s * (A - k) - pairs) + r * max(0, A - k - r)
+                            require(2 * charge + B * par(e) > G, n, m, s, t, A, B, e)
                         continue
                     w = s
                     if (

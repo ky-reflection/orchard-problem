@@ -17,8 +17,10 @@ geometric and combinatorial reduction. The
 the verification. In particular the claims about the arrangement,
 the simultaneous charges and the interpretation of the integer
 labels require mathematical review. The [real construction](cubic.md) now has an
-[unconditional Lean proof](../../Orchard/Lower.lean). At [71 points](frontier71.md), the conditional calculation leaves
-maximum smooth populations 46 through 57 open.
+[unconditional Lean proof](../../Orchard/Lower.lean). The [partial calculation at 60–71](frontier60.md)
+leaves maximum smooth populations 51 through 56 open at 71.
+Run `python -B triples/verify_frontier60.py` after the 72 checks.
+No size below 72 has a complete exclusion in this calculation.
 
 ## Formalization and independent lemmas
 

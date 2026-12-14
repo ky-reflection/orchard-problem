@@ -1,4 +1,4 @@
-"""Partial 71-point replay. No claim at m=46 through 57."""
+"""Original partial 71-point replay. For the extension see frontier60.py."""
 
 import argparse
 import csv
@@ -119,7 +119,7 @@ def main(write):
     audit.scalar(TARGET.name, {71: (33, 46, 58)}, by_chains)
     check(deep_cut_64.first(71) == 58)
     print("PASS large-cubic arithmetic", dict(deep_cut_64.verify()))
-    print("71 conditional regions: 0..45 and 58..71. Uncovered: 46..57.")
+    print("71 conditional regions: 0..45 and 58..71. See frontier60.py for the later extension.")
 
 
 if __name__ == "__main__":

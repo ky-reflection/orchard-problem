@@ -68,6 +68,9 @@ The [72–74 extension](research/triples/threshold-72.md) uses the flex
 price, a joint bound for two cubic curves and a separate packing
 estimate. Its [Python replay](research/triples/verify_72.py) checks
 the numerical implications under the stated geometric hypotheses.
+The [partial exclusions at 60–71](research/triples/frontier60.md)
+leave six possible maximum smooth populations at 71, from 51 through 56.
+Every size from 60 through 71 still has open cases.
 
 From 75 onward the [Lean 4 theorem](research/triples/orchard_75.lean) excludes the
 specified numerical input for every n ≥ 75. This is a conditional

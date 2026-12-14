@@ -1,0 +1,247 @@
+# Partial conditional exclusions at 60 through 71
+
+Let $m$ denote the largest number of smooth originals on an integral
+real cubic carrying at least twelve such points, or zero for an empty
+family. Under the geometric inputs of [the 72 calculation](threshold-72.md)
+and the refinements below, a violation of
+$t_3\le\lfloor n(n-3)/6\rfloor+1$ must be in the last column.
+
+| $n$ | No removal through | One removal through | Two removals through | Additional exclusion | Large cubic from | Still open |
+|---:|---:|---:|---:|---:|---:|---|
+| 60 | 24 | | | | 49 | 25–48 |
+| 61 | 23 | | | | 50 | 24–49 |
+| 62 | 23 | | | | 50 | 24–49 |
+| 63 | 26 | | | 35 | 52 | 27–34, 36–51 |
+| 64 | 25 | | | | 52 | 26–51 |
+| 65 | 25 | | | | 53 | 26–52 |
+| 66 | 33 | 35 | 43 | | 53 | 44–52 |
+| 67 | 28 | | | 37 | 55 | 29–36, 38–54 |
+| 68 | 32 | 34 | 41 | 43 | 55 | 42, 44–54 |
+| 69 | 37 | 48 | 50 | | 56 | 51–55 |
+| 70 | 35 | 43 | 48 | | 56 | 49–55 |
+| 71 | 35 | 47 | 50 | | 57 | 51–56 |
+
+The [machine-readable ranges](frontier60.csv) count 581 covered
+and 217 open pairs, including formal sizes 1 through 11 in each
+row. Zero in the fourth field denotes no isolated exclusion.
+Every size still has an open region. The continuous conditional
+threshold remains 72. Nothing here asserts existence of a
+configuration for an open pair.
+
+## Sharing the quadrilateral payment
+
+Use the [quadrilateral test](polyfan_peak.md#the-xext-entry) with
+ordinary corner $X$, boundary neighbours $W,Z$ and opposite corner
+$F$. Keep the claim and all offers except the offer at an R vertex
+$F$ between R neighbours $W,Z$. When that offer was due, record the
+exterior codes $i,j$ across $FW,FZ$. Use the letter of the exterior
+apex for a triangle and Q for a failure. The codes cannot both be G.
+Two such apices force all four triangles used in the test at $F$.
+
+Replace the old offer at that corner by one of price $a_{ij}$.
+At each R vertex $W$ with an X ray flanked by one failure and one
+triangle, if the neighbour on the failure side is R, offer
+$b_i$ for the exterior code across the edge to that neighbour.
+Use the reflected rule at $Z$. All the prices are nonnegative and
+the table requires
+$$a_{ij}+b_i+b_j\ge \text{price of the original claim}.$$
+Indeed for a claim at $X$ the other sectors at $X$ are triangular.
+Thus $WX$ and $ZX$ have triangles on their other sides, and both
+offers exist whenever the replaced offer is needed. Each such
+ray identifies a unique ordinary vertex and its failed side. In
+particular neither half of the payment can serve another claim.
+The original offers at the boundary and interior neighbours keep
+their own separate prices. For long faces and high corners use
+the unchanged Euler allowance on the original claim.
+
+The [price table](polyfan_side.csv) is indexed by $P=4p$ and
+$2\lambda$. Use the [curvature charges](polyfan_curve.md) at
+$12\le p\le16$ and the [flex count](polyfan_flex.md) at
+$\lambda=0,3/2$. The latter argument continues to apply.
+The ear surpluses at live runs of lengths three and four are
+$p-7-1/2$ and $(p-8)/2$, respectively, both at least two.
+The charge at length five after two deductions remains seven.
+Other individual boundary charges do not decrease. The same
+ear and small-piece tests apply, with signed amount
+$$D_P(v,j)=6v-(P/4)(j-9)-42$$
+before marks. The seven-vertex hexagon still gives zero.
+At $v\ge8$ the chain count is at least ten, so increasing $P$
+cannot increase a signed piece amount. Marks occur only on
+integral cubics as in the flex argument. The reducible charge and
+Euler checks are repeated at every price.
+
+For $f=n-4-2[3\mid n]$ the required total is
+$n(n-1)-(2+X+4E)f+12E$. In particular $P=48$, $\lambda=3/2$
+gives $X=-19/6$, $E=197/12$, hence $n(n-1)-129f/2+197$.
+At 71 this is $845.5$, compared with $815$ at the earlier
+flex price of one.
+
+## Piece and curve bounds
+
+For $23\le a\le35$ refine the unmarked prices by
+[connected projection intervals](fan-labels-boxes.md).
+Each contributing piece has $v\ge24$ and $j\ge17$.
+A singleton projection would put all cells on a line and require
+at least $2v+1$ labels. Enumerate intervals of width at least
+two on each axis of the five nonpair models through support size
+$a$. Keep the maximum number of cells at width sum at most $j$.
+A box of size $V$ and width sum $J$ with $V<24$ or
+$V\le2J-11$ can be dropped since it cannot contribute even at
+$P=48$. This bounds one connected piece, including when some
+of the sites in the box are unoccupied.
+
+For a piece use the larger of this label requirement and the
+[allocation bound](fan_labels_costs.py). Maximize the total
+over partitions into pieces within a class. For the whole class
+of size $v$ use only the original allocation and isoperimetric
+label requirement $r(v)$ and spend $v+r(v)+3$ exact triples.
+Maximize again over classes within the all-smooth triple budget.
+The complete pair uses its own earlier bound. For example at
+$a=30$ the new unmarked cap at $P=48$ is 108. Take the minimum
+with the [nominal-count bound](threshold-72.md) at the actual
+nominal ceiling. The [array calculation](side_boxes.py) uses
+three-dimensional prefix sums and two partitions. The
+[bitset replay](side_boxes_audit.py) generates domains independently
+from ranks, cyclic triples and split grids, intersects row masks
+and uses unbounded knapsacks.
+
+For the marked price on sizes 22 through 25 reuse the
+[interval scan](polyfan_flex_boxes.py), including its test for
+at most two contributing pieces. For each option $(v,J,D,s)$
+subtract $(P-48)(J-9)/4$ from $D+3s/2$. Here $J$ may be smaller
+than the actual chain count, so this is conservative. For a pair
+make both deductions and cap the combined marks at six. At
+sizes through 21 the original zero bound suffices. At larger
+sizes $a\ge26$ take the unmarked cap plus nine, and also the
+positive part of the cap at 48 plus nine minus $6(P-48)/4$.
+For the latter, any positive marked contribution needs at least
+one piece with $j\ge15$. Indeed for $10\le j<15$ the grid
+inequality gives $D_{48}\le-6$ and the
+[zero-cost test](polyfan_flex.md#a-useful-zero-cost-test) applies.
+
+## Removing two rows
+
+Retain the same [incidence parameter](threshold-282.md#incidence-bound-and-reserve)
+$t$ for all prices. The inequality implies $0\le t\le\sqrt{9n}<26$.
+Remove a largest row of size $m$ where indicated. In the two-row
+ranges, including the isolated exclusions, first cover the case
+where all other rows have size at most 25. Otherwise remove a
+second largest row of size $a\ge26$, for every possible
+$a\le\min(m,n-m+9)$. Any remaining size $h$ satisfies
+$$h\le\min(a,n-m-a+27)$$
+by inclusion-exclusion and three pairwise intersections of size
+at most nine. This works also for ties. For the multiset $L$ of
+removed sizes the residual capacity is
+$$B(t)=n-t^2/9-\sum_{x\in L}(x-t)^2/(x-9).$$
+All removed sizes exceed $t$. Use the
+[joint nominal count](frontier71.md#joint-counts-below-half)
+against the primary for both the second row and every remaining
+row. Split the primary nominal interval only when needed.
+
+On each closed dyadic subinterval of $[0,26]$, either the residual
+capacity is strictly negative throughout or some price has positive
+remaining demand $R$ after paying the removed rows and satisfies
+$$t<h,\qquad R(h-t)^2>c_h(h-9)B(t)$$
+for every positive remaining charge $c_h$. As in the one-row
+calculation, summation gives a contradiction. The checker tests
+the quadratic minimum by integer comparisons and reevaluates
+each successful comparison with rational endpoints and the
+clipped minimizer. A failed search is never accepted as a proof.
+
+## Large cubics
+
+Use [the large-cubic argument](deep_cut_64.md). For one or two
+exterior originals the same inequalities hold from $m=58$,
+with retained size $u\ge56$. The check includes all six hole
+counts. For no exterior point use the [smooth bound](cubic.md).
+For at least three exterior points the five-step estimate only
+needs $3\cdot5\le u$, and $u\ge48$ here. At 60–63 take
+$(3R,b)=(90,23)$ for $m\ge53$, $(90,22)$ for $51\le m\le52$
+except $(62,51)$ which uses $(89,22)$. At $(60,49),(60,50),(62,50)$
+use $(81,21),(91,21),(79,19)$ respectively.
+
+Three further cases use the following changes to
+[the angular argument](fibres-80.md) and its
+[extended arc test](fibres-75.md#certifying-the-interval). With $c=k+1$ the two loss
+cutoffs are $2c+g,m-g$. The rectangle inequality is checked
+directly with each $g$.
+
+| $(n,m)$ | $3R$ | $b$ | $g$ |
+|---|---:|---:|---:|
+| $(61,50)$ | $849/10$ | 22 | 5 |
+| $(69,56)$ | 98 | 25 | 5 |
+| $(71,57)$ | $199/2$ | 25 | 6 |
+
+Only at $(71,57)$ use the
+[marked tangent comparison](deep_cut_72.md#a-spectral-estimate-using-the-marked-tangents)
+with 75 in place of 81. In the five-step grid calculation the
+equal positive jumps $(1,1),(2,2)$ together occur at most three
+times per exterior point. Indeed on each such open gap the
+two increasing tracks have equal signed group speeds somewhere,
+by the mean value theorem with the same grid spacing. As in
+[the depressed cubic argument](path-bounds.md#simultaneous-occupancy-on-the-two-components),
+the invariant differential in a pencil chart is a common multiple
+of $dt/F_y$. Equality at two distinct real roots forces them to be
+opposites in the depressed coordinate, hence the third root is zero.
+The nonzero binary cubic constant term has at most three projective
+zeros. The open gaps are disjoint. The argument also applies on
+the compact smooth locus with a solitary node since its two
+nonreal branches cannot occur inside a three-real-root interval.
+The previous bounds allowed three equal gaps of each type, so
+the doubled saving drops by at least six, from 60 to 54.
+This gives $10T_X\le h+75+D_X$ with marked tangent count $D_X$.
+The independent check tries every total tangent count from zero
+through $u$ at each ordered chord count.
+
+In all three cases defect degrees are even. Let $s$ count omitted
+points and $\pi$ round up to even. The degree lower bound
+$\pi(b+1-c)$ on each omission implies
+$$s\pi(b+1-c)-\binom{s}{2}\le f$$
+by counting distinct defective pairs incident to these points.
+The surviving values satisfy $2s<a_0=m-2c-g$. Hence each endpoint
+has at least $v_0=a_0-2s$ representatives. With larger pivot bound
+$t$ and outside lower bound $z$ as in the angular argument, put
+$$w=\min\left(t,c+2\left\lfloor
+ \frac{2f-v_0\pi(t-c)-s\pi(z)}{2v_0}\right\rfloor\right).$$
+This bounds the other pivot since the two endpoint fibres and
+omissions are disjoint. The common-partner test now uses
+$m-t-w-2s$ in place of $m-2t-2s$. The check still requires this
+number to exceed $s$ before identifying the common label.
+
+When the common label is an endpoint, put it at zero. Write
+$A,B$ for the endpoint sizes at $0,L$ and $r=m-s-A-B$.
+If the chosen pivot at $L$ has failure bound $c+e$, at least
+$q=[B-c-e]_+$ of its partners at $L$ complete to distinct
+omitted points of label $-L$. Select $q$ such points. If $3L=0$
+then the character sum on these three groups has squared modulus
+$A^2+B^2+q^2-AB-Aq-Bq$. Adding the other points increases the
+modulus by at most $r+s-q$. When this cannot reach $R$, we have
+$3L\ne0$. In a success with a zero-label partner and an omitted
+point the third point must also be omitted. Both omissions cannot
+be among the selected $q$, since that would require $-2L=L$.
+Thus at most $2s(s-q)$ ordered omission pairs can supply such
+successes. This gives at least $[s(A-k)-2s(s-q)]_+$ distinct
+defective cross pairs between omissions and the zero fibre.
+Use the stronger of this and the original bound, retaining the
+disjoint intermediate and opposite-endpoint charges.
+
+## Replay
+
+From the research directory, after the existing label allocations
+and the 72+ checks, run
+
+```text
+python -B triples/verify_frontier60.py
+```
+
+The [local generator](polyfan_side.py) checks 164,616 inequalities.
+The [orientation replay](polyfan_side_audit.py) checks 1,594,296.
+Each also checks 79,440 high-line inequalities. The
+[range check](frontier60.py) uses [the angular scan](deep_cut_64.py)
+and [the independent heavy-count enumeration](audit_fibre.py).
+They cover 124 angular pairs with 1,642 surviving arc cases before
+the endpoint and interior tests. The independent enumeration
+checks 24,471 ordered chord counts and 26,342 tangent counts.
+These are arithmetic checks under the stated geometry and incidence
+hypotheses. The corresponding real-plane reduction and these new
+numerical steps have not been formalized in Lean.
