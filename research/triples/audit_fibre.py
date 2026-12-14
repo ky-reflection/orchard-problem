@@ -37,6 +37,7 @@ def verify(n, m, counts, parameters=None):
         check(60 <= n <= 71 and k >= 3 and m - 1 >= 48)
     else:
         check(m - 1 >= 59)
+    matching = parameters is not None and (n, m) in ((64, 51), (68, 54))
     sharp = parameters is not None and (n, m) in ((61, 50), (69, 56), (71, 57))
     if sharp:
         check(ep == 0)
@@ -97,7 +98,7 @@ def verify(n, m, counts, parameters=None):
             saving = sum(3 * (j - 1) * (5 - j) for j in range(2, 5))
             order = F(5 * B, k) - 2 * saving - 3 * (10 - (n < 80))
             check(order > u and g >= 0)
-            if sharp and n == 71:
+            if matching or (sharp and n == 71):
                 # Enumerate every total number of marked tangencies.
                 order += 12
                 for tangents in range(u + 1):
@@ -171,6 +172,11 @@ def verify(n, m, counts, parameters=None):
                                         - 2 * s * (s - required)
                                         + r * max(0, A - k - r),
                                     )
+                        if matching:
+                            missing = B * (B - 1) // 2 - (n - inside) * (B // 2)
+                            spare = G - max(2 * missing, B * parity(u))
+                            check(max(A, cross) + max(cross, s * parity(z) + r) > spare)
+                            continue
                         if 2 * cross + B * parity(u) > G:
                             continue
                         counts["rigid"] += 1

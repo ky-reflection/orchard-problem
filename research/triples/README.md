@@ -22,7 +22,8 @@ labels require mathematical review. The [real construction](cubic.md) now has an
 [unconditional Lean proof](../../Orchard/Lower.lean). The
 [chord and class bounds](middle60.md) cover eighteen middle cases
 at 69–71, including [seven at 70](even70.md). Each size from
-60 through 68 still has open cases.
+60 through 68 still has open cases. The [oval and endpoint
+estimates](oval68.md) leave only $45\le m\le53$ at 68.
 
 ## Formalization and independent lemmas
 

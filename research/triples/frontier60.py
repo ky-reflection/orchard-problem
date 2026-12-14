@@ -13,6 +13,7 @@ import audit_fibre
 import deep_cut_64 as large
 import descent72 as calc
 import middle60
+import oval68
 import polyfan_side as side
 import side_boxes
 import polyfan_flex_boxes as marked
@@ -24,16 +25,16 @@ BANDS = {
     61: (23, 23, 23, 50),
     62: (23, 23, 23, 50),
     63: (26, 26, 26, 52),
-    64: (25, 25, 25, 52),
+    64: (25, 25, 25, 51),
     65: (25, 25, 25, 53),
-    66: (33, 35, 43, 53),
+    66: (33, 35, 45, 53),
     67: (28, 28, 28, 55),
-    68: (32, 34, 41, 55),
+    68: (32, 34, 44, 54),
     69: (37, 48, 50, 56),
     70: (35, 43, 48, 56),
     71: (35, 47, 50, 57),
 }
-ISOLATED = {63: 35, 67: 37, 68: 43}
+ISOLATED = {63: (34, 35), 67: (36, 37, 38, 39, 40)}
 DEN, TABLE = side.read()
 STATS = Counter()
 # Sixteenths at lambda=3/2, checked with the small marked boxes.
@@ -75,6 +76,7 @@ def demand(n):
 def charges(n, a, U):
     if a < 22 or U < 0:
         return (0,) * len(DEN)
+    U = min(U, audit.K(n, a))
     values = calc.cost(n, a, U)
     rates = {}
     for i, p in enumerate(calc.P[:-1]):
@@ -89,7 +91,8 @@ def charges(n, a, U):
             return SMALL[a][calc.P.index(p)]
         return min(rates[p] + 144, max(0, rates[48] + 144 - 24 * (p - 48)))
 
-    return tuple(fee(*col) for col in side.COLUMNS)
+    prices = tuple(fee(*col) for col in side.COLUMNS)
+    return oval68.refine(n, a, U, prices, side.COLUMNS)
 
 
 def cover(n, m, a, top, lo, hi):
@@ -176,6 +179,9 @@ def cover(n, m, a, top, lo, hi):
 
 
 def exclude(n, m, a, top, lo, hi):
+    if (n, m, a) in ((68, 44, 33), (66, 45, 30)) and lo == hi:
+        check(top < 22)
+        return oval68.joint(n, m, a, lo, demand, charges)
     if cover(n, m, a, top, lo, hi):
         return True
     if lo == hi:
@@ -196,10 +202,17 @@ def lower(n):
         and 9 * n < 26**2
     )
     check(cover(n, 0, 0, first, 0, 0), n, first)
-    extra = [ISOLATED[n]] if n in ISOLATED else []
+    extra = ISOLATED.get(n, ())
     check(all(two < m < arc for m in extra))
     for m in [*range(first + 1, two + 1), *extra]:
         U = min(audit.path.pure(m), audit.K(n, m)) // 6
+        if (n, m) == (66, 45):
+            check(
+                middle60.secondaries(n, m, charges, 0)
+                < demand(n)[1] - charges(n, m, 6 * U)[1]
+            )
+            check(exclude(n, m, 30, 18, 0, U))
+            continue
         top = min(m, n - m + 9)
         if m <= one:
             check(exclude(n, m, 0, top, 0, U), n, m)
@@ -225,19 +238,22 @@ def main():
             next(reader)
             == ["n", "first_open", "last_open", "excluded_inside", "covered", "open"]
         )
-        data = [tuple(map(int, row)) for row in reader]
+        data = [
+            (int(n), int(lo), int(hi), extra, int(done), int(left))
+            for n, lo, hi, extra, done, left in reader
+        ]
     check([r[0] for r in data] == list(range(60, 72)))
     for n, start, end, extra, done, left in data:
         first, arc = lower(n), first_large(n)
         interval = set(range(first, arc))
         removed = {m for size, m in middle60.ROWS if size == n}
-        if n in ISOLATED:
-            removed.add(ISOLATED[n])
+        removed.update(ISOLATED.get(n, ()))
         check(removed <= interval)
         remaining = sorted(interval - removed)
-        check(not extra or (extra in removed and start < extra < end))
+        gaps = set(map(int, extra.split("/"))) if extra != "0" else set()
+        check(all(h in removed and start < h < end for h in gaps))
         check((start, end) == ((remaining[0], remaining[-1]) if remaining else (0, 0)))
-        listed = [m for m in range(start, end + 1) if m != extra] if left else []
+        listed = [m for m in range(start, end + 1) if m not in gaps] if left else []
         check(remaining == listed)
         for m in range(arc, n):
             if n - m <= 2:
@@ -257,7 +273,7 @@ def main():
             start,
             "through",
             end,
-            f"except {extra}" if extra else "",
+            f"except {extra}" if gaps else "",
             flush=True,
         )
     for key in ("levels", "arcs", "sizes", "interior"):

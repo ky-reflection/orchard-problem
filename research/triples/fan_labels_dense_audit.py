@@ -245,7 +245,7 @@ def outside(N, x, count):
 
 
 def verify(n, m, single, pair, M, length=53, chord_cap=outside,
-           profile=None, omitted=(), omit_sums=()):
+           profile=None, omitted=(), omit_sums=(), split_prices=None):
     f = n - 4 - 2 * (n % 3 == 0)
     if omit_sums:
         path_prices(m, M, length - 1)
@@ -276,7 +276,15 @@ def verify(n, m, single, pair, M, length=53, chord_cap=outside,
 
     for N in range(4, m + 1):
         H = nominal(N) if (n - N) * (2 * N - n) <= 3 * N + f - n else 0
-        simple(H)
+        if H and split_prices is not None:
+            # Use actual circle labels when the isoperimetric estimate is loose.
+            from polyfan_flex_boxes import domains
+            rows = [tuple(cells) for kind, z, cells in domains(N)
+                    if kind == "circle" and z[0] == N]
+            check(len(rows) == N and all(priced(row, M) for row in rows),
+                  n, m, "circle price", N)
+        else:
+            simple(H)
         if large(H, m - N, 0):
             extra = separate(min(N + 1, m - N))
             check(not extra or H + extra <= pair, n, m, N, "circle")
@@ -319,7 +327,8 @@ def verify(n, m, single, pair, M, length=53, chord_cap=outside,
                     (i - a, i, i + a) for i in range(1, x - 1)
                     for a in range(3, N - 2) if (i - a) % 2 == parity
                 )
-                check(priced(cells, M), n, m, "split price", N, x, parity)
+                limit = split_prices.get((N, x), M) if split_prices else M
+                check(priced(cells, limit), n, m, "split price", N, x, parity)
             if large(w, s, 1):
                 more = repeat(min(s, N + 2 - x))
                 if same:

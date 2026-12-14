@@ -7,7 +7,7 @@ The cubic need not maximize the count.
 
 | $n$ | 64 | 65 | 66 | 67 | 68 | 69 | 70 | 71 |
 |---|---|---|---|---|---|---|---|---|
-| First $m$ | 52 | 53 | 53 | 55 | 55 | 57 | 56 | 58 |
+| First $m$ | 51 | 53 | 53 | 55 | 54 | 57 | 56 | 58 |
 
 ## At most two other originals
 
@@ -43,16 +43,22 @@ This proof does not require $m\ge70$.
 
 ## At least three other originals
 
-For the 85 pairs in the table with $k\ge3$, use the
+For the 87 pairs in the table with $k\ge3$, use the
 [angular calculation](fibres-75.md) with $M=2c+6$, $H=m-6$.
-Use $(3R,b)=(90,23)$ except at the following three pairs.
+Use $(3R,b)=(90,23)$ except at the following five pairs.
 
 | $(n,m)$ | $(3R,b)$ |
 |---|---|
 | $(64,52),(66,53)$ | $(87,22)$ |
 | $(71,58)$ | $(104,24)$ |
+| $(64,51)$ | $(84,21)$ |
+| $(68,54)$ | $(91,23)$ |
 
-Here $u=m-y\ge51$ after the smooth outlier step. This is
+In the final two rows use the [marked tangent estimate and endpoint
+matching test](oval68.md#matching-at-an-endpoint). The unmarked
+spectral calculation below suffices for the other rows.
+
+Here $u=m-y\ge50$ after the smooth outlier step. This is
 sufficient for the [grid argument](pencil-grid.md#a-finite-closed-grid)
 with $t=5$ since $3t\le u$.
 The same estimate $5B\le k(h+87)$ therefore holds.
@@ -82,7 +88,7 @@ additional stabilizer calculation. All interior cases also fail
 before any exceptional nonclosed-grid argument.
 
 Run `python -B triples/deep_cut_64.py`.
-It checks 288 reinsertion counts, 510 spectral endpoints, 8,476
-levels, 1,124 surviving arcs, 337 endpoint counts and 442 interior
+It checks 288 reinsertion counts, 522 spectral endpoints, 8,612
+levels, 1,154 surviving arcs, 499 endpoint counts and 1,006 interior
 counts.
 These local calculations depend on the stated geometric and group hypotheses.
