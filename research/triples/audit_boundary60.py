@@ -47,7 +47,7 @@ def boxes(rows):
         yield tuple(box), width
 
 
-def test(box, width, marks, limit, peaks=None):
+def test(box, width, marks, limit, peaks=None, report=None):
     # Bit masks of all unit neighbours. Read the two potential triangle
     # apices as intersections of these masks, even after site deletions.
     n = len(box)
@@ -89,7 +89,9 @@ def test(box, width, marks, limit, peaks=None):
                     and (adj[a] & adj[b] & keep).bit_count() == 1
                 ):
                     amount -= 3
-            if amount > limit:
+            if amount > limit and report is not None:
+                report(frozenset(p for j, p in enumerate(box) if keep >> j & 1))
+            elif amount > limit:
                 check(peaks is not None and amount == 132 and degree.count(5) == 6)
                 peaks.add(frozenset(p for j, p in enumerate(box) if keep >> j & 1))
             top = max(top, amount)
@@ -186,16 +188,18 @@ def packing(n):
     # after each addition, with an intersection deduction for full pairs.
     cols, den, t = read("boundary60.csv")
     check(cols == [(54, 5)])
-    defect = {60: 54, 62: 58, 65: 61}[n]
+    defect = {60: 54, 62: 58, 64: 60, 65: 61}[n]
     goal = (
         n * (n - 1)
         - 2 * defect
         - Fraction(t["X"][0] * defect + t["E"][0] * (4 * defect - 12), den[0])
     )
+    deduction = {60: 3, 62: 3, 64: 3, 65: 1}[n]
     for refined in (False, True):
         types = {
             60: [(26, 40, 54), (25, 8, 22)],
             62: [(25, 8, 22)],
+            64: [(27, 82, 132), (26, 54, 54), (25, 22, 22)],
             65: [(27, 128, 132), (26, 54, 54), (25, 22, 22)],
         }[n]
         states = {(0, 0, 27): 0}
@@ -208,15 +212,14 @@ def packing(n):
                         continue
                     for y in (0, 1):
                         h, b = size + m, full + y * (high > low)
-                        if load(n, h) + (1 if n == 65 else 3) * refined * comb(
-                            b, 2
-                        ) > 9 * comb(count, 2):
+                        loss = deduction * comb(b, 2) if refined else 0
+                        if load(n, h) + loss > 9 * comb(count, 2):
                             continue
                         fee = val + (high if y else low)
                         nxt[h, b, m] = max(fee, nxt.get((h, b, m), 0))
                         best = max(best, fee)
             states = nxt
-        check(best < 4 * (goal + 20 * (1 - refined)))
+        check(best < 4 * (goal + (70 if n == 64 else 20) * (1 - refined)))
         print("PASS forward boundary packing", n, refined, Fraction(best, 4), goal)
 
 

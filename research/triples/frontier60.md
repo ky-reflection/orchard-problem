@@ -12,7 +12,7 @@ $t_3\le\lfloor n(n-3)/6\rfloor+1$ must be in the last column.
 | 61 | 23 | | | [24](order61.md) | 50 | 25–49 |
 | 62 | 23 | | | [24](compact60.md), [25](boundary60.md) | 50 | 26–49 |
 | 63 | 26 | | 37 | [38–39](packing67.md) | 52 | 40–51 |
-| 64 | 25 | | | [26](compact60.md) | 51 | 27–50 |
+| 64 | 25 | | | [26](compact60.md), [27](pencil64.md) | 51 | 28–50 |
 | 65 | 25 | | | [26](compact60.md), [27](boundary60.md) | 53 | 28–52 |
 | 66 | 33 | 35 | [46](marks66.md) | [47](chords66.md) | 53 | 48–52 |
 | 67 | 28 | | [42](polyfan_rim.md) | [43](packing67.md) | 55 | 44–54 |
@@ -21,8 +21,8 @@ $t_3\le\lfloor n(n-3)/6\rfloor+1$ must be in the last column.
 | 70 | 35 | 43 | 48 | [49–55](even70.md) | 56 | None |
 | 71 | 35 | 47 | 50 | [51–56](middle60.md) | 57 | None |
 
-The [machine-readable ranges](frontier60.csv) count 643 covered
-and 155 open pairs, including formal sizes 1 through 11 in each
+The [machine-readable ranges](frontier60.csv) count 644 covered
+and 154 open pairs, including formal sizes 1 through 11 in each
 row. The fourth field lists excluded sizes within the open span,
 separated by slashes, with zero denoting an empty list.
 Zero open pairs are recorded with both endpoints zero. This
@@ -43,7 +43,14 @@ require at least four contributing nonfull rows of size 25.
 The [boundary degree calculation](boundary60.md) now excludes
 $(60,26),(62,25),(65,27)$. It counts edges with retained degrees
 $(3,3)$ or $(3,4)$ and compares nine-point pencils on the most
-expensive 27-circles.
+expensive 27-circles. At $(64,27)$ the [orders at both ends of a
+shared pair](pencil64.md) rule out seven and eight shared points
+between full 27-circles once high lines are excluded. For two rows
+above $41/2$ a comparison of mandatory triples also rules out nine.
+The resulting total is at most $337/2$, below demand by $484/181$.
+At $(60,27)$ the [mixed circle comparison](pencil64.md#restrictions-at-60)
+leaves 35 possible multisets of contributing row types in the
+relaxation, each with at most two 27-rows above $41/2$.
 
 The [endpoint and circle tests](marks66.md) close $(66,46)$.
 They also restrict the largest secondary size at $(68,46)$ to
