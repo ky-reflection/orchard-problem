@@ -5,9 +5,21 @@ Write `t3(n)` for the maximum number of lines containing exactly three of `n` di
 ## Proposed threshold and Lean verification
 
 The [current research draft](research/triples/README.md) proposes
-`t3(n) = floor(n(n-3)/6) + 1` for **every integer n ≥ 75**.
-The [Lean 4 theorem](research/triples/orchard_75.lean) excludes the
-specified numerical input on this entire range. This is a conditional
+`t3(n) = floor(n(n-3)/6) + 1` for **every integer n ≥ 68**.
+The [72–74 extension](research/triples/threshold-72.md) uses the flex
+price, a joint bound for two cubic curves and a separate packing
+estimate. Its [Python replay](research/triples/verify_72.py) checks
+the numerical implications under the stated geometric hypotheses.
+The [calculation at 60–71](research/triples/frontier60.md) covers
+69–71 using [chord and class bounds](research/triples/middle60.md)
+and [defect parity at 70](research/triples/even70.md). The
+[quadrilateral argument](research/triples/corner68.md) excludes
+738 triple lines at 68, giving the conditional maximum 737.
+The [replay](research/triples/verify_frontier60.py) leaves open
+cases at every size from 60 through 67.
+
+From 75 onward the [Lean 4 theorem](research/triples/orchard_75.lean) excludes the
+specified numerical input for every n ≥ 75. This is a conditional
 result. A real configuration violating the bound must first be shown
 to supply the input. The [audit guide](research/triples/geometry-audit.md)
 identifies the geometric, combinatorial and computational steps that
@@ -93,7 +105,7 @@ At 19 points the formula gives 51 and the maximum is 52. The least threshold for
 | [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md) | Verification commands, replay scope, and build steps |
 | [docs/REPRODUCE.txt](docs/REPRODUCE.txt) | Historical research log with commands run from `research/` |
 | [scripts/verify.py](scripts/verify.py) | Release verification script run from the repository root |
-| [research/triples/](research/triples/) | Proposed threshold 75, geometric derivations, Lean proofs and exact verification scripts |
+| [research/triples/](research/triples/) | Conditional threshold 68, geometric derivations, Lean proofs and exact verification scripts |
 | [research/triples/verify.py](research/triples/verify.py) | Finite checks, table reconstruction and reverse allocations |
 | [research/orchard_descent.lean](research/orchard_descent.lean) | Lean arithmetic for the proposed 574 threshold |
 | [docs/descent/](docs/descent/) | Derivations, assumptions and checks for the weighted incidence method |

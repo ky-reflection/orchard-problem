@@ -12,7 +12,7 @@ from math import ceil
 from audit_curve import maximum, check
 
 
-def verify(n, m, counts):
+def verify(n, m, counts, parameters=None):
     counts["sizes"] += 1
     k = n - m
     c = k + 1
@@ -31,12 +31,25 @@ def verify(n, m, counts):
             (79, 64): (109, 25),
         }.get((n, m), (104, 24))
         R = F(r, 3)
+    if parameters is not None:
+        r, b = parameters
+        R = F(r, 3)
+        check(60 <= n <= 71 and k >= 3 and m - 1 >= 48)
+    else:
+        check(m - 1 >= 59)
+    matching = parameters is not None and (n, m) in ((64, 51), (68, 54))
+    sharp = parameters is not None and (n, m) in ((61, 50), (69, 56), (71, 57))
+    if sharp:
+        check(ep == 0)
+        if n != 71:
+            M, H = 2 * c + 5, m - 5
+            a = m - M
     d = b + 1 - c
 
     def parity(x):
         return ep + 2 * ceil(F(x - ep, 2))
 
-    check(k >= 1 and 59 <= m - 1 and 0 < R < m - 1 and c <= b and 2 * b < H)
+    check(k >= 1 and 0 < R < m - 1 and c <= b and 2 * b < H)
     check(a > 2 and M < H <= m)
     if 2 * b**2 >= R**2:
         counts["extended arcs"] += 1
@@ -57,6 +70,11 @@ def verify(n, m, counts):
         check((m - s) * (m - 2 * s) > D)
         if s >= 2:
             check(s * (m - 2 * s - k) > f)
+        if sharp:
+            if s * parity(d) - s * (s - 1) // 2 > f:
+                continue
+            check(2 * s < a)
+            continue
         if 2 * s >= a:
             for t in range(c, b + 1):
                 if s * parity(d) + (m - s - 1) * ep + t - c <= G:
@@ -80,6 +98,17 @@ def verify(n, m, counts):
             saving = sum(3 * (j - 1) * (5 - j) for j in range(2, 5))
             order = F(5 * B, k) - 2 * saving - 3 * (10 - (n < 80))
             check(order > u and g >= 0)
+            if matching or (sharp and n == 71):
+                # Enumerate every total number of marked tangencies.
+                order += 12
+                for tangents in range(u + 1):
+                    actual = order - F(tangents, k)
+                    check(
+                        actual > u
+                        and (u - R) * u * (actual - u)
+                        >= (u + B + g - 2 * tangents) * actual
+                    )
+                    counts["tangents"] += 1
             bound = u - (u + B + g) * order / (u * (order - u))
             check(bound >= R, n, m, y, B, bound)
             counts["orders"] += 1
@@ -88,13 +117,18 @@ def verify(n, m, counts):
         q = t - c
         z = ceil(max(b + 1, min(H - t, 3 * t - 4 * t**3 / R**2))) - c
         for s in omitted:
+            if sharp and s * parity(d) - s * (s - 1) // 2 > f:
+                continue
             counts["levels"] += 1
             v0 = max(1, a - 2 * s)
             paid = (m - s - v0) * ep + v0 * parity(q) + s * parity(z)
             if paid > G:
                 continue
             counts["arcs"] += 1
-            h = m - 2 * (t + s)
+            other = t
+            if sharp:
+                other = c + max(x for x in range(q + 1) if paid + v0 * parity(x) <= G)
+            h = m - t - other - 2 * s
             check(s < h, n, m, t, s)
             v = max(h, v0)
             inside = m - s
@@ -120,6 +154,29 @@ def verify(n, m, counts):
                             if (A - B) ** 2 + (B - s) ** 2 + (s - A) ** 2 < 2 * R**2:
                                 allow = 0
                         cross = s * max(A - k - allow, 0) + r * max(A - k - r, 0)
+                        if sharp:
+                            required = B - c - u
+                            if required > s:
+                                continue
+                            if required > 0:
+                                tail = r + s - required
+                                norm2 = (
+                                    (A - B) ** 2
+                                    + (B - required) ** 2
+                                    + (required - A) ** 2
+                                )
+                                if tail < R and norm2 < 2 * (R - tail) ** 2:
+                                    cross = max(
+                                        cross,
+                                        s * (A - k)
+                                        - 2 * s * (s - required)
+                                        + r * max(0, A - k - r),
+                                    )
+                        if matching:
+                            missing = B * (B - 1) // 2 - (n - inside) * (B // 2)
+                            spare = G - max(2 * missing, B * parity(u))
+                            check(max(A, cross) + max(cross, s * parity(z) + r) > spare)
+                            continue
                         if 2 * cross + B * parity(u) > G:
                             continue
                         counts["rigid"] += 1

@@ -39,7 +39,7 @@ def transitions():
     return len(matrix)
 
 
-def verify(n, m, s, stats):
+def verify(n, m, s, stats, combined=None):
     L = 3 * (s - 1)
     k = n - m
     ell = n - s
@@ -61,17 +61,22 @@ def verify(n, m, s, stats):
         cross = u * (n - u) - (n - u) * (n - u - 1) - f
         sites = next(q for q in range(s, 4 * n) if 2 * k * ((q + 45) // 8) >= cross)
         lower.append(sites)
-    check(min(lower) == lower[-1] and 2 * min(lower) > L)
+    check(min(lower) == lower[-1] and 2 * min(lower) >= L)
     # Enumerate residues using both orientations. The second sum
     # is counted directly at its own indices rather than reflected.
     for q in range(min(lower), L + 1):
         for t in range(L - q + 1):
             stats["double"] += 1
             gap = (
-                needed(counts[t] + counts[t + q])
+                needed(sum(counts[i] for i in range(t % q, L + 1, q)))
                 - (m - s) * (s // 2)
                 - k * ((q + 45) // 8)
             )
+            if gap <= 0 and m > s:
+                # A smooth spare must supply a distinct unoccupied residue.
+                roots = Counter((t-i-j) % q for i, j in combinations(range(s), 2))
+                sizes = sorted((v for z, v in roots.items() if z >= s), reverse=True)
+                gap += (m-s) * (s//2) - sum(sizes[:m-s])
             check(gap > 0, n, m, s, t, q, gap)
             stats["double gap"] = min(stats.get("double gap", gap), gap)
 
@@ -94,6 +99,9 @@ def verify(n, m, s, stats):
             <= s + 1
         )
         gap = need - k * cap - (m - s) * smooth - (s + 1) // 2
+        if gap <= 0 and combined is not None:
+            gap += k * cap - combined(C, D, k)
+            stats["layer tests"] += 1
         check(gap > 0, n, m, t, gap)
         stats["single gap"] = min(stats.get("single gap", gap), gap)
         stats["active"] += 1

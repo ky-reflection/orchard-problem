@@ -1,18 +1,28 @@
-# The real orchard problem from 75
+# The real orchard problem and a conditional threshold of 68
 
 The proposed formula for the maximum number of lines containing
 exactly three points of an $n$-point real set is
 $$t_3(n)=\lfloor n(n-3)/6\rfloor+1.$$
 
-**Status.** [The numerical theorem](orchard_75.lean) holds for every
+**Status.** The [calculation at 60–71](frontier60.md) covers 68 through 71
+under the stated geometric assumptions. Together with the
+[conditional calculation at 72–74](threshold-72.md), this gives a
+continuous range beginning at 68. Run `python -B triples/verify_72.py`
+and then `python -B triples/verify_frontier60.py` from `research/`.
+
+[The numerical theorem](orchard_75.lean) holds for every
 integer $n\ge75$. Turning it into the real-plane result requires the
 geometric and combinatorial reduction. The
 [review guide](geometry-audit.md) gives the obligations and the limits of
 the verification. In particular the claims about the arrangement,
 projections on a real cubic and the interpretation of the integer
 labels require mathematical review. The lower bound comes from the
-[real construction](cubic.md). Neither the largest uncovered value
-74 nor the proposed optimal threshold is settled by this argument.
+[real construction](cubic.md). The
+[chord and class bounds](middle60.md) cover eighteen middle cases
+at 69–71, including [seven at 70](even70.md). The [quadrilateral
+test](corner68.md) closes the last seven cases at 68, giving
+$t_3(68)=737$ under the same reduction and the new corner lemma.
+Open cases remain at each size from 60 through 67.
 
 ## Alternative comparison from 75
 
@@ -45,6 +55,8 @@ are retained to allow separate checks.
 
 | Actual integer sizes | Derivation | Numerical entry | Every-size checks |
 |---|---|---|---|
+| 68–71 | [Population bounds](frontier60.md) and [the corner argument at 68](corner68.md) | Conditional Python replay | [Verifier](verify_frontier60.py) and [coverage](frontier60.csv) |
+| 72–74 | [Flex prices and joint cubic bounds](threshold-72.md) | Conditional Python replay | [Verifier](verify_72.py) and [audit](audit72.py) |
 | 75–79 | [Real path order, classes and overlap](threshold-75.md) | [75](orchard_75.lean) | [5 rows](every-path-n.csv), [16 middle cases](path_middle.csv) and [41 angular cases](audit_fibre.py) |
 | 80–89 | [Boundary curvature and angular fibres](threshold-80.md) | [80](orchard_80.lean) | [10 rows](every-curve-n.csv) and [17 angular cases](audit_fibre.py) |
 | 90–119 | [Sector completion and paired ears](threshold-90.md) | [90](orchard_90.lean) | [30 rows](every-close-n.csv) |
