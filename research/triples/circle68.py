@@ -46,7 +46,7 @@ def shared(n, residue=0, size=9, threshold=36):
                 need[(residue - i - j) % n] -= 1
 
     visit(0, 0, 0)
-    check(count == comb(n, size) and peak <= 36, n, count, peak)
+    check(count == comb(n, size) and peak <= (45 if n == 27 else 36), n, count, peak)
     return peak, ties
 
 

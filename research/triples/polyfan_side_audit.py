@@ -104,7 +104,9 @@ def rim_ordinary(w, sectors, data, valid):
         yield row
 
 
-def main(rim=False, double=False, half=False, compact=False, order=False):
+def main(
+    rim=False, double=False, half=False, compact=False, order=False, boundary=False
+):
     original = {
         key: getattr(direct, key)
         for key in (
@@ -127,6 +129,25 @@ def main(rim=False, double=False, half=False, compact=False, order=False):
             corners(data, word, bits, fail)
             if rim:
                 rim_regular(data, word, labels, opposite, fail)
+            if boundary:
+                # At a single flag, count the two endpoint runs from the
+                # adjacent flags and the tag for the end under consideration.
+                for i, j in direct.pairs(word):
+                    if flags[i] != 1:
+                        continue
+                    runs = []
+                    for k, other in ((i, flags[i - 1]), (j, flags[j])):
+                        if labels[k] == "4":
+                            runs.append(2)
+                        elif other == 1:
+                            runs.append(5)
+                        else:
+                            runs.append(4 if labels[k] == "5" else 3)
+                    low, high = sorted(runs)
+                    if low == 2 and high >= 4:
+                        data["restore"] += high + 1
+                    elif low == 3 and high <= 4:
+                        data["restore"] += 3
             for i, j in direct.pairs(word):
                 if flags[i] == 1 and (labels[i] == "4") != (labels[j] == "4"):
                     live = j if labels[i] == "4" else i
@@ -161,6 +182,8 @@ def main(rim=False, double=False, half=False, compact=False, order=False):
             regular_rays = sum(n for k, n in data.items() if k.startswith("e"))
             if regular_rays == 3 and data["E"] < 2:
                 data["+flex"] -= 1
+        if boundary and kind == "R":
+            kwargs["base"] += Fraction(data.pop("restore", 0), 4)
         if half and kind == "R":
             # The independent orientation check subtracts 3 per medium
             # incidence at P=48. Restore half a unit of each deduction.
@@ -169,7 +192,9 @@ def main(rim=False, double=False, half=False, compact=False, order=False):
 
     try:
         columns, direct.DEN, direct.TABLE = read(
-            "order61.csv"
+            "boundary60.csv"
+            if boundary
+            else "order61.csv"
             if order
             else "compact60.csv"
             if compact
@@ -217,3 +242,4 @@ if __name__ == "__main__":
     main(rim=True, half=True)
     main(rim=True, compact=True)
     main(rim=True, order=True)
+    main(rim=True, boundary=True)

@@ -10,6 +10,7 @@ from pathlib import Path
 
 import audit72 as audit
 import audit_fibre
+import boundary60
 import chords66
 import circle68
 import compact60
@@ -31,12 +32,12 @@ from audit_120 import check
 
 # Last unremoved, last one-row, last prefix, first angular.
 BANDS = {
-    60: (24, 24, 25, 49),
+    60: (24, 24, 26, 49),
     61: (23, 23, 24, 50),
-    62: (23, 23, 24, 50),
+    62: (23, 23, 25, 50),
     63: (26, 26, 39, 52),
     64: (25, 25, 26, 51),
-    65: (25, 25, 26, 53),
+    65: (25, 25, 27, 53),
     66: (33, 35, 47, 53),
     67: (28, 28, 43, 55),
     68: (32, 34, 46, 54),
@@ -260,8 +261,11 @@ def lower(n):
             continue
         if compact60.LIMITS.get(n) == m:
             compact60.verify(n, m)
+            continue
+        if boundary60.LIMITS.get(n) == m:
             if n == 62:
-                support25.verify()  # Necessary only. Keep 25 open.
+                support25.verify()  # Replay the earlier necessary condition.
+            boundary60.verify(n, m)
             continue
         if (n, m) in ((63, 38), (63, 39), (67, 43), (68, 46)):
             check(
