@@ -15,9 +15,19 @@ from audit_120 import check
 
 # piece limit for the ordinary cases, two-class size limit
 LIMITS = {
+    (68, 46): (504, 195),
+    (68, 29): (60, 66),
+    (67, 43): (390, 190),
+    (67, 31): (102, 80),
     (68, 45): (462, 180),
     (68, 32): (108, 87),
     (68, 31): (102, 80),
+    (66, 46): (504, 195),
+    (66, 29): (60, 66),
+    (66, 28): (48, 60),
+    (67, 42): (336, 178),
+    (67, 34): (144, 105),
+    (67, 33): (120, 100),
     (67, 41): (324, 165),
     (67, 35): (162, 111),
     (63, 36): (186, 119),
@@ -37,6 +47,42 @@ def profile(degrees):
     return sum(degrees) // 3, sum(sorted(degrees)[:-9])
 
 
+def models(m, base):
+    triples = defaultdict(list)
+    for a, b, c in combinations(range(m), 3):
+        triples[a + b + c].append((a, b, c))
+    for t, rows in triples.items():
+        cells = tuple(
+            (c, b, a)
+            for a, b, c in rows
+            if 0 < a and c < m - 1 and min(b - a, c - b) >= 3
+        )
+        M = price(cells, base)
+        if M > base:
+            degree = Counter(i for row in rows for i in row)
+            yield "rank", t, M, *profile([degree[i] for i in range(m)])
+    for x in range(4, m // 2 + 1):
+        N = m - x
+        M = base
+        for parity in (0, 1):
+            cells = tuple(
+                (i - a, i, i + a)
+                for i in range(1, x - 1)
+                for a in range(3, N - 2)
+                if (i - a) % 2 == parity
+            )
+            M = price(cells, M)
+        if M > base:
+            for shift in (0, 1):
+                deg = [0] * m
+                for a, b in combinations(range(N), 2):
+                    i = (shift - a - b) % N
+                    if i < x:
+                        for j in (a, b, N + i):
+                            deg[j] += 1
+                yield "split", (N, x), M, *profile(deg)
+
+
 @cache
 def exceptions(n, m):
     base, S = LIMITS[n, m]
@@ -53,42 +99,12 @@ def exceptions(n, m):
     for (N, _), M in limits.items():
         if M > base:
             options.add((M, (N * (N - 3) + 5) // 6, 0))
-    sums = []
-    triples = defaultdict(list)
-    for a, b, c in combinations(range(m), 3):
-        triples[a + b + c].append((a, b, c))
-    for t, rows in triples.items():
-        cells = tuple(
-            (c, b, a)
-            for a, b, c in rows
-            if 0 < a and c < m - 1 and min(b - a, c - b) >= 3
-        )
-        M = price(cells, base)
-        if M > base:
-            sums.append(t)
-            degree = Counter(i for row in rows for i in row)
-            options.add((M, *profile([degree[i] for i in range(m)])))
-    for x in range(4, m // 2 + 1):
-        N = m - x
-        M = base
-        for parity in (0, 1):
-            cells = tuple(
-                (i - a, i, i + a)
-                for i in range(1, x - 1)
-                for a in range(3, N - 2)
-                if (i - a) % 2 == parity
-            )
-            M = price(cells, M)
-        if M > base:
-            limits[N, x] = M
-            for shift in (0, 1):
-                deg = [0] * m
-                for a, b in combinations(range(N), 2):
-                    i = (shift - a - b) % N
-                    if i < x:
-                        for j in (a, b, N + i):
-                            deg[j] += 1
-                options.add((M, *profile(deg)))
+    length = m - int((n, m) == (67, 42))
+    for size in range(length, m + 1):
+        for kind, label, M, t, g in models(size, base):
+            if kind == "split":
+                limits[label] = M
+            options.add((M, t, g))
     # The two-class test must also include the exceptional full sums.
     dense.verify(n, m, 300, S, 1000, m, middle60.chords)
     dense.verify(
@@ -97,9 +113,11 @@ def exceptions(n, m):
         300,
         S,
         base,
-        m,
+        length,
         middle60.chords,
-        omit_sums=tuple(sums),
+        # Every rank sum at length through m was checked separately
+        # above. The dense verifier still checks all shorter paths.
+        omit_sums=tuple(range(3 * m)),
         split_prices=limits,
     )
     return sorted(options)
@@ -120,7 +138,13 @@ def offers(n, m):
     pairs = audit.path.full(n, m)[idx] // 16
     if pairs and m > audit.path.circle(n):
         pairs = min(pairs, oval68.pair(n, m)[idx] // 16)
-    ans = [(0, 0, pairs)]
+    ans = []
+    if pairs:
+        # Every pair on the oval completes on the pseudoline grid.
+        N = m // 2
+        t = N * (N - 1) // 2
+        if t <= upper:
+            ans.append((t, 3 * t - 9 * (N - 1), pairs))
     for u in range(upper + 1):
         h = min(m, audit.path.circle(n), max(12, (3 + isqrt(9 + 24 * u)) // 2))
         # Removing nine points can lose at most nine maximum degrees.
@@ -157,9 +181,14 @@ def bound(n, m, a):
 
 
 TARGETS = {
-    (63, 36, 36): 402,
+    (63, 36, 36): 396,
     (63, 37, 34): 402,
     (63, 37, 35): 402,
+    (66, 46, 28): 600,
+    (67, 43, 31): 528,
+    (68, 46, 29): 612,
+    (67, 42, 33): 534,
+    (67, 42, 34): 540,
     (67, 41, 35): 540,
     (68, 45, 31): 606,
     (68, 45, 32): 612,

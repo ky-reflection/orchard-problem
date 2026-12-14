@@ -2,7 +2,8 @@
 
 Use the hypotheses of the [60 through 71 calculation](frontier60.md).
 The extra exclusions for $(n,m)$ are $27$ through $33$ and $36,37$
-at 63, $29$ through $35$ and $41$ at 67, and $45$ at 68.
+at 63, $29$ through $35$ and $41,42$ at 67, and $45$ at 68.
+The [endpoint calculation](marks66.md) adds $46$ at 66.
 Here $m$ counts smooth originals on a largest integral cubic.
 The numerical implications remain conditional on the geometric inputs.
 
@@ -38,8 +39,8 @@ The [generator](polyfan_rim.py) checks the [prices](polyfan_rim.csv)
 using integer arithmetic. The earlier Euler, curvature and high-line
 payments still apply. With $f=n-4-2[3\mid n]$ the demand is
 $n(n-1)-(2+X+4E)f+12E$ as before. Use the larger valid demand at
-each column. At $P=48$ it is $6899/16,8973/16,7565/12$ respectively
-for $n=63,67,68$.
+each column. At $P=48$ it is $6899/16,622,8973/16,7565/12$ respectively
+for $n=63,66,67,68$.
 
 For instance, at 68 the abstract six sizes $45,25,24,24,24,24$
 have total marked allowance at $P=49$ at most
@@ -53,7 +54,7 @@ Keep the common parameter $t$ and primary nominal interval of the
 [range calculation](frontier60.md#removing-a-prefix-of-rows).
 For a fixed primary nominal count where the comparison fails,
 branch on the next largest secondary size down to $b=24,25,22$
-at $n=63,67,68$ respectively. Include one final branch with all
+at $n=63,67,68$ respectively, lowering $b$ to 24 at $(67,42)$. Include one final branch with all
 remaining sizes below $b$. In each removal charge the row using
 its own joint bound against the primary. Decrease the remaining
 size ceiling to this row's size, retaining ties. The global bound
@@ -82,7 +83,7 @@ size $i\le9$, and nominal triple counts $u,v$. A nominal triple
 contains three members of the set, allowing other originals on
 its line. Always use the [joint bound](threshold-72.md#splitting-the-primary-count)
 $$6(u+v)\le K(n,m)+3i(a-i)+i(i-1).$$
-In the six rows below every third set has at most
+In the rows below every third set has at most
 $n-m-a+27<22$ points by inclusion-exclusion.
 
 When $m+a=n+9$ the intersection has size nine and the union is
@@ -125,8 +126,12 @@ in steps of six until the test passes.
 
 * On a path of full length $s$ at literal sum $t$, use all triples
   of distinct ranks in $[0,s-1]$ summing to $t$. Additional sums
-  modulo a finite order can only add nominal triples. Check shorter
-  paths separately through length $s-1$.
+  modulo a finite order can only add nominal triples. At $(n,s)=(67,42)$ also
+  enumerate length 41 with the same rule. A point outside the
+  segment can only add triples and has forced degree zero in this
+  count. Check every shorter path separately. For this row enumerate
+  the splits on 41 points as well as those on 42. The unconditional
+  two-class check still uses all 42 points.
 * On a split with oval size $N$ and path length $l=s-N$, use all
   pairs $a<b$ on the oval completing at path index
   $(\sigma-a-b)\bmod N<l$. These are forced by the
@@ -145,6 +150,11 @@ with nominal budget $u$, circle ceiling restricted by $N(N-3)\le6u$
 and the two-class limit $S$. For sizes through 35 intersect this
 with the earlier box bound. Price the complete pair separately,
 using the [oval restriction](oval68.md) when applicable.
+In the complete mixed pair $s=2N$, all $T=\binom N2$ oval pairs
+complete on the pseudoline. Each oval degree in this family is
+$N-1$ and each pseudoline degree is at most $\lfloor N/2\rfloor$.
+Thus retain the budget $T$ and exclusive degree at least
+$3T-9(N-1)$ even when more triples are possible.
 
 For each row retain triples of nominal count, exclusive degree
 lower bound and unmarked price. An entry can be dropped if another
@@ -154,12 +164,17 @@ are forced as above, (1). Add nine per curve for marks.
 
 | $n$ | $m$ | $a$ | Unmarked sum | With marks | Demand |
 |---:|---:|---:|---:|---:|---:|
-| 63 | 36 | 36 | 402 | 420 | $6899/16$ |
+| 63 | 36 | 36 | 396 | 414 | $6899/16$ |
 | 63 | 37 | 34 | 402 | 420 | $6899/16$ |
 | 63 | 37 | 35 | 402 | 420 | $6899/16$ |
+| 66 | 46 | 28 | 600 | 618 | 622 |
 | 67 | 41 | 35 | 540 | 558 | $8973/16$ |
+| 67 | 42 | 33 | 534 | 552 | $8973/16$ |
+| 67 | 42 | 34 | 540 | 558 | $8973/16$ |
+| 67 | 43 | 31 | 528 | 546 | $8973/16$ |
 | 68 | 45 | 31 | 606 | 624 | $7565/12$ |
 | 68 | 45 | 32 | 612 | 630 | $7565/12$ |
+| 68 | 46 | 29 | 612 | 630 | $7565/12$ |
 
 ### Replay
 

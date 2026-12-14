@@ -10,9 +10,11 @@ from pathlib import Path
 
 import audit72 as audit
 import audit_fibre
+import circle68
 import deep_cut_64 as large
 import descent72 as calc
 import exclusive68
+import marks66
 import middle60
 import oval68
 import polyfan_flex_boxes as marked
@@ -29,8 +31,8 @@ BANDS = {
     63: (26, 26, 37, 52),
     64: (25, 25, 25, 51),
     65: (25, 25, 25, 53),
-    66: (33, 35, 45, 53),
-    67: (28, 28, 41, 55),
+    66: (33, 35, 46, 53),
+    67: (28, 28, 42, 55),
     68: (32, 34, 45, 54),
     69: (37, 48, 50, 56),
     70: (35, 43, 48, 56),
@@ -73,7 +75,7 @@ def demand(n):
         for d, x, e in zip(DEN, TABLE["X"], TABLE["E"], strict=True)
     ]
 
-    if n in (63, 67, 68):
+    if n in (63, 66, 67, 68):
         for col, d, x, e in zip(rim.COLUMNS, RIM_DEN, RIM["X"], RIM["E"], strict=True):
             i = side.COLUMNS.index(col)
             values[i] = max(
@@ -202,7 +204,7 @@ def cover(n, m, a, top, lo, hi, tail=()):
 def extend(n, m, a, top, u, tail=()):
     # Split only unresolved singleton budgets. The last branch leaves
     # every smaller size in the simultaneous incidence test.
-    bottom = {63: 24, 67: 25, 68: 22}[n]
+    bottom = 24 if (n, m) == (67, 42) else {63: 24, 67: 25, 68: 22}[n]
     k = n - m
     check(9 * k <= 13 * m)
     prefix = ((a,) if a else ()) + tail
@@ -247,6 +249,9 @@ def lower(n):
     check(cover(n, 0, 0, first, 0, 0), n, first)
     for m in range(first + 1, two + 1):
         U = min(audit.path.pure(m), audit.K(n, m)) // 6
+        if (n, m) == (66, 46):
+            marks66.verify(demand, charges)
+            continue
         if (n, m) == (66, 45):
             check(
                 middle60.secondaries(n, m, charges, 0)
@@ -274,6 +279,8 @@ def main():
     audit.weights()
     small_check()
     middle60.verify(demand, charges)
+    check(rim.COLUMNS[2] == side.COLUMNS[5] == (50, 3))
+    circle68.verify(demand, charges, exclude, RIM_DEN, RIM)
     angular, independent = Counter(), Counter()
     total = 0
     with Path(__file__).with_suffix(".csv").open(encoding="ascii") as source:

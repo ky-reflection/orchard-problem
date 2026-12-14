@@ -8,6 +8,7 @@ import audit72 as audit
 import exclusive68 as ex
 import frontier60 as frontier
 from audit_120 import check
+from side_boxes_audit import masks
 
 
 @cache
@@ -83,13 +84,24 @@ def check_degrees(m):
 @cache
 def budgets(n, m):
     check_degrees(m)
+    if (n, m) == (67, 42):
+        check_degrees(41)
     _, S = ex.LIMITS[n, m]
     upper = min(audit.K(n, m), audit.path.pure(m)) // 6
     idx = audit.labels.PRICES.index(48)
     pair = audit.path.full(n, m)[idx] // 16
     if pair and m > audit.path.circle(n):
         pair = min(pair, ex.oval68.pair(n, m)[idx] // 16)
-    out = [(0, 0, pair)]
+    out = []
+    if pair:
+        N = m // 2
+        for t in (0, 1):
+            counts = Counter()
+            for i, j in combinations(range(N), 2):
+                counts.update((i, j, N + (t - i - j) % N))
+            degrees = sorted(counts[j] for j in range(m))
+            if sum(degrees) <= 3 * upper:
+                out.append((sum(degrees) // 3, sum(degrees[:-9]), pair))
     for u in range(upper + 1):
         h = max(
             a
@@ -106,7 +118,66 @@ def budgets(n, m):
     return out
 
 
+def peaks():
+    # Rebuild endpoint thresholds with the forward class calculation.
+    for m, h, S, U, caps in (
+        (46, 34, 195, 265, (534, 540)),
+        (46, 35, 195, 264, (534, 540)),
+        (46, 34, 195, 241, (516, 522)),
+        (29, 28, 66, 125, (66, 72)),
+        (29, 29, 66, 126, (84,)),
+    ):
+        for M in caps:
+            check(prices(m, h, S, M)[U] <= M, m, h, U, M)
+
+    seen = Counter()
+    for kind, label, cells in ex.boxes.domains(29):
+        if (kind, label) not in (
+            ("rank", 42),
+            ("split", (11, 18, 0)),
+            ("split", (11, 18, 1)),
+        ):
+            continue
+        A, B, C = sorted((list(masks(col)) for col in zip(*cells)), key=len)
+        for a, X in A:
+            for b, Y in B:
+                if (X & Y).bit_count() < 51:
+                    continue
+                for c, Z in C:
+                    mask = X & Y & Z
+                    v = mask.bit_count()
+                    if v < 51 or v < 2 * (a + b + c) + 1:
+                        continue
+                    check((v, a + b + c) == (55, 27))
+                    sites = [p for i, p in enumerate(cells) if mask >> i & 1]
+                    five = [
+                        p
+                        for p in sites
+                        if sum(
+                            sum(abs(x - y) for x, y in zip(p, q)) == 2 for q in sites
+                        )
+                        == 5
+                    ]
+                    check(len(five) == 4)
+                    if kind == "rank":
+                        check(
+                            sorted(
+                                x
+                                for p in five
+                                for x in p
+                                if max(set(p) - {x}) - min(set(p) - {x}) == 4
+                            )
+                            == [4, 6, 22, 24]
+                        )
+                    else:
+                        check({p[0] for p in five} == {4, 6})
+                    seen[kind] += 1
+    check(seen == {"rank": 1, "split": 1})
+    print("PASS independent endpoint boxes and class ceilings")
+
+
 def main():
+    peaks()
     for (n, m, a), expected in ex.TARGETS.items():
         # At most nine common points. Test each possible intersection.
         best = 0

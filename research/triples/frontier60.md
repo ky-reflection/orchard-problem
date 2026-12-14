@@ -14,20 +14,25 @@ $t_3\le\lfloor n(n-3)/6\rfloor+1$ must be in the last column.
 | 63 | 26 | | 37 | | 52 | 38–51 |
 | 64 | 25 | | | | 51 | 26–50 |
 | 65 | 25 | | | | 53 | 26–52 |
-| 66 | 33 | 35 | 45 | | 53 | 46–52 |
-| 67 | 28 | | 41 | | 55 | 42–54 |
+| 66 | 33 | 35 | [46](marks66.md) | | 53 | 47–52 |
+| 67 | 28 | | [42](polyfan_rim.md) | | 55 | 43–54 |
 | 68 | 32 | 34 | 45 | | 54 | 46–53 |
 | 69 | 37 | 48 | 50 | [51–55](middle60.md) | 56 | None |
 | 70 | 35 | 43 | 48 | [49–55](even70.md) | 56 | None |
 | 71 | 35 | 47 | 50 | [51–56](middle60.md) | 57 | None |
 
-The [machine-readable ranges](frontier60.csv) count 628 covered
-and 170 open pairs, including formal sizes 1 through 11 in each
+The [machine-readable ranges](frontier60.csv) count 630 covered
+and 168 open pairs, including formal sizes 1 through 11 in each
 row. The fourth field lists excluded sizes within the open span,
 separated by slashes, with zero denoting an empty list.
 Zero open pairs are recorded with both endpoints zero. This
 extends the continuous conditional range to 69. An open pair need
 not correspond to a configuration.
+
+The [endpoint and circle tests](marks66.md) close $(66,46)$.
+They also restrict the largest secondary size at $(68,46)$ to
+$24,25,30,31$. At $(67,43)$ the [two-curve test](polyfan_rim.md)
+excludes size 31. Both partially treated pairs still count as open.
 
 ## Sharing the quadrilateral payment
 
@@ -158,8 +163,8 @@ by inclusion-exclusion and three pairwise intersections of size
 at most nine. This works also for ties. For the multiset $L$ of
 removed sizes the residual capacity is
 $$B(t)=n-t^2/9-\sum_{x\in L}(x-t)^2/(x-9).$$
-At 63, 67 and 68 use the stronger marked demands from
-[matching around ordinary vertices](polyfan_rim.md). For the six
+At 63, 66, 67 and 68 use the stronger marked demands from
+[matching around ordinary vertices](polyfan_rim.md). For the listed
 large secondaries in that note use its exclusive pair test. For
 unresolved singleton budgets continue removing the next largest
 size as described there. All removed sizes exceed $t$. Use the
