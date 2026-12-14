@@ -6,23 +6,23 @@ family. Under the geometric inputs of [the 72 calculation](threshold-72.md)
 and the refinements below, a violation of
 $t_3\le\lfloor n(n-3)/6\rfloor+1$ must be in the last column.
 
-| $n$ | No removal through | One removal through | Two removals through | Additional exclusion | Large cubic from | Still open |
+| $n$ | No removal through | One removal through | Prefix test through | Additional exclusion | Large cubic from | Still open |
 |---:|---:|---:|---:|---:|---:|---|
 | 60 | 24 | | | | 49 | 25–48 |
 | 61 | 23 | | | | 50 | 24–49 |
 | 62 | 23 | | | | 50 | 24–49 |
-| 63 | 26 | | | 34–35 | 52 | 27–33, 36–51 |
+| 63 | 26 | | 37 | | 52 | 38–51 |
 | 64 | 25 | | | | 51 | 26–50 |
 | 65 | 25 | | | | 53 | 26–52 |
 | 66 | 33 | 35 | 45 | | 53 | 46–52 |
-| 67 | 28 | | | 36–40 | 55 | 29–35, 41–54 |
-| 68 | 32 | 34 | 44 | | 54 | 45–53 |
+| 67 | 28 | | 41 | | 55 | 42–54 |
+| 68 | 32 | 34 | 45 | | 54 | 46–53 |
 | 69 | 37 | 48 | 50 | [51–55](middle60.md) | 56 | None |
 | 70 | 35 | 43 | 48 | [49–55](even70.md) | 56 | None |
 | 71 | 35 | 47 | 50 | [51–56](middle60.md) | 57 | None |
 
-The [machine-readable ranges](frontier60.csv) count 610 covered
-and 188 open pairs, including formal sizes 1 through 11 in each
+The [machine-readable ranges](frontier60.csv) count 628 covered
+and 170 open pairs, including formal sizes 1 through 11 in each
 row. The fourth field lists excluded sizes within the open span,
 separated by slashes, with zero denoting an empty list.
 Zero open pairs are recorded with both endpoints zero. This
@@ -144,13 +144,13 @@ one piece with $j\ge15$. Indeed for $10\le j<15$ the grid
 inequality gives $D_{48}\le-6$ and the
 [zero-cost test](polyfan_flex.md#a-useful-zero-cost-test) applies.
 
-## Removing two rows
+## Removing a prefix of rows
 
 Retain the same [incidence parameter](threshold-282.md#incidence-bound-and-reserve)
 $t$ for all prices. The inequality implies $0\le t\le\sqrt{9n}<26$.
-Remove a largest row of size $m$ where indicated. In the two-row
-ranges, including the additional exclusions at 63 and 67, first cover the case
-where all other rows have size at most 25. Otherwise remove a
+Remove a largest row of size $m$ where indicated. In the prefix
+ranges first cover the case where all other rows have size at most
+25. Otherwise remove a
 second largest row of size $a\ge26$, for every possible
 $a\le\min(m,n-m+9)$. Any remaining size $h$ satisfies
 $$h\le\min(a,n-m-a+27)$$
@@ -158,7 +158,11 @@ by inclusion-exclusion and three pairwise intersections of size
 at most nine. This works also for ties. For the multiset $L$ of
 removed sizes the residual capacity is
 $$B(t)=n-t^2/9-\sum_{x\in L}(x-t)^2/(x-9).$$
-All removed sizes exceed $t$. Use the
+At 63, 67 and 68 use the stronger marked demands from
+[matching around ordinary vertices](polyfan_rim.md). For the six
+large secondaries in that note use its exclusive pair test. For
+unresolved singleton budgets continue removing the next largest
+size as described there. All removed sizes exceed $t$. Use the
 [joint nominal count](frontier71.md#joint-counts-below-half)
 against the primary for both the second row and every remaining
 row. Intersect every nominal ceiling with that row's own cut bound.
@@ -274,6 +278,7 @@ the endpoint and interior tests. The independent enumeration
 checks 25,323 ordered chord counts and 71,610 tangent counts.
 The [forward partition replay](audit_oval68.py) checks the additional
 class prices, grid counts and the two maximal-secondary comparisons.
-These are arithmetic checks under the stated geometry and incidence
-hypotheses. The corresponding real-plane reduction and these new
+The additional [local prices and two-curve checks](polyfan_rim.md)
+are included in the same replay. These are arithmetic checks under
+the stated geometry and incidence hypotheses. The corresponding real-plane reduction and these new
 numerical steps have not been formalized in Lean.

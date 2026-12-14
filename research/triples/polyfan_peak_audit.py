@@ -100,7 +100,7 @@ def good():
     return valid
 
 
-def ordinary():
+def ordinary(refine=None):
     # G, F, D and J give the exterior opposite an RR triangle.
     # T means a triangle with a nonregular neighbor, Q a failure.
     for w in product("RHX", repeat=4):
@@ -155,7 +155,11 @@ def ordinary():
                         data["cold"] -= 1
                     if simple == {"R0", "R1"} and q:
                         data["cold"] -= 1
-            check("X", data)
+            if refine is None:
+                check("X", data)
+            else:
+                for row in refine(w, s, data):
+                    check("X", row)
 
 
 def tags(w, flags):

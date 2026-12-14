@@ -16,7 +16,6 @@ TABLE = Path(__file__).with_suffix(".csv")
 COLUMNS = tuple(
     (p, r) for p in (48, 49, 50, 51, 52, 53, 54, 56, 58, 59, 60, 64) for r in (0, 3)
 )
-HEADER = ["key", *(f"{p}/{r}" for p, r in COLUMNS)]
 
 
 def rows():
@@ -73,14 +72,14 @@ def rows():
         yield "split " + p + q, v, 0, 0
 
 
-def propose():
+def propose(source=rows, path=TABLE, columns_to_solve=COLUMNS):
     from scipy.optimize import linprog
     from scipy.sparse import csc_matrix
 
     cases = list(
         dict.fromkeys(
             (tuple(sorted((k, n) for k, n in v.items() if n)), c, s)
-            for _, v, c, s in rows()
+            for _, v, c, s in source()
         )
     )
     keys = sorted({k for v, _, _ in cases for k, n in v})
@@ -93,7 +92,7 @@ def propose():
     ]
     objective = [{"X": 69, "E": 264, "A": 0.0001}.get(k, 0) for k in keys]
     columns = []
-    for p, r in COLUMNS:
+    for p, r in columns_to_solve:
         bounds[idx["+flex"]] = (r / 2, r / 2)
         sol = linprog(
             objective,
@@ -106,36 +105,36 @@ def propose():
         amounts = [F(float(v)).limit_denominator(100000) for v in sol.x]
         den = lcm(16, *(v.denominator for v in amounts))
         columns.append([den, *(int(den * v) for v in amounts)])
-    with TABLE.open("w", encoding="ascii", newline="") as out:
+    with path.open("w", encoding="ascii", newline="") as out:
         writer = csv.writer(out, lineterminator="\n")
-        writer.writerow(HEADER)
+        writer.writerow(["key", *(f"{p}/{r}" for p, r in columns_to_solve)])
         writer.writerows(zip(["den", *keys], *columns, strict=True))
 
 
-def read():
+def read(path=TABLE, columns=COLUMNS):
     table = {}
-    with TABLE.open(encoding="ascii") as f:
+    with path.open(encoding="ascii") as f:
         reader = csv.reader(f)
-        require(next(reader) == HEADER)
+        require(next(reader) == ["key", *(f"{p}/{r}" for p, r in columns)])
         for k, *values in reader:
-            require(k not in table and len(values) == len(COLUMNS))
+            require(k not in table and len(values) == len(columns))
             table[k] = tuple(map(int, values))
     den = table.pop("den")
     for k, amounts in table.items():
         require(not nonnegative(k) or min(amounts) >= 0, k)
-    for j, (p, r) in enumerate(COLUMNS):
+    for j, (p, r) in enumerate(columns):
         d = den[j]
         require(d > 0 and d % 16 == 0 and 2 * table["+flex"][j] == r * d)
         require(table["xb"][j] <= 0 and 2 * d + table["X"][j] + 4 * table["E"][j] > 0)
     return den, table
 
 
-def audit():
-    den, table = read()
+def audit(source=rows, path=TABLE, columns=COLUMNS):
+    den, table = read(path, columns)
     total = 0
-    for name, v, c, s in rows():
+    for name, v, c, s in source():
         terms = [(a, table[k]) for k, a in v.items() if a]
-        for j, (p, _) in enumerate(COLUMNS):
+        for j, (p, _) in enumerate(columns):
             got = sum(a * t[j] for a, t in terms)
             require(16 * got >= den[j] * (c + s * (p - 48)), name, p, j, got)
             total += 1
@@ -145,7 +144,7 @@ def audit():
         cap = r * (89 - r) // 2
         for v in range(8, cap + 1):
             j = min(h + (2 * v + h - 1) // h for h in range(2, r - 1))
-            for i, (p, _) in enumerate(COLUMNS):
+            for i, (p, _) in enumerate(columns):
                 x, e, a = (table[k][i] for k in ("X", "E", "A"))
                 pay = (x + 4 * e) * comb(r, 2) + 4 * e * (r - 3) - 2 * r * a
                 require(

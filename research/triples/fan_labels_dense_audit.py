@@ -281,7 +281,8 @@ def verify(n, m, single, pair, M, length=53, chord_cap=outside,
             from polyfan_flex_boxes import domains
             rows = [tuple(cells) for kind, z, cells in domains(N)
                     if kind == "circle" and z[0] == N]
-            check(len(rows) == N and all(priced(row, M) for row in rows),
+            limit = split_prices.get((N, 0), M)  # Zero path length denotes a circle.
+            check(len(rows) == N and all(priced(row, limit) for row in rows),
                   n, m, "circle price", N)
         else:
             simple(H)

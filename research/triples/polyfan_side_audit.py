@@ -9,8 +9,8 @@ import polyfan_peak_audit as direct
 from polyfan_peak_audit import require
 
 
-def read():
-    with Path(__file__).with_name("polyfan_side.csv").open(encoding="ascii") as source:
+def read(filename):
+    with Path(__file__).with_name(filename).open(encoding="ascii") as source:
         reader = csv.reader(source)
         key, *labels = next(reader)
         columns = [tuple(map(int, t.split("/"))) for t in labels]
@@ -52,7 +52,45 @@ def corners(data, w, f, fail):
                 data[direct.sk("+at", *codes)] -= 1
 
 
-def main():
+def rim_regular(data, w, labels, opposite, fail):
+    for i, j in direct.pairs(w):
+        if w[i] == w[j] == "R" and not fail(i, j):
+            left = "Q" if fail(i - 1, i) else w[i - 1]
+            right = "Q" if fail(j, j + 1) else w[(j + 1) % 6]
+            data[direct.sk("tri", left, right)] += 1
+        if w[i] == "X":
+            sides = []
+            for step in (1, -1):
+                k = (i + step) % 6
+                if fail(i, k):
+                    sides.append("Q")
+                elif k in opposite:
+                    sides.append(labels[(k + step) % 6] + opposite[k])
+                else:
+                    sides.append("D")
+            data[direct.sk("rim", *sides)] += 1
+
+
+def rim_ordinary(w, sectors, data, valid):
+    choices = [
+        valid if t == "G" else [("Q", "Q") if t == "Q" else ("D", "D")] for t in sectors
+    ]
+    for marks in product(*choices):
+        row = data.copy()
+        for i, j in direct.pairs(w):
+            if w[i] != "R":
+                continue
+            sides = []
+            for side, end, far in [(i, 0, j), (i - 1, 1, i - 2)]:
+                tag = marks[side][end]
+                if sectors[side] == "G":
+                    tag += str(int(sectors[far] == "Q"))
+                sides.append(tag)
+            row[direct.sk("rim", *sides)] -= 1
+        yield row
+
+
+def main(rim=False):
     original = {
         key: getattr(direct, key)
         for key in (
@@ -61,6 +99,8 @@ def main():
             "TABLE",
             "COUNT",
             "USED",
+            "ordinary",
+            "good",
             "local_rules",
             "star",
             "check",
@@ -71,6 +111,8 @@ def main():
         def extended(data, word, bits, labels, opposite, fail):
             original["local_rules"](data, word, bits, labels, opposite, fail)
             corners(data, word, bits, fail)
+            if rim:
+                rim_regular(data, word, labels, opposite, fail)
             for i, j in direct.pairs(word):
                 if flags[i] == 1 and (labels[i] == "4") != (labels[j] == "4"):
                     live = j if labels[i] == "4" else i
@@ -108,7 +150,9 @@ def main():
         original["check"](kind, data, *args, **kwargs)
 
     try:
-        columns, direct.DEN, direct.TABLE = read()
+        columns, direct.DEN, direct.TABLE = read(
+            "polyfan_rim.csv" if rim else "polyfan_side.csv"
+        )
         direct.P4 = tuple(p for p, _ in columns)
         direct.USED, direct.COUNT = set(), Counter()
         direct.star, direct.check = star, compare
@@ -118,6 +162,20 @@ def main():
             row = Counter(["+side" + a, "+side" + b, direct.sk("+at", a, b)])
             row["+xext"] = -1
             direct.check("two sides", row)
+        if rim:
+            valid = set()
+
+            def good():
+                valid.update(original["good"]())
+                return valid
+
+            direct.good = good
+            direct.ordinary = lambda: original["ordinary"](
+                lambda w, sectors, data: rim_ordinary(w, sectors, data, valid)
+            )
+            for a, b, c in product("GXRHQ", repeat=3):
+                keys = [direct.sk("tri", x, y) for x, y in ((a, b), (a, c), (b, c))]
+                direct.check("triangle", Counter({k: -keys.count(k) for k in keys}))
         direct.main()
     finally:
         for key, value in original.items():
@@ -126,3 +184,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    main(rim=True)
