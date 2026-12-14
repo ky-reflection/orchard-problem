@@ -131,13 +131,14 @@ def priced(rows, M):
 
 
 @cache
-def path_prices(m, M):
+def path_prices(m, M, length, omit=()):
     T = defaultdict(list)
-    for i, j, k in combinations(range(1, min(m, 53) - 1), 3):
+    for i, j, k in combinations(range(1, min(m, length) - 1), 3):
         if j - i >= 3 and k - j >= 3:
             T[i + j + k].append((k, j, i))
-    for row in T.values():
-        check(priced(tuple(row), M), m, "AAA price")
+    for t, row in T.items():
+        if t not in omit:
+            check(priced(tuple(row), M), m, "AAA price")
     for x in range(8, m - 3):
         y = m - x
         T.clear()
@@ -211,14 +212,16 @@ def impossible(n, m, x, y, a, i, b, j):
     return need + 2 * extra * (m - u) > 2 * f
 
 
-def compare(n, m, S, x, y, a, b, left, right):
+def compare(n, m, S, x, y, a, b, left, right, profile=None):
     if top(left) + top(right) <= S:
         return
     for i, v in left.items():
         for j, w in right.items():
             if min(v, w) < 3 or v + w <= S:
                 continue
-            check(impossible(n, m, x, y, a, i, b, j), n, m, "paths", x, y, a, i, b, j)
+            if not impossible(n, m, x, y, a, i, b, j):
+                check(profile is not None, n, m, "paths", x, y, a, i, b, j)
+                profile.paths(x, y, a, i, b, j, v, w)
 
 @cache
 def outside(N, x, count):
@@ -238,10 +241,16 @@ def outside(N, x, count):
     return best
 
 
-def verify(n, m, single, pair, M):
-    length = 53
+def verify(n, m, single, pair, M, length=53, chord_cap=outside,
+           profile=None, omitted=(), omit_sums=()):
     f = n - 4 - 2 * (n % 3 == 0)
-    path_prices(m, M)
+    if profile is None:
+        if omit_sums:
+            check(length == m)
+            path_prices(m - 1, M, m - 1)
+        path_prices(m, M, length, omit_sums)
+    else:
+        profile.path_prices(length)
 
     def simple(price):
         for v in range(8, price + 1):
@@ -289,11 +298,14 @@ def verify(n, m, single, pair, M):
                     check(w + extra <= pair, n, m, N, x, y, "separate")
             if N < 8:
                 continue
+            if (N, x) in omitted:
+                check(not same, n, m, "closed split", N, x)
+                continue
             tau = min(sum((2 * i + j) % N < x for i in range(N)) for j in (0, 1))
             U = x * (x - 1) // 2
             V = (N * (N - 1 - x) + tau) // 2
             defects = U + V + tau
-            allowance = (n - m) * outside(N, x, 1) + s * (N // 2)
+            allowance = (n - m) * chord_cap(N, x, 1) + s * (N // 2)
             if not same and defects + L * k - k * (k - 1) - f > 3 * allowance:
                 continue
             w = split(N, x)
@@ -314,10 +326,12 @@ def verify(n, m, single, pair, M):
                         t = x + y
                         r = n - N - t
                         D = (N + t) * (N + t - 1) // 2 - 3 * ((N * t - t + 2) // 2)
-                        A = (n - m) * outside(N, t, 2) + (m - N - t) * (N // 2)
+                        A = (n - m) * chord_cap(N, t, 2) + (m - N - t) * (N // 2)
                         if closed(N + t, 2 * N) or D + r * (N + t - r + 1) <= 3 * A + f:
                             more = max(more, split(N, y))
-                check(not more or w + more <= pair, n, m, N, x, "split", w, more)
+                if more and w + more > pair:
+                    check(profile is not None, n, m, N, x, "split", w, more)
+                    profile.split(N, x, w, more)
 
     for x in range(12, min(length, m) + 1):
         T = layers(x)[0]
@@ -327,7 +341,7 @@ def verify(n, m, single, pair, M):
             gap = next((h for h in range(x, 3 * x) if closed(x, h)), 3 * x)
             check(apart(T, T, gap, gap) <= pair, n, m, x, "AAA AAA")
         for y in range(4, s + 1):
-            compare(n, m, pair, x, y, 0, 1, T, windows(x, y))
+            compare(n, m, pair, x, y, 0, 1, T, windows(x, y), profile)
 
     for x in range(8, m - 3):
         for y in range(4, m - x + 1):
@@ -338,15 +352,17 @@ def verify(n, m, single, pair, M):
                 continue
             check(max(x, y) > s, n, m, x, y)
             if 12 <= y <= length:
-                compare(n, m, pair, x, y, 1, 3, U, layers(y)[0])
-            compare(n, m, pair, x, y, 1, 2, U, windows(y, x))
+                compare(n, m, pair, x, y, 1, 3, U, layers(y)[0], profile)
+            compare(n, m, pair, x, y, 1, 2, U, windows(y, x), profile)
             for h in range(max(x, y), max(U, default=0) - min(U, default=0) + 1):
                 if h in (x, y) and s == 0:
                     continue
                 if h < x + y - 1 and not closed(x + y, 2 * h) and y * (y - 1 - n + x + y) > 2 * f:
                     continue
                 for t, z in U.items():
-                    check(min(z,U[t + h]) < 3 or z + U[t + h] <= pair, n, m, "AAB AAB", x, y, t, h)
+                    if min(z, U[t + h]) >= 3 and z + U[t + h] > pair:
+                        check(profile is not None, n, m, "AAB AAB", x, y, t, h)
+                        profile.paths(x, y, 1, t, 1, t + h, z, U[t + h])
             if s >= 4:
                 w = max(
                     top(layers(x)[1], y + s - 4), apart(U, windows(x, y, s), x, s),

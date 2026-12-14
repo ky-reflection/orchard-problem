@@ -1,4 +1,4 @@
-# Partial conditional exclusions at 60 through 71
+# Conditional exclusions at 60 through 71
 
 Let $m$ denote the largest number of smooth originals on an integral
 real cubic carrying at least twelve such points, or zero for an empty
@@ -17,16 +17,16 @@ $t_3\le\lfloor n(n-3)/6\rfloor+1$ must be in the last column.
 | 66 | 33 | 35 | 43 | | 53 | 44–52 |
 | 67 | 28 | | | 37 | 55 | 29–36, 38–54 |
 | 68 | 32 | 34 | 41 | 43 | 55 | 42, 44–54 |
-| 69 | 37 | 48 | 50 | | 56 | 51–55 |
-| 70 | 35 | 43 | 48 | | 56 | 49–55 |
-| 71 | 35 | 47 | 50 | | 57 | 51–56 |
+| 69 | 37 | 48 | 50 | [51–55](middle60.md) | 56 | None |
+| 70 | 35 | 43 | 48 | [53](middle60.md) | 56 | 49–52, 54–55 |
+| 71 | 35 | 47 | 50 | [51–56](middle60.md) | 57 | None |
 
-The [machine-readable ranges](frontier60.csv) count 581 covered
-and 217 open pairs, including formal sizes 1 through 11 in each
+The [machine-readable ranges](frontier60.csv) count 593 covered
+and 205 open pairs, including formal sizes 1 through 11 in each
 row. Zero in the fourth field denotes no isolated exclusion.
-Every size still has an open region. The continuous conditional
-threshold remains 72. Nothing here asserts existence of a
-configuration for an open pair.
+Zero open pairs are recorded with both endpoints zero. This
+extends the continuous conditional range to 71 and covers 69
+separately. An open pair need not correspond to a configuration.
 
 ## Sharing the quadrilateral payment
 
@@ -70,11 +70,35 @@ cannot increase a signed piece amount. Marks occur only on
 integral cubics as in the flex argument. The reducible charge and
 Euler checks are repeated at every price.
 
+### The other live end of a deleted ear
+
+Use the [paired-ear test](polyfan_80.md#a-restriction-on-ordinary-rays).
+An incidence here is a single flag joining a live vertex to an
+inactive tip. Call it ordinary if the ray opposite the live end
+at the R apex goes to X with triangles on both sides. Add a
+nonnegative price **+support** with these coefficients.
+
+* At a live G with run length three subtract two.
+* At R add one per incidence at run length three. Subtract one at
+  run length four. At run length five add one for an ordinary
+  incidence and subtract one otherwise.
+
+The flags can be paired around each tip. A run of three with two
+such incidences consists of two leaves sharing an edge. This is
+an entire two-face component, and the other live vertex also has
+run length three. Its total with both vertices included is zero.
+In larger components a run of three has at most one incidence,
+so after its G entry it can pay one unit at this incidence.
+At most one end of a paired ear can be ordinary. Every positive
+unit at a run of five therefore has a distinct payment at the
+opposite end. This proves the sign without spending any of the
+surplus used by the flex calculation.
+
 For $f=n-4-2[3\mid n]$ the required total is
-$n(n-1)-(2+X+4E)f+12E$. In particular $P=48$, $\lambda=3/2$
-gives $X=-19/6$, $E=197/12$, hence $n(n-1)-129f/2+197$.
-At 71 this is $845.5$, compared with $815$ at the earlier
-flex price of one.
+$n(n-1)-(2+X+4E)f+12E$. At $P=48$, $\lambda=3/2$ the new
+prices are $X=-461/154$, $E=180/11$ and the support price
+is $3/154$. The demands are $18201/22$ at 69 and $130511/154$
+at 71. The [middle calculation](middle60.md) uses this column.
 
 ## Piece and curve bounds
 
@@ -124,7 +148,7 @@ inequality gives $D_{48}\le-6$ and the
 Retain the same [incidence parameter](threshold-282.md#incidence-bound-and-reserve)
 $t$ for all prices. The inequality implies $0\le t\le\sqrt{9n}<26$.
 Remove a largest row of size $m$ where indicated. In the two-row
-ranges, including the isolated exclusions, first cover the case
+ranges, including the isolated exclusions at 63, 67 and 68, first cover the case
 where all other rows have size at most 25. Otherwise remove a
 second largest row of size $a\ge26$, for every possible
 $a\le\min(m,n-m+9)$. Any remaining size $h$ satisfies

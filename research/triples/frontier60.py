@@ -12,6 +12,7 @@ import audit72 as audit
 import audit_fibre
 import deep_cut_64 as large
 import descent72 as calc
+import middle60
 import polyfan_side as side
 import side_boxes
 import polyfan_flex_boxes as marked
@@ -215,6 +216,7 @@ def main():
     STATS.clear()
     audit.weights()
     small_check()
+    middle60.verify(demand, charges)
     angular, independent = Counter(), Counter()
     total = 0
     with Path(__file__).with_suffix(".csv").open(encoding="ascii") as source:
@@ -226,19 +228,28 @@ def main():
         data = [tuple(map(int, row)) for row in reader]
     check([r[0] for r in data] == list(range(60, 72)))
     for n, start, end, extra, done, left in data:
-        check(
-            start == lower(n)
-            and end + 1 == first_large(n)
-            and extra == ISOLATED.get(n, 0)
-        )
-        for m in range(end + 1, n):
+        first, arc = lower(n), first_large(n)
+        interval = set(range(first, arc))
+        removed = {m for size, m in middle60.ROWS if size == n}
+        if n in ISOLATED:
+            removed.add(ISOLATED[n])
+        check(removed <= interval)
+        remaining = sorted(interval - removed)
+        check(not extra or (extra in removed and start < extra < end))
+        check((start, end) == ((remaining[0], remaining[-1]) if remaining else (0, 0)))
+        listed = [m for m in range(start, end + 1) if m != extra] if left else []
+        check(remaining == listed)
+        for m in range(arc, n):
             if n - m <= 2:
                 large.near_full(n, m, angular)
             else:
                 large.angular(n, m, angular)
                 audit_fibre.verify(n, m, independent, large.params(n, m))
-        check(done == start + n - end + bool(extra) and done + left == n + 1)
+        check(left == len(remaining) and done + left == n + 1)
         total += done
+        if not remaining:
+            print("PASS", n, "all populations", flush=True)
+            continue
         print(
             "PASS",
             n,

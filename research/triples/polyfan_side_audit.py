@@ -72,6 +72,17 @@ def main():
             original["local_rules"](data, word, bits, labels, opposite, fail)
             corners(data, word, bits, fail)
             for i, j in direct.pairs(word):
+                if flags[i] == 1 and (labels[i] == "4") != (labels[j] == "4"):
+                    live = j if labels[i] == "4" else i
+                    ray = (live + 3) % 6
+                    if labels[live] == "5":
+                        data["+support"] -= 1
+                    elif flags[live - 1] != flags[live]:
+                        data["+support"] += 1
+                    elif word[ray] == "X" and not (bits[ray - 1] or bits[ray]):
+                        data["+support"] += 1
+                    else:
+                        data["+support"] -= 1
                 if labels[i] != "1" or flags[i - 1] != 1 or flags[i] != 1:
                     continue
                 if word[i - 3] == "X" and not (
@@ -88,6 +99,8 @@ def main():
         original["star"](w, f, flags, tag, ends)
 
     def compare(kind, data, *args, **kwargs):
+        if kind == "G" and kwargs.get("turn") == -1:
+            data["+support"] -= 2
         if kind == "X":
             regular_rays = sum(n for k, n in data.items() if k.startswith("e"))
             if regular_rays == 3 and data["E"] < 2:
