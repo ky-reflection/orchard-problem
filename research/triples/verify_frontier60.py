@@ -9,7 +9,8 @@ if __name__ == "__main__":
         "polyfan_side_audit",
         "polyfan_flex_boxes",
         "side_boxes_audit",
+        "audit_middle60",
         "frontier60",
     ):
         run(part)
-    print("PASS partial 60..71. Every size in this range has open cases.")
+    print("PASS conditional arithmetic at 69 and 71, partial at 60..68 and 70.")

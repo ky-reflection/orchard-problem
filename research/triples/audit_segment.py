@@ -39,7 +39,7 @@ def transitions():
     return len(matrix)
 
 
-def verify(n, m, s, stats):
+def verify(n, m, s, stats, combined=None):
     L = 3 * (s - 1)
     k = n - m
     ell = n - s
@@ -94,6 +94,9 @@ def verify(n, m, s, stats):
             <= s + 1
         )
         gap = need - k * cap - (m - s) * smooth - (s + 1) // 2
+        if gap <= 0 and combined is not None:
+            gap += k * cap - combined(C, D, k)
+            stats["layer tests"] += 1
         check(gap > 0, n, m, t, gap)
         stats["single gap"] = min(stats.get("single gap", gap), gap)
         stats["active"] += 1

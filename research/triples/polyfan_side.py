@@ -52,11 +52,18 @@ def rows():
                     h = i if marks[i] != "4" else j
                     if marks[h] == "5":
                         slope -= 2
+                        v["+support"] -= 1
                     elif flags[h - 1] == flags[h] == "1":
                         slope -= 4
+                        ordinary = w[h - 3] == "X" and f[h - 4] == f[h - 3] == "0"
+                        v["+support"] += 1 if ordinary else -1
+                    else:
+                        v["+support"] += 1
         elif name.startswith("G "):
             r = max(map(len, (name[2:] * 2).split("R")))
             slope = max(0, r - 3) * 4
+            if r == 3:
+                v["+support"] -= 2
         yield name, v, c, slope
     for p, q in combinations_with_replacement(sorted("GRXHQ"), 2):
         if p == q == "G":
