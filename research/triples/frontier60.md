@@ -12,7 +12,7 @@ $t_3\le\lfloor n(n-3)/6\rfloor+1$ must be in the last column.
 | 61 | 23 | | | [24](order61.md), [25–26](rays65.md) | 50 | 27–49 |
 | 62 | 23 | | | [24](compact60.md), [25](boundary60.md), [26](rays65.md), [27](euler65.md) | 50 | 28–49 |
 | 63 | 26 | | 37 | [38–39](packing67.md), [40–45](rays65.md), [46–51](selection63.md) | 52 | None |
-| 64 | 25 | | | [26](compact60.md), [27](pencil64.md), [28–41](rays65.md), [42–43](joint64.md), [49–50](near64.md) | 51 | 44–48 |
+| 64 | 25 | | | [26](compact60.md), [27](pencil64.md), [28–41](rays65.md), [42–43](joint64.md), [47–48](outer64.md), [49–50](near64.md) | 51 | 44–46 |
 | 65 | 25 | | | [26](compact60.md), [27](boundary60.md), [28–44](rays65.md), [45](peak65.md), [46–48](arc65.md), [49–52](twopath65.md) | 53 | None |
 | 66 | 33 | 35 | [46](marks66.md) | [47](chords66.md), [48–52](faces67.md) | 53 | None |
 | 67 | 28 | | [42](polyfan_rim.md) | [43](packing67.md), [44–54](faces67.md) | 55 | None |
@@ -21,8 +21,8 @@ $t_3\le\lfloor n(n-3)/6\rfloor+1$ must be in the last column.
 | 70 | 35 | 43 | 48 | [49–55](even70.md) | 56 | None |
 | 71 | 35 | 47 | 50 | [51–56](middle60.md) | 57 | None |
 
-The [machine-readable ranges](frontier60.csv) count 737 covered
-and 61 open pairs, including formal sizes 1 through 11 in each
+The [machine-readable ranges](frontier60.csv) count 739 covered
+and 59 open pairs, including formal sizes 1 through 11 in each
 row. The fourth field lists excluded sizes within the open span,
 separated by slashes, with zero denoting an empty list.
 Zero open pairs are recorded with both endpoints zero. This
@@ -37,6 +37,8 @@ $m=45,46$. The comparison at $(62,27)$ has gap $7110/17377$.
 At 64 the [two-rate comparison](joint64.md) excludes 42 and 43.
 The [odd-degree and spare counts](near64.md) exclude 49 and 50.
 Both comparisons have least gap $21/356$.
+Deleting pairs with [occupied third ranks](outer64.md) gives the
+additional exclusions 47 and 48, with gaps $555/356$ and $377/356$.
 
 At 65 the [four-mark comparison](peak65.md) excludes $m=45$.
 The [shared chord widths and pseudoline pairs](arc65.md)

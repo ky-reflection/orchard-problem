@@ -36,7 +36,8 @@ The [two-path and three-class bounds](twopath65.md) close sizes
 49 through 52, giving conditional maximum 672.
 The [two-rate comparison](joint64.md) covers $(64,42),(64,43)$
 and [odd degrees and spare chords](near64.md) cover $(64,49),(64,50)$.
-For all 61 remaining pairs at 60–62 and 64 the conditional
+[Occupied third ranks](outer64.md) cover $(64,47),(64,48)$.
+For all 59 remaining pairs at 60–62 and 64 the conditional
 upper bound is one more than the proposed formula.
 
 ## Formalization and independent lemmas

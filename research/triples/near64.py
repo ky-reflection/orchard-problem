@@ -83,22 +83,22 @@ def spare_span(n, m, x, y, t, g):
     """Width count and exact spare multiplicities for a shifted pair of paths."""
     u, k = x + y, n - m
     lo = min(0, g)
-    I = set(range(-lo, x - lo)) | set(range(g - lo, g + y - lo))
-    S = max(I)
-    check(len(I) == u and S >= 36 and S + 1 - u < min(x, y) - 1)
+    occupied = set(range(-lo, x - lo)) | set(range(g - lo, g + y - lo))
+    S = max(occupied)
+    check(len(occupied) == u and S >= 36 and S + 1 - u < min(x, y) - 1)
     total = t + g - 3 * lo
     if 2 * total > 3 * S:
-        I = {S - i for i in I}
+        occupied = {S - i for i in occupied}
         total = 3 * S - total
     H = dense.lower_order(n, m, u)
     check(S < total and H > 3 * S - total)
-    tangents = sum(total - 2 * i in I and total != 3 * i for i in I)
+    tangents = sum(total - 2 * i in occupied and total != 3 * i for i in occupied)
     cap = sums65.shared(total - S, 2 * S - total, k)
     spares = 0
     for q in range(H, max(H, 2 * S + 1) + 1):
-        counts = Counter((total - i - j) % q for i, j in combinations(I, 2))
+        counts = Counter((total - i - j) % q for i, j in combinations(occupied, 2))
         gains = sorted((
-            max(0, v - k * (r <= S)) for r, v in counts.items() if r not in I
+            max(0, v - k * (r <= S)) for r, v in counts.items() if r not in occupied
         ), reverse=True)
         spares = max(spares, sum(gains[:m - u]))
     return cap + tangents + (S + 1 - u) * k + spares
@@ -157,14 +157,14 @@ class Prices(Profile):
             self.rejected += 1
 
     def paths(self, x, y, a, i, b, j, v, w):
-        if (self.m, x, y, a, i, b) != (49, 27, 21, 1, 36, 3) or not 28 <= j <= 32:
+        if self.m not in (48, 49) or (x, y, a, i, b) != (27, 21, 1, 36, 3) or not 28 <= j <= 32:
             super().paths(x, y, a, i, b, j, v, w)
             return
         self.count += 1
         # A sum on the smaller path has no positive unmarked piece.
         check(len(sites(y, 0, 0, j)) == w and dense.priced(sites(y, 0, 0, j), 0))
         check(self.best(v, self.budget, True) <= self.target)
-        for _, _, _, keys, _ in twopath65.survivors(64, 49, x, y, i, (b, j)):
+        for _, _, _, keys, _ in twopath65.survivors(64, self.m, x, y, i, (b, j)):
             check(set(keys) == {(1, i), (3, j)})
 
 

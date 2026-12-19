@@ -19,16 +19,17 @@ ROWS = {46: (62, 183, 504), 47: (63, 185, 516), 48: (64, 187, 534)}
 
 
 @cache
-def widths(c, g):
+def widths(c, g, omit=()):
     counts = Counter(
         (j - i - 1) // 3
-        for i, j in combinations(range(c), 2) if 0 < c - i - j <= g
+        for i, j in combinations(range(c), 2)
+        if 0 < c - i - j <= g and c - i - j not in omit
     )
     return tuple(counts.values())
 
 
 @cache
-def shared(c, d, k, q=0):
+def shared(c, d, k, q=0, low=(), high=()):
     s = c + d + 1
     best = 0
     one = (2 * d + 1) // 5
@@ -38,8 +39,8 @@ def shared(c, d, k, q=0):
         check(s <= q < 2 * (s - 1))
     for g in ((q - s + 1,) if q else range(d + 1)):
         h = d if q else g
-        separate = middle60.layers(c, h) + middle60.layers(d, h)
-        common = widths(c, g) + widths(d, g)
+        separate = middle60.layers(c, h, low) + middle60.layers(d, h, high)
+        common = widths(c, g, low) + widths(d, g, high)
         prices = [sum(min(a, z) for z in common) for a in range(k + 1)]
         cap = min(2 * g, (s + 18) // 5)
         if q:

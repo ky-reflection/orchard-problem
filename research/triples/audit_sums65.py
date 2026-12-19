@@ -21,19 +21,19 @@ def columns(heights, k):
 
 
 @cache
-def mark_price(s, t, k, order):
+def mark_price(s, t, k, order, low=(), high=()):
     c, d = t + 1 - s, 2 * s - 2 - t
     check(0 < c <= d)
     best = 0
     for h in ([order - s + 1] if order else range(d + 1)):
         levels = []
         widths = []
-        for a in (c, d):
-            levels.extend(audit_middle60.peel(a, d if order else h))
+        for a, cut in ((c, low), (d, high)):
+            levels.extend(audit_middle60.peel(a, d if order else h, cut))
             for j in range(1, a, 3):
                 widths.append(sum(
                     1 for gap in range(j, j + 3) for i in range(a)
-                    if a - h <= gap + 2 * i < a
+                    if a - h <= gap + 2 * i < a and a - gap - 2 * i not in cut
                 ))
         budget = columns(tuple(widths), k)
         prices = columns(tuple(levels), k)

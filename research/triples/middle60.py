@@ -46,12 +46,12 @@ TARGETS = {
 
 
 @cache
-def layers(c, g):
+def layers(c, g, omit=()):
     # Minus the middle coordinate turns the three strict comparisons
     # into the product order. Twice the fractional part is coded by 1.
     points = []
     for i, j in combinations(range(c), 2):
-        if i + j < c:
+        if i + j < c and c - i - j not in omit:
             x, y, z = sorted((2 * i, 2 * j, 2 * (c - g - i - j) - 1))
             points.append((x, -y, z))
     levels = {}
