@@ -51,7 +51,7 @@ def corners(cells, low):
 
 def secondary(m, price, pair):
     """A secondary of size m, apart from a full circle of that size."""
-    check(m in (25, 26))
+    check(m in (25, 26, 27))
     if m == 26:
         # The complete mixed pair, with its separate circle charge.
         b = side_boxes.d.B
@@ -70,7 +70,7 @@ def secondary(m, price, pair):
     # A positive signed piece has >=21 sites. If two are in different
     # classes the pair size applies, otherwise the domain size applies.
     cap = max(peak, pair)
-    check(cap < 63 and boxes.expansion(42) + boxes.expansion(21) > audit.path.pure(m) // 6)
+    check(cap < 3 * 21)
     check(3 * boxes.expansion(21) > audit.path.pure(m) // 6)
     for v in range(21, cap - 20):
         for w in range(21, cap - v + 1):

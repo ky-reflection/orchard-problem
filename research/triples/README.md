@@ -37,7 +37,9 @@ The [two-path and three-class bounds](twopath65.md) close sizes
 The [two-rate comparison](joint64.md) covers $(64,42),(64,43)$
 and [odd degrees and spare chords](near64.md) cover $(64,49),(64,50)$.
 [Occupied third ranks](outer64.md) cover $(64,47),(64,48)$.
-For all 59 remaining pairs at 60–62 and 64 the conditional
+[Weighted arc counts](chains64.md) and [nine deletions](deletion64.md)
+cover $(64,45),(64,46)$.
+For all 57 remaining pairs at 60–62 and 64 the conditional
 upper bound is one more than the proposed formula.
 
 ## Formalization and independent lemmas
