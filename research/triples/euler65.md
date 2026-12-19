@@ -12,12 +12,12 @@ implications are
 | 62 | 610 | 611 | 28–49 | 45–46 |
 | 63 | 631 | 631 | None | None |
 | 64 | 651 | 652 | 42–50 | None |
-| 65 | 672 | 673 | 49–52 | None |
+| 65 | 672 | 672 | None | None |
 
 Here a high line has at least four originals. The exact comparison
 at 63 is [separate](selection63.md). The table includes
-the subsequent [size 45](peak65.md) and
-[sizes 46 through 48](arc65.md) exclusions at 65.
+the subsequent exclusions at 65 for [size 45](peak65.md),
+[sizes 46 through 48](arc65.md) and [sizes 49 through 52](twopath65.md).
 The remaining upper bounds
 allow a single extra line. At equality the number of deficient
 pairs is $f=n-4-2[3\mid n]$. In the absence of high lines this is

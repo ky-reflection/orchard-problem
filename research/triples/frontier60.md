@@ -13,7 +13,7 @@ $t_3\le\lfloor n(n-3)/6\rfloor+1$ must be in the last column.
 | 62 | 23 | | | [24](compact60.md), [25](boundary60.md), [26](rays65.md), [27](euler65.md) | 50 | 28–49 |
 | 63 | 26 | | 37 | [38–39](packing67.md), [40–45](rays65.md), [46–51](selection63.md) | 52 | None |
 | 64 | 25 | | | [26](compact60.md), [27](pencil64.md), [28–41](rays65.md) | 51 | 42–50 |
-| 65 | 25 | | | [26](compact60.md), [27](boundary60.md), [28–44](rays65.md), [45](peak65.md), [46–48](arc65.md) | 53 | 49–52 |
+| 65 | 25 | | | [26](compact60.md), [27](boundary60.md), [28–44](rays65.md), [45](peak65.md), [46–48](arc65.md), [49–52](twopath65.md) | 53 | None |
 | 66 | 33 | 35 | [46](marks66.md) | [47](chords66.md), [48–52](faces67.md) | 53 | None |
 | 67 | 28 | | [42](polyfan_rim.md) | [43](packing67.md), [44–54](faces67.md) | 55 | None |
 | 68 | 32 | 34 | [46](double68.md) | [47–53](corner68.md) | 54 | None |
@@ -21,17 +21,17 @@ $t_3\le\lfloor n(n-3)/6\rfloor+1$ must be in the last column.
 | 70 | 35 | 43 | 48 | [49–55](even70.md) | 56 | None |
 | 71 | 35 | 47 | 50 | [51–56](middle60.md) | 57 | None |
 
-The [machine-readable ranges](frontier60.csv) count 729 covered
-and 69 open pairs, including formal sizes 1 through 11 in each
+The [machine-readable ranges](frontier60.csv) count 733 covered
+and 65 open pairs, including formal sizes 1 through 11 in each
 row. The fourth field lists excluded sizes within the open span,
 separated by slashes, with zero denoting an empty list.
 Zero open pairs are recorded with both endpoints zero. This
-extends the continuous conditional range to 66. An open pair need
+extends the continuous conditional range to 65. An open pair need
 not correspond to a configuration.
 
 In all remaining cases the [high-corner calculation](euler65.md)
 forces **exactly one** additional three-point line in any violation.
-At 60, 64 and 65 such a configuration has no line with four or more
+At 60 and 64 such a configuration has no line with four or more
 originals. This also holds at 61 through $m=42$ and at 62 outside
 $m=45,46$. The comparison at $(62,27)$ has gap $7110/17377$.
 
@@ -39,6 +39,9 @@ At 65 the [four-mark comparison](peak65.md) excludes $m=45$.
 The [shared chord widths and pseudoline pairs](arc65.md)
 exclude $46\le m\le48$. In these three cases the total
 charge is at most 600, below demand by $33677/21360$.
+The [two-path and three-class comparison](twopath65.md) closes
+$49\le m\le52$, with minimum gap $1637/21360$ at 50. Hence
+$t_3(65)=672$ under the stated hypotheses.
 
 The [small-support calculation](compact60.md) uses higher
 boundary prices to exclude $(60,25),(62,24),(64,26),(65,26)$.

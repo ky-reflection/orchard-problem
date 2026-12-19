@@ -248,7 +248,7 @@ def outside(N, x, count):
 
 def verify(n, m, single, pair, M, length=53, chord_cap=outside,
            profile=None, omitted=(), omit_sums=(), split_prices=None, aab_limits=(),
-           max_split=None, grid=False):
+           max_split=None, grid=False, aab_cap=None):
     f = n - 4 - 2 * (n % 3 == 0)
     if omit_sums:
         path_prices(m, M, length - 1, aab_limits=aab_limits)
@@ -376,6 +376,10 @@ def verify(n, m, single, pair, M, length=53, chord_cap=outside,
             s = m - x - y
             U = windows(x, y)
             v = top(U)
+            if aab_cap is not None:
+                # An independently proved bound on every AAB class.
+                # Continue to compare individual sums at their raw sizes.
+                v = min(v, aab_cap)
             if not large(v, s, 2):
                 continue
             check(max(x, y) > s, n, m, x, y)

@@ -21,6 +21,7 @@ import descent72 as calc
 import double68
 import excess65
 import exclusive68
+import finish65
 import marks66
 import middle60
 import order61
@@ -335,6 +336,7 @@ def main():
     excess65.verify(cover, charges, demand)
     peak65.verify(charges)
     sums65.verify(charges)
+    finish65.verify(charges)
     angular, independent = Counter(), Counter()
     total = 0
     with Path(__file__).with_suffix(".csv").open(encoding="ascii") as source:
@@ -370,6 +372,7 @@ def main():
         if n == 65:
             removed.add(45)
             removed.update(sums65.ROWS)
+            removed.update(finish65.ROWS)
         remaining = sorted(interval - removed)
         gaps = set(map(int, extra.split("/"))) if extra != "0" else set()
         check(all(h in removed and start < h < end for h in gaps))
