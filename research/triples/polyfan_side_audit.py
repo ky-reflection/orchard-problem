@@ -85,7 +85,7 @@ def rim_regular(data, w, labels, opposite, fail):
             data[direct.sk("rim", *sides)] += 1
 
 
-def rim_ordinary(w, sectors, data, valid):
+def rim_ordinary(w, sectors, data, valid, refine=None):
     choices = [
         valid if t == "G" else [("Q", "Q") if t == "Q" else ("D", "D")] for t in sectors
     ]
@@ -101,6 +101,8 @@ def rim_ordinary(w, sectors, data, valid):
                     tag += str(int(sectors[far] == "Q"))
                 sides.append(tag)
             row[direct.sk("rim", *sides)] -= 1
+        if refine:
+            refine(w, sectors, row, marks)
         yield row
 
 
@@ -199,7 +201,7 @@ def main(
 
     try:
         columns, direct.DEN, direct.TABLE = read(
-            "corner68.csv"
+            corner.filename
             if corner
             else "boundary60.csv"
             if boundary
@@ -216,8 +218,11 @@ def main(
             else "polyfan_side.csv"
         )
         if corner:
-            require(columns == [(48, 4), (48, 5)])
-            direct.TABLE["medium_restoration"] = (0, direct.DEN[1] // 2)
+            require(columns == corner.columns)
+            direct.TABLE["medium_restoration"] = tuple(
+                max(0, d * (4 * r - p + 32) // 8)
+                for d, (p, r) in zip(direct.DEN, columns)
+            )
         direct.P4 = tuple(p for p, _ in columns)
         direct.USED, direct.COUNT = set(), Counter()
         direct.star, direct.check = star, compare

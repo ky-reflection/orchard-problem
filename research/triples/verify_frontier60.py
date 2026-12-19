@@ -20,7 +20,9 @@ if __name__ == "__main__":
         "audit_pencil64",
         "audit_tracks68",
         "audit_corner68",
+        "audit_faces67",
+        "audit_population67",
         "frontier60",
     ):
         run(part)
-    print("PASS conditional arithmetic at 68..71, partial at 60..67.")
+    print("PASS conditional arithmetic at 66..71, partial at 60..65.")

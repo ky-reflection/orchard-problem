@@ -25,6 +25,7 @@ import order61
 import oval68
 import packing67
 import pencil64
+import population67
 import polyfan_flex_boxes as marked
 import polyfan_rim as rim
 import polyfan_side as side
@@ -320,6 +321,7 @@ def main():
     audit.weights()
     small_check()
     middle60.verify(demand, charges)
+    population67.verify(charges)
     angular, independent = Counter(), Counter()
     total = 0
     with Path(__file__).with_suffix(".csv").open(encoding="ascii") as source:
@@ -339,6 +341,8 @@ def main():
         removed = {m for size, m in middle60.ROWS if size == n}
         if n == 68:
             removed.update(tracks68.BOUNDS)
+        if n in population67.SIZES:
+            removed.update(population67.SIZES[n])
         check(removed <= interval)
         remaining = sorted(interval - removed)
         gaps = set(map(int, extra.split("/"))) if extra != "0" else set()

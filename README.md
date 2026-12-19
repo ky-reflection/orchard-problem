@@ -63,7 +63,7 @@ the numerical theorem, the real-plane reduction and the independent
 ## Proposed threshold and Lean verification
 
 The [current research draft](research/triples/README.md) proposes
-`t3(n) = floor(n(n-3)/6) + 1` for **every integer n ≥ 68**.
+`t3(n) = floor(n(n-3)/6) + 1` for **every integer n ≥ 66**.
 The [72–74 extension](research/triples/threshold-72.md) uses the flex
 price, a joint bound for two cubic curves and a separate packing
 estimate. Its [Python replay](research/triples/verify_72.py) checks
@@ -73,8 +73,10 @@ The [calculation at 60–71](research/triples/frontier60.md) covers
 and [defect parity at 70](research/triples/even70.md). The
 [quadrilateral argument](research/triples/corner68.md) excludes
 738 triple lines at 68, giving the conditional maximum 737.
+The [complete face comparisons](research/triples/faces67.md)
+give conditional maxima of 694 at 66 and 715 at 67.
 The [replay](research/triples/verify_frontier60.py) leaves open
-cases at every size from 60 through 67.
+cases at every size from 60 through 65.
 
 From 75 onward the [Lean 4 theorem](research/triples/orchard_75.lean) excludes the
 specified numerical input for every n ≥ 75. This is a conditional
@@ -163,7 +165,7 @@ At 19 points the formula gives 51. The [Lean witness of 52](Orchard/NineteenResu
 | [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md) | Verification commands, replay scope, and build steps |
 | [docs/REPRODUCE.txt](docs/REPRODUCE.txt) | Historical research log with commands run from `research/` |
 | [scripts/verify.py](scripts/verify.py) | Release verification script run from the repository root |
-| [research/triples/](research/triples/) | Conditional threshold 68, geometric derivations, Lean proofs and exact verification scripts |
+| [research/triples/](research/triples/) | Conditional threshold 66, geometric derivations, Lean proofs and exact verification scripts |
 | [research/triples/verify.py](research/triples/verify.py) | Finite checks, table reconstruction and reverse allocations |
 | [research/orchard_descent.lean](research/orchard_descent.lean) | Lean arithmetic for the proposed 574 threshold |
 | [docs/descent/](docs/descent/) | Derivations, assumptions and checks for the weighted incidence method |

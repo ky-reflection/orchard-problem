@@ -8,7 +8,7 @@ import polyfan_side_audit as side
 from audit_120 import check
 
 
-def ordinary(w, s, data, valid):
+def ordinary(w, s, data, valid, refine=None):
     if "H" in w:
         return
     # Count eligible XX edges from scratch.
@@ -31,10 +31,13 @@ def ordinary(w, s, data, valid):
                 data["+bend"] += 1
             if (left, right) in (("G", "G"), ("D", "G"), ("G", "D")):
                 data["+strong"] += 1
-    yield from side.rim_ordinary(w, s, data, valid)
+    yield from side.rim_ordinary(w, s, data, valid, refine)
 
 
 class Audit:
+    filename = "corner68.csv"
+    columns = [(48, 4), (48, 5)]
+
     def __init__(self):
         self.ends = set()
 
@@ -104,7 +107,7 @@ class Audit:
             "long",
             Counter(E=3, **{k: -5 for k in ("+xext", "+strong", "+allg", "+bend")}),
         )
-        print("PASS corner orientations", dict(direct.COUNT))
+        print("PASS corner orientations", self.filename, dict(direct.COUNT))
 
 
 def totals():
