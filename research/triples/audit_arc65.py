@@ -97,7 +97,10 @@ def packing(n, m, s, N, sigma):
     cap = comb(N, 2) - internal + tangents
     goal = comb(s, 2) - 3 * internal
     f = n - 4
-    target = max(goal - f, (goal + (n - s) * (2 * s - n + 1) - f + 2) // 3)
+    target = max(
+        goal - f + ((n - s + 1) // 2 if n % 2 == 0 else 0),
+        (goal + (n - s) * (2 * s - n + 1) - f + 2) // 3,
+    )
     base, extra, _ = arc65.LIMITS.get((N, x), (x, 0, None))
     # Remove only the part of p paid by the selected pair weights.
     seen = {}
@@ -123,6 +126,11 @@ if __name__ == "__main__":
     reverse()
     for N, x in arc65.LIMITS:
         s = N + x
+        if s == 45:
+            for m in range(47, 51):
+                for sigma in range(1 + int(N % 2 == 0)):
+                    packing(64, m, s, N, sigma)
+            continue
         for m in range(s, 49 if s == 46 else 53):
             for sigma in range(1 + int(N % 2 == 0)):
                 packing(65, m, s, N, sigma)

@@ -31,6 +31,7 @@ if __name__ == "__main__":
         "audit_sums65",
         "audit_twopath65",
         "audit_joint64",
+        "audit_near64",
         "frontier60",
     ):
         run(part)

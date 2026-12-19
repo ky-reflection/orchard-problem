@@ -13,6 +13,11 @@ from audit_120 import check
 
 # Baseline p, permitted total excess, number of retained sets of pairs.
 LIMITS = {
+    (25, 20): (7, 0, 0),
+    (26, 19): (6, 8, 2914),
+    (27, 18): (5, 15, 34980),
+    (28, 17): (5, 10, 9270),
+    (29, 16): (5, 6, 1234),
     (26, 20): (7, 1, 30),
     (27, 19): (6, 8, 4348),
     (28, 18): (6, 6, 1372),
@@ -155,7 +160,7 @@ def splits(n, m, s):
     check(s >= 24 and sel.need(n, s, 0) > trivial)
     least = 1000
     for N in range((s + 1) // 2, s):
-        if s == 46 and N >= 30:
+        if n == 65 and s == 46 and N >= 30:
             # These splits are kept in the class and price computation.
             continue
         x = s - N

@@ -25,6 +25,7 @@ import finish65
 import joint64
 import marks66
 import middle60
+import near64
 import order61
 import oval68
 import packing67
@@ -339,6 +340,7 @@ def main():
     sums65.verify(charges)
     finish65.verify(charges)
     joint64.verify(charges)
+    near64.verify(charges)
     angular, independent = Counter(), Counter()
     total = 0
     with Path(__file__).with_suffix(".csv").open(encoding="ascii") as source:
@@ -373,6 +375,7 @@ def main():
             removed.add(27)  # excess65.size27 after high lines are ruled out.
         if n == 64:
             removed.update(joint64.ROWS)
+            removed.update(near64.ROWS)
         if n == 65:
             removed.add(45)
             removed.update(sums65.ROWS)
