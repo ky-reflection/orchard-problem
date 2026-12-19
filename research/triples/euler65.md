@@ -11,12 +11,12 @@ implications are
 | 61 | 590 | 591 | 27–49 | 43–49 |
 | 62 | 610 | 611 | 28–49 | 45–46 |
 | 63 | 631 | 631 | None | None |
-| 64 | 651 | 652 | 44 | None |
+| 64 | 651 | 651 | None | None |
 | 65 | 672 | 672 | None | None |
 
 Here a high line has at least four originals. The exact comparison
 at 63 is [separate](selection63.md). The table includes
-[sizes 42 and 43](joint64.md), [45 and 46](deletion64.md),
+[sizes 42 and 43](joint64.md), [44](last64.md), [45 and 46](deletion64.md),
 [47 and 48](outer64.md) and
 [49 and 50](near64.md) at 64, alongside
 the subsequent exclusions at 65 for [size 45](peak65.md),

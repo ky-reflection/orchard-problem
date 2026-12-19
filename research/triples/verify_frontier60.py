@@ -34,7 +34,8 @@ if __name__ == "__main__":
         "audit_near64",
         "audit_outer64",
         "audit_middle64",
+        "audit_last64",
         "frontier60",
     ):
         run(part)
-    print("PASS conditional arithmetic at 63 and 65..71, at most one extra at 60..62 and 64.")
+    print("PASS conditional arithmetic at 63..71, at most one extra at 60..62.")

@@ -1,13 +1,13 @@
-# The real orchard problem and a conditional threshold of 65
+# The real orchard problem and a conditional threshold of 63
 
 The proposed formula for the maximum number of lines containing
 exactly three points of an $n$-point real set is
 $$t_3(n)=\lfloor n(n-3)/6\rfloor+1.$$
 
-**Status.** The [calculation at 60–71](frontier60.md) covers 63 and 65 through 71
+**Status.** The [calculation at 60–71](frontier60.md) covers 63 through 71
 under the stated geometric assumptions. Together with the
 [conditional calculation at 72–74](threshold-72.md), this gives a
-continuous range beginning at 65. Run `python -B triples/verify_72.py`
+continuous range beginning at 63. Run `python -B triples/verify_72.py`
 and then `python -B triples/verify_frontier60.py` from `research/`.
 The [real-plane Lean proof](../../docs/formalization/REVERSE.md)
 establishes the exact maximum from 875. This includes the full infinite tail of the
@@ -38,8 +38,9 @@ The [two-rate comparison](joint64.md) covers $(64,42),(64,43)$
 and [odd degrees and spare chords](near64.md) cover $(64,49),(64,50)$.
 [Occupied third ranks](outer64.md) cover $(64,47),(64,48)$.
 [Weighted arc counts](chains64.md) and [nine deletions](deletion64.md)
-cover $(64,45),(64,46)$.
-For all 57 remaining pairs at 60–62 and 64 the conditional
+cover $(64,45),(64,46)$. The [exclusive pairs and exterior
+triples](last64.md) close $(64,44)$, giving conditional maximum 651.
+For all 56 remaining pairs at 60–62 the conditional
 upper bound is one more than the proposed formula.
 
 ## Formalization and independent lemmas
