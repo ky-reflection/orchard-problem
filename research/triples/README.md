@@ -40,7 +40,8 @@ and [odd degrees and spare chords](near64.md) cover $(64,49),(64,50)$.
 [Weighted arc counts](chains64.md) and [nine deletions](deletion64.md)
 cover $(64,45),(64,46)$. The [exclusive pairs and exterior
 triples](last64.md) close $(64,44)$, giving conditional maximum 651.
-For all 56 remaining pairs at 60–62 the conditional
+The [common central triple](centres62.md) closes eight further
+pairs at 61 and 62. For all 48 remaining pairs at 60–62 the conditional
 upper bound is one more than the proposed formula.
 
 ## Formalization and independent lemmas

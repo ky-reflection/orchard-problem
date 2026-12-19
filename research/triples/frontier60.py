@@ -12,6 +12,7 @@ import audit72 as audit
 import audit_fibre
 import balance65
 import boundary60
+import centres62
 import chords66
 import circle68
 import corner68
@@ -347,6 +348,7 @@ def main():
     outer64.verify(charges)
     middle64.verify(charges)
     last64.verify()
+    centres62.verify()
     angular, independent = Counter(), Counter()
     total = 0
     with Path(__file__).with_suffix(".csv").open(encoding="ascii") as source:
@@ -379,6 +381,8 @@ def main():
             check(interval - removed == set(range(lo, hi + 1)))
         if n == 62:
             removed.add(27)  # excess65.size27 after high lines are ruled out.
+        if n in centres62.BANDS:
+            removed.update(centres62.BANDS[n])
         if n == 64:
             removed.update(joint64.ROWS)
             removed.update(near64.ROWS)

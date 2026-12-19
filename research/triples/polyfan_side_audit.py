@@ -32,6 +32,7 @@ def read(filename):
                 r in (0, 3)
                 or (p == 48 and r in (4, 5))
                 or (p in (54, 56) and r == 5)
+                or (filename == "centres62.csv" and (p, r) == (54, 6))
                 or (p, r) == (Fraction(595, 11), Fraction(19, 4))
             )
             and den[i] > 0

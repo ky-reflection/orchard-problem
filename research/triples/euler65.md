@@ -8,14 +8,15 @@ implications are
 | $n$ | Construction $M$ | Upper bound | Possible $m$ if $t_3>M$ | Among these, possible $m$ with a high line |
 |---:|---:|---:|---|---|
 | 60 | 571 | 572 | 38–48 | None |
-| 61 | 590 | 591 | 27–49 | 43–49 |
-| 62 | 610 | 611 | 28–49 | 45–46 |
+| 61 | 590 | 591 | 29–49 | 43–49 |
+| 62 | 610 | 611 | 34–49 | 45–46 |
 | 63 | 631 | 631 | None | None |
 | 64 | 651 | 651 | None | None |
 | 65 | 672 | 672 | None | None |
 
 Here a high line has at least four originals. The exact comparison
-at 63 is [separate](selection63.md). The table includes
+at 63 is [separate](selection63.md). The table includes the
+[circle centre argument](centres62.md) at 61 and 62,
 [sizes 42 and 43](joint64.md), [44](last64.md), [45 and 46](deletion64.md),
 [47 and 48](outer64.md) and
 [49 and 50](near64.md) at 64, alongside
