@@ -169,6 +169,16 @@ def main(
                         data["+support"] -= 1
                 if labels[i] != "1" or flags[i - 1] != 1 or flags[i] != 1:
                     continue
+                if getattr(corner, "per_ear", False) and "4" in (labels[i - 1], labels[j]):
+                    hit = word[i - 3] == "X" and not (
+                        fail(i + 2, i + 3) or fail(i + 3, i + 4)
+                    )
+                    multiplicity = (labels[i - 1], labels[j]).count("4")
+                    if hit and multiplicity == 2:
+                        data["+double"] += 1
+                    else:
+                        data["+pay"] += multiplicity if hit else -multiplicity
+                    continue
                 if word[i - 3] == "X" and not (
                     fail(i + 2, i + 3) or fail(i + 3, i + 4)
                 ):
@@ -196,7 +206,8 @@ def main(
             # incidence at P=48. Restore half a unit of each deduction.
             kwargs["base"] += Fraction(kwargs["medium"], 2)
         if corner and kind == "R":
-            data["medium_restoration"] -= kwargs["medium"]
+            key = "+restore" if getattr(corner, "per_ear", False) else "medium_restoration"
+            data[key] -= kwargs["medium"]
         original["check"](kind, data, *args, **kwargs)
 
     try:
@@ -218,7 +229,8 @@ def main(
             else "polyfan_side.csv"
         )
         if corner:
-            require(columns == corner.columns)
+            require(columns == corner.columns and not any(direct.TABLE["+support"]))
+        if corner and not getattr(corner, "per_ear", False):
             direct.TABLE["medium_restoration"] = tuple(
                 max(0, d * (4 * r - p + 32) // 8)
                 for d, (p, r) in zip(direct.DEN, columns)

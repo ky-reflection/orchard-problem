@@ -10,6 +10,7 @@ from pathlib import Path
 
 import audit72 as audit
 import audit_fibre
+import balance65
 import boundary60
 import chords66
 import circle68
@@ -119,7 +120,7 @@ def charges(n, a, U):
     return oval68.refine(n, a, U, prices, side.COLUMNS)
 
 
-def cover(n, m, a, top, lo, hi, tail=()):
+def cover(n, m, a, top, lo, hi, tail=(), *, lower_bounds=None):
     # Remove a decreasing prefix of sizes. For any remaining
     # positive charge h, require room*(h-t)^2 > cost*(h-9)*B(t).
     removed = [x for x in (m, a, *tail) if x]
@@ -156,7 +157,10 @@ def cover(n, m, a, top, lo, hi, tail=()):
 
     room = [
         z - x - y
-        for z, x, y in zip(demand(n), charges(n, m, 6 * hi), quote(a), strict=True)
+        for z, x, y in zip(
+            demand(n) if lower_bounds is None else lower_bounds,
+            charges(n, m, 6 * hi), quote(a), strict=True
+        )
     ]
     for b in tail:
         room = [r - z for r, z in zip(room, quote(b), strict=True)]
@@ -322,6 +326,7 @@ def main():
     small_check()
     middle60.verify(demand, charges)
     population67.verify(charges)
+    balance65.verify(cover, charges, demand)
     angular, independent = Counter(), Counter()
     total = 0
     with Path(__file__).with_suffix(".csv").open(encoding="ascii") as source:
@@ -343,6 +348,9 @@ def main():
             removed.update(tracks68.BOUNDS)
         if n in population67.SIZES:
             removed.update(population67.SIZES[n])
+        if n in balance65.BANDS:
+            begin, _, stop = balance65.BANDS[n]
+            removed.update(range(begin, stop + 1))
         check(removed <= interval)
         remaining = sorted(interval - removed)
         gaps = set(map(int, extra.split("/"))) if extra != "0" else set()

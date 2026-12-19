@@ -30,6 +30,17 @@ class Audit(corner.Audit):
         yield from corner.ordinary(w, s, data, valid, self.marked)
 
     def marked(self, w, sectors, row, marks):
+        if getattr(self, "per_ear", False) and w.count("R") == 3 and sectors.count("Q") <= 1:
+            # The generic X check below subtracts one. Cancel that offer
+            # unless both endpoint marks can be live at a common claimant.
+            possible = False
+            for i, j in enumerate((1, 2, 3, 0)):
+                if sectors[i] == sectors[j] == "G":
+                    if set((marks[i][1], marks[j][0])) <= {"1", "5"}:
+                        possible = True
+            if not possible:
+                row["+flex"] += 1
+
         def describe(j, end):
             c = sectors[j]
             if c == "T":

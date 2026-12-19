@@ -26,7 +26,8 @@ test](corner68.md) closes the last seven cases at 68, giving
 $t_3(68)=737$ under the same reduction and the new corner lemma.
 [Matching complete faces](faces67.md) closes 16 more cases at 66 and 67,
 giving conditional maxima of 694 and 715, respectively.
-Open cases remain at each size from 60 through 65.
+[Pricing deleted ears separately](rays65.md) closes 51 more pairs
+at 60–65. There are 80 open pairs in this range.
 
 ## Formalization and independent lemmas
 

@@ -8,12 +8,12 @@ $t_3\le\lfloor n(n-3)/6\rfloor+1$ must be in the last column.
 
 | $n$ | No removal through | One removal through | Prefix test through | Additional exclusion | Large cubic from | Still open |
 |---:|---:|---:|---:|---:|---:|---|
-| 60 | 24 | | | [25](compact60.md), [26](boundary60.md) | 49 | 27–48 |
-| 61 | 23 | | | [24](order61.md) | 50 | 25–49 |
-| 62 | 23 | | | [24](compact60.md), [25](boundary60.md) | 50 | 26–49 |
-| 63 | 26 | | 37 | [38–39](packing67.md) | 52 | 40–51 |
-| 64 | 25 | | | [26](compact60.md), [27](pencil64.md) | 51 | 28–50 |
-| 65 | 25 | | | [26](compact60.md), [27](boundary60.md) | 53 | 28–52 |
+| 60 | 24 | | | [25](compact60.md), [26](boundary60.md), [27–37](rays65.md) | 49 | 38–48 |
+| 61 | 23 | | | [24](order61.md), [25–26](rays65.md) | 50 | 27–49 |
+| 62 | 23 | | | [24](compact60.md), [25](boundary60.md), [26](rays65.md) | 50 | 27–49 |
+| 63 | 26 | | 37 | [38–39](packing67.md), [40–45](rays65.md) | 52 | 46–51 |
+| 64 | 25 | | | [26](compact60.md), [27](pencil64.md), [28–41](rays65.md) | 51 | 42–50 |
+| 65 | 25 | | | [26](compact60.md), [27](boundary60.md), [28–44](rays65.md) | 53 | 45–52 |
 | 66 | 33 | 35 | [46](marks66.md) | [47](chords66.md), [48–52](faces67.md) | 53 | None |
 | 67 | 28 | | [42](polyfan_rim.md) | [43](packing67.md), [44–54](faces67.md) | 55 | None |
 | 68 | 32 | 34 | [46](double68.md) | [47–53](corner68.md) | 54 | None |
@@ -21,8 +21,8 @@ $t_3\le\lfloor n(n-3)/6\rfloor+1$ must be in the last column.
 | 70 | 35 | 43 | 48 | [49–55](even70.md) | 56 | None |
 | 71 | 35 | 47 | 50 | [51–56](middle60.md) | 57 | None |
 
-The [machine-readable ranges](frontier60.csv) count 667 covered
-and 131 open pairs, including formal sizes 1 through 11 in each
+The [machine-readable ranges](frontier60.csv) count 718 covered
+and 80 open pairs, including formal sizes 1 through 11 in each
 row. The fourth field lists excluded sizes within the open span,
 separated by slashes, with zero denoting an empty list.
 Zero open pairs are recorded with both endpoints zero. This
@@ -49,8 +49,10 @@ between full 27-circles once high lines are excluded. For two rows
 above $41/2$ a comparison of mandatory triples also rules out nine.
 The resulting total is at most $337/2$, below demand by $484/181$.
 At $(60,27)$ the [mixed circle comparison](pencil64.md#restrictions-at-60)
-leaves 35 possible multisets of contributing row types in the
-relaxation, each with at most two 27-rows above $41/2$.
+alone left 35 possible multisets in the relaxation. The
+[separate ear and mark prices](rays65.md) now cover this case
+and 50 others at 60–65. In particular they bound the total
+charge for two erased ears incident to the same run of five.
 
 The [endpoint and circle tests](marks66.md) close $(66,46)$.
 They also restrict the largest secondary size at $(68,46)$ to

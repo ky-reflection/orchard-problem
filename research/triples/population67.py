@@ -7,6 +7,7 @@ from math import comb
 import audit72 as audit
 import faces67
 import fan_labels_dense_audit as dense
+import half66
 import middle60
 import oval_ends
 import polyfan_rim as rim
@@ -101,9 +102,10 @@ def demand(n, x, e):
 
 
 @cache
-def high(n, p):
-    den, table = side.read(rim.TABLE, rim.COLUMNS)
-    i = rim.COLUMNS.index((p, 3))
+def high(n, p, r2=3):
+    source = rim if r2 == 3 else half66
+    den, table = side.read(source.TABLE, source.COLUMNS)
+    i = source.COLUMNS.index((p, r2))
     x, e, a = (F(table[k][i], den[i]) for k in ("X", "E", "A"))
     check(comb(14, 2) > audit.defect(n))
     least = 10000
@@ -115,11 +117,11 @@ def high(n, p):
             rate = F(max(0, 24 * v - p * (j - 9) - 168), 4 * v)
             least = min(least, reserve - V * rate)
     check(least > 0)
-    print("PASS high-line reserve", n, p, demand(n, x, e), "+", least)
+    print("PASS high-line reserve", n, p, r2, demand(n, x, e), "+", least)
     return demand(n, x, e) + least
 
 
-def secondary(n, m, p, r, charges):
+def secondary(n, m, p, r, charges, maximum=None):
     """All decreasing prefixes. A failed depth check never truncates the search."""
     k = n - m
     index = side.COLUMNS.index((p, 3))
@@ -135,7 +137,7 @@ def secondary(n, m, p, r, charges):
     def load(s, v):
         return sum(i // s for i in range(v))
 
-    states = {(k + 9, 0, 0): 0}
+    states = {(maximum if maximum is not None else k + 9, 0, 0): 0}
     best = q = 0
     while states:
         q += 1

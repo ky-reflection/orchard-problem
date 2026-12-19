@@ -22,6 +22,7 @@ if __name__ == "__main__":
         "audit_corner68",
         "audit_faces67",
         "audit_population67",
+        "audit_rays65",
         "frontier60",
     ):
         run(part)
