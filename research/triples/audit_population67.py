@@ -14,20 +14,25 @@ from audit_120 import check
 from pair_profile import sites
 
 
-def degrees(m, u):
+def degrees(m, u, *, n=67, limit=678, expected=None):
+    check(n % 2 == 1)
+    f = comb(n, 2) - 3 * (n * (n - 3) // 6 + 2)
+    if expected is None:
+        check(n == 67 and limit == 678)
+        expected = (99 if m == 53 else 107, 24 if u == 53 else 64)
     # Determine the least closed order directly from all occupancies.
     H = min(
         q
         for q in range(u, 180)
         for a in range(u, min(m, q) + 1)
-        if (67 - a) * (2 * a - 66) <= 63 + 2 * (67 - m) * ((q + 45) // 8)
+        if (n - a) * (2 * a - n + 1) <= f + 2 * (n - m) * ((q + 45) // 8)
     )
-    check(H == (99 if m == 53 else 107))
+    check(H == expected[0])
     stats = Counter()
     for x in range(8, u - 3):
         y = u - x
         targets = [
-            i for i in range(2 * x + y) if not dense.priced(sites(x, y, 1, i), 678)
+            i for i in range(2 * x + y) if not dense.priced(sites(x, y, 1, i), limit)
         ]
         if not targets:
             continue
@@ -48,16 +53,16 @@ def degrees(m, u):
                 det = delta * (j - i) + (b - 1) * offset
                 allowed = (abs(det) >= H) | ((det == 0) & ((b % 2 == 1) | (not overlap)))
                 degree = table[b[allowed], j[allowed]].sum(axis=0)
-                check(np.maximum(0, 2 * u - 68 - degree).sum() > 126)
+                check(np.maximum(0, 2 * u - n - 1 - degree).sum() > 2 * f)
                 stats["determinants"] += 1
             for h in range(x, 3 * x + 1):
                 if h == x and m == u:
                     continue
                 paired = table[1, i % h :: h].sum(axis=0)
-                spare = 2 * u - 66 if h == x else 0
-                check(np.maximum(0, 2 * u - 68 - paired).sum() + spare > 126)
+                spare = 2 * u - n + 1 if h == x else 0
+                check(np.maximum(0, 2 * u - n - 1 - paired).sum() + spare > 2 * f)
                 stats["periods"] += 1
-    check(stats["sums"] == (24 if u == 53 else 64))
+    check(stats["sums"] == expected[1])
     print("PASS degree counts", m, u, dict(stats))
 
 

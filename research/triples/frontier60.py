@@ -30,6 +30,7 @@ import population67
 import polyfan_flex_boxes as marked
 import polyfan_rim as rim
 import polyfan_side as side
+import selection63
 import side_boxes
 import support25
 import tracks68
@@ -327,6 +328,7 @@ def main():
     middle60.verify(demand, charges)
     population67.verify(charges)
     balance65.verify(cover, charges, demand)
+    selection63.verify(charges)
     angular, independent = Counter(), Counter()
     total = 0
     with Path(__file__).with_suffix(".csv").open(encoding="ascii") as source:
@@ -351,6 +353,8 @@ def main():
         if n in balance65.BANDS:
             begin, _, stop = balance65.BANDS[n]
             removed.update(range(begin, stop + 1))
+        if n == 63:
+            removed.update(selection63.CAPS)
         check(removed <= interval)
         remaining = sorted(interval - removed)
         gaps = set(map(int, extra.split("/"))) if extra != "0" else set()

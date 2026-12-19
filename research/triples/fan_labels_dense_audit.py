@@ -411,7 +411,7 @@ def verify(n, m, single, pair, M, length=53, chord_cap=outside,
                 R = windows(x, y, z)
                 # At least two paths share a component. Their disjoint
                 # spans have total length at least x+y-2 in step units.
-                gap = max(z, x + y - 1) if n in (67, 68) else z
+                gap = max(z, x + y - 1) if n in (63, 67, 68) else z
                 w = max(min((x - 2) * (y - 2), apart(R, R, gap, gap)), v + top(layers(z)[0]))
                 for a, b, c in permutations((x, y, z)):
                     if a >= 8:

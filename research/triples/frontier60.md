@@ -11,7 +11,7 @@ $t_3\le\lfloor n(n-3)/6\rfloor+1$ must be in the last column.
 | 60 | 24 | | | [25](compact60.md), [26](boundary60.md), [27–37](rays65.md) | 49 | 38–48 |
 | 61 | 23 | | | [24](order61.md), [25–26](rays65.md) | 50 | 27–49 |
 | 62 | 23 | | | [24](compact60.md), [25](boundary60.md), [26](rays65.md) | 50 | 27–49 |
-| 63 | 26 | | 37 | [38–39](packing67.md), [40–45](rays65.md) | 52 | 46–51 |
+| 63 | 26 | | 37 | [38–39](packing67.md), [40–45](rays65.md), [46–51](selection63.md) | 52 | None |
 | 64 | 25 | | | [26](compact60.md), [27](pencil64.md), [28–41](rays65.md) | 51 | 42–50 |
 | 65 | 25 | | | [26](compact60.md), [27](boundary60.md), [28–44](rays65.md) | 53 | 45–52 |
 | 66 | 33 | 35 | [46](marks66.md) | [47](chords66.md), [48–52](faces67.md) | 53 | None |
@@ -21,8 +21,8 @@ $t_3\le\lfloor n(n-3)/6\rfloor+1$ must be in the last column.
 | 70 | 35 | 43 | 48 | [49–55](even70.md) | 56 | None |
 | 71 | 35 | 47 | 50 | [51–56](middle60.md) | 57 | None |
 
-The [machine-readable ranges](frontier60.csv) count 718 covered
-and 80 open pairs, including formal sizes 1 through 11 in each
+The [machine-readable ranges](frontier60.csv) count 724 covered
+and 74 open pairs, including formal sizes 1 through 11 in each
 row. The fourth field lists excluded sizes within the open span,
 separated by slashes, with zero denoting an empty list.
 Zero open pairs are recorded with both endpoints zero. This
@@ -53,6 +53,11 @@ alone left 35 possible multisets in the relaxation. The
 [separate ear and mark prices](rays65.md) now cover this case
 and 50 others at 60–65. In particular they bound the total
 charge for two erased ears incident to the same run of five.
+
+At 63 the [46-point selection](selection63.md) excludes an
+AAA path or a split of this size. The resulting class bounds
+and the separate ear charges give $t_3(63)=631$ under the same
+hypotheses. The smallest charge gap is $7163/7120$.
 
 The [endpoint and circle tests](marks66.md) close $(66,46)$.
 They also restrict the largest secondary size at $(68,46)$ to
