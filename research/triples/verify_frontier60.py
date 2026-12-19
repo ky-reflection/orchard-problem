@@ -26,6 +26,9 @@ if __name__ == "__main__":
         "audit_selection63",
         "audit_euler65",
         "audit_excess65",
+        "audit_peak65",
+        "audit_arc65",
+        "audit_sums65",
         "frontier60",
     ):
         run(part)

@@ -26,6 +26,7 @@ import middle60
 import order61
 import oval68
 import packing67
+import peak65
 import pencil64
 import population67
 import polyfan_flex_boxes as marked
@@ -33,6 +34,7 @@ import polyfan_rim as rim
 import polyfan_side as side
 import selection63
 import side_boxes
+import sums65
 import support25
 import tracks68
 from audit_120 import check
@@ -331,6 +333,8 @@ def main():
     balance65.verify(cover, charges, demand)
     selection63.verify(charges)
     excess65.verify(cover, charges, demand)
+    peak65.verify(charges)
+    sums65.verify(charges)
     angular, independent = Counter(), Counter()
     total = 0
     with Path(__file__).with_suffix(".csv").open(encoding="ascii") as source:
@@ -363,6 +367,9 @@ def main():
             check(interval - removed == set(range(lo, hi + 1)))
         if n == 62:
             removed.add(27)  # excess65.size27 after high lines are ruled out.
+        if n == 65:
+            removed.add(45)
+            removed.update(sums65.ROWS)
         remaining = sorted(interval - removed)
         gaps = set(map(int, extra.split("/"))) if extra != "0" else set()
         check(all(h in removed and start < h < end for h in gaps))

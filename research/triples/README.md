@@ -30,7 +30,9 @@ giving conditional maxima of 694 and 715, respectively.
 at 60–65. The [46-point selection](selection63.md) closes the last
 six cases at 63 with conditional maximum 631. The
 [high-corner calculation](euler65.md) excludes $(62,27)$.
-For all 73 remaining pairs at 60–62 and 64–65 the conditional
+At 65 the [peak mark comparison](peak65.md) and
+[shared chord counts](arc65.md) exclude sizes 45 through 48.
+For all 69 remaining pairs at 60–62 and 64–65 the conditional
 upper bound is one more than the proposed formula.
 
 ## Formalization and independent lemmas
