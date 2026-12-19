@@ -40,7 +40,7 @@ def rank(n, s, last):
                 k = n - m
                 if t + q <= end:
                     bounds = []
-                    for spare in range(m - s + 1):
+                    for spare in range(min(q, m) - s + 1):
                         cap = k * ((q + 45) // 8)
                         if (ell - spare) * (z + 2 * spare) > 2 * cap + f:
                             continue

@@ -248,7 +248,7 @@ def outside(N, x, count):
 
 def verify(n, m, single, pair, M, length=53, chord_cap=outside,
            profile=None, omitted=(), omit_sums=(), split_prices=None, aab_limits=(),
-           max_split=None):
+           max_split=None, grid=False):
     f = n - 4 - 2 * (n % 3 == 0)
     if omit_sums:
         path_prices(m, M, length - 1, aab_limits=aab_limits)
@@ -267,6 +267,8 @@ def verify(n, m, single, pair, M, length=53, chord_cap=outside,
             -9 * a * a + (9 * H + 6 * n - 3) * a - 2 * H * H
             - 3 * (n + 1) * H - n * n - 3 * n + 13 <= 0
             for a in range(L, min(H, m) + 1)
+            if (not grid or L < 24 or
+                (n - a) * (2 * a - n + 1) <= f + 2 * (n - m) * ((H + 45) // 8))
         )
 
     def large(V, s, paths):
@@ -411,7 +413,7 @@ def verify(n, m, single, pair, M, length=53, chord_cap=outside,
                 R = windows(x, y, z)
                 # At least two paths share a component. Their disjoint
                 # spans have total length at least x+y-2 in step units.
-                gap = max(z, x + y - 1) if n in (63, 67, 68) else z
+                gap = max(z, x + y - 1) if grid or n in (63, 67, 68) else z
                 w = max(min((x - 2) * (y - 2), apart(R, R, gap, gap)), v + top(layers(z)[0]))
                 for a, b, c in permutations((x, y, z)):
                     if a >= 8:

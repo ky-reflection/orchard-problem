@@ -75,7 +75,7 @@ def minimum(m, k, q, size):
     return min(pairs(i, m) + pairs(size - i, k) for i in range(9 * q + 1))
 
 
-def packing(n, m, rates):
+def packing(n, m, rates, *, common_nine=False):
     k = n - m
 
     @cache
@@ -86,7 +86,8 @@ def packing(n, m, rates):
             if not amount or j > top:
                 continue
             s, h, b = q + 1, size + j, small + int(j == 21)
-            if minimum(m, k, s, h) + comb(b, 2) <= 9 * comb(s, 2):
+            used = minimum(m, k, s, h) + (0 if common_nine else comb(b, 2))
+            if used <= 9 * comb(s, 2):
                 best = max(best, amount + visit(s, h, j, b))
         return best
 

@@ -107,21 +107,26 @@ def high(n, p, r2=3):
     den, table = side.read(source.TABLE, source.COLUMNS)
     i = source.COLUMNS.index((p, r2))
     x, e, a = (F(table[k][i], den[i]) for k in ("X", "E", "A"))
-    check(comb(14, 2) > audit.defect(n))
-    least = 10000
-    for r in range(4, 14):
-        V = r * (n - r) // 2
-        reserve = (x + 4 * e) * comb(r, 2) + 4 * e * (r - 3) - 2 * r * a
-        for v in range(8, V + 1):
-            j = min(w + (2 * v + w - 1) // w for w in range(2, r - 1))
-            rate = F(max(0, 24 * v - p * (j - 9) - 168), 4 * v)
-            least = min(least, reserve - V * rate)
-    check(least > 0)
+    least = reserve(n, p, x, e, a)
     print("PASS high-line reserve", n, p, r2, demand(n, x, e), "+", least)
     return demand(n, x, e) + least
 
 
-def secondary(n, m, p, r, charges, maximum=None):
+def reserve(n, p, x, e, a):
+    check(comb(14, 2) > audit.defect(n))
+    least = 10000
+    for r in range(4, 14):
+        V = r * (n - r) // 2
+        credit = (x + 4 * e) * comb(r, 2) + 4 * e * (r - 3) - 2 * r * a
+        for v in range(8, V + 1):
+            j = min(w + (2 * v + w - 1) // w for w in range(2, r - 1))
+            rate = F(max(0, 24 * v - p * (j - 9) - 168), 4 * v)
+            least = min(least, credit - V * rate)
+    check(least > 0)
+    return least
+
+
+def secondary(n, m, p, r, charges, maximum=None, *, common_nine=False):
     """All decreasing prefixes. A failed depth check never truncates the search."""
     k = n - m
     index = side.COLUMNS.index((p, 3))
@@ -149,7 +154,7 @@ def secondary(n, m, p, r, charges, maximum=None):
                     continue
                 total, b = size + a, small + (a == 21)
                 pairs = load(m, 9 * q) + load(k, total - 9 * q)
-                if pairs + comb(b, 2) > 9 * comb(q, 2):
+                if pairs + (0 if common_nine else comb(b, 2)) > 9 * comb(q, 2):
                     continue
                 state = a, total, b
                 after[state] = max(after.get(state, 0), amount + rate)

@@ -15,6 +15,8 @@ def entry(prefix, left, right):
 class Audit(corner.Audit):
     filename = "faces67.csv"
     columns = [(50, 3), (48, 5)]
+    high = False
+    corner_count = 318
 
     def __init__(self):
         super().__init__()
@@ -22,12 +24,14 @@ class Audit(corner.Audit):
         self.allowed = set()
 
     def record(self, row, t, a, b):
+        if a[0] == "H" or b[0] == "H":
+            return
         self.corners.add((t, a, b))
         row[entry("s_" + t, a, b)] += 1
 
     def ordinary(self, w, s, data, valid):
         self.allowed.update(valid)
-        yield from corner.ordinary(w, s, data, valid, self.marked)
+        yield from corner.ordinary(w, s, data, valid, self.marked, self.high)
 
     def marked(self, w, sectors, row, marks):
         if getattr(self, "per_ear", False) and w.count("R") == 3 and sectors.count("Q") <= 1:
@@ -44,7 +48,7 @@ class Audit(corner.Audit):
         def describe(j, end):
             c = sectors[j]
             if c == "T":
-                return "X"
+                return w[(j + 1 - end) % 4]
             if c == "G":
                 far = (j + 1 if end == 0 else j - 1) % 4
                 return "g" + marks[j][end] + str(int(sectors[far] == "Q"))
@@ -61,7 +65,7 @@ class Audit(corner.Audit):
             def outer(j, h, k, end):
                 if sectors[k] == "Q":
                     return w[j] + "Q"
-                if w[j] == "X" or w[h] == "X":
+                if w[j] != "R" or w[h] != "R":
                     return w[j] + w[h]
                 code = describe(k, end)
                 return "RR" + ("0" + code[1] if code.startswith("g") else code)
@@ -76,7 +80,7 @@ class Audit(corner.Audit):
         def apex(b, c):
             if fail(b, c):
                 return "1"
-            return {"X": "J", "R": "2", "G": "g" + labels[c]}[w[c]]
+            return {"X": "J", "R": "2", "H": "2", "G": "g" + labels[c]}[w[c]]
 
         for i, a in enumerate(w):
             if a == "X":
@@ -85,8 +89,8 @@ class Audit(corner.Audit):
                     b, c = (i + d) % 6, (i + 2 * d) % 6
                     if fail(i, b):
                         ends.append("Q")
-                    elif w[b] == "X":
-                        ends.append("X")
+                    elif w[b] in "XH":
+                        ends.append(w[b])
                     else:
                         tag = apex(b, c)
                         if tag.startswith("g"):
@@ -134,6 +138,8 @@ class Audit(corner.Audit):
         super().replay(direct)
         check(len(self.allowed) == 11)
         sides = [(x, x) for x in ("Q", "R", "X")]
+        if self.high:
+            sides.append(("H", "H"))
         sides.extend(("G" + x, "G" + y) for x, y in self.allowed)
         for (a, b), (c, d), (e, f) in product(sides, repeat=3):
             data = Counter()
@@ -183,7 +189,7 @@ class Audit(corner.Audit):
                 for v in (a, b, c, d):
                     row[names[v]] -= 1
                 direct.check("all quadrilaterals", row)
-        check(len(set(names.values())) == 318 and direct.COUNT["all quadrilaterals"] > 0)
+        check(len(set(names.values())) == self.corner_count and direct.COUNT["all quadrilaterals"] > 0)
         print("PASS oriented faces", len(names), "corners", direct.COUNT["all quadrilaterals"], "walks")
 
 

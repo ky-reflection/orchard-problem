@@ -19,6 +19,7 @@ import compact60
 import deep_cut_64 as large
 import descent72 as calc
 import double68
+import excess65
 import exclusive68
 import marks66
 import middle60
@@ -329,6 +330,7 @@ def main():
     population67.verify(charges)
     balance65.verify(cover, charges, demand)
     selection63.verify(charges)
+    excess65.verify(cover, charges, demand)
     angular, independent = Counter(), Counter()
     total = 0
     with Path(__file__).with_suffix(".csv").open(encoding="ascii") as source:
@@ -356,6 +358,11 @@ def main():
         if n == 63:
             removed.update(selection63.CAPS)
         check(removed <= interval)
+        if n in excess65.BANDS:
+            lo, _, _, hi, _ = excess65.BANDS[n]
+            check(interval - removed == set(range(lo, hi + 1)))
+        if n == 62:
+            removed.add(27)  # excess65.size27 after high lines are ruled out.
         remaining = sorted(interval - removed)
         gaps = set(map(int, extra.split("/"))) if extra != "0" else set()
         check(all(h in removed and start < h < end for h in gaps))

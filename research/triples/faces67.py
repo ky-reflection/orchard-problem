@@ -41,15 +41,15 @@ def vertex(name, row):
             c = (i + 2 * d) % n
             if f[j] == "1":
                 label = "Q"
-            elif w[b] == "X":
-                label = "X"
+            elif w[b] in "XH":
+                label = w[b]
             elif t == "R":
                 if f[(j + d) % n] == "1":
                     label = "1"
                 elif w[c] == "G":
                     label = "g" + marks[c] + next(bits)
                 else:
-                    label = "2" if w[c] == "R" else "J"
+                    label = "2" if w[c] in "RH" else "J"
             elif code[j] != "0":
                 label = code[j]
             else:
@@ -78,7 +78,7 @@ def vertex(name, row):
                 out = "G" + marks[b]
                 if failed == "1" and marks[b] == "5":
                     out += f[(j - 2 * d) % n]
-            elif failed == "1" and t != w[i] and w[b] == "R":
+            elif failed == "1" and {t, w[i]} == {"R", "X"} and w[b] == "R":
                 other = links[i, d]
                 out = "R" + ("0" + other[1] if other.startswith("g") else other)
             elif failed == "1" and t == w[i] == "R" and w[b] == "X":
@@ -89,13 +89,16 @@ def vertex(name, row):
             labels.append(w[i] + out if failed == "1" else out)
         if failed == "0":
             row[pair("t", *labels)] += 1
-        else:
+        elif all(s[0] != "H" for s in labels):
+            # No price at corners adjacent to H. At most one priced
+            # corner remains on a quadrilateral containing H.
             special = t == "X" and w == "RRRR" and f.count("1") == 1 and code[j - 2] != "1"
             yield ("Xo" if special else t, *sorted(labels))
 
 
-def triangles():
-    types = [(t, t) for t in "QRX"] + [("G" + a, "G" + b) for a, b in rim.PAIRS]
+def triangles(*, high=False):
+    types = [(t, t) for t in ("QRXH" if high else "QRX")]
+    types.extend(("G" + a, "G" + b) for a, b in rim.PAIRS)
     for edges in product(types, repeat=3):
         row = Counter()
         for i in range(3):
@@ -162,15 +165,15 @@ def faces(shapes):
                         yield "quad " + str(ids), Counter({key(s): -ids.count(s) for s in ids})
 
 
-def rows():
+def rows(*, high=False):
     shapes = set()
-    for name, row, base, medium, slope in corner68.rows_with_slope():
+    for name, row, base, medium, slope in corner68.rows_with_slope(high=high):
         if name.startswith(("X ", "R ")):
             for shape in vertex(name, row):
                 shapes.add(shape)
                 row[key(shape)] += 1
         yield name, row, base, medium, slope
-    for source in (triangles(), faces(shapes)):
+    for source in (triangles(high=high), faces(shapes)):
         for name, row in source:
             yield name, row, 0, 0, 0
 

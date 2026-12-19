@@ -28,8 +28,10 @@ $t_3(68)=737$ under the same reduction and the new corner lemma.
 giving conditional maxima of 694 and 715, respectively.
 [Pricing deleted ears separately](rays65.md) closes 51 more pairs
 at 60–65. The [46-point selection](selection63.md) closes the last
-six cases at 63 with conditional maximum 631. There are 74 open
-pairs at 60–62 and 64–65.
+six cases at 63 with conditional maximum 631. The
+[high-corner calculation](euler65.md) excludes $(62,27)$.
+For all 73 remaining pairs at 60–62 and 64–65 the conditional
+upper bound is one more than the proposed formula.
 
 ## Formalization and independent lemmas
 

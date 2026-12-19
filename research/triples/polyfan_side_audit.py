@@ -126,7 +126,7 @@ def main(
     }
 
     def star(w, f, flags, tag, ends):
-        if corner and "H" in w:
+        if corner and not getattr(corner, "high", False) and "H" in w:
             return
 
         def extended(data, word, bits, labels, opposite, fail):

@@ -113,7 +113,7 @@ def quota(N, x, cutoff):
     return bound
 
 
-def split(n, m, s):
+def split(n, m, s, *, grid=False):
     k, extra = n - m, m - s
     trivial = (n - s) * (s // 2)
     check(need(n, s, 0) > trivial)
@@ -122,7 +122,14 @@ def split(n, m, s):
         x = s - N
         tau = min(sum((2 * i + j) % N < x for i in range(N)) for j in (0, 1))
         total = (N * x - tau) // 2
-        if tracks68.closed(m, s, N, n):
+        possible = tracks68.closed(m, s, N, n)
+        if grid:
+            check(s >= 24)
+            possible &= any(
+                (n - u) * (2 * u - n + 1) <= audit.defect(n) + 2 * k * ((2 * N + 45) // 8)
+                for u in range(s, min(2 * N, m) + 1)
+            )
+        if possible:
             goal = need(n, s, total + comb(x, 2) // 3)
             ceiling = k * ((2 * N + 45) // 8) + extra * (s // 2)
             check(goal > min(trivial, ceiling), n, m, s, N, "closed")
@@ -156,14 +163,15 @@ class Prices(Profile):
                         self.rejected += 1
 
 
-def primary(n, m, s, row, cls=Prices):
+def primary(n, m, s, row, cls=Prices, *, grid=False):
     one, two, piece, whole, rejected = row
     check(not any(audit.path.full(n, m)))
     caps = audit.labels.capacities(m, audit.path.circle(n))
     budget = audit.path.budget(n, m, 0) // 6
     profile = cls(n, m, caps, budget, piece, whole)
     dense.verify(
-        n, m, one, two, piece, s - 1, middle60.chords, profile=profile, max_split=s - 1
+        n, m, one, two, piece, s - 1, middle60.chords, profile=profile,
+        max_split=s - 1, grid=grid
     )
     check(audit.path.class_costs(caps, budget, one, two, piece) == 16 * whole)
     check(profile.rejected == rejected)

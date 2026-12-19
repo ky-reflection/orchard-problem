@@ -8,13 +8,13 @@ import polyfan_side_audit as side
 from audit_120 import check
 
 
-def ordinary(w, s, data, valid, refine=None):
-    if "H" in w:
+def ordinary(w, s, data, valid, refine=None, high=False):
+    if not high and "H" in w:
         return
     # Count eligible XX edges from scratch.
     q = s.count("Q")
     data["owe"] = sum(
-        (1 if q == 1 else -1)
+        (int("H" not in w) if q == 1 else -1)
         for i, t in enumerate(w)
         if t == "X" and (s[i - 1] == "Q") != (s[i] == "Q")
     )
@@ -79,7 +79,7 @@ class Audit:
                 if w[u] == "G" and opposite[a] != "1":
                     continue
                 good = w[m] == "G" or (w[m] == "R" and marks[v] in ("3", "5"))
-                if not good or w[u] == "X" or fail(u, m):
+                if not good or w[u] in "XH" or fail(u, m):
                     data["+strong"] -= 1
                     if w[u] == "G":
                         data["+allg"] -= 1

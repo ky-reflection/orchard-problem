@@ -17,8 +17,8 @@ TABLE = Path(__file__).with_suffix(".csv")
 COLUMNS = tuple((p, 3) for p in (48, 49, 50, 51, 52, 53, 54, 56, 58)) + ((48, 5),)
 
 
-def rows():
-    for name, v, c, medium, slope in faces67.rows():
+def rows(*, high=False):
+    for name, v, c, medium, slope in faces67.rows(high=high):
         if name.startswith("R "):
             _, w, f, flags, marks, *_ = name.split()
             # Transfer the negative entries to the independent ear price.
@@ -53,13 +53,13 @@ def rows():
     yield "degree two", Counter({"+restore": 1}), 4, 0
 
 
-def propose():
+def propose(source=rows, path=TABLE, columns_to_solve=COLUMNS, objective=None):
     from scipy.optimize import linprog
     from scipy.sparse import csc_matrix
 
     cases = list(dict.fromkeys(
         (tuple(sorted((k, n) for k, n in row.items() if n)), c, s)
-        for _, row, c, s in rows()
+        for _, row, c, s in source()
     ))
     keys = sorted({k for row, *_ in cases for k, n in row})
     idx = {k: i for i, k in enumerate(keys)}
@@ -70,9 +70,11 @@ def propose():
         for k in keys
     ]
     bounds[idx["+support"]] = (0, 0)
-    obj = [{"X": 61, "E": 232}.get(k, 0) for k in keys]
+    if objective is None:
+        objective = {"X": 61, "E": 232}
+    obj = [objective.get(k, 0) for k in keys]
     columns = []
-    for p, r in COLUMNS:
+    for p, r in columns_to_solve:
         bounds[idx["+flex"]] = (r / 2, r / 2)
         sol = linprog(
             obj,
@@ -98,9 +100,9 @@ def propose():
             check(16 * sum(amounts[k] * a for k, a in row) >= den * (c + s * (p - 48)))
         columns.append([den, *amounts.values()])
         print("proposed", p, r, den, flush=True)
-    with TABLE.open("w", newline="", encoding="ascii") as dest:
+    with path.open("w", newline="", encoding="ascii") as dest:
         writer = csv.writer(dest, lineterminator="\n")
-        writer.writerow(["key", *(f"{p}/{r}" for p, r in COLUMNS)])
+        writer.writerow(["key", *(f"{p}/{r}" for p, r in columns_to_solve)])
         writer.writerows(zip(["den", *keys], *columns, strict=True))
 
 

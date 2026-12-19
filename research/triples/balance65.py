@@ -90,11 +90,8 @@ def boxes26():
     print("PASS 26 at P=54, lambda=3/2")
 
 
-def small(n, lower):
-    boxes26()
-    # These are twice the prices, beginning at size 24.
-    rates = (9, 18, 39)
-
+def prefixes(n, rates):
+    """Prices in halves from size 24, requiring at least 30 sites per row."""
     @cache
     def best(q, total, last):
         if q == n * (n - 1) // 180:
@@ -106,7 +103,12 @@ def small(n, lower):
             optimum = max(optimum, rates[a - 24] + best(q + 1, total + a, a))
         return optimum
 
-    total = F(best(0, 0, 26), 2)
+    return F(best(0, 0, 23 + len(rates)), 2)
+
+
+def small(n, lower):
+    boxes26()
+    total = prefixes(n, (9, 18, 39))
     check(total == {61: F(291, 2), 62: 174}[n])
     need = F(lower[side.COLUMNS.index((54, 3))], 16)
     check(total < need)

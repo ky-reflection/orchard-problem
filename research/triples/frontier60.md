@@ -10,7 +10,7 @@ $t_3\le\lfloor n(n-3)/6\rfloor+1$ must be in the last column.
 |---:|---:|---:|---:|---:|---:|---|
 | 60 | 24 | | | [25](compact60.md), [26](boundary60.md), [27–37](rays65.md) | 49 | 38–48 |
 | 61 | 23 | | | [24](order61.md), [25–26](rays65.md) | 50 | 27–49 |
-| 62 | 23 | | | [24](compact60.md), [25](boundary60.md), [26](rays65.md) | 50 | 27–49 |
+| 62 | 23 | | | [24](compact60.md), [25](boundary60.md), [26](rays65.md), [27](euler65.md) | 50 | 28–49 |
 | 63 | 26 | | 37 | [38–39](packing67.md), [40–45](rays65.md), [46–51](selection63.md) | 52 | None |
 | 64 | 25 | | | [26](compact60.md), [27](pencil64.md), [28–41](rays65.md) | 51 | 42–50 |
 | 65 | 25 | | | [26](compact60.md), [27](boundary60.md), [28–44](rays65.md) | 53 | 45–52 |
@@ -21,13 +21,19 @@ $t_3\le\lfloor n(n-3)/6\rfloor+1$ must be in the last column.
 | 70 | 35 | 43 | 48 | [49–55](even70.md) | 56 | None |
 | 71 | 35 | 47 | 50 | [51–56](middle60.md) | 57 | None |
 
-The [machine-readable ranges](frontier60.csv) count 724 covered
-and 74 open pairs, including formal sizes 1 through 11 in each
+The [machine-readable ranges](frontier60.csv) count 725 covered
+and 73 open pairs, including formal sizes 1 through 11 in each
 row. The fourth field lists excluded sizes within the open span,
 separated by slashes, with zero denoting an empty list.
 Zero open pairs are recorded with both endpoints zero. This
 extends the continuous conditional range to 66. An open pair need
 not correspond to a configuration.
+
+In all remaining cases the [high-corner calculation](euler65.md)
+forces **exactly one** additional three-point line in any violation.
+At 60, 64 and 65 such a configuration has no line with four or more
+originals. This also holds at 61 through $m=42$ and at 62 outside
+$m=45,46$. The comparison at $(62,27)$ has gap $7110/17377$.
 
 The [small-support calculation](compact60.md) uses higher
 boundary prices to exclude $(60,25),(62,24),(64,26),(65,26)$.

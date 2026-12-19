@@ -104,12 +104,12 @@ def regular(name, row, halves):
     return medium
 
 
-def rows_with_slope():
+def rows_with_slope(*, high=False):
     halves = set()
     for name, row, c, slope in rim.rows():
         medium = 0
         if name.startswith(("R ", "X ")):
-            if "H" in name.split()[1]:
+            if not high and "H" in name.split()[1]:
                 continue
             if name[0] == "X":
                 ordinary(name, row)
