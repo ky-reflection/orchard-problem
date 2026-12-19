@@ -15,6 +15,11 @@ from audit_120 import check
 
 # piece limit for the ordinary cases, two-class size limit
 LIMITS = {
+    (64, 42): (390, 178),
+    (64, 43): (390, 190),
+    (64, 29): (60, 66),
+    (64, 30): (84, 76),
+    (64, 31): (102, 80),
     (65, 45): (462, 180),
     (65, 29): (60, 66),
     (68, 48): (582, 199),

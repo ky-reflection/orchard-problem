@@ -34,7 +34,8 @@ At 65 the [peak mark comparison](peak65.md) and
 [shared chord counts](arc65.md) exclude sizes 45 through 48.
 The [two-path and three-class bounds](twopath65.md) close sizes
 49 through 52, giving conditional maximum 672.
-For all 65 remaining pairs at 60–62 and 64 the conditional
+The [two-rate comparison](joint64.md) covers $(64,42),(64,43)$.
+For all 63 remaining pairs at 60–62 and 64 the conditional
 upper bound is one more than the proposed formula.
 
 ## Formalization and independent lemmas
