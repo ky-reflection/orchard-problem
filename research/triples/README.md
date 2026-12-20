@@ -54,8 +54,8 @@ complete the comparison at 62 with conditional maximum 610.
 The [41-point class comparison](finish41.md) and the
 [42-point calculation](finish42.md) leave [seven pairs](frontier60.csv)
 at 61 with conditional upper bound one more than the proposed formula.
-[Weighted chords](chords61.md) restrict central sums on a single
-path within these pairs.
+The [43-point selection test](window43.md) excludes long paths and
+full splits of length at least 43 throughout these seven pairs.
 
 ## Formalization and independent lemmas
 

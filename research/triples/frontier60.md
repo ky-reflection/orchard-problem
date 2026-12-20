@@ -73,6 +73,10 @@ at 41. The [remaining class tests](finish41.md) close this population.
 At 42 the [oval disk calculation](disk42.md), [41-point selections
 with a spare](spare41.md) and [projection prices](finish42.md)
 give minimum final gap $53637/1024744$.
+For the remaining seven populations at 61 the [43-point selection
+test](window43.md) bounds every path and mixed split by 42 positions.
+A split of size 42 also requires an oval of order 24, 25 or 26
+and at least one extra occupied pseudoline grid position.
 The [discount at exterior
 points](split43.md) and the full path exclusion close 43 at 62
 with final price gap $4655/7341$.
