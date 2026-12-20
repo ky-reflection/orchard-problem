@@ -39,6 +39,7 @@ PAIRS = {27: 55, 28: 60, 29: 66, 30: 73, 31: 80, 32: 87}
 FULL = {27: 6, 28: 3, 29: 4, 30: 3, 31: 4, 32: 3}
 
 
+@cache
 def local():
     den, table = side.read(TABLE, COLUMNS)
     check(not any(table["+support"]))
