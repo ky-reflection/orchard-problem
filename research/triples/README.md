@@ -51,8 +51,9 @@ through 40 at 61 and 43 at 62. The [smooth spare calculation](spares62.md)
 excludes 44 at 62 and the [fractional price](slope62.md) excludes 45.
 The [pencil bounds](pencils62.md) and [last four populations](finish62.md)
 complete the comparison at 62 with conditional maximum 610.
-The [41-point class comparison](finish41.md) leaves [eight remaining pairs](frontier60.csv) at 61 that
-have conditional upper bound one more than the proposed formula.
+The [41-point class comparison](finish41.md) and the
+[42-point calculation](finish42.md) leave [seven pairs](frontier60.csv)
+at 61 with conditional upper bound one more than the proposed formula.
 [Weighted chords](chords61.md) restrict central sums on a single
 path within these pairs.
 

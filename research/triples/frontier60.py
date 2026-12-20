@@ -54,6 +54,11 @@ import intersections61
 import tails61
 import shortarc61
 import finish41
+import disk42
+import path42
+import spare41
+import smooth41
+import finish42
 import split43
 import fortythree62
 import spares62
@@ -400,6 +405,11 @@ def main():
     tails61.verify()
     shortarc61.verify()
     finish41.verify()
+    disk42.verify()
+    path42.verify()
+    spare41.verify()
+    smooth41.verify()
+    finish42.verify()
     split43.restoration()
     split43.weighted()
     fortythree62.verify()
@@ -456,7 +466,7 @@ def main():
         if n == 61:
             removed.update(overlap61.ROWS)
             removed.update(cross61.ROWS)
-            removed.update((38, 39, 40, 41))
+            removed.update((38, 39, 40, 41, 42))
         removed.update(hinge61.ROWS.get(n, ()))
         removed.update(rates61.ROWS.get(n, ()))
         if n in centres62.BANDS:

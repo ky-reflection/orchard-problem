@@ -33,9 +33,9 @@ def partitions():
     print("PASS forward partitions at 41")
 
 
-def boxes(m):
+def boxes(m, last=54):
     for kind, z, data in alt.domains(m):
-        if kind == "path" and (m < 41 or z < 55):
+        if kind == "path" and (m != 41 or z <= last):
             yield kind, z, data
         elif kind == "split" and m < 41 or kind == "repeat":
             yield kind, z, data
@@ -91,21 +91,21 @@ def within(m, kind, t, data, cap):
     return True
 
 
-def deleted(m, kind, t, target):
+def deleted(m, kind, t, target, *, limit=9):
     if kind == "path":
-        chords61.survive(m, [r for r in combinations(range(m), 3) if sum(r) == t], target)
+        chords61.survive(m, [r for r in combinations(range(m), 3) if sum(r) == t], target, limit)
     elif kind == "two":
         x, total = t
         rows = [(i, j, h + x) for h in range(m - x) for j in range(x)
                 if 0 <= (i := total - j - h) < j]
-        chords61.survive(m, rows, target)
+        chords61.survive(m, rows, target, limit)
     else:
         check(kind == "split")
         N = m - t
         for shift in range(2):
             rows = [(i, j, N + h) for h in range(t) for j in range(N)
                     if (i := (shift - j - h) % N) < j]
-            chords61.survive(m, rows, target)
+            chords61.survive(m, rows, target, limit)
 
 
 def verify():

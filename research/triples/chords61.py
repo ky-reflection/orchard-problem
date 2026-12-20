@@ -95,8 +95,8 @@ def literal():
     print("PASS path margins in 1/10000", least)
 
 
-def survive(size, rows, threshold):
-    """Can nine deletions leave fewer than threshold triples?"""
+def survive(size, rows, threshold, limit=9):
+    """Can the specified deletions leave fewer than threshold triples?"""
     stars = [0] * size
     for i, triple in enumerate(rows):
         for x in triple:
@@ -116,7 +116,7 @@ def survive(size, rows, threshold):
                 return False
         return True
 
-    check(visit((1 << len(rows)) - 1, list(range(size)), 9), size, threshold)
+    check(visit((1 << len(rows)) - 1, list(range(size)), limit), size, threshold)
 
 
 def secondary():

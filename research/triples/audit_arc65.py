@@ -30,16 +30,16 @@ def curves(first, second, third):
     )
 
 
-def paths(N, x, t, h, limit):
+def paths(N, x, t, h, limit, halves=3):
     triples = {}
     for i, j in combinations(range(x), 2):
         third = h - N + (t - i - j - h) % N
         triples[tuple(sorted((2 * i, 2 * j, 2 * third + 1)))] = (i, j)
     check(len(triples) == comb(x, 2))
-    yield from lifted_paths(triples, limit)
+    yield from lifted_paths(triples, limit, halves)
 
 
-def lifted_paths(triples, limit):
+def lifted_paths(triples, limit, allowed=3):
     """Enumerate up to two intervals after choosing all three lifts."""
     before, jump = {}, {}
     height = [{}, {}]
@@ -75,7 +75,7 @@ def lifted_paths(triples, limit):
                 yield from visit(w, 0, None, halves, chosen)
 
     for v in triples:
-        yield from visit(v, 1, None, 3, ())
+        yield from visit(v, 1, None, allowed, ())
 
 
 def reverse():
