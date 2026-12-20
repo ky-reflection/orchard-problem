@@ -38,7 +38,9 @@ if __name__ == "__main__":
         "audit_centres62",
         "audit_pivots62",
         "audit_opening60",
+        "audit_lists60",
+        "audit_bridge60",
         "frontier60",
     ):
         run(part)
-    print("PASS conditional arithmetic at 63..71, at most one extra at 60..62.")
+    print("PASS conditional arithmetic at 60 and 63..71, at most one extra at 61..62.")

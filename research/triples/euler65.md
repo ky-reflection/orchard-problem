@@ -7,7 +7,7 @@ implications are
 
 | $n$ | Construction $M$ | Upper bound | Possible $m$ if $t_3>M$ | Among these, possible $m$ with a high line |
 |---:|---:|---:|---|---|
-| 60 | 571 | 572 | 42–48 | None |
+| 60 | 571 | 571 | None | None |
 | 61 | 590 | 591 | 29–49 | 43–49 |
 | 62 | 610 | 611 | 37–49 | 45–46 |
 | 63 | 631 | 631 | None | None |
@@ -18,7 +18,7 @@ Here a high line has at least four originals. The exact comparison
 at 63 is [separate](selection63.md). The table includes the
 [circle centre argument](centres62.md) at 61 and 62, the
 [mark pivot bounds](pivots62.md) at 62, the [three-rate
-comparison](opening60.md) at 60,
+comparison](opening60.md) and [last seven sizes](last60.md) at 60,
 [sizes 42 and 43](joint64.md), [44](last64.md), [45 and 46](deletion64.md),
 [47 and 48](outer64.md) and
 [49 and 50](near64.md) at 64, alongside

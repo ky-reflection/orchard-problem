@@ -63,7 +63,7 @@ the numerical theorem, the real-plane reduction and the independent
 ## Proposed threshold and Lean verification
 
 The [current research draft](research/triples/README.md) proposes
-`t3(n) = floor(n(n-3)/6) + 1` for **every integer n ≥ 63**.
+`t3(n) = floor(n(n-3)/6) + 1` for **n = 60 and every integer n ≥ 63**.
 The [72–74 extension](research/triples/threshold-72.md) uses the flex
 price, a joint bound for two cubic curves and a separate packing
 estimate. Its [Python replay](research/triples/verify_72.py) checks
@@ -81,9 +81,11 @@ The [exclusive pairs and exterior triples](research/triples/last64.md)
 close the last case at 64, giving the conditional maximum 651.
 The [separate ear prices](research/triples/rays65.md) and
 [46-point selection](research/triples/selection63.md) give
-the conditional maximum 631 at 63. The
+the conditional maximum 631 at 63. The [individual chord prices](research/triples/lists60.md)
+and [last seven populations](research/triples/last60.md) give
+the conditional maximum 571 at 60. The
 [replay](research/triples/verify_frontier60.py) leaves cases at
-60–62, with [at most one extra three-point line](research/triples/euler65.md)
+61 and 62, with [at most one extra three-point line](research/triples/euler65.md)
 under the same hypotheses.
 
 From 75 onward the [Lean 4 theorem](research/triples/orchard_75.lean) excludes the

@@ -11,6 +11,7 @@ from pathlib import Path
 import audit72 as audit
 import audit_fibre
 import balance65
+import bridge60
 import boundary60
 import centres62
 import chords66
@@ -353,6 +354,7 @@ def main():
     centres62.verify()
     packs62.verify(charges)
     opening60.verify(charges)
+    bridge60.verify()
     angular, independent = Counter(), Counter()
     total = 0
     with Path(__file__).with_suffix(".csv").open(encoding="ascii") as source:
@@ -385,6 +387,7 @@ def main():
             check(interval - removed == set(range(lo, hi + 1)))
         if n == 60:
             removed.update(opening60.ROWS)
+            removed.update(bridge60.ROWS)
         if n == 62:
             removed.add(27)  # excess65.size27 after high lines are ruled out.
             removed.update(packs62.ROWS)

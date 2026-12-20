@@ -248,7 +248,7 @@ def outside(N, x, count):
 
 def verify(n, m, single, pair, M, length=53, chord_cap=outside,
            profile=None, omitted=(), omit_sums=(), split_prices=None, aab_limits=(),
-           max_split=None, grid=False, aab_cap=None):
+           max_split=None, grid=False, aab_cap=None, rank_omissions=(), abc_limit=None):
     f = n - 4 - 2 * (n % 3 == 0)
     if omit_sums:
         path_prices(m, M, length - 1, aab_limits=aab_limits)
@@ -361,6 +361,9 @@ def verify(n, m, single, pair, M, length=53, chord_cap=outside,
 
     for x in range(12, min(length, m) + 1):
         T = layers(x)[0]
+        if rank_omissions:
+            check(profile is not None)
+            T = Counter({i: v for i, v in T.items() if (x, i) not in rank_omissions})
         if x == length and omit_sums:
             T = Counter({i: v for i, v in T.items() if i not in omit_sums})
         s = m - x
@@ -410,7 +413,11 @@ def verify(n, m, single, pair, M, length=53, chord_cap=outside,
             for z in range(y, m - x - y + 1):
                 s = m - x - y - z
                 v = top(cross(x, y), z - 2)
-                simple(v)
+                if abc_limit is not None and v > abc_limit:
+                    # Larger ABC pieces must be dealt with separately.
+                    simple(abc_limit)
+                else:
+                    simple(v)
                 if not large(v, s, 3):
                     continue
                 check(s < z, n, m, x, y, z)

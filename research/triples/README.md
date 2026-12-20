@@ -4,7 +4,7 @@ The proposed formula for the maximum number of lines containing
 exactly three points of an $n$-point real set is
 $$t_3(n)=\lfloor n(n-3)/6\rfloor+1.$$
 
-**Status.** The [calculation at 60–71](frontier60.md) covers 63 through 71
+**Status.** The [calculation at 60–71](frontier60.md) covers 60 and 63 through 71
 under the stated geometric assumptions. Together with the
 [conditional calculation at 72–74](threshold-72.md), this gives a
 continuous range beginning at 63. Run `python -B triples/verify_72.py`
@@ -43,8 +43,10 @@ triples](last64.md) close $(64,44)$, giving conditional maximum 651.
 The [common central triple](centres62.md) closes eight further
 pairs at 61 and 62. The [mark pivot and four-region counts](pivots62.md)
 exclude 34–36 at 62. The [three rates](opening60.md) exclude 38–41
-at 60. For all 41 remaining pairs at 60–62 the conditional
-upper bound is one more than the proposed formula.
+at 60. The [individual pair prices](lists60.md) and [three-path
+comparison](last60.md) close 42–48, giving conditional maximum 571
+at 60. The 34 remaining pairs at 61 and 62 have conditional upper
+bound one more than the proposed formula.
 
 ## Formalization and independent lemmas
 

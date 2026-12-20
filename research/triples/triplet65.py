@@ -18,38 +18,38 @@ def parts(room, largest):
 
 
 @cache
-def counts(x, y=0, z=0):
+def counts(x, y=0, z=0, minimum=60):
     if y == 0:
         row = dense.layers(x)[0]
     else:
         row = dense.windows(x, y, z)
-    return tuple((t, v) for t, v in row.items() if v >= 60)
+    return tuple((t, v) for t, v in row.items() if v >= minimum)
 
 
-def paths(P):
+def paths(P, minimum=60, interior=27):
     for labels in combinations_with_replacement(range(len(P)), 3):
         a, b, c = labels
         if a == c:
-            row = counts(P[a])
+            row = counts(P[a], minimum=minimum)
         elif a == b:
-            row = counts(P[a], P[c])
+            row = counts(P[a], P[c], minimum=minimum)
         elif b == c:
-            row = counts(P[c], P[a])
+            row = counts(P[c], P[a], minimum=minimum)
         else:
-            row = counts(P[a], P[b], P[c])
+            row = counts(P[a], P[b], P[c], minimum)
         if row:
-            check(sum(P[i] - 2 for i in set(labels)) >= 27)
+            check(sum(P[i] - 2 for i in set(labels)) >= interior)
             for t, v in row:
                 yield labels, t, v
 
 
-def compatible(P, left, right):
+def compatible(P, left, right, n=65, m=52):
     A, i, _ = left
     B, j, _ = right
     if A == B:
         gap = max(P[a] for a in A)
         if A[0] == A[2]:
-            gap = dense.lower_order(65, 52, gap)
+            gap = dense.lower_order(n, m, gap)
         return abs(i - j) >= gap
     X, Y = Counter(A) - Counter(B), Counter(B) - Counter(A)
     if sum(X.values()) > 1:
@@ -57,26 +57,28 @@ def compatible(P, left, right):
     return i - j >= P[next(iter(X))] or j - i >= P[next(iter(Y))]
 
 
-def path_triples():
+def path_triples(n=65, m=52, minimum=60, interior=27, pair=173, total=0):
     # Include precisely the participating paths, omitting all other positions.
     # Ties between upper bounds are resolved by the generator order.
-    for P in parts(52, 52):
-        classes = sorted(paths(P), key=lambda row: -row[2])
-        if len(classes) < 3 or classes[0][2] + classes[1][2] < 173:
+    for P in parts(m, m):
+        classes = sorted(paths(P, minimum, interior), key=lambda row: -row[2])
+        if len(classes) < 3 or classes[0][2] + classes[1][2] < pair:
             continue
         for a, first in enumerate(classes):
-            if first[2] < 87:
+            if 2 * first[2] < pair:
                 break
             for b in range(a + 1, len(classes)):
                 second = classes[b]
-                if first[2] + second[2] < 173:
+                if first[2] + second[2] < pair:
                     break
-                if not compatible(P, first, second):
+                if not compatible(P, first, second, n, m):
                     continue
                 for last in classes[b + 1:]:
+                    if first[2] + second[2] + last[2] < total:
+                        break
                     if len(set(first[0] + second[0] + last[0])) < len(P):
                         continue
-                    if compatible(P, first, last) and compatible(P, second, last):
+                    if compatible(P, first, last, n, m) and compatible(P, second, last, n, m):
                         yield P, first, second, last
 
 

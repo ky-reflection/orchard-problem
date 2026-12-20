@@ -8,7 +8,7 @@ $t_3\le\lfloor n(n-3)/6\rfloor+1$ must be in the last column.
 
 | $n$ | No removal through | One removal through | Prefix test through | Additional exclusion | Large cubic from | Still open |
 |---:|---:|---:|---:|---:|---:|---|
-| 60 | 24 | | | [25](compact60.md), [26](boundary60.md), [27–37](rays65.md), [38–41](opening60.md) | 49 | 42–48 |
+| 60 | 24 | | | [25](compact60.md), [26](boundary60.md), [27–37](rays65.md), [38–41](opening60.md), [42–48](last60.md) | 49 | None |
 | 61 | 23 | | | [24](order61.md), [25–26](rays65.md), [27–28](centres62.md) | 50 | 29–49 |
 | 62 | 23 | | | [24](compact60.md), [25](boundary60.md), [26](rays65.md), [27](euler65.md), [28–33](centres62.md), [34–36](pivots62.md) | 50 | 37–49 |
 | 63 | 26 | | 37 | [38–39](packing67.md), [40–45](rays65.md), [46–51](selection63.md) | 52 | None |
@@ -21,18 +21,18 @@ $t_3\le\lfloor n(n-3)/6\rfloor+1$ must be in the last column.
 | 70 | 35 | 43 | 48 | [49–55](even70.md) | 56 | None |
 | 71 | 35 | 47 | 50 | [51–56](middle60.md) | 57 | None |
 
-The [machine-readable ranges](frontier60.csv) count 757 covered
-and 41 open pairs, including formal sizes 1 through 11 in each
+The [machine-readable ranges](frontier60.csv) count 764 covered
+and 34 open pairs, including formal sizes 1 through 11 in each
 row. The fourth field lists excluded sizes within the open span,
 separated by slashes, with zero denoting an empty list.
 Zero open pairs are recorded with both endpoints zero. This
-extends the continuous conditional range to 63. An open pair need
-not correspond to a configuration.
+gives the conditional maximum 571 at 60. The continuous conditional
+range still starts at 63. An open pair need not correspond to a
+configuration.
 
 In all remaining cases the [high-corner calculation](euler65.md)
 forces **exactly one** additional three-point line in any violation.
-At 60 such a configuration has no line with four or more
-originals. This also holds at 61 through $m=42$ and at 62 outside
+A high line is excluded at 61 through $m=42$ and at 62 outside
 $m=45,46$. The comparison at $(62,27)$ has gap $7110/17377$.
 The [central triple and cross-pair bounds](centres62.md)
 exclude 27–28 at 61 and 28–33 at 62. The gaps are
@@ -40,7 +40,9 @@ $8853/1792$ and $1201/896$, respectively.
 The [pivot and four-region counts](pivots62.md) exclude 34–36
 at 62. The smallest gap is $253/10680$ at sizes 36 and 35.
 At 60 the [three-rate comparison](opening60.md) excludes 38–41
-with minimum gap $675/2962$.
+with minimum gap $675/2962$. The [pair-weight tests](lists60.md)
+and [three-path and class comparisons](last60.md) close 42–48
+with the same minimum gap.
 At 64 the [two-rate comparison](joint64.md) excludes 42 and 43.
 The [odd-degree and spare counts](near64.md) exclude 49 and 50.
 Both comparisons have least gap $21/356$.
