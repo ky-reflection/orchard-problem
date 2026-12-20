@@ -39,6 +39,7 @@ if __name__ == "__main__":
         "audit_centres62",
         "audit_pivots62",
         "audit_narrow62",
+        "audit_hinge61",
         "audit_opening60",
         "audit_lists60",
         "audit_bridge60",

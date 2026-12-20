@@ -36,6 +36,7 @@ import order61
 import outer64
 import oval68
 import overlap61
+import hinge61
 import packing67
 import packs62
 import peak65
@@ -355,6 +356,7 @@ def main():
     last64.verify()
     centres62.verify()
     overlap61.verify()
+    hinge61.verify()
     packs62.verify(charges)
     narrow62.verify()
     opening60.verify(charges)
@@ -398,6 +400,7 @@ def main():
             removed.update(narrow62.ROWS)
         if n == 61:
             removed.update(overlap61.ROWS)
+        removed.update(hinge61.ROWS.get(n, ()))
         if n in centres62.BANDS:
             removed.update(centres62.BANDS[n])
         if n == 64:

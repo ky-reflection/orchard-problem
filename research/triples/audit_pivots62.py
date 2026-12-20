@@ -138,10 +138,12 @@ def tail(m, a):
     return best
 
 
-def one(m):
+def one(m, top=None):
+    if top is None:
+        top = 65 - m
     prices = [(24, 6, 18), (25, 24, 30), (26, 36, 48), (27, 60, 90),
               (28, 84, 96), (29, 114, 132), (30, 141, 162), (31, 174, 204)]
-    order = sorted(((v, size, f) for size, lo, hi in prices if size <= 65 - m
+    order = sorted(((v, size, f) for size, lo, hi in prices if size <= top
                     for f, v in enumerate((lo, hi))), reverse=True)
     states = {(0, 0, 0, 0): 0}
     for value, size, heavy in order:
