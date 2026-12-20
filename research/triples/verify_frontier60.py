@@ -57,6 +57,8 @@ if __name__ == "__main__":
         "intersections61",
         "audit_intersections61",
         "tails61",
+        "shortarc61",
+        "audit_shortarc61",
         "split43",
         "audit_opening60",
         "audit_lists60",

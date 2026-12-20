@@ -57,7 +57,9 @@ The [nine-common-point comparison](common61.md) excludes 40
 at 61 with minimum gap $15393/86216$.
 The [two chord lists](chords61.md) exclude central sums on paths
 of length at least 43 at 61 and at least 44 at 62. They also
-restrict full paths at 41 of 61. On [splits at 41](oval41.md)
+restrict full paths at 41 of 61. The [weighted finite arcs and
+literal lists](shortarc61.md) exclude sums 55–65 there without
+any exterior triple requirement. On [splits at 41](oval41.md)
 the number of exterior triples limits the second population's
 internal triples. The [cyclic lists](ovalchords61.md) exclude
 full splits at 41 with oval sizes 21–23 and bound triples among
