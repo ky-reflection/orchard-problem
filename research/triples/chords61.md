@@ -1,4 +1,4 @@
-# Central path sums inside the open populations
+# Central path sums at 61 and 62
 
 Under the [frontier hypotheses](frontier60.md), take $s$ consecutive
 originals on an [actual path](fan-labels.md) on a primary cubic of

@@ -77,6 +77,8 @@ For the remaining seven populations at 61 the [43-point selection
 test](window43.md) bounds every path and mixed split by 42 positions.
 A split of size 42 also requires an oval of order 24, 25 or 26
 and at least one extra occupied pseudoline grid position.
+On a path of length 42 the [extension test](window43.md#a-path-of-length-42-with-spares)
+excludes sums 53 through 70 at each of these populations.
 The [discount at exterior
 points](split43.md) and the full path exclusion close 43 at 62
 with final price gap $4655/7341$.

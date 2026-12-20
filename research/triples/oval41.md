@@ -1,6 +1,6 @@
 # Exterior triples for a split at 41 of 61
 
-This is a restriction inside an [open population](frontier60.md).
+This restriction is used in the [exclusion at 41](finish41.md).
 Assume a violation at 61 with largest smooth population 41
 and take a full split of that size. Let $N$ be the number of
 oval points and $x=41-N$ the pseudoline path length.

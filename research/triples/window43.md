@@ -147,3 +147,37 @@ the union of the possible residues $t$ over parities and halves.
 In particular a split of length 42 needs at least one further
 original on its pseudoline grid. This does not exclude the
 whole population at any of the seven remaining sizes.
+
+## A path of length 42 with spares
+
+At $43\le m\le49$ exclude rank sums 53 through 70 on 42
+consecutive positions. Reflect to $53\le t\le61$. Use the
+[42-point selection demand](disk42.md) and 19 outside positions.
+
+For finite orders $56\le q\le123-t$ the period equals $q$ steps.
+At each possible coset occupancy $u$ impose restoration as above.
+No spare has residue $42$ or $q-1$, since either would give
+43 consecutive positions. The 43-rank finite calculation needs
+only the selected ranks and the period, so an intervening original
+in the new gap would not affect this application.
+
+Let $k=\min(18,61-u)$, since $m\ge43$. For each remaining possible
+spare residue $z$ let $w_z$ count its completions of selected pairs.
+Use $k$ times the cyclic cap plus the $u-42$ largest such counts.
+Where this is insufficient, try every possible spare whose count
+is at least the remaining demand divided by $u-42$. One must
+exist. Add it to the selection, increasing $T$ by $w_z$. Discard
+totals above 232. Use the cyclic recurrence with the extra
+selected residue and the 43-point demand for the enlarged set.
+For the other $u-43$ spares take the largest remaining counts
+and add at most one pair per spare involving the new point.
+This tests 386 distinct extensions, with minimum slack three.
+
+For larger or infinite order use the [literal charges](extend42.csv)
+and all widths $0\le g\le82-t$. As before, pay each smooth spare
+the largest residual weight on a common completion. Use orders
+$124-t$ through 83 for that maximum, since the possible integer
+completions differ by at most 82. The [integer replay](extend42.py)
+reconstructs these fees from the selected pairs as well as from
+the indexed lists. The 1,638 literal comparisons have minimum
+slack $1078/100000$.

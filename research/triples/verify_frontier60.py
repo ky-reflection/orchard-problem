@@ -60,6 +60,7 @@ if __name__ == "__main__":
         "window43",
         "disk43",
         "partial42",
+        "extend42",
         "split43",
         "audit_opening60",
         "audit_lists60",
