@@ -15,15 +15,16 @@ class Audit(audit_turn61.Audit):
     columns = [(F(253, 5), 8), (F(272, 5), 8)]
 
 
-def windows(m):
+def windows(m, *, slope=253, unit=80, target=None, minimum=None):
     for kind, t, data in alt.domains(m):
         cap = 5184 if m == 38 else 2450
         if m == 32 and (
             (kind, t) in (("path", 43), ("path", 42), ("split", 10), ("split", 11))
         ):
             cap = 2330
-        for pts, j in alt.outer64.corners(data, 85 if m == 38 else 55):
-            max_cost = 120 * len(pts) - 253 * (j - 9) - 360
+        cap = target or cap
+        for pts, j in alt.outer64.corners(data, minimum or (85 if m == 38 else 55)):
+            max_cost = 120 * len(pts) - slope * (j - 9) - 840 + 6*unit
             if max_cost <= cap:
                 continue
             nbr = {
@@ -38,13 +39,13 @@ def windows(m):
                     deg = {u: len(nbr[u] & sub) for u in sub}
                     width = sum(6 - v for v in deg.values()) // 2
                     for extra in range(2):
-                        raw = 120 * len(sub) - 253 * (width + extra - 9) - 840
-                        check(raw + 480 - 506 <= cap)
+                        raw = 120 * len(sub) - slope * (width + extra - 9) - 840
+                        check(raw + 6*unit - 2*slope <= cap)
                         choices = [u for u in sub if extra or deg[u] == 5]
-                        if raw + 80 * min(6, len(choices)) <= cap:
+                        if raw + unit * min(6, len(choices)) <= cap:
                             continue
                         pivots = tuple(sorted({z for u in choices for z in data[u]}))
-                        check(raw + 80 * alt.marks(m, kind, t, pivots) <= cap)
+                        check(raw + unit * alt.marks(m, kind, t, pivots) <= cap)
     print("PASS peeled pieces", m)
 
 

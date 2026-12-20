@@ -46,7 +46,7 @@ def profile():
     for i in range(1, 61):
         best[i] = max(best[j] + (((i-j+9)**2+3)//12 - 2*(i-j+9) + 11)
                       for j in range(i))
-    return [42 + 12*x - next(i for i,b in enumerate(best) if b >= x) for x in range(55)]
+    return [42 + 12*x - next(i for i,b in enumerate(best) if b >= x) for x in range(61)]
 
 
 def joined():

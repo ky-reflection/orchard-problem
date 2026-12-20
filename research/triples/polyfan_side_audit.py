@@ -43,6 +43,7 @@ def read(filename):
                 or (filename == "centres62.csv" and (p, r) == (54, 6))
                 or (filename == "four60.csv" and (p, r) == (48, 8))
                 or (filename == "slope61.csv" and r == 8)
+                or (filename == "six62.csv" and r == 12)
                 or (filename in ("narrow62.csv", "width62.csv") and (p, r) == (Fraction(272, 5), 8))
                 or (p, r) == (Fraction(595, 11), Fraction(19, 4))
             )

@@ -41,6 +41,7 @@ import cross61
 import width62
 import rates61
 import slope61
+import six62
 import packing67
 import packs62
 import peak65
@@ -365,6 +366,7 @@ def main():
     width62.verify()
     rates61.verify()
     slope61.verify()
+    six62.verify()
     packs62.verify(charges)
     narrow62.verify()
     opening60.verify(charges)
@@ -407,6 +409,7 @@ def main():
             removed.update(packs62.ROWS)
             removed.update(narrow62.ROWS)
             removed.update(width62.ROWS)
+            removed.add(41)
         if n == 61:
             removed.update(overlap61.ROWS)
             removed.update(cross61.ROWS)

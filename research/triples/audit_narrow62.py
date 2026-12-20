@@ -51,9 +51,9 @@ def primary(m=37, cap=1005, slope=68):
     print("PASS alternate pivot windows at", m, slope)
 
 
-def pack(m0, n=62):
+def pack(m0, n=62, top=28):
     states = {(0, 0, 0): 0}
-    for m in range(28, 22, -1):
+    for m in range(top, 22, -1):
         for i in (1, 0):
             amount = narrow62.FEES[m][i]
             if not amount:
