@@ -47,15 +47,33 @@ def path(m, t, five):
 
 
 def split(key, five):
-    _, n, _ = key
-    pivots = {x for x, a, b in five if (b - a) % n in (4, n - 4)}
-    if len(pivots) <= 2:
+    _, n, parity = key
+    # The box coordinates sum to zero. The second oval rank is b + parity.
+    pivots = {x for x, a, b in five if (b + parity - a) % n in (4, n - 4)}
+    return split_windows(n, tuple(sorted(pivots)))
+
+
+@cache
+def split_windows(n, pivots):
+    """Sixths of a step distinguish endpoints and open intervals."""
+    if len(pivots) <= 1:
         return len(pivots)
-    d = max(pivots) - min(pivots)
-    if 3 * (d + 2) >= 2 * n:
-        return min(6, len(pivots))
-    # Three marks need span > n/3 - 1. Four marks need span > n/3.
-    return min(len(pivots), 2 + int(3 * (d + 1) > n) + int(3 * d > n))
+    best = 0
+    for phase in range(2 * n):
+        total = 0
+        for f in range(phase, 6 * n, 2 * n):
+            left = any(f - 6 <= 6 * x < f for x in pivots)
+            right = any(f < 6 * x <= f + 6 for x in pivots)
+            # A mark at the flex itself cannot coexist with another
+            # at that flex. Otherwise there is at most one on each side.
+            if f % 6:
+                # On distinct components two opposite assignments to
+                # the same interior gap conflict (gaps62.md).
+                total += int(left or right)
+            else:
+                total += max(left + right, int(f // 6 in pivots))
+        best = max(best, total)
+    return best
 
 
 def check_box(m, kind, key, cells, mask, j, *, cap=None):

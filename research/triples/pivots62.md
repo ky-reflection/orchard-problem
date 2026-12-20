@@ -86,7 +86,21 @@ whether a second mark of that sign can be allowed.
 
 **Split with oval size $N$.** The pivot is the path index.
 In the [lifted coordinates](fan-labels.md) keep it only if the
-other two indices differ by $\pm4\bmod N$. Let $d$ be the span
+two actual oval indices differ by $\pm4\bmod N$. With box
+coordinates $(x,a,b)$ of sum zero and shift $e=0,1$, these
+indices are $a,b+e$. The test uses $b+e-a$.
+
+The direct check samples the phase of the flexes in sixths of
+a step. Successive flexes are $2N$ units apart at this scale.
+All candidate gap endpoints have even coordinates, so this
+covers the endpoints and the open intervals between them.
+At each flex allow one pivot within a step, or both immediate
+neighbours at an occupied flex. This uses the
+[interior gap argument](gaps62.md#two-marks-at-the-same-gap).
+The independent check also permits opposite assignments to
+an interior gap.
+
+For a coarser bound let $d$ be the span
 of the distinct candidate pivots. If $d+2<2N/3$, their adjacent
 gaps can contain at most two flexes. Three marks then require
 $d>N/3-1$, and four require $d>N/3$.
