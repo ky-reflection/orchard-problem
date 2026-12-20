@@ -71,8 +71,8 @@ def marks(m, kind, t, pivots):
     return best
 
 
-def shapes():
-    for m, target in ((26, 36), (34, 276), (35, 309), (36, 357)):
+def shapes(targets=((26, 36), (34, 276), (35, 309), (36, 357))):
+    for m, target in targets:
         for kind, t, data in domains(m):
             first = next((v for v in range(30, len(data) + 1)
                           if 12 * v - 27 * (isqrt(12 * v - 4) + 1) + 195 > target), None)

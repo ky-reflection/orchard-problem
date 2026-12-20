@@ -9,7 +9,7 @@ $t_3\le\lfloor n(n-3)/6\rfloor+1$ must be in the last column.
 | $n$ | No removal through | One removal through | Prefix test through | Additional exclusion | Large cubic from | Still open |
 |---:|---:|---:|---:|---:|---:|---|
 | 60 | 24 | | | [25](compact60.md), [26](boundary60.md), [27–37](rays65.md), [38–41](opening60.md), [42–48](last60.md) | 49 | None |
-| 61 | 23 | | | [24](order61.md), [25–26](rays65.md), [27–28](centres62.md) | 50 | 29–49 |
+| 61 | 23 | | | [24](order61.md), [25–26](rays65.md), [27–28](centres62.md), [29](overlap61.md) | 50 | 30–49 |
 | 62 | 23 | | | [24](compact60.md), [25](boundary60.md), [26](rays65.md), [27](euler65.md), [28–33](centres62.md), [34–36](pivots62.md) | 50 | 37–49 |
 | 63 | 26 | | 37 | [38–39](packing67.md), [40–45](rays65.md), [46–51](selection63.md) | 52 | None |
 | 64 | 25 | | | [26](compact60.md), [27](pencil64.md), [28–41](rays65.md), [42–43](joint64.md), [44](last64.md), [45–46](deletion64.md), [47–48](outer64.md), [49–50](near64.md) | 51 | None |
@@ -21,8 +21,8 @@ $t_3\le\lfloor n(n-3)/6\rfloor+1$ must be in the last column.
 | 70 | 35 | 43 | 48 | [49–55](even70.md) | 56 | None |
 | 71 | 35 | 47 | 50 | [51–56](middle60.md) | 57 | None |
 
-The [machine-readable ranges](frontier60.csv) count 764 covered
-and 34 open pairs, including formal sizes 1 through 11 in each
+The [machine-readable ranges](frontier60.csv) count 765 covered
+and 33 open pairs, including formal sizes 1 through 11 in each
 row. The fourth field lists excluded sizes within the open span,
 separated by slashes, with zero denoting an empty list.
 Zero open pairs are recorded with both endpoints zero. This
@@ -37,6 +37,7 @@ $m=45,46$. The comparison at $(62,27)$ has gap $7110/17377$.
 The [central triple and cross-pair bounds](centres62.md)
 exclude 27–28 at 61 and 28–33 at 62. The gaps are
 $8853/1792$ and $1201/896$, respectively.
+The [four-curve comparison](overlap61.md) excludes 29 at 61.
 The [pivot and four-region counts](pivots62.md) exclude 34–36
 at 62. The smallest gap is $253/10680$ at sizes 36 and 35.
 At 60 the [three-rate comparison](opening60.md) excludes 38–41

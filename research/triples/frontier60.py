@@ -34,6 +34,7 @@ import opening60
 import order61
 import outer64
 import oval68
+import overlap61
 import packing67
 import packs62
 import peak65
@@ -352,6 +353,7 @@ def main():
     middle64.verify(charges)
     last64.verify()
     centres62.verify()
+    overlap61.verify()
     packs62.verify(charges)
     opening60.verify(charges)
     bridge60.verify()
@@ -391,6 +393,8 @@ def main():
         if n == 62:
             removed.add(27)  # excess65.size27 after high lines are ruled out.
             removed.update(packs62.ROWS)
+        if n == 61:
+            removed.update(overlap61.ROWS)
         if n in centres62.BANDS:
             removed.update(centres62.BANDS[n])
         if n == 64:

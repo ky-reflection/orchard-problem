@@ -58,8 +58,9 @@ def split(key, five):
     return min(len(pivots), 2 + int(3 * (d + 1) > n) + int(3 * d > n))
 
 
-def check_box(m, kind, key, cells, mask, j):
-    cap = COST[m]
+def check_box(m, kind, key, cells, mask, j, *, cap=None):
+    if cap is None:
+        cap = COST[m]
     pts = [p for i, p in enumerate(cells) if mask >> i & 1]
     v = len(pts)
     full = 12 * v - 27 * (j - 9) - 84
