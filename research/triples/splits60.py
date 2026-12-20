@@ -81,8 +81,8 @@ def maxima(N, x, p, a, c):
 
 
 @cache
-def inequalities(N, t, base):
-    x = 42 - N
+def inequalities(N, t, base, size=42):
+    x = size - N
     rows = {(p, q, d, ()) for p, q, d in choices(N, x) if p <= base or q == d}
     indices = {e: i for i, e in enumerate(combinations(range(x), 2))}
     for a, c, path in lists(N, x, t, base):

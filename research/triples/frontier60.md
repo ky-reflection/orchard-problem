@@ -10,7 +10,7 @@ $t_3\le\lfloor n(n-3)/6\rfloor+1$ must be in the last column.
 |---:|---:|---:|---:|---:|---:|---|
 | 60 | 24 | | | [25](compact60.md), [26](boundary60.md), [27–37](rays65.md), [38–41](opening60.md), [42–48](last60.md) | 49 | None |
 | 61 | 23 | | | [24](order61.md), [25–26](rays65.md), [27–28](centres62.md), [29](overlap61.md), [30–32](hinge61.md), [33–35](cross61.md), [36–37](turn61.md), [38](slope61.md), [39](tiers61.md), [40](common61.md) | 50 | 41–49 |
-| 62 | 23 | | | [24](compact60.md), [25](boundary60.md), [26](rays65.md), [27](euler65.md), [28–33](centres62.md), [34–36](pivots62.md), [37](narrow62.md), [38](hinge61.md), [39](cross61.md), [40](turn61.md), [41](six62.md), [42](gaps62.md) | 50 | 43–49 |
+| 62 | 23 | | | [24](compact60.md), [25](boundary60.md), [26](rays65.md), [27](euler65.md), [28–33](centres62.md), [34–36](pivots62.md), [37](narrow62.md), [38](hinge61.md), [39](cross61.md), [40](turn61.md), [41](six62.md), [42](gaps62.md), [43](split43.md) | 50 | 44–49 |
 | 63 | 26 | | 37 | [38–39](packing67.md), [40–45](rays65.md), [46–51](selection63.md) | 52 | None |
 | 64 | 25 | | | [26](compact60.md), [27](pencil64.md), [28–41](rays65.md), [42–43](joint64.md), [44](last64.md), [45–46](deletion64.md), [47–48](outer64.md), [49–50](near64.md) | 51 | None |
 | 65 | 25 | | | [26](compact60.md), [27](boundary60.md), [28–44](rays65.md), [45](peak65.md), [46–48](arc65.md), [49–52](twopath65.md) | 53 | None |
@@ -21,8 +21,8 @@ $t_3\le\lfloor n(n-3)/6\rfloor+1$ must be in the last column.
 | 70 | 35 | 43 | 48 | [49–55](even70.md) | 56 | None |
 | 71 | 35 | 47 | 50 | [51–56](middle60.md) | 57 | None |
 
-The [machine-readable ranges](frontier60.csv) count 782 covered
-and 16 open pairs, including formal sizes 1 through 11 in each
+The [machine-readable ranges](frontier60.csv) count 783 covered
+and 15 open pairs, including formal sizes 1 through 11 in each
 row. The fourth field lists excluded sizes within the open span,
 separated by slashes, with zero denoting an empty list.
 Zero open pairs are recorded with both endpoints zero. This
@@ -55,11 +55,13 @@ The [interior flex test](gaps62.md) excludes 42 at 62
 with minimum gap $21082/199471$.
 The [nine-common-point comparison](common61.md) excludes 40
 at 61 with minimum gap $15393/86216$.
-Within the open populations, the [two chord lists](chords61.md)
-exclude central sums on paths of length at least 43 at 61 and
-at least 44 at 62. They also restrict full paths at 41 of 61
-and [exclude a full path at 43 of 62](chords61.md#no-full-path-of-43-at-62).
-Other models remain, leaving the population counts unchanged.
+The [two chord lists](chords61.md) exclude central sums on paths
+of length at least 43 at 61 and at least 44 at 62. They also
+restrict full paths at 41 of 61. On [splits at 41](oval41.md)
+the number of exterior triples limits the second population's
+internal triples. The [discount at exterior
+points](split43.md) and the full path exclusion close 43 at 62
+with final price gap $4655/7341$.
 At 60 the [three-rate comparison](opening60.md) excludes 38–41
 with minimum gap $675/2962$. The [pair-weight tests](lists60.md)
 and [three-path and class comparisons](last60.md) close 42–48

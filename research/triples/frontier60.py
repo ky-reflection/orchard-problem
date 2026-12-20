@@ -45,6 +45,10 @@ import six62
 import tiers61
 import gaps62
 import common61
+import chords61
+import singles61
+import split43
+import fortythree62
 import packing67
 import packs62
 import peak65
@@ -373,6 +377,12 @@ def main():
     tiers61.verify()
     gaps62.verify()
     common61.verify()
+    chords61.verify()
+    singles61.verify()
+    singles61.full_path()
+    split43.restoration()
+    split43.weighted()
+    fortythree62.verify()
     packs62.verify(charges)
     narrow62.verify()
     opening60.verify(charges)
@@ -415,7 +425,7 @@ def main():
             removed.update(packs62.ROWS)
             removed.update(narrow62.ROWS)
             removed.update(width62.ROWS)
-            removed.update((41, 42))
+            removed.update((41, 42, 43))
         if n == 61:
             removed.update(overlap61.ROWS)
             removed.update(cross61.ROWS)

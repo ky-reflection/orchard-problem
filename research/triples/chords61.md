@@ -208,4 +208,5 @@ size is at most $62+27-43-27=19$, and the
 $$
  633/2+33<388<D_{54},\qquad 335+76<434<D_{52}.
 $$
-This leaves other models at the same population open.
+The [split and class tests](split43.md) handle the other models
+at this population.
