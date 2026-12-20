@@ -22,11 +22,16 @@ def windows(m, *, slope=253, unit=80, target=None, minimum=None):
             (kind, t) in (("path", 43), ("path", 42), ("split", 10), ("split", 11))
         ):
             cap = 2330
-        cap = target or cap
+        cap = target(kind, t) if callable(target) else target or cap
         for pts, j in alt.outer64.corners(data, minimum or (85 if m == 38 else 55)):
             max_cost = 120 * len(pts) - slope * (j - 9) - 840 + 6*unit
             if max_cost <= cap:
                 continue
+            if callable(target) and kind in ("path", "split"):
+                pivots = tuple(sorted({z for u in pts for z in data[u]}))
+                max_cost -= unit * (6 - alt.marks(m, kind, t, pivots))
+                if max_cost <= cap:
+                    continue
             nbr = {
                 u: {p for p in pts if sum(abs(a - b) for a, b in zip(u, p)) == 2}
                 for u in pts

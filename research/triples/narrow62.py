@@ -45,7 +45,8 @@ def grid(v):
     return raw(v, isqrt(12 * v - 4) + 1)
 
 
-def test_box(points, j, target, marks=6, model=None, low=30, high=None, *, m=37, price=raw, unit=20):
+def test_box(points, j, target, marks=6, model=None, low=30, high=None, *, m=37, price=raw,
+             unit=20, actual=False):
     v = len(points)
     top = min(high, v) if high is not None else v
     if price(top, j) + unit * marks <= target:
@@ -75,10 +76,11 @@ def test_box(points, j, target, marks=6, model=None, low=30, high=None, *, m=37,
             check(model is not None, size, j, degrees.count(5))
             kind, key = model
             if kind == "rank":
-                check({i for p in sub for i in p} == set(range(1, m - 1)))
+                check(actual or {i for p in sub for i in p} == set(range(1, m - 1)))
                 bound = pivots62.path
             else:
-                check(kind == "split" and {p[0] for p in sub} == set(range(1, key[0] - 1)))
+                check(kind == "split")
+                check(actual or {p[0] for p in sub} == set(range(1, key[0] - 1)))
                 bound = lambda m, z, cells: pivots62.split(z, cells)
             five = [p for p, d in zip(points, degrees) if d == 5]
             check(price(size, count) + unit * bound(m, key, five) <= target, key, size, count)

@@ -35,6 +35,7 @@ LIMITS = {
     (61, 36): (186, 119),
     (61, 37): (198, 128),
     (61, 38): (222, 137),
+    (61, 39): (246, 146),
     (62, 27): (42, 55),
     (62, 28): (48, 60),
     (62, 29): (60, 66),
@@ -169,7 +170,7 @@ def exceptions(n, m):
             options.add((M, *profile([deg[i] for i in range(m)])))
     length = m - int((n, m) in ((67, 42), (67, 43), (63, 39), (62, 39),
                                  (61, 37), (62, 40), (62, 31), (61, 38), (61, 32),
-                                 (62, 41)))
+                                 (62, 41), (61, 39)))
     for size in range(length, m + 1):
         for kind, label, M, t, g in models(size, base):
             if kind == "split":
