@@ -236,7 +236,7 @@ def joint():
         )
 
 
-if __name__ == "__main__":
+def verify():
     primary()
     light(23, 17)
     light(24, 49)
@@ -245,3 +245,7 @@ if __name__ == "__main__":
     two_circles()
     four()
     joint()
+
+
+if __name__ == "__main__":
+    verify()

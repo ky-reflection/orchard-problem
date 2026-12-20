@@ -248,7 +248,8 @@ def outside(N, x, count):
 
 def verify(n, m, single, pair, M, length=53, chord_cap=outside,
            profile=None, omitted=(), omit_sums=(), split_prices=None, aab_limits=(),
-           max_split=None, grid=False, aab_cap=None, rank_omissions=(), abc_limit=None):
+           max_split=None, grid=False, aab_cap=None, rank_omissions=(), abc_limit=None,
+           nominal_cap=None, min_aaa=0):
     f = n - 4 - 2 * (n % 3 == 0)
     if omit_sums:
         path_prices(m, M, length - 1, aab_limits=aab_limits)
@@ -263,6 +264,10 @@ def verify(n, m, single, pair, M, length=53, chord_cap=outside,
 
 
     def closed(L, H):
+        if nominal_cap is not None:
+            # Removing a point loses at most floor((H-1)/2) triples.
+            if H * (H - 3) // 6 - (H - L) * ((H - 1) // 2) > nominal_cap:
+                return False
         return any(
             -9 * a * a + (9 * H + 6 * n - 3) * a - 2 * H * H
             - 3 * (n + 1) * H - n * n - 3 * n + 13 <= 0
@@ -370,7 +375,15 @@ def verify(n, m, single, pair, M, length=53, chord_cap=outside,
         if large(top(T), s, 1):
             check(s < x and (s < 8 or top(T) + repeat(s) <= pair), n, m, x, "AAA")
             gap = next((h for h in range(x, 3 * x) if closed(x, h)), 3 * x)
-            check(apart(T, T, gap, gap) <= pair, n, m, x, "AAA AAA")
+            if nominal_cap is not None:
+                sums = Counter(sum(row) for row in combinations(range(x), 3))
+                while gap < 3 * x and all(
+                    sum(sums[i] for i in range(t, 3 * x, gap)) > nominal_cap
+                    for t in range(gap)
+                ):
+                    gap += 1
+            eligible = {i: v for i, v in T.items() if v >= min_aaa}
+            check(apart(eligible, eligible, gap, gap) <= pair, n, m, x, "AAA AAA")
         for y in range(4, s + 1):
             compare(n, m, pair, x, y, 0, 1, T, windows(x, y), profile)
 

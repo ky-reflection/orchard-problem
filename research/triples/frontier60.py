@@ -47,6 +47,13 @@ import gaps62
 import common61
 import chords61
 import singles61
+import oval41
+import ovalchords61
+import companions61
+import intersections61
+import tails61
+import shortarc61
+import finish41
 import split43
 import fortythree62
 import spares62
@@ -385,6 +392,14 @@ def main():
     chords61.verify()
     singles61.verify()
     singles61.full_path()
+    oval41.bounds()
+    ovalchords61.certificate()
+    ovalchords61.circles()
+    companions61.verify()
+    intersections61.verify()
+    tails61.verify()
+    shortarc61.verify()
+    finish41.verify()
     split43.restoration()
     split43.weighted()
     fortythree62.verify()
@@ -441,7 +456,7 @@ def main():
         if n == 61:
             removed.update(overlap61.ROWS)
             removed.update(cross61.ROWS)
-            removed.update((38, 39, 40))
+            removed.update((38, 39, 40, 41))
         removed.update(hinge61.ROWS.get(n, ()))
         removed.update(rates61.ROWS.get(n, ()))
         if n in centres62.BANDS:

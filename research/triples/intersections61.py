@@ -241,7 +241,7 @@ def several():
     print("PASS several pieces at 103/2")
 
 
-if __name__ == "__main__":
+def verify():
     demand = local()
     several()
     primary()
@@ -249,3 +249,7 @@ if __name__ == "__main__":
     gap = demand - max(F(a + b, 8) for a, b, _ in CAP.values())
     check(gap > 0)
     print("PASS full splits against larger secondaries", gap)
+
+
+if __name__ == "__main__":
+    verify()
