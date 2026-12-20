@@ -35,6 +35,7 @@ def read(filename):
                 r in (0, 3)
                 or (p == 48 and r in (4, 5))
                 or (p in (54, 56) and r == 5)
+                or (filename == "turn61.csv" and (p, r) in ((54, 6), (50, 7)))
                 or (filename == "hinge61.csv" and (p, r) in ((54, 6), (48, 8)))
                 or (filename == "centres62.csv" and (p, r) == (54, 6))
                 or (filename == "four60.csv" and (p, r) == (48, 8))

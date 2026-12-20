@@ -45,29 +45,29 @@ def grid(v):
     return raw(v, isqrt(12 * v - 4) + 1)
 
 
-def test_box(points, j, target, marks=6, model=None, low=30, high=None, *, m=37, price=raw):
+def test_box(points, j, target, marks=6, model=None, low=30, high=None, *, m=37, price=raw, unit=20):
     v = len(points)
     top = min(high, v) if high is not None else v
-    if price(top, j) + 20 * marks <= target:
+    if price(top, j) + unit * marks <= target:
         return
     index = {p: 1 << i for i, p in enumerate(points)}
     adj = [sum(index.get((x + a, y + b, z + c), 0) for a, b, c in boxes.MOVES)
            for x, y, z in points]
     for size in range(top, low - 1, -1):
-        if price(size, j) + 20 * marks <= target:
+        if price(size, j) + unit * marks <= target:
             break
         for drop in combinations(range(v), v - size):
             mask = (1 << v) - 1 - sum(1 << i for i in drop)
             degrees = [(adj[i] & mask).bit_count() if mask >> i & 1 else 0 for i in range(v)]
             count = 3 * size - sum(degrees) // 2
-            if price(size, max(j, count)) + 20 * marks <= target:
+            if price(size, max(j, count)) + unit * marks <= target:
                 continue
             if count < j:
                 # Some extreme or intermediate level is missing.
                 sub = [p for i, p in enumerate(points) if mask >> i & 1]
                 check(sum(len(set(col)) for col in zip(*sub)) < j)
                 continue
-            if price(size, count) + 20 * min(marks, degrees.count(5)) <= target:
+            if price(size, count) + unit * min(marks, degrees.count(5)) <= target:
                 continue
             sub = [p for i, p in enumerate(points) if mask >> i & 1]
             if sum(len(set(col)) for col in zip(*sub)) != j:
@@ -81,9 +81,9 @@ def test_box(points, j, target, marks=6, model=None, low=30, high=None, *, m=37,
                 check(kind == "split" and {p[0] for p in sub} == set(range(1, key[0] - 1)))
                 bound = lambda m, z, cells: pivots62.split(z, cells)
             five = [p for p, d in zip(points, degrees) if d == 5]
-            check(price(size, count) + 20 * bound(m, key, five) <= target, key, size, count)
-            if price(size, count + 1) + 120 > target:
-                check(price(size, count + 1) + 20 * bound(m, key, sub) <= target)
+            check(price(size, count) + unit * bound(m, key, five) <= target, key, size, count)
+            if price(size, count + 1) + 6 * unit > target:
+                check(price(size, count + 1) + unit * bound(m, key, sub) <= target)
 
 
 def small():

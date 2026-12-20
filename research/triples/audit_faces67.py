@@ -170,6 +170,8 @@ class Audit(corner.Audit):
                     row["+opp" if number == 2 else "+arctic"] -= 5
             elif t == "Xo":
                 row.update({k: -5 for k in ("+strong", "+bend", "+allg", "+xext")})
+            if getattr(self, "turn", False) and t.startswith("X"):
+                row["+turn"] -= 5 * (int(a == "RR2") + int(b == "RR2"))
             direct.check("long corners", row)
             adjacent[v] = {u for u in self.corners if join(v, u)}
 
