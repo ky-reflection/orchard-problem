@@ -55,6 +55,11 @@ The [interior flex test](gaps62.md) excludes 42 at 62
 with minimum gap $21082/199471$.
 The [nine-common-point comparison](common61.md) excludes 40
 at 61 with minimum gap $15393/86216$.
+Within the open populations, the [two chord lists](chords61.md)
+exclude central sums on paths of length at least 43 at 61 and
+at least 44 at 62. They also restrict full paths at 41 of 61
+and [exclude a full path at 43 of 62](chords61.md#no-full-path-of-43-at-62).
+Other models remain, leaving the population counts unchanged.
 At 60 the [three-rate comparison](opening60.md) excludes 38–41
 with minimum gap $675/2962$. The [pair-weight tests](lists60.md)
 and [three-path and class comparisons](last60.md) close 42–48

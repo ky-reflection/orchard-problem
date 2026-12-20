@@ -54,8 +54,8 @@ def common(rows):
     return answer
 
 
-def upper(t, g, charges):
-    c, d = t - 41, 82 - t
+def upper(t, g, charges, *, end=41, others=18, spares=True):
+    c, d = t - end, 2 * end - t
     lists = ([], [])
     mixed = []
     spare = Counter()
@@ -68,14 +68,16 @@ def upper(t, g, charges):
         a = sorted((2 * i, 2 * j, 2 * (b - g) - 1))
         lists[side].append((*a, w))
         if b <= g:
-            triple = (-b, 41 - j, 41 - i) if side else (i, j, 41 + b)
+            triple = (-b, end - j, end - i) if side else (i, j, end + b)
             mixed.append((*triple, side, w))
     cap = max(UNIT * ((2 * d + 1) // 5), common(mixed), sum(map(separate, lists)))
+    if not spares:
+        return sum(charges.values()) + others * cap
     # A smooth spare can use both levels only if its two lifts
-    # differ by at least the first single-sum order 42+d.
+    # differ by at least the first single-sum order end+1+d.
     smooth = max(spare[0, u] + spare[1, v] for u in range(c + 1)
                  for v in range(d + 1) if u + v > d or not u * v)
-    return sum(charges.values()) + 18 * max(cap, smooth)
+    return sum(charges.values()) + others * max(cap, smooth)
 
 
 def literal():

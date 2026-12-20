@@ -17,13 +17,13 @@ import splits60
 from audit_120 import check
 
 
-def longest(entries, both):
+def longest(entries, both, end=41):
     # Grow chains from their final triple. Keep a map of available
     # cost-two and cost-three slots, without the forward state tables.
     answer = 0
     suffix = {}
     for x, y, z, w in sorted(entries, reverse=True):
-        now = {(3, 6): w} if not both or z > 41 else {}
+        now = {(3, 6): w} if not both or z > end else {}
         for (a, b, c), states in suffix.items():
             if min(a - x, y - b, c - z) <= 0:
                 continue
