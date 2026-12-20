@@ -17,6 +17,9 @@ def read(filename):
         if filename in ("narrow62.csv", "width62.csv"):
             require(labels == ["272/5/8"])
             columns = [(Fraction(272, 5), 8)]
+        elif filename == "slope61.csv":
+            require(labels == ["253/5/8", "272/5/8"])
+            columns = [(Fraction(253, 5), 8), (Fraction(272, 5), 8)]
         elif filename == "order61.csv":
             require(labels == ["595/11/19/4"])
             columns = [(Fraction(595, 11), Fraction(19, 4))]
@@ -39,6 +42,7 @@ def read(filename):
                 or (filename == "hinge61.csv" and (p, r) in ((54, 6), (48, 8)))
                 or (filename == "centres62.csv" and (p, r) == (54, 6))
                 or (filename == "four60.csv" and (p, r) == (48, 8))
+                or (filename == "slope61.csv" and r == 8)
                 or (filename in ("narrow62.csv", "width62.csv") and (p, r) == (Fraction(272, 5), 8))
                 or (p, r) == (Fraction(595, 11), Fraction(19, 4))
             )

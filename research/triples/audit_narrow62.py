@@ -51,7 +51,7 @@ def primary(m=37, cap=1005, slope=68):
     print("PASS alternate pivot windows at", m, slope)
 
 
-def pack(m0):
+def pack(m0, n=62):
     states = {(0, 0, 0): 0}
     for m in range(28, 22, -1):
         for i in (1, 0):
@@ -61,7 +61,7 @@ def pack(m0):
             for (q, total, full), cost in list(states.items()):
                 for r in range(1, 22 - q):
                     k, h, b = q + r, total + r * m, full + i * r
-                    marginal = [v // m0 for v in range(9 * k)] + [v // (62 - m0) for v in range(h)]
+                    marginal = [v // m0 for v in range(9 * k)] + [v // (n - m0) for v in range(h)]
                     if sum(sorted(marginal)[:h]) + comb(b, 2) > 9 * comb(k, 2):
                         break
                     key = k, h, b
