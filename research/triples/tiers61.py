@@ -114,15 +114,15 @@ def width(v):
 
 
 @cache
-def packed(q=0, h=0, b=0, z=0, last=27):
-    load = packs62.load(39, 9 * q) + packs62.load(22, h - 9 * q)
+def packed(q=0, h=0, b=0, z=0, last=27, *, n=61, primary=39):
+    load = packs62.load(primary, 9 * q) + packs62.load(n - primary, h - 9 * q)
     if load + comb(b, 2) - comb(z, 2) > 9 * comb(q, 2):
         return -10000
     check(q < 30)
     return max(
         [0]
         + [
-            v + packed(q + 1, h + m, b + i, z + i * (m == 22), m)
+            v + packed(q + 1, h + m, b + i, z + i * (m == 22), m, n=n, primary=primary)
             for m in range(22, last + 1)
             for i, v in enumerate(SMALL[m])
             if v and (m, i) != (27, 1)

@@ -80,7 +80,7 @@ def nines(n, t):
     return out
 
 
-def pack():
+def pack(n=61, primary=39, top=27):
     short = nines(22, 0)
     for t in (0, 1):
         big = nines(27, t)
@@ -100,11 +100,15 @@ def pack():
     best = 0
     states = {(0, 0, 0, 0): 0}
     for m, fee, heavy in fees:
+        if m > top:
+            continue
         for (q, h, b, z), cost in list(states.items()):
-            for i in range(1, 29 - q):
+            for i in range(1, (29 if n == 61 else 30) - q):
                 s = q + i
                 v = h + m * i
-                marginal = [k // 39 for k in range(9 * s)] + [k // 22 for k in range(v)]
+                marginal = [k // primary for k in range(9 * s)] + [
+                    k // (n - primary) for k in range(v)
+                ]
                 used = sum(sorted(marginal)[:v])
                 f = b + i * heavy
                 g = z + i * (m == 22)
@@ -113,7 +117,7 @@ def pack():
                 key = s, v, f, g
                 states[key] = max(states.get(key, 0), cost + i * fee)
                 best = max(best, states[key])
-    check(best == 117)
+    check(best == (117 if n == 61 else 72))
     print("PASS secondary costs", best)
 
 

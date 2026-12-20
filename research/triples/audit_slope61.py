@@ -15,7 +15,7 @@ class Audit(audit_turn61.Audit):
     columns = [(F(253, 5), 8), (F(272, 5), 8)]
 
 
-def windows(m, *, slope=253, unit=80, target=None, minimum=None):
+def windows(m, *, slope=253, unit=80, target=None, minimum=None, marks=alt.marks):
     for kind, t, data in alt.domains(m):
         cap = 5184 if m == 38 else 2450
         if m == 32 and (
@@ -29,7 +29,7 @@ def windows(m, *, slope=253, unit=80, target=None, minimum=None):
                 continue
             if callable(target) and kind in ("path", "split"):
                 pivots = tuple(sorted({z for u in pts for z in data[u]}))
-                max_cost -= unit * (6 - alt.marks(m, kind, t, pivots))
+                max_cost -= unit * (6 - marks(m, kind, t, pivots))
                 if max_cost <= cap:
                     continue
             nbr = {
@@ -50,7 +50,7 @@ def windows(m, *, slope=253, unit=80, target=None, minimum=None):
                         if raw + unit * min(6, len(choices)) <= cap:
                             continue
                         pivots = tuple(sorted({z for u in choices for z in data[u]}))
-                        check(raw + unit * alt.marks(m, kind, t, pivots) <= cap)
+                        check(raw + unit * marks(m, kind, t, pivots) <= cap)
     print("PASS peeled pieces", m)
 
 
