@@ -11,13 +11,16 @@ from audit_120 import check
 
 
 @cache
-def finite(q, s, t):
+def finite(q, s, t, extra=None):
     # Generate all oriented lifts by rotating each actual completed
     # pair. The last position of the last arc lies in [0,q).
     groups = defaultdict(set)
-    for i, j in combinations(range(s), 2):
+    selected = set(range(s))
+    if extra is not None:
+        selected.add(extra)
+    for i, j in combinations(sorted(selected), 2):
         h = (t - i - j) % q
-        if h < s and h not in (i, j):
+        if h in selected and h not in (i, j):
             continue
         row = sorted((i, j, h))
         for _ in range(3):
@@ -55,7 +58,7 @@ def finite(q, s, t):
                         after[end] = max(after[end], v + row[begin - 1])
             row = after
         peak = max(peak, row[right])
-    check((peak + 12) // 4 == chains64.finite(q, s, t), q, s, t, peak)
+    check((peak + 12) // 4 == chains64.finite(q, s, t, extra), q, s, t, extra, peak)
     return (peak + 12) // 4
 
 

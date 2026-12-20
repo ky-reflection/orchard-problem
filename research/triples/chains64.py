@@ -43,13 +43,15 @@ HITS = {
 
 
 @cache
-def finite(q, s, t):
+def finite(q, s, t, extra=None):
     """Price up to three disjoint arcs. A cost-j gap adds min(4,j)."""
     groups = defaultdict(list)
     for a in range(2 * q):
         for b in range(a, min(a + q, 2 * q)):
             c = b + (t - a - 2 * b) % q
-            if c < min(a + q, 2 * q) and len({i % q for i in (a, b, c) if i % q < s}) == 2:
+            if c < min(a + q, 2 * q) and len(
+                {i % q for i in (a, b, c) if i % q < s or i % q == extra}
+            ) == 2:
                 groups[a + b + c].append((a, b, c))
 
     arcs = defaultdict(Counter)

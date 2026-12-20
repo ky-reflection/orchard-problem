@@ -47,7 +47,8 @@ at 60. The [individual pair prices](lists60.md) and [three-path
 comparison](last60.md) close 42–48, giving conditional maximum 571
 at 60. The [nine-point comparison](common61.md) and the
 [discount at exterior points](split43.md) extend the exclusions
-through 40 at 61 and 43 at 62. The [15 remaining pairs](frontier60.csv)
+through 40 at 61 and 43 at 62. The [smooth spare calculation](spares62.md)
+excludes 44 at 62. The [14 remaining pairs](frontier60.csv)
 have conditional upper bound one more than the proposed formula.
 [Weighted chords](chords61.md) restrict central sums on a single
 path within these pairs.

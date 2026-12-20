@@ -49,6 +49,9 @@ import chords61
 import singles61
 import split43
 import fortythree62
+import spares62
+import ovals62
+import fortyfour62
 import packing67
 import packs62
 import peak65
@@ -383,6 +386,10 @@ def main():
     split43.restoration()
     split43.weighted()
     fortythree62.verify()
+    spares62.literal()
+    spares62.finite()
+    ovals62.verify()
+    fortyfour62.verify()
     packs62.verify(charges)
     narrow62.verify()
     opening60.verify(charges)
@@ -425,7 +432,7 @@ def main():
             removed.update(packs62.ROWS)
             removed.update(narrow62.ROWS)
             removed.update(width62.ROWS)
-            removed.update((41, 42, 43))
+            removed.update((41, 42, 43, 44))
         if n == 61:
             removed.update(overlap61.ROWS)
             removed.update(cross61.ROWS)
