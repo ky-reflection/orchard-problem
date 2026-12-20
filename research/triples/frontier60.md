@@ -65,7 +65,9 @@ the 20 exterior points by 2, 7, 9 at oval sizes 24, 25, 26.
 These three further full splits are excluded by the
 [secondary packing](companions61.md) and
 [ordinary pairs at the intersection](intersections61.md).
-The minimum gap is $53637/1024744$.
+The minimum gap is $53637/1024744$. The [larger oval
+comparison](tails61.md) excludes all remaining full splits
+at 41. Other models at that population are still open.
 The [discount at exterior
 points](split43.md) and the full path exclusion close 43 at 62
 with final price gap $4655/7341$.
