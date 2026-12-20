@@ -85,7 +85,7 @@ def check_degrees(m):
 @cache
 def budgets(n, m):
     check_degrees(m)
-    if (n, m) in ((67, 42), (67, 43), (63, 39)):
+    if (n, m) in ((67, 42), (67, 43), (63, 39), (62, 39)):
         check_degrees(m - 1)
     _, S = ex.LIMITS[n, m]
     upper = min(audit.K(n, m), audit.path.pure(m)) // 6

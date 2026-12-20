@@ -14,7 +14,7 @@ def read(filename):
     with Path(__file__).with_name(filename).open(encoding="ascii") as source:
         reader = csv.reader(source)
         key, *labels = next(reader)
-        if filename == "narrow62.csv":
+        if filename in ("narrow62.csv", "width62.csv"):
             require(labels == ["272/5/8"])
             columns = [(Fraction(272, 5), 8)]
         elif filename == "order61.csv":
@@ -38,7 +38,7 @@ def read(filename):
                 or (filename == "hinge61.csv" and (p, r) in ((54, 6), (48, 8)))
                 or (filename == "centres62.csv" and (p, r) == (54, 6))
                 or (filename == "four60.csv" and (p, r) == (48, 8))
-                or (filename == "narrow62.csv" and (p, r) == (Fraction(272, 5), 8))
+                or (filename in ("narrow62.csv", "width62.csv") and (p, r) == (Fraction(272, 5), 8))
                 or (p, r) == (Fraction(595, 11), Fraction(19, 4))
             )
             and den[i] > 0
