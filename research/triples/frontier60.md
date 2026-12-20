@@ -10,7 +10,7 @@ $t_3\le\lfloor n(n-3)/6\rfloor+1$ must be in the last column.
 |---:|---:|---:|---:|---:|---:|---|
 | 60 | 24 | | | [25](compact60.md), [26](boundary60.md), [27–37](rays65.md), [38–41](opening60.md), [42–48](last60.md) | 49 | None |
 | 61 | 23 | | | [24](order61.md), [25–26](rays65.md), [27–28](centres62.md), [29](overlap61.md) | 50 | 30–49 |
-| 62 | 23 | | | [24](compact60.md), [25](boundary60.md), [26](rays65.md), [27](euler65.md), [28–33](centres62.md), [34–36](pivots62.md) | 50 | 37–49 |
+| 62 | 23 | | | [24](compact60.md), [25](boundary60.md), [26](rays65.md), [27](euler65.md), [28–33](centres62.md), [34–36](pivots62.md), [37](narrow62.md) | 50 | 38–49 |
 | 63 | 26 | | 37 | [38–39](packing67.md), [40–45](rays65.md), [46–51](selection63.md) | 52 | None |
 | 64 | 25 | | | [26](compact60.md), [27](pencil64.md), [28–41](rays65.md), [42–43](joint64.md), [44](last64.md), [45–46](deletion64.md), [47–48](outer64.md), [49–50](near64.md) | 51 | None |
 | 65 | 25 | | | [26](compact60.md), [27](boundary60.md), [28–44](rays65.md), [45](peak65.md), [46–48](arc65.md), [49–52](twopath65.md) | 53 | None |
@@ -21,8 +21,8 @@ $t_3\le\lfloor n(n-3)/6\rfloor+1$ must be in the last column.
 | 70 | 35 | 43 | 48 | [49–55](even70.md) | 56 | None |
 | 71 | 35 | 47 | 50 | [51–56](middle60.md) | 57 | None |
 
-The [machine-readable ranges](frontier60.csv) count 765 covered
-and 33 open pairs, including formal sizes 1 through 11 in each
+The [machine-readable ranges](frontier60.csv) count 766 covered
+and 32 open pairs, including formal sizes 1 through 11 in each
 row. The fourth field lists excluded sizes within the open span,
 separated by slashes, with zero denoting an empty list.
 Zero open pairs are recorded with both endpoints zero. This
@@ -32,14 +32,15 @@ configuration.
 
 In all remaining cases the [high-corner calculation](euler65.md)
 forces **exactly one** additional three-point line in any violation.
-A high line is excluded at 61 through $m=42$ and at 62 outside
-$m=45,46$. The comparison at $(62,27)$ has gap $7110/17377$.
+The [separated high rays](crown61.md) exclude high lines throughout.
+The comparison at $(62,27)$ has gap $7110/17377$.
 The [central triple and cross-pair bounds](centres62.md)
 exclude 27–28 at 61 and 28–33 at 62. The gaps are
 $8853/1792$ and $1201/896$, respectively.
 The [four-curve comparison](overlap61.md) excludes 29 at 61.
 The [pivot and four-region counts](pivots62.md) exclude 34–36
 at 62. The smallest gap is $253/10680$ at sizes 36 and 35.
+The [rational boundary price](narrow62.md) extends this to 37.
 At 60 the [three-rate comparison](opening60.md) excludes 38–41
 with minimum gap $675/2962$. The [pair-weight tests](lists60.md)
 and [three-path and class comparisons](last60.md) close 42–48

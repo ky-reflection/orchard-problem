@@ -8,8 +8,8 @@ implications are
 | $n$ | Construction $M$ | Upper bound | Possible $m$ if $t_3>M$ | Among these, possible $m$ with a high line |
 |---:|---:|---:|---|---|
 | 60 | 571 | 571 | None | None |
-| 61 | 590 | 591 | 29–49 | 43–49 |
-| 62 | 610 | 611 | 37–49 | 45–46 |
+| 61 | 590 | 591 | 30–49 | None |
+| 62 | 610 | 611 | 38–49 | None |
 | 63 | 631 | 631 | None | None |
 | 64 | 651 | 651 | None | None |
 | 65 | 672 | 672 | None | None |
@@ -17,7 +17,8 @@ implications are
 Here a high line has at least four originals. The exact comparison
 at 63 is [separate](selection63.md). The table includes the
 [circle centre argument](centres62.md) at 61 and 62, the
-[mark pivot bounds](pivots62.md) at 62, the [three-rate
+[four-curve test](overlap61.md) at 61, [separated rays](crown61.md) at both sizes, the
+[mark pivot bounds](pivots62.md) and [rational price](narrow62.md) at 62, the [three-rate
 comparison](opening60.md) and [last seven sizes](last60.md) at 60,
 [sizes 42 and 43](joint64.md), [44](last64.md), [45 and 46](deletion64.md),
 [47 and 48](outer64.md) and
@@ -121,7 +122,8 @@ includes nine mark units. Every total is less than $D(f-3)$.
 For the high-line exclusions compare instead with $D(f)$ plus one
 net addition, omitting $m\ge43$ at 61 and $m=45,46$ at 62.
 In particular the bounds using $f-3$ in the next section are
-never used to exclude high lines when $e=f$.
+never used to exclude high lines when $e=f$. The omitted cases
+use the [stronger reserve and full defect budget](crown61.md).
 
 ### Selection and period tests
 

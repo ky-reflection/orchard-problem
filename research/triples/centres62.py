@@ -200,7 +200,7 @@ def prices():
 def nines():
     # At order 30 we will instead use the cross-pair obstruction.
     records = defaultdict(set)
-    for n in COST:
+    for n in (23, *COST):
         if n in (30, 33):
             continue
         for t in range(1 + int(n % 3 == 0)):

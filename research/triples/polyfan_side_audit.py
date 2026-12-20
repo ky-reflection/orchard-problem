@@ -14,7 +14,10 @@ def read(filename):
     with Path(__file__).with_name(filename).open(encoding="ascii") as source:
         reader = csv.reader(source)
         key, *labels = next(reader)
-        if filename == "order61.csv":
+        if filename == "narrow62.csv":
+            require(labels == ["272/5/8"])
+            columns = [(Fraction(272, 5), 8)]
+        elif filename == "order61.csv":
             require(labels == ["595/11/19/4"])
             columns = [(Fraction(595, 11), Fraction(19, 4))]
         else:
@@ -34,6 +37,7 @@ def read(filename):
                 or (p in (54, 56) and r == 5)
                 or (filename == "centres62.csv" and (p, r) == (54, 6))
                 or (filename == "four60.csv" and (p, r) == (48, 8))
+                or (filename == "narrow62.csv" and (p, r) == (Fraction(272, 5), 8))
                 or (p, r) == (Fraction(595, 11), Fraction(19, 4))
             )
             and den[i] > 0
@@ -171,6 +175,9 @@ def main(
                         data["+support"] -= 1
                 if labels[i] != "1" or flags[i - 1] != 1 or flags[i] != 1:
                     continue
+                if (getattr(corner, "crown", False) and word[i - 3] == "H"
+                        and not any(bits)):
+                    data["+crown"] += 1
                 if getattr(corner, "per_ear", False) and "4" in (labels[i - 1], labels[j]):
                     hit = word[i - 3] == "X" and not (
                         fail(i + 2, i + 3) or fail(i + 3, i + 4)

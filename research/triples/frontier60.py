@@ -29,6 +29,7 @@ import last64
 import marks66
 import middle60
 import middle64
+import narrow62
 import near64
 import opening60
 import order61
@@ -355,6 +356,7 @@ def main():
     centres62.verify()
     overlap61.verify()
     packs62.verify(charges)
+    narrow62.verify()
     opening60.verify(charges)
     bridge60.verify()
     angular, independent = Counter(), Counter()
@@ -393,6 +395,7 @@ def main():
         if n == 62:
             removed.add(27)  # excess65.size27 after high lines are ruled out.
             removed.update(packs62.ROWS)
+            removed.update(narrow62.ROWS)
         if n == 61:
             removed.update(overlap61.ROWS)
         if n in centres62.BANDS:

@@ -4,6 +4,7 @@ from fractions import Fraction as F
 
 import audit72 as audit
 import balance65
+import crown61
 import euler65
 import fan_labels_dense_audit as dense
 import polyfan_side as side
@@ -102,7 +103,7 @@ class Narrow(sel.Prices):
     def path_prices(self, length, omit_sums):
         check(not omit_sums and length < 48 and 48 <= self.m <= 49)
         dense.path_prices(47, self.limit, length)
-        f = audit.defect(self.n) - 3 * (self.n == 61)
+        f = audit.defect(self.n) - 3 * (self.n == 61 and self.limit == 504)
         for u in range(48, self.m + 1):
             for x in range(8, u - 3):
                 y = u - x
@@ -152,6 +153,7 @@ def size27(charges):
 
 
 def verify(cover, charges, original):
+    high = crown61.verify()
     for n, (start, scalar, last, end, s) in BANDS.items():
         lower = joint(n, original)
         for m in range(start, scalar + 1):
@@ -164,7 +166,14 @@ def verify(cover, charges, original):
             bound = skip(n, 48, r)
             check(bill < bound, n, m, bill, bound)
             print("PASS at most one extra", n, m, bill, "gap", bound - bill)
-            if n == 61 and m >= 43 or n == 62 and m in (45, 46):
+            if m in crown61.REMAINING.get(n, ()):
+                if n == 61 and m >= 48:
+                    # Restore all 57 defects for the high-line comparison.
+                    row = (181, 181, 516, 516, 33 if m == 49 else 0)
+                    bill = sel.primary(n, m, s, row, Narrow, grid=True) + 15
+                    bill += pop.secondary(n, m, 48, 5, charges, common_nine=True)
+                check(bill < high[n], n, m, bill, high[n])
+                print("PASS high lines", n, m, "bill", bill, "gap", high[n] - bill)
                 continue
             check(bill < euler65.demand(n, 48, r))
             print("PASS high lines", n, m, "gap", euler65.demand(n, 48, r) - bill)

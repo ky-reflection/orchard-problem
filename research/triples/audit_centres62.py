@@ -111,7 +111,7 @@ def strips():
 def nine():
     # Join four ranks to the last five. Count actual triples once each.
     result = defaultdict(set)
-    for m in (24, 25, 26, 27, 28, 29, 31, 32):
+    for m in (23, 24, 25, 26, 27, 28, 29, 31, 32):
         parts = defaultdict(list)
         for back in combinations(range(4, m), 5):
             parts[sum(back) % m].append(back)
