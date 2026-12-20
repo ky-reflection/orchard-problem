@@ -52,6 +52,7 @@ if __name__ == "__main__":
         "audit_chords61",
         "audit_fortythree62",
         "oval41",
+        "ovalchords61",
         "split43",
         "audit_opening60",
         "audit_lists60",

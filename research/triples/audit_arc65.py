@@ -36,6 +36,11 @@ def paths(N, x, t, h, limit):
         third = h - N + (t - i - j - h) % N
         triples[tuple(sorted((2 * i, 2 * j, 2 * third + 1)))] = (i, j)
     check(len(triples) == comb(x, 2))
+    yield from lifted_paths(triples, limit)
+
+
+def lifted_paths(triples, limit):
+    """Enumerate up to two intervals after choosing all three lifts."""
     before, jump = {}, {}
     height = [{}, {}]
     for point in sorted(triples):
