@@ -1,4 +1,4 @@
-"""Necessary conditions for 42-point splits in the remaining seven populations."""
+"""Exclude 42-point splits in the remaining seven populations."""
 
 import csv
 from collections import Counter, defaultdict
@@ -7,6 +7,7 @@ from math import comb
 from pathlib import Path
 
 import disk42
+import enlarge42
 import selection63
 import splits60
 import window43
@@ -63,7 +64,9 @@ def verify():
         (25, 1): (19, 1), (25, 2): (19, 3), (25, 3): (9, 5),
         (26, 1): (20, 2), (26, 2): (24, 5), (26, 3): (24, 8), (26, 4): (24, 11),
     }, results)
-    print("PASS remaining 42-point splits", margin, sum(v[0] for v in results.values()))
+    print("PASS initial 42-point filter", margin, sum(v[0] for v in results.values()))
+    enlarge42.verify(results)
+    print("PASS no 42-point split for populations 43 through 49 at 61")
 
 
 if __name__ == "__main__":

@@ -144,9 +144,91 @@ the union of the possible residues $t$ over parities and halves.
 | 26 | 3 | 24 | 8 |
 | 26 | 4 | 24 | 11 |
 
-In particular a split of length 42 needs at least one further
-original on its pseudoline grid. This does not exclude the
-whole population at any of the seven remaining sizes.
+### Selecting all occupied grid positions
+
+All 171 remaining $(N,h,t)$ are impossible. Enlarge the selection
+to the full oval and **all** $y=x+h$ occupied pseudoline sites.
+Neither $x$ nor $N-1$ can be occupied by the 43-point split test.
+Write $\tau'$ for the enlarged tangency count. It is $y$ at odd
+order and belongs to $x,x+2,\ldots,x+2h$ at even order, since
+$x$ is then even. Nonclosure gives $T'=(Ny-\tau')/2$. Use the
+[selection demand](chords61.md#triple-counts) for $42+h$ points
+with $T'$ triples. There are $k=19-h$ outside points.
+
+For a pencil off the curve use the elementary bounds and
+[inequalities (1)](deep_cut_split_slope.md) with $y$ in place of
+$x$. They allow scattered sites. At $p=0$ the [disk test](disk42.md)
+still applies since every hole belongs to the original gap.
+A smooth spare outside the grids supplies only pseudoline pairs,
+at most $\lfloor y/2\rfloor$. Indeed the other two completion
+types land in the grids. A singular point supplies no chords.
+Across all pencils
+$$
+ \sum q\le Q=\binom N2-T'+\tau'
+$$
+by counting unused oval pairs and mixed tangencies.
+
+For every exceptional pencil tested below $p>0$ and $q>d$.
+Let the pseudoline positions of the first and last oval marks
+be $a,z=a+s\bmod N$ in increasing order. Use the
+[oval travel rules](middle60.md#the-oval-and-the-two-ends-of-a-list)
+for span $s$ and travel $V$, requiring $V+2-d\le N$ and
+$V=N$ if $d=2$. The $s+1$ grid sites on this trace are disjoint
+from at least $\max(2p,3p-6)$ sites reserved for pseudoline chords.
+Rotate by subtracting $z+1$. All the pseudoline chord roots now
+lie in $(-1,L)$ with $L=N-1-s$. Thus for $0\le i<j<L$ the third
+lift is $w+\rho$ with $-1\le w<L$ and
+$w\equiv t-3(z+1)-i-j\bmod N$. Enumerate the
+[one or two lists](arc65.md#a-finite-list-of-possible-pseudoline-pairs)
+in this open interval. This relaxation needs no hypothesis that
+the occupied sites within it are consecutive.
+
+For six rows the lists exclude every violation of $2p+q\le N-4$.
+Subtract $\lfloor(k(N-4)+Q)/2\rfloor$ from the demand.
+
+| $N$ | $h$ in order | Minimum gaps in the same order |
+|---:|:---|:---|
+| 24 | 1, 2 | 1, 22 |
+| 25 | 2, 3 | 3, 23 |
+| 26 | 3, 4 | 4, 23 |
+
+For the other rows put $b=11+h$. Enumerate only lists with
+$p+q>b$. Choose the $h$ extra sites in $[x+1,N-2]$ and rotate
+the pairs back, requiring occupied sites at both ends of each
+pair. Require $q-d$ holes on the oval trace and exactly $d$
+occupied endpoints among $a,z$, since a mixed mark is a tangency.
+Group by the extra sites and the original $t$, allowing all
+residues. At order 25 also separate the two halves of $\rho$.
+
+Each list claims its pseudoline pairs. At order 25 also claim
+the first and last oval lines. For each endpoint of rank $r$
+and oval separation $e$ use the key $(r,\min(e,25-e))$.
+This determines the line for fixed $\sigma$, since the oval
+ranks are $u,u+e$ with $2u=\sigma-r-e\bmod25$ and replacing
+$e$ by $25-e$ only swaps them. Separation zero specifies a
+mixed pair. Enumerate the two separations summing to $25-V$,
+zero exactly at occupied endpoints. Require a sequence of
+$q-1$ positive integer gaps $(u,v)$ with total pseudoline
+increment $s$, total cost $\sum(u+2v)=V$, no primitive ratio
+used more than twice and every interior mark at a hole.
+
+Distinct outside originals cannot share a claimed pair or line.
+For identical claims keep the largest excess $p+q-b$. The
+[integer check](enlarge42.py) excludes disjoint claims reaching
+the demand minus $kb$ in every group. It charges one unit at a
+time to a frequently used claim, subtracting one from each
+positive excess using it. A disjoint family loses at most one
+unit per step. If that bound is insufficient, branch on taking
+or omitting a list, removing all conflicting lists when taken.
+
+| $N$ | $h$ | $b$ | Required excess | Nonempty groups |
+|---:|---:|---:|---:|---:|
+| 25 | 1 | 12 | 6 | 150 per half |
+| 26 | 1 | 12 | 9 | 208 |
+| 26 | 2 | 13 | 8 | 249 |
+
+This excludes the mixed split of length 42 at every population
+from 43 to 49. Shorter splits and the separate path cases remain.
 
 ## A path of length 42 with spares
 
