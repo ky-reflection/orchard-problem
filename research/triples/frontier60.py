@@ -53,6 +53,7 @@ import spares62
 import ovals62
 import fortyfour62
 import slope62
+import finish62
 import packing67
 import packs62
 import peak65
@@ -392,6 +393,7 @@ def main():
     ovals62.verify()
     fortyfour62.verify()
     slope62.verify()
+    finish62.verify()
     packs62.verify(charges)
     narrow62.verify()
     opening60.verify(charges)
@@ -435,6 +437,7 @@ def main():
             removed.update(narrow62.ROWS)
             removed.update(width62.ROWS)
             removed.update((41, 42, 43, 44, 45))
+            removed.update(finish62.classes62.ROWS)
         if n == 61:
             removed.update(overlap61.ROWS)
             removed.update(cross61.ROWS)

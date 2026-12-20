@@ -10,7 +10,7 @@ $t_3\le\lfloor n(n-3)/6\rfloor+1$ must be in the last column.
 |---:|---:|---:|---:|---:|---:|---|
 | 60 | 24 | | | [25](compact60.md), [26](boundary60.md), [27–37](rays65.md), [38–41](opening60.md), [42–48](last60.md) | 49 | None |
 | 61 | 23 | | | [24](order61.md), [25–26](rays65.md), [27–28](centres62.md), [29](overlap61.md), [30–32](hinge61.md), [33–35](cross61.md), [36–37](turn61.md), [38](slope61.md), [39](tiers61.md), [40](common61.md) | 50 | 41–49 |
-| 62 | 23 | | | [24](compact60.md), [25](boundary60.md), [26](rays65.md), [27](euler65.md), [28–33](centres62.md), [34–36](pivots62.md), [37](narrow62.md), [38](hinge61.md), [39](cross61.md), [40](turn61.md), [41](six62.md), [42](gaps62.md), [43](split43.md), [44](spares62.md), [45](slope62.md) | 50 | 46–49 |
+| 62 | 23 | | | [24](compact60.md), [25](boundary60.md), [26](rays65.md), [27](euler65.md), [28–33](centres62.md), [34–36](pivots62.md), [37](narrow62.md), [38](hinge61.md), [39](cross61.md), [40](turn61.md), [41](six62.md), [42](gaps62.md), [43](split43.md), [44](spares62.md), [45](slope62.md), [46–49](finish62.md) | 50 | None |
 | 63 | 26 | | 37 | [38–39](packing67.md), [40–45](rays65.md), [46–51](selection63.md) | 52 | None |
 | 64 | 25 | | | [26](compact60.md), [27](pencil64.md), [28–41](rays65.md), [42–43](joint64.md), [44](last64.md), [45–46](deletion64.md), [47–48](outer64.md), [49–50](near64.md) | 51 | None |
 | 65 | 25 | | | [26](compact60.md), [27](boundary60.md), [28–44](rays65.md), [45](peak65.md), [46–48](arc65.md), [49–52](twopath65.md) | 53 | None |
@@ -21,13 +21,13 @@ $t_3\le\lfloor n(n-3)/6\rfloor+1$ must be in the last column.
 | 70 | 35 | 43 | 48 | [49–55](even70.md) | 56 | None |
 | 71 | 35 | 47 | 50 | [51–56](middle60.md) | 57 | None |
 
-The [machine-readable ranges](frontier60.csv) count 785 covered
-and 13 open pairs, including formal sizes 1 through 11 in each
+The [machine-readable ranges](frontier60.csv) count 789 covered
+and 9 open pairs, including formal sizes 1 through 11 in each
 row. The fourth field lists excluded sizes within the open span,
 separated by slashes, with zero denoting an empty list.
 Zero open pairs are recorded with both endpoints zero. This
-gives the conditional maximum 571 at 60. The continuous conditional
-range still starts at 63. An open pair need not correspond to a
+gives conditional maxima of 571 at 60 and 610 at 62. The continuous conditional
+range now starts at 62. An open pair need not correspond to a
 configuration.
 
 In all remaining cases the [high-corner calculation](euler65.md)
@@ -65,7 +65,9 @@ with final price gap $4655/7341$.
 [Separate prices for smooth spares](spares62.md) exclude 44 at 62
 with minimum final gap $21082/199471$.
 The [boundary price $205/4$](slope62.md) excludes 45 at 62
-with gap $58783/1123648$.
+with gap $58783/1123648$. The [two-path pencil bounds](pencils62.md)
+and [last four populations](finish62.md) give the same final gap
+at 46–49, yielding $t_3(62)=610$ under the stated hypotheses.
 At 60 the [three-rate comparison](opening60.md) excludes 38–41
 with minimum gap $675/2962$. The [pair-weight tests](lists60.md)
 and [three-path and class comparisons](last60.md) close 42–48

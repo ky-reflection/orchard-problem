@@ -85,7 +85,8 @@ def small():
             )
 
 
-def aab(x, y, t, limit):
+@cache
+def fits_aab(x, y, t, limit):
     bound = prev.marks(x, 2 * ((y - 5) // 2))
     low = next((v for v in range(21, 201) if grid(v) + 96 * bound > limit), 201)
     for box, j in outer64.corners(sites(x, y, 1, t), low):
@@ -94,16 +95,13 @@ def aab(x, y, t, limit):
                 break
             for drop in combinations(box, len(box) - v):
                 k, marks = prev.induced(x, box.difference(drop))
-                if k >= j:
-                    check(
-                        price(v, k) + max(96 * marks, 96 * bound - 205) <= limit,
-                        x,
-                        y,
-                        t,
-                        v,
-                        k,
-                        marks,
-                    )
+                if k >= j and price(v, k) + max(96 * marks, 96 * bound - 205) > limit:
+                    return False
+    return True
+
+
+def aab(x, y, t, limit):
+    check(fits_aab(x, y, t, limit), x, y, t, limit)
 
 
 def abc(m, limit):

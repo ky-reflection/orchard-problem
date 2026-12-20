@@ -1,4 +1,4 @@
-"""The three largest profitable classes on 48 smooth originals."""
+"""The three largest profitable classes at 60 and 62."""
 
 from itertools import combinations, combinations_with_replacement
 
@@ -16,17 +16,17 @@ def occupied(v, seats):
         check(seats >= 28)
 
 
-def circles():
-    for N in range(4, 49):
-        check(min(N - 2, 48 - N - 2) < 23)
+def circles(n=60, m=48, total=202):
+    for N in range(4, m + 1):
+        check(min(N - 2, m - N - 2) < 23)
         if N >= 8:
-            for x in range(4, min(N, 48 - N) + 1):
+            for x in range(4, min(N, m - N) + 1):
                 occupied(dense.split(N, x), N + x - 2)
             for x, y, z in combinations_with_replacement(range(4, N + 1), 3):
-                if x + y + z <= 48 - N and dense.split(N, x) >= 44:
-                    check(sum(dense.split(N, a) for a in (x, y, z)) < 202)
-        lone = dense.nominal(N) if N <= audit72.path.circle(60) else 0
-        for P in triplet65.parts(48 - N, N):
+                if x + y + z <= m - N and dense.split(N, x) >= 44:
+                    check(sum(dense.split(N, a) for a in (x, y, z)) < total)
+        lone = dense.nominal(N) if N <= audit72.path.circle(n) else 0
+        for P in triplet65.parts(m - N, N):
             if sum(x - 1 for x in P) >= N:
                 continue
             offers = [((), lone)]
@@ -38,26 +38,26 @@ def circles():
             for A, v in large:
                 occupied(v, N + sum(P[i] - 2 for i in A))
             for rows in combinations(large, 3):
-                if sum(v for _, v in rows) >= 202:
+                if sum(v for _, v in rows) >= total:
                     check(any(not A for A, _ in rows))
-                    check(any(len(A) == 1 and dense.lower_order(60, 48, N + P[A[0]]) > 2 * N
+                    check(any(len(A) == 1 and dense.lower_order(n, m, N + P[A[0]]) > 2 * N
                               for A, _ in rows))
 
 
-def paths():
-    for P in triplet65.parts(48, 48):
+def paths(n=60, m=48, pair=140, total=202, expected=274):
+    for P in triplet65.parts(m, m):
         if len(P) <= 3:
             for A, _, v in triplet65.paths(P, 44, 23):
                 occupied(v, sum(P[i] - 2 for i in set(A)))
     count = 0
-    for P, a, b, c in triplet65.path_triples(60, 48, 44, 23, 140, 202):
+    for P, a, b, c in triplet65.path_triples(n, m, 44, 23, pair, total):
         check(len(P) == 2)
         sums = {sum(A): t for A, t, _ in (a, b, c)}
         check(set(sums) == {0, 1, 2})
-        for row in twopath65.survivors(60, 48, *P, sums[1], (0, sums[0])):
+        for row in twopath65.survivors(n, m, *P, sums[1], (0, sums[0])):
             check((2, sums[2]) not in row[3])
         count += 1
-    check(count == 274)
+    check(count == expected)
     print("PASS triples of classes", count)
 
 
