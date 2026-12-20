@@ -44,6 +44,7 @@ import slope61
 import six62
 import tiers61
 import gaps62
+import common61
 import packing67
 import packs62
 import peak65
@@ -371,6 +372,7 @@ def main():
     six62.verify()
     tiers61.verify()
     gaps62.verify()
+    common61.verify()
     packs62.verify(charges)
     narrow62.verify()
     opening60.verify(charges)
@@ -417,7 +419,7 @@ def main():
         if n == 61:
             removed.update(overlap61.ROWS)
             removed.update(cross61.ROWS)
-            removed.update((38, 39))
+            removed.update((38, 39, 40))
         removed.update(hinge61.ROWS.get(n, ()))
         removed.update(rates61.ROWS.get(n, ()))
         if n in centres62.BANDS:
