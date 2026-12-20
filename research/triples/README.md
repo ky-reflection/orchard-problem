@@ -42,7 +42,8 @@ cover $(64,45),(64,46)$. The [exclusive pairs and exterior
 triples](last64.md) close $(64,44)$, giving conditional maximum 651.
 The [common central triple](centres62.md) closes eight further
 pairs at 61 and 62. The [mark pivot and four-region counts](pivots62.md)
-exclude 34–36 at 62. For all 45 remaining pairs at 60–62 the conditional
+exclude 34–36 at 62. The [three rates](opening60.md) exclude 38–41
+at 60. For all 41 remaining pairs at 60–62 the conditional
 upper bound is one more than the proposed formula.
 
 ## Formalization and independent lemmas

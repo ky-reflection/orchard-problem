@@ -37,6 +37,7 @@ if __name__ == "__main__":
         "audit_last64",
         "audit_centres62",
         "audit_pivots62",
+        "audit_opening60",
         "frontier60",
     ):
         run(part)

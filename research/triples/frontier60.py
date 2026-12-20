@@ -29,6 +29,7 @@ import marks66
 import middle60
 import middle64
 import near64
+import opening60
 import order61
 import outer64
 import oval68
@@ -351,6 +352,7 @@ def main():
     last64.verify()
     centres62.verify()
     packs62.verify(charges)
+    opening60.verify(charges)
     angular, independent = Counter(), Counter()
     total = 0
     with Path(__file__).with_suffix(".csv").open(encoding="ascii") as source:
@@ -381,6 +383,8 @@ def main():
         if n in excess65.BANDS:
             lo, _, _, hi, _ = excess65.BANDS[n]
             check(interval - removed == set(range(lo, hi + 1)))
+        if n == 60:
+            removed.update(opening60.ROWS)
         if n == 62:
             removed.add(27)  # excess65.size27 after high lines are ruled out.
             removed.update(packs62.ROWS)
