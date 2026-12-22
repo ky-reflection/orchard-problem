@@ -21,9 +21,13 @@ from audit_120 import check
 from pair_profile import Profile, sites
 
 
-def need(total):
+def need(total, n=68):
     missing = comb(49, 2) - 3 * total
-    return max(missing - 64 + 10, (missing + 19 * 31 - 64 + 2) // 3)
+    ell, f = n - 49, audit.defect(n)
+    return max(
+        missing - f + ((ell + 1) // 2 if n % 2 == 0 else 0),
+        (missing + ell * (50 - ell) - f + 2) // 3,
+    )
 
 
 @cache
@@ -33,15 +37,16 @@ def spare(t, q):
     return sorted((v for z, v in counts.items() if z >= 49), reverse=True)
 
 
-def segments(m):
-    k = 68 - m
+def segments(m, n=68):
+    k, f = n - m, audit.defect(n)
     triples = audit_segment.triples(49)
-    check(need(0) > 19 * 24)
+    check(need(0, n) > (n - 49) * 24)
     double_gap = single_gap = 1000
     for q in range(49, 145):
         cap = (q + 45) // 8
         possible = [
-            u for u in range(49, m + 1) if (68 - u) * (2 * u - 67) - 64 <= 2 * k * cap
+            u for u in range(49, m + 1)
+            if (n - u) * (2 * u - n + 1) - f <= 2 * k * cap
         ]
         if not possible:
             continue
@@ -53,13 +58,13 @@ def segments(m):
             )
             # Keep the repeated site at each marked tangent, threshold four.
             bound = extra + min(k * cap, (k * (q + 39) + tangents) // 8)
-            gap = need(total) - bound
+            gap = need(total, n) - bound
             check(gap > 0, m, q, t, gap)
             double_gap = min(double_gap, gap)
 
     for t in range(73):
-        required = need(triples[t])
-        if required > 19 * 24:
+        required = need(triples[t], n)
+        if required > (n - 49) * 24:
             continue
         c, d = t - 48, 96 - t
         check(0 < c <= d)
@@ -81,10 +86,10 @@ def segments(m):
     return double_gap, single_gap
 
 
-def closed(m, size, N):
+def closed(m, size, N, n=68):
     # Restoration test at group order 2N.
     for a in range(size, min(m, 2 * N) + 1):
-        k, r = 68 - a, 2 * N - a
+        k, r = n - a, 2 * N - a
         if a * k - k * k - 9 * a - 3 * k + 13 + r * (2 * a - 2 * r - 3 * k - 3) <= 0:
             return True
     return False

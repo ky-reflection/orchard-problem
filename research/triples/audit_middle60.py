@@ -12,12 +12,13 @@ from audit_120 import check
 
 
 @cache
-def peel(c, h):
+def peel(c, h, excluded=()):
     # Work with a nonintegral gap h + 1/3, in thirds of a step.
     pending = [
         sorted((3 * i, 3 * j, 3 * (c - h - i - j) - 1))
         for j in range(1, c)
         for i in range(min(j, c - j))
+        if c - i - j not in excluded
     ]
     counts = []
     while pending:
@@ -29,7 +30,7 @@ def peel(c, h):
         check(len(rest) < len(pending))
         counts.append(len(pending) - len(rest))
         pending = rest
-    check(sorted(counts) == sorted(middle60.layers(c, h)), c, h)
+    check(sorted(counts) == sorted(middle60.layers(c, h, excluded)), c, h)
     return counts
 
 

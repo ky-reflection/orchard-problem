@@ -8,26 +8,107 @@ $t_3\le\lfloor n(n-3)/6\rfloor+1$ must be in the last column.
 
 | $n$ | No removal through | One removal through | Prefix test through | Additional exclusion | Large cubic from | Still open |
 |---:|---:|---:|---:|---:|---:|---|
-| 60 | 24 | | | [25](compact60.md), [26](boundary60.md) | 49 | 27–48 |
-| 61 | 23 | | | [24](order61.md) | 50 | 25–49 |
-| 62 | 23 | | | [24](compact60.md), [25](boundary60.md) | 50 | 26–49 |
-| 63 | 26 | | 37 | [38–39](packing67.md) | 52 | 40–51 |
-| 64 | 25 | | | [26](compact60.md), [27](pencil64.md) | 51 | 28–50 |
-| 65 | 25 | | | [26](compact60.md), [27](boundary60.md) | 53 | 28–52 |
-| 66 | 33 | 35 | [46](marks66.md) | [47](chords66.md) | 53 | 48–52 |
-| 67 | 28 | | [42](polyfan_rim.md) | [43](packing67.md) | 55 | 44–54 |
+| 60 | 24 | | | [25](compact60.md), [26](boundary60.md), [27–37](rays65.md), [38–41](opening60.md), [42–48](last60.md) | 49 | None |
+| 61 | 23 | | | [24](order61.md), [25–26](rays65.md), [27–28](centres62.md), [29](overlap61.md), [30–32](hinge61.md), [33–35](cross61.md), [36–37](turn61.md), [38](slope61.md), [39](tiers61.md), [40](common61.md), [41](finish41.md), [42](finish42.md) | 50 | 43–49 |
+| 62 | 23 | | | [24](compact60.md), [25](boundary60.md), [26](rays65.md), [27](euler65.md), [28–33](centres62.md), [34–36](pivots62.md), [37](narrow62.md), [38](hinge61.md), [39](cross61.md), [40](turn61.md), [41](six62.md), [42](gaps62.md), [43](split43.md), [44](spares62.md), [45](slope62.md), [46–49](finish62.md) | 50 | None |
+| 63 | 26 | | 37 | [38–39](packing67.md), [40–45](rays65.md), [46–51](selection63.md) | 52 | None |
+| 64 | 25 | | | [26](compact60.md), [27](pencil64.md), [28–41](rays65.md), [42–43](joint64.md), [44](last64.md), [45–46](deletion64.md), [47–48](outer64.md), [49–50](near64.md) | 51 | None |
+| 65 | 25 | | | [26](compact60.md), [27](boundary60.md), [28–44](rays65.md), [45](peak65.md), [46–48](arc65.md), [49–52](twopath65.md) | 53 | None |
+| 66 | 33 | 35 | [46](marks66.md) | [47](chords66.md), [48–52](faces67.md) | 53 | None |
+| 67 | 28 | | [42](polyfan_rim.md) | [43](packing67.md), [44–54](faces67.md) | 55 | None |
 | 68 | 32 | 34 | [46](double68.md) | [47–53](corner68.md) | 54 | None |
 | 69 | 37 | 48 | 50 | [51–55](middle60.md) | 56 | None |
 | 70 | 35 | 43 | 48 | [49–55](even70.md) | 56 | None |
 | 71 | 35 | 47 | 50 | [51–56](middle60.md) | 57 | None |
 
-The [machine-readable ranges](frontier60.csv) count 651 covered
-and 147 open pairs, including formal sizes 1 through 11 in each
+The [machine-readable ranges](frontier60.csv) count 791 covered
+and 7 open pairs, including formal sizes 1 through 11 in each
 row. The fourth field lists excluded sizes within the open span,
 separated by slashes, with zero denoting an empty list.
 Zero open pairs are recorded with both endpoints zero. This
-extends the continuous conditional range to 68. An open pair need
-not correspond to a configuration.
+gives conditional maxima of 571 at 60 and 610 at 62. The continuous conditional
+range now starts at 62. An open pair need not correspond to a
+configuration.
+
+In all remaining cases the [high-corner calculation](euler65.md)
+forces **exactly one** additional three-point line in any violation.
+The [separated high rays](crown61.md) exclude high lines throughout.
+The comparison at $(62,27)$ has gap $7110/17377$.
+The [central triple and cross-pair bounds](centres62.md)
+exclude 27–28 at 61 and 28–33 at 62. The gaps are
+$8853/1792$ and $1201/896$, respectively.
+The [four-curve comparison](overlap61.md) excludes 29 at 61.
+The [pivot and four-region counts](pivots62.md) exclude 34–36
+at 62. The smallest gap is $253/10680$ at sizes 36 and 35.
+The [rational boundary price](narrow62.md) extends this to 37.
+The [two cold corners](hinge61.md) exclude 30–32 at 61 and 38 at 62.
+The [exterior and pivot comparisons](cross61.md) extend the exclusions
+through 35 at 61 and 39 at 62.
+The [ordinary neighbour test](turn61.md) excludes 36–37 at 61
+and 40 at 62 with minimum gap $1479/25334$.
+The [two fractional slopes](slope61.md) exclude 38 at 61
+with minimum gap $1433/23250$.
+The [six-unit calculation](six62.md) excludes 41 at 62.
+The [exclusive degree bounds](tiers61.md) exclude 39 at 61
+with minimum gap $13163/199471$.
+The [interior flex test](gaps62.md) excludes 42 at 62
+with minimum gap $21082/199471$.
+The [nine-common-point comparison](common61.md) excludes 40
+at 61 with minimum gap $15393/86216$.
+The [two chord lists](chords61.md) exclude central sums on paths
+of length at least 43 at 61 and at least 44 at 62. They also
+restrict full paths at 41 of 61. The [weighted finite arcs and
+literal lists](shortarc61.md) exclude sums 55–65 there without
+any exterior triple requirement. On [splits at 41](oval41.md)
+the number of exterior triples limits the second population's
+internal triples. The [cyclic lists](ovalchords61.md) exclude
+full splits at 41 with oval sizes 21–23 and bound triples among
+the 20 exterior points by 2, 7, 9 at oval sizes 24, 25, 26.
+These three further full splits are excluded by the
+[secondary packing](companions61.md) and
+[ordinary pairs at the intersection](intersections61.md).
+The minimum gap is $53637/1024744$. The [larger oval
+comparison](tails61.md) excludes all remaining full splits
+at 41. The [remaining class tests](finish41.md) close this population.
+At 42 the [oval disk calculation](disk42.md), [41-point selections
+with a spare](spare41.md) and [projection prices](finish42.md)
+give minimum final gap $53637/1024744$.
+For the remaining seven populations at 61 the [43-point selection
+test](window43.md) bounds every path by 42 positions. The
+[enlarged selection](window43.md#selecting-all-occupied-grid-positions)
+bounds every mixed split by 41 positions.
+On a path of length 42 the [extension test](window43.md#a-path-of-length-42-with-spares)
+excludes sums 53 through 70 at each of these populations.
+The [discount at exterior
+points](split43.md) and the full path exclusion close 43 at 62
+with final price gap $4655/7341$.
+[Separate prices for smooth spares](spares62.md) exclude 44 at 62
+with minimum final gap $21082/199471$.
+The [boundary price $205/4$](slope62.md) excludes 45 at 62
+with gap $58783/1123648$. The [two-path pencil bounds](pencils62.md)
+and [last four populations](finish62.md) give the same final gap
+at 46–49, yielding $t_3(62)=610$ under the stated hypotheses.
+At 60 the [three-rate comparison](opening60.md) excludes 38–41
+with minimum gap $675/2962$. The [pair-weight tests](lists60.md)
+and [three-path and class comparisons](last60.md) close 42–48
+with the same minimum gap.
+At 64 the [two-rate comparison](joint64.md) excludes 42 and 43.
+The [odd-degree and spare counts](near64.md) exclude 49 and 50.
+Both comparisons have least gap $21/356$.
+Deleting pairs with [occupied third ranks](outer64.md) gives the
+additional exclusions 47 and 48, with gaps $555/356$ and $377/356$.
+The [weighted arcs](chains64.md) and [nine deletions](deletion64.md)
+give gaps of $21/356$ at 45 and 46. The
+[exclusive pairs and exterior triples](last64.md) exclude 44 with
+the same gap, giving $t_3(64)=651$ under the hypotheses.
+
+At 65 the [four-mark comparison](peak65.md) excludes $m=45$.
+The [shared chord widths and pseudoline pairs](arc65.md)
+exclude $46\le m\le48$. In these three cases the total
+charge is at most 600, below demand by $33677/21360$.
+The [two-path and three-class comparison](twopath65.md) closes
+$49\le m\le52$, with minimum gap $1637/21360$ at 50. Hence
+$t_3(65)=672$ under the stated hypotheses.
 
 The [small-support calculation](compact60.md) uses higher
 boundary prices to exclude $(60,25),(62,24),(64,26),(65,26)$.
@@ -49,8 +130,15 @@ between full 27-circles once high lines are excluded. For two rows
 above $41/2$ a comparison of mandatory triples also rules out nine.
 The resulting total is at most $337/2$, below demand by $484/181$.
 At $(60,27)$ the [mixed circle comparison](pencil64.md#restrictions-at-60)
-leaves 35 possible multisets of contributing row types in the
-relaxation, each with at most two 27-rows above $41/2$.
+alone left 35 possible multisets in the relaxation. The
+[separate ear and mark prices](rays65.md) now cover this case
+and 50 others at 60–65. In particular they bound the total
+charge for two erased ears incident to the same run of five.
+
+At 63 the [46-point selection](selection63.md) excludes an
+AAA path or a split of this size. The resulting class bounds
+and the separate ear charges give $t_3(63)=631$ under the same
+hypotheses. The smallest charge gap is $7163/7120$.
 
 The [endpoint and circle tests](marks66.md) close $(66,46)$.
 They also restrict the largest secondary size at $(68,46)$ to
@@ -68,6 +156,12 @@ are quadrilaterals except for at most one pentagon, which can
 occur only for $m\le50$. The [strengthened quadrilateral argument](corner68.md)
 excludes equality for all seven remaining sizes. Thus $t_3(68)=737$
 under these hypotheses.
+
+At 66 and 67 the [complete face comparisons](faces67.md) match
+the two sides of each RX edge, the three corners of each RRR
+triangle and the four corners of each quadrilateral. The smallest
+gap is $12/5$ at $(67,54)$. The same hypotheses now give
+$t_3(66)=694$ and $t_3(67)=715$.
 
 ## Sharing the quadrilateral payment
 

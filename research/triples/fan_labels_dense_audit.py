@@ -248,7 +248,8 @@ def outside(N, x, count):
 
 def verify(n, m, single, pair, M, length=53, chord_cap=outside,
            profile=None, omitted=(), omit_sums=(), split_prices=None, aab_limits=(),
-           max_split=None):
+           max_split=None, grid=False, aab_cap=None, rank_omissions=(), abc_limit=None,
+           nominal_cap=None, min_aaa=0):
     f = n - 4 - 2 * (n % 3 == 0)
     if omit_sums:
         path_prices(m, M, length - 1, aab_limits=aab_limits)
@@ -263,10 +264,16 @@ def verify(n, m, single, pair, M, length=53, chord_cap=outside,
 
 
     def closed(L, H):
+        if nominal_cap is not None:
+            # Removing a point loses at most floor((H-1)/2) triples.
+            if H * (H - 3) // 6 - (H - L) * ((H - 1) // 2) > nominal_cap:
+                return False
         return any(
             -9 * a * a + (9 * H + 6 * n - 3) * a - 2 * H * H
             - 3 * (n + 1) * H - n * n - 3 * n + 13 <= 0
             for a in range(L, min(H, m) + 1)
+            if (not grid or L < 24 or
+                (n - a) * (2 * a - n + 1) <= f + 2 * (n - m) * ((H + 45) // 8))
         )
 
     def large(V, s, paths):
@@ -359,13 +366,24 @@ def verify(n, m, single, pair, M, length=53, chord_cap=outside,
 
     for x in range(12, min(length, m) + 1):
         T = layers(x)[0]
+        if rank_omissions:
+            check(profile is not None)
+            T = Counter({i: v for i, v in T.items() if (x, i) not in rank_omissions})
         if x == length and omit_sums:
             T = Counter({i: v for i, v in T.items() if i not in omit_sums})
         s = m - x
         if large(top(T), s, 1):
             check(s < x and (s < 8 or top(T) + repeat(s) <= pair), n, m, x, "AAA")
             gap = next((h for h in range(x, 3 * x) if closed(x, h)), 3 * x)
-            check(apart(T, T, gap, gap) <= pair, n, m, x, "AAA AAA")
+            if nominal_cap is not None:
+                sums = Counter(sum(row) for row in combinations(range(x), 3))
+                while gap < 3 * x and all(
+                    sum(sums[i] for i in range(t, 3 * x, gap)) > nominal_cap
+                    for t in range(gap)
+                ):
+                    gap += 1
+            eligible = {i: v for i, v in T.items() if v >= min_aaa}
+            check(apart(eligible, eligible, gap, gap) <= pair, n, m, x, "AAA AAA")
         for y in range(4, s + 1):
             compare(n, m, pair, x, y, 0, 1, T, windows(x, y), profile)
 
@@ -374,6 +392,10 @@ def verify(n, m, single, pair, M, length=53, chord_cap=outside,
             s = m - x - y
             U = windows(x, y)
             v = top(U)
+            if aab_cap is not None:
+                # An independently proved bound on every AAB class.
+                # Continue to compare individual sums at their raw sizes.
+                v = min(v, aab_cap)
             if not large(v, s, 2):
                 continue
             check(max(x, y) > s, n, m, x, y)
@@ -404,14 +426,18 @@ def verify(n, m, single, pair, M, length=53, chord_cap=outside,
             for z in range(y, m - x - y + 1):
                 s = m - x - y - z
                 v = top(cross(x, y), z - 2)
-                simple(v)
+                if abc_limit is not None and v > abc_limit:
+                    # Larger ABC pieces must be dealt with separately.
+                    simple(abc_limit)
+                else:
+                    simple(v)
                 if not large(v, s, 3):
                     continue
                 check(s < z, n, m, x, y, z)
                 R = windows(x, y, z)
                 # At least two paths share a component. Their disjoint
                 # spans have total length at least x+y-2 in step units.
-                gap = max(z, x + y - 1) if n == 68 else z
+                gap = max(z, x + y - 1) if grid or n in (63, 67, 68) else z
                 w = max(min((x - 2) * (y - 2), apart(R, R, gap, gap)), v + top(layers(z)[0]))
                 for a, b, c in permutations((x, y, z)):
                     if a >= 8:

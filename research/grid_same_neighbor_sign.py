@@ -170,7 +170,7 @@ def solve_case(task, target=58):
         for clause in clauses:
             digest.update((" ".join(map(str, (*clause, 0))) + "\n").encode())
     else:
-        with cnf_path.open("w") as stream:
+        with cnf_path.open("w", newline="\n") as stream:
             stream.write(header)
             for clause in clauses:
                 line = " ".join(map(str, (*clause, 0))) + "\n"

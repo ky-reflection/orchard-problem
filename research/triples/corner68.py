@@ -104,18 +104,18 @@ def regular(name, row, halves):
     return medium
 
 
-def rows():
+def rows_with_slope(*, high=False):
     halves = set()
-    for name, row, c, _ in rim.rows():
+    for name, row, c, slope in rim.rows():
         medium = 0
         if name.startswith(("R ", "X ")):
-            if "H" in name.split()[1]:
+            if not high and "H" in name.split()[1]:
                 continue
             if name[0] == "X":
                 ordinary(name, row)
             else:
                 medium = regular(name, row, halves)
-        yield name, row, c, medium
+        yield name, row, c, medium, slope
     for a, b in combinations_with_replacement(sorted(halves), 2):
         for z in {b, b[0] + b[3:] + b[1:3]}:
             if all(a[i] + z[i] in rim.PAIRS for i in (1, 3)):
@@ -124,8 +124,13 @@ def rows():
                 row["match" + b] -= 1
                 if (a[0] == "a" and z[2] == "1") or (z[0] == "a" and a[2] == "1"):
                     row["+bend"] -= 1
-                yield "link " + a + " " + z, row, 0, 0
-    yield "long", Counter({"E": 3, "+xext": -5, **dict.fromkeys(EXTRA, -5)}), 0, 0
+                yield "link " + a + " " + z, row, 0, 0, 0
+    yield "long", Counter({"E": 3, "+xext": -5, **dict.fromkeys(EXTRA, -5)}), 0, 0, 0
+
+
+def rows():
+    for name, row, c, medium, _ in rows_with_slope():
+        yield name, row, c, medium
 
 
 def propose():

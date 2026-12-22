@@ -14,7 +14,19 @@ def read(filename):
     with Path(__file__).with_name(filename).open(encoding="ascii") as source:
         reader = csv.reader(source)
         key, *labels = next(reader)
-        if filename == "order61.csv":
+        if filename in ("narrow62.csv", "width62.csv"):
+            require(labels == ["272/5/8"])
+            columns = [(Fraction(272, 5), 8)]
+        elif filename == "slope61.csv":
+            require(labels == ["253/5/8", "272/5/8"])
+            columns = [(Fraction(253, 5), 8), (Fraction(272, 5), 8)]
+        elif filename == "intersections61.csv":
+            require(labels == ["103/2/12"])
+            columns = [(Fraction(103, 2), 12)]
+        elif filename == "common61.csv":
+            require(labels == ["51/17/2"])
+            columns = [(51, Fraction(17, 2))]
+        elif filename == "order61.csv":
             require(labels == ["595/11/19/4"])
             columns = [(Fraction(595, 11), Fraction(19, 4))]
         else:
@@ -32,6 +44,14 @@ def read(filename):
                 r in (0, 3)
                 or (p == 48 and r in (4, 5))
                 or (p in (54, 56) and r == 5)
+                or (filename == "turn61.csv" and (p, r) in ((54, 6), (50, 7)))
+                or (filename == "hinge61.csv" and (p, r) in ((54, 6), (48, 8)))
+                or (filename == "centres62.csv" and (p, r) == (54, 6))
+                or (filename == "four60.csv" and (p, r) == (48, 8))
+                or (filename == "slope61.csv" and r == 8)
+                or (filename in ("six62.csv", "intersections61.csv") and r == 12)
+                or (filename == "common61.csv" and (p, r) == (51, Fraction(17, 2)))
+                or (filename in ("narrow62.csv", "width62.csv") and (p, r) == (Fraction(272, 5), 8))
                 or (p, r) == (Fraction(595, 11), Fraction(19, 4))
             )
             and den[i] > 0
@@ -85,7 +105,7 @@ def rim_regular(data, w, labels, opposite, fail):
             data[direct.sk("rim", *sides)] += 1
 
 
-def rim_ordinary(w, sectors, data, valid):
+def rim_ordinary(w, sectors, data, valid, refine=None):
     choices = [
         valid if t == "G" else [("Q", "Q") if t == "Q" else ("D", "D")] for t in sectors
     ]
@@ -101,6 +121,8 @@ def rim_ordinary(w, sectors, data, valid):
                     tag += str(int(sectors[far] == "Q"))
                 sides.append(tag)
             row[direct.sk("rim", *sides)] -= 1
+        if refine:
+            refine(w, sectors, row, marks)
         yield row
 
 
@@ -124,7 +146,7 @@ def main(
     }
 
     def star(w, f, flags, tag, ends):
-        if corner and "H" in w:
+        if corner and not getattr(corner, "high", False) and "H" in w:
             return
 
         def extended(data, word, bits, labels, opposite, fail):
@@ -167,6 +189,19 @@ def main(
                         data["+support"] -= 1
                 if labels[i] != "1" or flags[i - 1] != 1 or flags[i] != 1:
                     continue
+                if (getattr(corner, "crown", False) and word[i - 3] == "H"
+                        and not any(bits)):
+                    data["+crown"] += 1
+                if getattr(corner, "per_ear", False) and "4" in (labels[i - 1], labels[j]):
+                    hit = word[i - 3] == "X" and not (
+                        fail(i + 2, i + 3) or fail(i + 3, i + 4)
+                    )
+                    multiplicity = (labels[i - 1], labels[j]).count("4")
+                    if hit and multiplicity == 2:
+                        data["+double"] += 1
+                    else:
+                        data["+pay"] += multiplicity if hit else -multiplicity
+                    continue
                 if word[i - 3] == "X" and not (
                     fail(i + 2, i + 3) or fail(i + 3, i + 4)
                 ):
@@ -194,12 +229,13 @@ def main(
             # incidence at P=48. Restore half a unit of each deduction.
             kwargs["base"] += Fraction(kwargs["medium"], 2)
         if corner and kind == "R":
-            data["medium_restoration"] -= kwargs["medium"]
+            key = "+restore" if getattr(corner, "per_ear", False) else "medium_restoration"
+            data[key] -= kwargs["medium"]
         original["check"](kind, data, *args, **kwargs)
 
     try:
         columns, direct.DEN, direct.TABLE = read(
-            "corner68.csv"
+            corner.filename
             if corner
             else "boundary60.csv"
             if boundary
@@ -216,8 +252,12 @@ def main(
             else "polyfan_side.csv"
         )
         if corner:
-            require(columns == [(48, 4), (48, 5)])
-            direct.TABLE["medium_restoration"] = (0, direct.DEN[1] // 2)
+            require(columns == corner.columns and not any(direct.TABLE["+support"]))
+        if corner and not getattr(corner, "per_ear", False):
+            direct.TABLE["medium_restoration"] = tuple(
+                max(0, d * (4 * r - p + 32) // 8)
+                for d, (p, r) in zip(direct.DEN, columns)
+            )
         direct.P4 = tuple(p for p, _ in columns)
         direct.USED, direct.COUNT = set(), Counter()
         direct.star, direct.check = star, compare

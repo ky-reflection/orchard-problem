@@ -26,7 +26,8 @@ def replay(m):
     for kind, rows in domains(m):
         if len(rows) < 30:
             continue
-        tests = []
+        # The extra size-26 price is used by balance65.
+        tests = [(54, 3, 78)]
         for n, top in gen.LIMITS.items():
             for size in range(m, top + 1):
                 full = kind == "circle" and m == size

@@ -30,9 +30,13 @@ def parallel(c, k):
     return best
 
 
-def rank():
+def rank(n=68, top=53):
     sums = Counter(i + j for j in range(49) for i in range(j))
     tests = 0
+    outside = n - 49
+    z = 50 - outside
+    f = comb(n, 2) - 3 * (n * (n - 3) // 6 + 2)
+    inside = f - ((outside + 1) // 2 if n % 2 == 0 else 0)
     # The order 145 represents every larger order and infinite order.
     for h in range(49, 146):
         for t in range(h):
@@ -44,17 +48,17 @@ def rank():
             )
             missing = comb(49, 2) + tangents - sum(multiplicity[z] for z in range(49))
             check((comb(49, 2) - missing) % 3 == 0)
-            if missing > 19 * 24 + 54:
+            if missing > outside * 24 + inside:
                 continue
             free = sorted((v for z, v in multiplicity.items() if z >= 49), reverse=True)
-            for m in range(49, 54):
-                k = 68 - m
+            for m in range(49, top + 1):
+                k = n - m
                 if t + h <= 144:
                     # Enumerate the actual number of additional grid points.
                     bounds = []
                     for w in range(m - 48):
                         cap = k * ((h + 45) // 8)
-                        if (19 - w) * (31 + 2 * w) > 2 * cap + 64:
+                        if (outside - w) * (z + 2 * w) > 2 * cap + f:
                             continue
                         saving = sum(3 * (j - 1) * (4 - j) for j in (2, 3))
                         marks = min(cap, (k * (h + 5 * 3 + 2 * saving) + tangents) // 8)
@@ -67,14 +71,14 @@ def rank():
                     check(0 < c <= 24)
                     limit = parallel(c, k) + tangents + sum(free[: m - 49])
                 check(
-                    missing - limit > 54 or missing + 19 * 31 - 3 * limit > 64,
+                    missing - limit > inside or missing + outside * z - 3 * limit > f,
                     h,
                     t,
                     m,
                     limit,
                 )
                 tests += 1
-    print("PASS direct 49-point pair counts", tests, flush=True)
+    print("PASS direct 49-point pair counts", n, tests, flush=True)
 
 
 def oval():

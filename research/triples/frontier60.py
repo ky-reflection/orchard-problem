@@ -10,7 +10,10 @@ from pathlib import Path
 
 import audit72 as audit
 import audit_fibre
+import balance65
+import bridge60
 import boundary60
+import centres62
 import chords66
 import circle68
 import corner68
@@ -18,17 +21,62 @@ import compact60
 import deep_cut_64 as large
 import descent72 as calc
 import double68
+import excess65
 import exclusive68
+import finish65
+import joint64
+import last64
 import marks66
 import middle60
+import middle64
+import narrow62
+import near64
+import opening60
 import order61
+import outer64
 import oval68
+import overlap61
+import hinge61
+import cross61
+import width62
+import rates61
+import slope61
+import six62
+import tiers61
+import gaps62
+import common61
+import chords61
+import singles61
+import oval41
+import ovalchords61
+import companions61
+import intersections61
+import tails61
+import shortarc61
+import finish41
+import disk42
+import path42
+import spare41
+import smooth41
+import finish42
+import split43
+import fortythree62
+import spares62
+import ovals62
+import fortyfour62
+import slope62
+import finish62
 import packing67
+import packs62
+import peak65
 import pencil64
+import population67
 import polyfan_flex_boxes as marked
 import polyfan_rim as rim
 import polyfan_side as side
+import selection63
 import side_boxes
+import sums65
 import support25
 import tracks68
 from audit_120 import check
@@ -118,7 +166,7 @@ def charges(n, a, U):
     return oval68.refine(n, a, U, prices, side.COLUMNS)
 
 
-def cover(n, m, a, top, lo, hi, tail=()):
+def cover(n, m, a, top, lo, hi, tail=(), *, lower_bounds=None):
     # Remove a decreasing prefix of sizes. For any remaining
     # positive charge h, require room*(h-t)^2 > cost*(h-9)*B(t).
     removed = [x for x in (m, a, *tail) if x]
@@ -155,7 +203,10 @@ def cover(n, m, a, top, lo, hi, tail=()):
 
     room = [
         z - x - y
-        for z, x, y in zip(demand(n), charges(n, m, 6 * hi), quote(a), strict=True)
+        for z, x, y in zip(
+            demand(n) if lower_bounds is None else lower_bounds,
+            charges(n, m, 6 * hi), quote(a), strict=True
+        )
     ]
     for b in tail:
         room = [r - z for r, z in zip(room, quote(b), strict=True)]
@@ -320,6 +371,58 @@ def main():
     audit.weights()
     small_check()
     middle60.verify(demand, charges)
+    population67.verify(charges)
+    balance65.verify(cover, charges, demand)
+    selection63.verify(charges)
+    excess65.verify(cover, charges, demand)
+    peak65.verify(charges)
+    sums65.verify(charges)
+    finish65.verify(charges)
+    joint64.verify(charges)
+    near64.verify(charges)
+    outer64.verify(charges)
+    middle64.verify(charges)
+    last64.verify()
+    centres62.verify()
+    overlap61.verify()
+    hinge61.verify()
+    cross61.verify()
+    width62.verify()
+    rates61.verify()
+    slope61.verify()
+    six62.verify()
+    tiers61.verify()
+    gaps62.verify()
+    common61.verify()
+    chords61.verify()
+    singles61.verify()
+    singles61.full_path()
+    oval41.bounds()
+    ovalchords61.certificate()
+    ovalchords61.circles()
+    companions61.verify()
+    intersections61.verify()
+    tails61.verify()
+    shortarc61.verify()
+    finish41.verify()
+    disk42.verify()
+    path42.verify()
+    spare41.verify()
+    smooth41.verify()
+    finish42.verify()
+    split43.restoration()
+    split43.weighted()
+    fortythree62.verify()
+    spares62.literal()
+    spares62.finite()
+    ovals62.verify()
+    fortyfour62.verify()
+    slope62.verify()
+    finish62.verify()
+    packs62.verify(charges)
+    narrow62.verify()
+    opening60.verify(charges)
+    bridge60.verify()
     angular, independent = Counter(), Counter()
     total = 0
     with Path(__file__).with_suffix(".csv").open(encoding="ascii") as source:
@@ -339,7 +442,45 @@ def main():
         removed = {m for size, m in middle60.ROWS if size == n}
         if n == 68:
             removed.update(tracks68.BOUNDS)
+        if n in population67.SIZES:
+            removed.update(population67.SIZES[n])
+        if n in balance65.BANDS:
+            begin, _, stop = balance65.BANDS[n]
+            removed.update(range(begin, stop + 1))
+        if n == 63:
+            removed.update(selection63.CAPS)
         check(removed <= interval)
+        if n in excess65.BANDS:
+            lo, _, _, hi, _ = excess65.BANDS[n]
+            check(interval - removed == set(range(lo, hi + 1)))
+        if n == 60:
+            removed.update(opening60.ROWS)
+            removed.update(bridge60.ROWS)
+        if n == 62:
+            removed.add(27)  # excess65.size27 after high lines are ruled out.
+            removed.update(packs62.ROWS)
+            removed.update(narrow62.ROWS)
+            removed.update(width62.ROWS)
+            removed.update((41, 42, 43, 44, 45))
+            removed.update(finish62.classes62.ROWS)
+        if n == 61:
+            removed.update(overlap61.ROWS)
+            removed.update(cross61.ROWS)
+            removed.update((38, 39, 40, 41, 42))
+        removed.update(hinge61.ROWS.get(n, ()))
+        removed.update(rates61.ROWS.get(n, ()))
+        if n in centres62.BANDS:
+            removed.update(centres62.BANDS[n])
+        if n == 64:
+            removed.update(joint64.ROWS)
+            removed.update(near64.ROWS)
+            removed.update(outer64.ROWS)
+            removed.update(middle64.ROWS)
+            removed.update(last64.ROWS)
+        if n == 65:
+            removed.add(45)
+            removed.update(sums65.ROWS)
+            removed.update(finish65.ROWS)
         remaining = sorted(interval - removed)
         gaps = set(map(int, extra.split("/"))) if extra != "0" else set()
         check(all(h in removed and start < h < end for h in gaps))

@@ -1,11 +1,98 @@
-# Finite Cases of the Real Orchard Problem
+# The Real Orchard Problem
 
-Write `t3(n)` for the maximum number of lines containing exactly three of `n` distinct points in the real plane. This repository contains a quantitative threshold for the orchard formula, working proofs for small values of `n`, and archived computations.
+For a finite set of distinct real points, count the lines containing **exactly three** of them. Write `t3(n)` for the largest such count among all sets of size `n`. The orchard formula is `floor(n(n-3)/6) + 1`.
 
-## Proposed threshold and Lean verification
+## Results and verification
+
+| Question | Scope | Start here |
+| --- | --- | --- |
+| When does the formula hold? | Lean theorem for every `n ≥ 875`. The least continuous threshold lies in `[20, 875]`. | [Proof](docs/formalization/REVERSE.md) · [Lean entry](Orchard.lean) |
+| Which configurations have small defect? | Lean classification for `D ≤ n` from 1,800 points and exact spectrum for `2D ≤ 3n` from 50,000 points. | [Theorem index (中文)](research/translation/SPECTRUM_LEAN.md) · [Lean statements](research/translation/SpectrumResults.lean) |
+| What is the maximum outside complete cosets? | Lean upper bound, attainment and equality cases for `n ≥ 50000`. Pure deletions have a separate theorem. | [Second extremum](research/translation/SecondExamples.lean) · [Multiple deletions](research/translation/DeletionMaximum.lean) |
+| What happens at smaller sizes? | Conditional calculations at 60 and from 62, plus individual small-case proofs and searches. | [Geometric assumptions](research/triples/README.md) · [Small cases](docs/formalization/SMALL_CASES.md) |
+
+With the pinned Lean toolchain and Mathlib cache, run the following from the repository root.
+
+```sh
+lake build Orchard OrchardSpectrum OrchardExtensions
+python -B scripts/audit_formalization.py
+python -B scripts/verify_real.py
+```
+
+The [reproduction guide](docs/REPRODUCIBILITY.md) covers dependency setup, the independent research targets and archived calculations.
+
+## Defect spectrum and stability
+
+For a set of size $n$ with $T$ exact triples, put $D=\binom n2-3T$. A complete configuration is a finite coset in the smooth real point group of a cubic, closed under third intersection. For $n\ge 50000$, the largest $T$ among configurations that are not complete is
+
+$$
+M_{\rm nc}(n)=\frac{n^2-4n+1+2\gcd(n+1,3)+3\gcd(n+1,4)}{6}.
+$$
+
+Every maximizer in this class comes from deleting one point from a complete coset. The [equality conditions](research/translation/SecondUpper.lean) specify the flexes and tangent fibre of the deleted point. The [reconstruction theorem](research/translation/HoleUnique.lean) also applies to sparse multiple deletions. See the [research notes](research/translation/README.md) for the development from local translations and [higher bands](research/translation/SPECTRUM.md) for work still under review.
+
+## Formalization
+
+**Lean proves the exact real-plane maximum for every integer `n ≥ 875`.**
+[The proof](docs/formalization/REVERSE.md) compares the two directions of
+each ordered pair. The [maximum theorem](Orchard/ReverseUpper.lean) has
+only the size hypothesis. The [least threshold](Orchard/Threshold.lean)
+lies between 20 and 875. Its exact value is open. The [first proof](docs/formalization/CONTINUOUS.md)
+explains the common construction of the paths.
+
+[Lean now proves the real lower bound](Orchard/Lower.lean) for every
+positive size. A [separate real example](Orchard/NineteenResult.lean)
+attains 52 lines on 19 points, proving that every continuous threshold
+is at least 20. The [real proof guide](docs/formalization/REAL.md)
+explains the exact line count. The [defect and edit lemmas](docs/formalization/DEFECTS.md)
+prove the residue budget for every real violation. For 20-point sets
+retaining at least 16 points of a projective image of the 19-point
+example, Lean gives an exact maximum of 55. For arbitrary sets the
+[ordinary matching argument](Orchard/KMGraphBound.lean) gives upper
+bounds of 47 at 18 points and 59 at 20 points. The [odd case](Orchard/OddHalf.lean)
+gives 52 to 53 at 19 points together with the construction. A set attaining 53
+would have [seven to nine isolated points](Orchard/WiringSharp.lean) with
+no three collinear.
+
+The [dual arrangement proof](docs/formalization/ARRANGEMENT.md) counts real
+chambers and sides, with an exact Melchior error for noncollinear sets.
+The [charged path theorem](Orchard/StripCover.lean) derives the upper
+bound at sizes from 1400 given the specified paths and their joint budget.
+The [integer strip argument](docs/formalization/WHOLE.md) now covers this
+entire range with a different allowance. The original sharper budget
+remains a separate question.
+
+There are [real upper bounds on and near a cubic](Orchard/CubicUpper.lean).
+For a real cubic without a line component, let `m` count the original
+smooth points on it and `k` all other originals, including a possible
+singular point. The formula is an upper bound if `k = 0` and `m ≥ 17`,
+or if `m ≥ 161` and `64(k + 4) ≤ 15(m − 4)`. The
+[proof guide](docs/formalization/SMOOTH.md) traces the projective group,
+finite losses and exterior lines. These conditions concern the chosen
+cubic. [Restoring a closed coset](Orchard/RestoreUpper.lean) also proves the
+upper bound for `m ≥ 70` and `m ≥ 4k + 14`, or for `70m ≥ 239k + 10200`.
+
+At sizes 75–89 [the angular theorem](Orchard/PencilProjection.lean) uses
+only the degree, absence of a line component and the specified minimum
+smooth population. For instance, 61 smooth originals suffice at size 75.
+At [90–323](Orchard/ArcRangeWide.lean) the condition is `m ≥ 3k + 14` for
+even sizes and `m ≥ 3k + 21` for odd sizes. [From 282](Orchard/ArcRangeReal.lean)
+`k ≤ 62` also suffices.
+
+Run `python -B scripts/verify_real.py --cache`
+with Lean 4.36.0 and Lake to build and inspect the declarations.
+
+The [proof map](docs/formalization/PROOF_MAP.md) traces the proposed
+maximum theorem back to its mathematical inputs. The
+[current status](docs/formalization/STATUS.md), [open obligations](docs/formalization/OBLIGATIONS.md)
+and [rebuild instructions](docs/formalization/AUDIT.md) distinguish
+the numerical theorem, the real-plane reduction and the independent
+[small-case evidence](docs/formalization/SMALL_CASES.md).
+
+## Conditional calculations below the proved range
 
 The [current research draft](research/triples/README.md) proposes
-`t3(n) = floor(n(n-3)/6) + 1` for **every integer n ≥ 68**.
+`t3(n) = floor(n(n-3)/6) + 1` for **n = 60 and every integer n ≥ 62**.
 The [72–74 extension](research/triples/threshold-72.md) uses the flex
 price, a joint bound for two cubic curves and a separate packing
 estimate. Its [Python replay](research/triples/verify_72.py) checks
@@ -15,16 +102,30 @@ The [calculation at 60–71](research/triples/frontier60.md) covers
 and [defect parity at 70](research/triples/even70.md). The
 [quadrilateral argument](research/triples/corner68.md) excludes
 738 triple lines at 68, giving the conditional maximum 737.
-The [replay](research/triples/verify_frontier60.py) leaves open
-cases at every size from 60 through 67.
+The [complete face comparisons](research/triples/faces67.md)
+give conditional maxima of 694 at 66 and 715 at 67. The
+[two-path and three-class bounds](research/triples/twopath65.md)
+complete the calculation at 65, with conditional maximum 672.
+The [exclusive pairs and exterior triples](research/triples/last64.md)
+close the last case at 64, giving the conditional maximum 651.
+The [separate ear prices](research/triples/rays65.md) and
+[46-point selection](research/triples/selection63.md) give
+the conditional maximum 631 at 63. The [pencil bounds](research/triples/pencils62.md)
+and [last four populations](research/triples/finish62.md) give the
+conditional maximum 610 at 62. The [individual chord prices](research/triples/lists60.md)
+and [last seven populations](research/triples/last60.md) give
+the conditional maximum 571 at 60. The
+[replay](research/triples/verify_frontier60.py) leaves cases at
+61, with [at most one extra three-point line](research/triples/euler65.md)
+under the same hypotheses.
 
 From 75 onward the [Lean 4 theorem](research/triples/orchard_75.lean) excludes the
 specified numerical input for every n ≥ 75. This is a conditional
 result. A real configuration violating the bound must first be shown
 to supply the input. The [audit guide](research/triples/geometry-audit.md)
 identifies the geometric, combinatorial and computational steps that
-still need independent review. The equality also requires the
-[real construction](research/triples/cubic.md).
+still need independent review. The separate
+[real construction](research/triples/cubic.md) supplies the lower bound.
 
 The [75–79 argument](research/triples/threshold-75.md) splits
 350 size pairs into [293 incidence cases](research/triples/every-path-n.csv),
@@ -55,7 +156,7 @@ The [192–203 argument](research/triples/threshold-192.md) combines
 coverage and recognition on the same paths. It also uses adjacent
 mixed triples to force a cost at the two other pivots.
 
-The finite checks cover each of the 1,325 integers from 75 through
+The previous finite checks cover each of the 1,325 integers from 75 through
 1399. The [infinite tail](research/triples/orchard_all.lean) is a
 separate proof for arbitrary integers from 1400 on. The
 [reproduction instructions](docs/REPRODUCIBILITY.md#conditional-threshold-of-75)
@@ -95,17 +196,20 @@ The working proof derives exact values for 17, 18, and 19 points by excluding co
 | 19 | `t3(19) = 52` | 53 and 54 |
 | 20 | `57 <= t3(20) <= 58` | 59 and 60 |
 
-At 19 points the formula gives 51 and the maximum is 52. The least threshold for the formula to hold at every subsequent size is therefore at least 20.
+At 19 points the formula gives 51. The [Lean witness of 52](Orchard/NineteenResult.lean) suffices to certify the lower limit of 20 on a continuous threshold. The exclusion of 53 at 19 still depends on the working proof.
 
 ## Repository Layout
 
 | Path | Role |
 | --- | --- |
+| [Orchard/](Orchard/) | Real geometry, cubic groups, incidence bounds and the unconditional maximum |
+| [research/translation/](research/translation/) | Local translations, stability, the second extremum and the defect spectrum |
+| [OrchardExtensions.lean](OrchardExtensions.lean) | Additional bounds, projective separation and the group action |
 | [docs/derivations.tex](docs/derivations.tex) | Mathematical working proof and exploratory reductions |
 | [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md) | Verification commands, replay scope, and build steps |
 | [docs/REPRODUCE.txt](docs/REPRODUCE.txt) | Historical research log with commands run from `research/` |
 | [scripts/verify.py](scripts/verify.py) | Release verification script run from the repository root |
-| [research/triples/](research/triples/) | Conditional threshold 68, geometric derivations, Lean proofs and exact verification scripts |
+| [research/triples/](research/triples/) | Conditional threshold 62, geometric derivations, Lean proofs and exact verification scripts |
 | [research/triples/verify.py](research/triples/verify.py) | Finite checks, table reconstruction and reverse allocations |
 | [research/orchard_descent.lean](research/orchard_descent.lean) | Lean arithmetic for the proposed 574 threshold |
 | [docs/descent/](docs/descent/) | Derivations, assumptions and checks for the weighted incidence method |
@@ -116,7 +220,7 @@ At 19 points the formula gives 51 and the maximum is 52. The least threshold for
 
 ## Quick Verification
 
-For the current threshold use the [separate verification suite](research/triples/README.md#reproduce).
+For the conditional calculations use the [separate verification suite](research/triples/README.md#reproduce).
 The following commands run the earlier manuscript and archived small-case checks.
 
 Set up Python 3.12 with `uv` and run the default verifier from the repository root.

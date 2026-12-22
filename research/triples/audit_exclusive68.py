@@ -12,13 +12,14 @@ from side_boxes_audit import masks
 
 
 @cache
-def prices(m, h, S, M):
+def prices(m, h, S, M, largest=None):
     # Add cheap classes in increasing order. At most one class is larger
     # than S/2. Its complement specifies when to use it.
     one = audit.labels.capacities(m, h)
     total = audit.path.pure(m) // 6
-    sizes = range(8, one[-1] + 1)
-    fee = [0] * (one[-1] + 1)
+    maximum = one[-1] if largest is None else min(one[-1], largest)
+    sizes = range(8, maximum + 1)
+    fee = [0] * (maximum + 1)
     weight = [0] * len(fee)
     for v in sizes:
         j = 6 + sum(b < v for b in one)
@@ -30,7 +31,7 @@ def prices(m, h, S, M):
     small = [0] * (total + 1)
     result = small.copy()
     # A class larger than S can only occur alone.
-    for v in range(S + 1, one[-1] + 1):
+    for v in range(S + 1, maximum + 1):
         for i in range(weight[v], total + 1):
             result[i] = max(result[i], fee[v])
     for b in range(S // 2 + 1):
@@ -84,7 +85,8 @@ def check_degrees(m):
 @cache
 def budgets(n, m):
     check_degrees(m)
-    if (n, m) in ((67, 42), (67, 43), (63, 39)):
+    if (n, m) in ((67, 42), (67, 43), (63, 39), (62, 39), (61, 37), (62, 40), (62, 31),
+                  (61, 38), (61, 32), (62, 41), (61, 39)):
         check_degrees(m - 1)
     _, S = ex.LIMITS[n, m]
     upper = min(audit.K(n, m), audit.path.pure(m)) // 6

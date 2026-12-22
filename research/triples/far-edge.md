@@ -62,7 +62,7 @@ The three-consecutive case at $Y$ keeps the earlier separate payments.
 
 ## Seven slots with both outer flanks G
 
-Start with all the savings of [213](edge-prices.md#both-outer-flanks-g). Call a block with G flanks and a missing middle exposed. For a split at $Y$, orient it with its pair toward $Z$.
+Start with all the savings of [213](edge-prices.md#a-special-center). Call a block with G flanks and a missing middle exposed. For a split at $Y$, orient it with its pair toward $Z$.
 
 1. If $B,Z$ have exterior words $110,011$, their shared missing apex cannot propose because both middles are G. The pair at $Z$ therefore has no arrival. The pair at the split $Y$ has none either, by the isolated-D rule. Use the [unproposed flags](forced-edge.md#proposals-and-disjointness) at $YZ$ for $\epsilon$. The shared-flank payment concerns the missing apex and remains distinct.
 2. For six directions suppose $Y$ is split, $Z$ is exposed and exactly one other block is exposed, with both remaining blocks full. Use $2s$ once. If $B$ is full the [free-end rule](threshold-246.md#the-two-middle-letters-at-the-opposite-corner) at $B$ or the unproposed pair of $Y$ depends only on these neighbors of $Z$. If $B$ is exposed, $A$ is full. A D flank of either missing middle on the side of $A$ or $Y$ again gives this end. Otherwise both D flanks face the common G, which then has six D neighbors. Take just one of its [free ends](ring-payments.md#a-full-corner-opposite-the-special-center).

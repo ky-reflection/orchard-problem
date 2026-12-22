@@ -5,7 +5,7 @@ The proposed value is $F(n)=\lfloor n(n-3)/6\rfloor+1$. The new
 exclude the numerical alternatives for 72, 73 and 74 under the geometric
 inputs below. From 75 use [the existing argument](threshold-75.md).
 The [Lean numerical entry](orchard_75.lean) still begins at 75.
-The [cyclic construction](cubic.md) supplies the lower
+The [cyclic construction](../../Orchard/Lower.lean) supplies the lower
 bound independently.
 
 Suppose $T>F(n)$. At most $f=n-4-2[3\mid n]$ unordered pairs are
@@ -124,7 +124,7 @@ gives the loss $w$ from [the deep cut](deep-cut.md) when used.
 The old table covers larger $n$. Here we use its inequalities and
 recheck the witnesses at the new sizes. Each nonzero row satisfies
 $3k\le m$ and $m-k\ge15$ as required by the
-[loss lemma](orchard_deep_cut.lean). The [real cubic input](deep-cut.md)
+[loss lemma](orchard_deep_cut.lean). The [real cubic input](../../Orchard/DeepReal.lean)
 has no lower bound on $n$.
 The actual internal budget is at most
 $\lfloor\min(m(m-3)+6,K-w)/6\rfloor$. At $m\ge54$ apply the

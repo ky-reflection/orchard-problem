@@ -1,28 +1,77 @@
-# The real orchard problem and a conditional threshold of 68
+# The real orchard problem and a conditional threshold of 62
 
 The proposed formula for the maximum number of lines containing
 exactly three points of an $n$-point real set is
 $$t_3(n)=\lfloor n(n-3)/6\rfloor+1.$$
 
-**Status.** The [calculation at 60–71](frontier60.md) covers 68 through 71
+**Status.** The [calculation at 60–71](frontier60.md) covers 60 and 62 through 71
 under the stated geometric assumptions. Together with the
 [conditional calculation at 72–74](threshold-72.md), this gives a
-continuous range beginning at 68. Run `python -B triples/verify_72.py`
+continuous range beginning at 62. Run `python -B triples/verify_72.py`
 and then `python -B triples/verify_frontier60.py` from `research/`.
-
+The [real-plane Lean proof](../../docs/formalization/REVERSE.md)
+establishes the exact maximum from 875. This includes the full infinite tail of the
+numerical work below.
 [The numerical theorem](orchard_75.lean) holds for every
 integer $n\ge75$. Turning it into the real-plane result requires the
 geometric and combinatorial reduction. The
 [review guide](geometry-audit.md) gives the obligations and the limits of
 the verification. In particular the claims about the arrangement,
-projections on a real cubic and the interpretation of the integer
-labels require mathematical review. The lower bound comes from the
-[real construction](cubic.md). The
+the simultaneous charges and the interpretation of the integer
+labels require mathematical review. The [real construction](cubic.md) now has an
+[unconditional Lean proof](../../Orchard/Lower.lean). The
 [chord and class bounds](middle60.md) cover eighteen middle cases
 at 69–71, including [seven at 70](even70.md). The [quadrilateral
 test](corner68.md) closes the last seven cases at 68, giving
 $t_3(68)=737$ under the same reduction and the new corner lemma.
-Open cases remain at each size from 60 through 67.
+[Matching complete faces](faces67.md) closes 16 more cases at 66 and 67,
+giving conditional maxima of 694 and 715, respectively.
+[Pricing deleted ears separately](rays65.md) closes 51 more pairs
+at 60–65. The [46-point selection](selection63.md) closes the last
+six cases at 63 with conditional maximum 631. The
+[high-corner calculation](euler65.md) excludes $(62,27)$.
+At 65 the [peak mark comparison](peak65.md) and
+[shared chord counts](arc65.md) exclude sizes 45 through 48.
+The [two-path and three-class bounds](twopath65.md) close sizes
+49 through 52, giving conditional maximum 672.
+The [two-rate comparison](joint64.md) covers $(64,42),(64,43)$
+and [odd degrees and spare chords](near64.md) cover $(64,49),(64,50)$.
+[Occupied third ranks](outer64.md) cover $(64,47),(64,48)$.
+[Weighted arc counts](chains64.md) and [nine deletions](deletion64.md)
+cover $(64,45),(64,46)$. The [exclusive pairs and exterior
+triples](last64.md) close $(64,44)$, giving conditional maximum 651.
+The [common central triple](centres62.md) closes eight further
+pairs at 61 and 62. The [mark pivot and four-region counts](pivots62.md)
+exclude 34–36 at 62. The [three rates](opening60.md) exclude 38–41
+at 60. The [individual pair prices](lists60.md) and [three-path
+comparison](last60.md) close 42–48, giving conditional maximum 571
+at 60. The [nine-point comparison](common61.md) and the
+[discount at exterior points](split43.md) extend the exclusions
+through 40 at 61 and 43 at 62. The [smooth spare calculation](spares62.md)
+excludes 44 at 62 and the [fractional price](slope62.md) excludes 45.
+The [pencil bounds](pencils62.md) and [last four populations](finish62.md)
+complete the comparison at 62 with conditional maximum 610.
+The [41-point class comparison](finish41.md) and the
+[42-point calculation](finish42.md) leave [seven pairs](frontier60.csv)
+at 61 with conditional upper bound one more than the proposed formula.
+The [43-point selection test](window43.md) excludes long paths and
+full splits of length at least 43 throughout these seven pairs.
+
+## Formalization and independent lemmas
+
+The [proof map](../../docs/formalization/PROOF_MAP.md) links the
+[geometric inputs](../../docs/formalization/GEOMETRY.md) and
+[finite certificates](../../docs/formalization/FINITE.md) to their
+consumers. Run `python -B triples/verify_auxiliary.py` from
+`research/` to check the [single-cover tail](orchard_tail_bridge.lean),
+[folded order](orchard_arc_gap.lean) and [additive transform](orchard_transform.lean).
+The single-cover argument derives the existing tail input from
+price-eight pivot counts, classifications and local payments.
+Those counts and payments still need a real geometric derivation.
+
+The [supplementary ear table](four62.csv) has two additional local price columns.
+Run `python -B triples/audit_four62.py` from `research/` to check their
+inequalities. The table alone makes no claim about the maximum at 62.
 
 ## Alternative comparison from 75
 
@@ -35,6 +84,11 @@ the Lean development below.
 
 ## Separate regional results
 
+The real Lean proof now supplies [the angular tests](../../docs/formalization/SMOOTH.md#additional-angular-ranges)
+and the [actual input to the deep cut](../../Orchard/DeepReal.lean) for each
+line-free cubic. The complete inventory and allocation on the common
+family at 75 remain open.
+
 The [exterior-pencil estimates](pencil-grid.md) treat a closed grid
 and an arbitrary large subset separately. At total size 96, for
 example, 64 originals in a closed grid of order at most 82 suffice.
@@ -43,7 +97,10 @@ The [large-cubic test](deep_cut_96.md) and
 Those numerical ranges are independent of the main certificate.
 The arguments at [80–89](fibres-80.md) and [75–79](fibres-75.md)
 use the same closed-grid projection with their own character and
-defect bounds.
+defect bounds. The [mean value proof](pencil-mean.md) now supplies
+this projection on an arbitrary full real cubic with no line component.
+The [real Lean theorem](../../Orchard/PencilProjection.lean) applies
+when the minimum smooth population at that size is reached.
 
 ## Reading the proof
 
@@ -55,8 +112,7 @@ are retained to allow separate checks.
 
 | Actual integer sizes | Derivation | Numerical entry | Every-size checks |
 |---|---|---|---|
-| 68–71 | [Population bounds](frontier60.md) and [the corner argument at 68](corner68.md) | Conditional Python replay | [Verifier](verify_frontier60.py) and [coverage](frontier60.csv) |
-| 72–74 | [Flex prices and joint cubic bounds](threshold-72.md) | Conditional Python replay | [Verifier](verify_72.py) and [audit](audit72.py) |
+| 72–74 | [Flex charges and joint counts](threshold-72.md) | [Python](verify_72.py) | [129 slices](descent72_scalar.csv), [18 middle rows](descent72_middle.csv) and [angular extension](deep_cut_72.md) |
 | 75–79 | [Real path order, classes and overlap](threshold-75.md) | [75](orchard_75.lean) | [5 rows](every-path-n.csv), [16 middle cases](path_middle.csv) and [41 angular cases](audit_fibre.py) |
 | 80–89 | [Boundary curvature and angular fibres](threshold-80.md) | [80](orchard_80.lean) | [10 rows](every-curve-n.csv) and [17 angular cases](audit_fibre.py) |
 | 90–119 | [Sector completion and paired ears](threshold-90.md) | [90](orchard_90.lean) | [30 rows](every-close-n.csv) |
@@ -94,7 +150,8 @@ onwards, with the same finite-family argument also used in the
 earlier groups of sizes. The main entry is
 `OrchardScale.exclude_from_75`. The theorems
 `conditional_upper_75` and `conditional_maximum_75`
-make the remaining assumptions explicit. A successful build of these
+make the assumptions of the Std route explicit. The [Mathlib entry](../../Orchard.lean)
+provides the real witness separately. A successful build of these
 files alone does not establish that real configurations provide the
 input. The [smooth alternatives](orchard_branches.lean) connect the
 all-smooth, small-complement and earlier large-curve counts to this

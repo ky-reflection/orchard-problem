@@ -59,7 +59,8 @@ Here $g_{31}(2.3n)>142.05n$ and $61.75\cdot2.3=142.025$, forcing $V>2.3n$. Use 3
 The [rational check](check_469.py) and [log](mesh-469.log) give the endpoint values. The [Lean file](../../research/orchard_469.lean) uses $Y=20M$, $Z=20I$ and a positive integer $c$ with $z=20cV=32cW$ integral. The expression 'cleared' at $(n,Yc,z,c)$ is the difference in (1) multiplied by $(160c)^2$. It takes the accounts, weight bounds and (1) as hypotheses. It proves the price and polynomial implications and uses the earlier arithmetic for every $n\ge492$. The reduction of real configurations to these hypotheses, including the pencil argument and the fractional payments, and the construction lower bound remain outside Lean. Run with Lean 4.36.0 from this directory.
 
 ~~~sh
-lean -R github/research -o orchard_descent.olean ../../research/orchard_descent.lean
+cd ../../research
+lean -o orchard_descent.olean orchard_descent.lean
 LEAN_PATH=. lean -o orchard_492.olean orchard_492.lean
 LEAN_PATH=. lean orchard_469.lean
 ~~~

@@ -15,7 +15,7 @@ def require(ok, *args):
         raise ValueError(args)
 
 
-def domains(m):
+def domains(m, *, pairs=True):
     # Path ranks in their fixed order.
     by_sum = defaultdict(list)
     for a, b, c in combinations(range(1, m - 1), 3):
@@ -62,6 +62,8 @@ def domains(m):
         t = (m + 1) // 2 - s
         yield "separate", (s, t), [(a, b, -a-b) for a in range(1, s - 1) for b in range(1, t - 1)]
 
+    if not pairs:
+        return
     # For a full pair translate min(q) to zero. Whenever D >= -6
     # one has j <= (v+12)/2 < 4n, so the lift is available.
     for n in range(8, m // 2 + 1):
