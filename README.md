@@ -7,6 +7,7 @@ For a finite set of distinct real points, count the lines containing **exactly t
 | Question | Scope | Start here |
 | --- | --- | --- |
 | When does the formula hold? | Lean theorem for every `n ≥ 875`. The least continuous threshold lies in `[20, 875]`. | [Proof](docs/formalization/REVERSE.md) · [Lean entry](Orchard.lean) |
+| How far does quantitative stability extend? | For every sufficiently large real point set with $D\le n^{1.5001}$, a complete projective coset differs in at most $1254\max(1,\lceil D/n\rceil)$ points. | [Lean theorem](research/translation/PComplete.lean) · [Real exponent and subgroup](research/translation/CSemantics.lean) · [Verification (中文)](research/translation/C_LEAN.md) |
 | Which configurations have small defect? | Lean classification for `D ≤ n` from 1,800 points and exact spectrum for `2D ≤ 3n` from 50,000 points. | [Theorem index (中文)](research/translation/SPECTRUM_LEAN.md) · [Lean statements](research/translation/SpectrumResults.lean) |
 | What is the maximum outside complete cosets? | Lean upper bound, attainment and equality cases for `n ≥ 50000`. Pure deletions have a separate theorem. | [Second extremum](research/translation/SecondExamples.lean) · [Multiple deletions](research/translation/DeletionMaximum.lean) |
 | What happens at smaller sizes? | Conditional calculations at 60 and from 62, plus individual small-case proofs and searches. | [Geometric assumptions](research/triples/README.md) · [Small cases](docs/formalization/SMALL_CASES.md) |
@@ -16,6 +17,7 @@ With the pinned Lean toolchain and Mathlib cache, run the following from the rep
 ```sh
 lake build Orchard OrchardSpectrum OrchardExtensions
 python -B scripts/audit_formalization.py
+python -B scripts/verify_theorem_c.py
 python -B scripts/verify_real.py
 ```
 

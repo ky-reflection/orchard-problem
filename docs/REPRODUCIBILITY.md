@@ -10,6 +10,7 @@ and [additional geometry and group action results](../OrchardExtensions.lean), u
 ```sh
 lake build Orchard OrchardSpectrum OrchardExtensions
 python -B scripts/audit_formalization.py
+python -B scripts/verify_theorem_c.py
 python -B scripts/projective_separation.py
 python -B research/triples/audit_four62.py
 ```
@@ -19,6 +20,32 @@ these three entry points and the independent Std proof graph. The separation
 script compares the generated certificate with the checked-in Lean data.
 The extra local price table is independent of the main threshold proof.
 For a first build, see the Mathlib cache setup below.
+
+### Theorem C
+
+[Theorem C](../research/translation/PComplete.lean) belongs to OrchardSpectrum.
+The dedicated verifier builds the [semantic audit](../research/translation/CSemantics.lean),
+then starts a new Lean process that imports it. It checks the fully explicit
+terms @pencil_goal, @theorem_C, @direct_C and @real_C against their stated
+types and checks the axiom lists. The core proof uses natural powers.
+The semantic audit proves the equivalent formulation using the real
+exponent 1.5001, the real ceiling and a translate of a finite subgroup.
+A fresh checkout needs only the locked packages and Mathlib cache to
+repeat the project build. See the [dependency map](../research/translation/C_LEAN.md).
+
+For an additional kernel replay, run this after the dedicated verifier.
+
+~~~sh
+lake env lean --run scripts/replay_theorem_c.lean
+~~~
+
+The [replay utility](../scripts/replay_theorem_c.lean) reads the local module
+data, builds a base environment from the external imports only, rejects
+local axiom declarations and passes the safe, non-partial declarations to
+Lean.Replay. It lists excluded compiler auxiliaries and checks that the four
+entry points are theorem declarations in the resulting environment.
+This reuses Lean's own kernel. A separate checker implementation is outside
+the scope of this test.
 
 ## Real point sets and the cyclic lower bound
 

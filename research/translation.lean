@@ -1,7 +1,7 @@
 import research.translation.SpectrumResults
 import research.translation.QuantitativeStability
-import research.translation.CStatementAudit
+import research.translation.CSemantics
 
 /-! Public entry for the low-defect spectrum, quantitative stability and pure deletion theorems.
-Theorem C is included only as a conditional reduction with explicit inputs.
+Theorem C and its independently phrased equivalent are included.
 Build with `lake build OrchardSpectrum`. -/

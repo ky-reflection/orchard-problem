@@ -1,9 +1,9 @@
-import research.translation.PCrossing
+import research.translation.PComplete
 import research.translation.GPartition
 
 /-! A second specification: only the count of exact three-point lines,
 positive integer ceilings by their universal property, and chord/tangent
-closure. The remaining pencil input is explicit. -/
+closure. Both specifications have unconditional proofs. -/
 noncomputable section
 open scoped Classical
 open Finset
@@ -70,7 +70,12 @@ theorem statement_iff_direct : Statement ↔ Direct := by
     obtain ⟨C,B,hB,ht,he⟩ := hs hd (budget S) hb ((ceiling (by omega) hb).mp le_rfl)
     exact ⟨B.image Pt.rep,(parent_iff _).mpr ⟨C,B,hB,ht,rfl⟩,by rwa [difference]⟩
 
+theorem direct_C : Direct := statement_iff_direct.mp theorem_C
+
 #print axioms statement_iff_direct
+#print axioms direct_C
+#check pencil_goal
+#check theorem_C
 #check conditional_C
 #check conditional_via_branches
 #check conditional_three

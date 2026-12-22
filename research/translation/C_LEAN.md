@@ -1,8 +1,8 @@
-# 候选 C 的 Lean 验收记录
+# 定理 C 的 Lean 验收记录
 
-**C 尚未无条件通过。** 当前最短入口 [conditional_one](GExclude.lean) 只需原有的 PencilGoal。Lean 已给出 [incidence](CRealBranches.lean)、[conic_goal](CConic.lean) 和 [grid_goal](GExclude.lean) 三个无未决参数的证明。如果没有一个无额外前提、类型直接是 Statement 的证明项，就不能把 C 列为已证明。所有纸面推导，包括此前的 AI 复核，均按候选论证处理。下列进度只认 Lean 实际验证的声明。
+**定理 C 已有无额外数学前提的 Lean 证明。** [PComplete.lean](PComplete.lean) 先证明 pencil_goal，再以 conditional_one pencil_goal 给出 theorem_C。此前的条件性接口仍可单独复核。旧纸稿中未被这条证明使用的论证不随之获得验证。
 
-[精确目标](TheoremCTail.lean) · [第二种表述及等价证明](CStatementAudit.lean) · [条件性主定理](TheoremC.lean) · [分支次序路线](CBranches.lean) · [验证脚本](../../scripts/verify_theorem_c.py)
+[精确目标](TheoremCTail.lean) · [弦切表述](CStatementAudit.lean) · [实数幂与有限子群表述](CSemantics.lean) · [底层组合](TheoremC.lean) · [验证脚本](../../scripts/verify_theorem_c.py)
 
 ## 如何复核
 
@@ -14,16 +14,27 @@ python -B scripts/verify_theorem_c.py
 python -B scripts/audit_formalization.py
 ~~~
 
-第二条命令单独构建 C 的依赖树，检查本仓库源码闭包，再启动新的 Lean 进程打印目标、检查条件性入口的类型、查询关键声明的公理依赖。脚本会拒绝缺失的报告或白名单外的公理。最后一项通过也只说明条件性证明可信。普通命题参数不会出现在公理列表中，必须同时读类型。
+第二条命令单独构建 C 的依赖树，检查本仓库源码闭包，再启动新的 Lean 进程打印目标、检查无参数入口及中间归约的类型、查询关键声明的公理依赖。脚本会拒绝缺失的报告或白名单外的公理。普通命题参数不会出现在公理列表中，因此脚本用 @theorem_C 等显式项核对类型，防止未提供的隐式前提被自动补入。脚本还在导入模块之外重新写出实数版的完整目标，让 Lean 直接检查 @real_C。
 
-**本轮实测。** 以 5ee42c4 为起点，主工作区的 OrchardSpectrum 构建通过。另建无本仓库构建产物的源码目录，复用锁定的外部包及 Mathlib 缓存，从头构建 C 入口。两边的 354 个本地依赖源码逐字节一致。两边独立导入检查均通过 97 项声明，公理依赖只见 propext、Classical.choice、Quot.sound。大指数触发 Lean 的常量求值阈值警告，幂次关系仍由内核检查。没有在干净目录重新编译整个 Mathlib。
+**本轮实测。** 以 3eeac7c 为起点，主工作区的 OrchardSpectrum 构建通过。另建无本仓库构建产物的源码目录，复用锁定的外部包及 Mathlib 缓存，从头构建 C 入口。两边的 370 个本地依赖源码逐字节一致。两边独立导入检查均通过 149 项声明，公理依赖只见 propext、Classical.choice、Quot.sound。大指数触发 Lean 的常量求值阈值警告，幂次关系仍由内核检查。没有在干净目录重新编译整个 Mathlib。
+
+**额外内核重验。** [重验工具](../../scripts/replay_theorem_c.lean) 使用同一工具链的 Lean.Replay。它读取 C 依赖树的本地模块数据，只将外部依赖导入初始环境，再重放本地声明。370 个模块给出 9531 个常量，剔除编译器产生的 7 个 _unsafe_rec 和 1 个 ctorIdx._impl 后，9523 个常量进入重验。重验后检查 pencil_goal、theorem_C、direct_C、real_C 均存在且为定理。此项检查复用 Lean 内核。在 Windows 上另行尝试的多模块 leanchecker 进程异常退出，不计为通过的检查。
+
+~~~sh
+lake env lean --run scripts/replay_theorem_c.lean
+~~~
 
 ~~~lean
-import research.translation.CStatementAudit
+import research.translation.CSemantics
 open Orchard.RealRows.TheoremC
 
 #print Statement
 #print Direct
+#print RealStatement
+example : Statement := @theorem_C
+example : PencilGoal := @pencil_goal
+example : Statement ↔ RealStatement := @statement_iff_real
+example : RealStatement := @real_C
 #check statement_iff_direct
 #check branch_goal
 #check incidence
@@ -31,7 +42,9 @@ open Orchard.RealRows.TheoremC
 #check grid_goal
 #check conditional_one
 #print axioms grid_goal
-#print axioms conditional_one
+#print axioms pencil_goal
+#print axioms theorem_C
+#print axioms real_C
 #print axioms Support.lattice
 ~~~
 
@@ -56,7 +69,9 @@ $$
 | 对称差 | 两个差集不交，difference 证明并集基数等于两个差集基数之和 |
 | 全称量词 | statement_iff_direct 双向证明两种表述等价。正规模的要求通过把起点增大一处理，起点始终独立于 $S$ |
 
-两种陈述共享仓库的点、直线、三次曲线和弦切运算定义。这个等价证明不能代替对这些基础定义的审查。Direct 同样使用整数幂，分数指数只在上面的语义说明中出现。
+[CSemantics](CSemantics.lean) 进一步证明 Statement ↔ RealStatement。后者以 Finset (ℝ × ℝ) 为输入，直接使用实数幂 $1.5001$、实数除法的自然数上取整和有限子群的平移。real_exponent 利用非负实数幂的严格单调性和 $1.5001\cdot10000=15001$，对所有自然数 $d,n$ 双向证明整数幂化的正确性。real_ceiling 在 $n>0$ 下用上取整的序性质，translate 用 CompletionClosed.recenter 给出实际有限子群。
+
+三个表述共享几何基础。核对 [Basic](../../Orchard/Basic.lean) 可见 lines 用原点集不同点的有序对生成直线集合，按直线去重，linesOfSize 在整个原点集内计数。[Curve 与 Pt](../../Orchard/CubicStar.lean) 要求真正三次、无直线分量和规范化光滑射影点。三次曲线自身允许有奇点。Triple 对相异点采用行列式共线条件，重复参数使用切线与拐点条件，star_eq_iff 证明其与 star 等价。比较对象允许包含无穷远点。原集合用 lift 映入同一空间，全部空位和外点均计入。
 
 ## 2. 已经编译的证明
 
@@ -69,24 +84,45 @@ $$
 | [CPrune](CPrune.lean) | small、Interior.reduce、clean_loss、short_cost、scale 计入曲线分类、重叠、全组删除、短带、端列和整数幂。对同一覆盖对不重复乘中心数 |
 | [VerticalSteps](VerticalSteps.lean) | 在同一坐标图中给定每点一个正步长，邻列共线推出归一化向量的带符号关系 |
 | [VectorGap](VectorGap.lean) | 利用 exists_chart 同时避开向量及两向量和差的零点，转为互异正实标签。label_gap 将原点集上的恰三点组送进加法引理，保持漏配上界 |
-| [TheoremC](TheoremC.lean) | coordinate、trimmed、big_grid 和 conditional_C 串起上述结果，为带四个参数的底层接口。见下文的单参数入口 |
+| [TheoremC](TheoremC.lean) | coordinate、trimmed、big_grid 和 conditional_C 串起上述结果，为带四个参数的底层接口。见第 3 节的无参数入口 |
 
 **有限加法证明的区别。** Lean 直接保留最大值 $v$，用 $5x<2v$、$5x>3v$ 分段。清除漏配过多的行后，将对角线也计入每行的损失。取低段中最大的 $\lfloor |H|/2\rfloor$ 个标签组成上段差值集，用该集的秩和统一限制高段实际匹配容量。最小高段点对应的差恰等于当前标签时另加一个名额。这个证明不依赖旧文中的弱极限分析。
 
-## 3. 当前唯一的证明义务
+## 3. 从实平面点集到最终定理
 
-[单参数入口](GExclude.lean) 直接将 grid_goal 传给上一阶段的 conditional_two。在命名空间 Orchard.RealRows.TheoremC 下可独立检查以下类型。
+下面每个箭头都表示当前 Lean 证明使用的推论，省略类型转换。网格排除在两处复用。
+
+~~~text
+Finset (ℝ × ℝ) + 充分大 + InRange
+  ├─ size → input → 原始排列与代价预算
+  └─ 假设 ¬Large
+       ├─ conic_goal → small
+       ├─ branch_goal → incidence
+       ├─ trimmed + coordinate → 几乎满配的 Coordinated 系统
+       ├─ grid_goal → 排除 BigGrid
+       │    └─ join_bound + ap + APcover.overlap → cut_bound
+       └─ pencil_goal
+            ├─ Window.unique + Walk.marks → reach_bound
+            ├─ reach_bound + cut_bound → expenses
+            ├─ resolve → 真实并发与同图内列见证
+            └─ keep_loss + concentrate + Live.vertical → Vertical
+                 └─ vertical_vectors + vector_gap → 矛盾
+  Large → recover → Parent + 对称差界 → theorem_C
+  theorem_C + statement_iff_direct → direct_C
+  theorem_C + statement_iff_real → 实数幂、上取整与子群表述 real_C
+~~~
+
+[底层归约](TheoremC.lean) 对四个输入取统一起点。原始 EventuallyOn 要求对充分大、满足原缺陷预算及排列输入且没有半数三次支撑的点集成立。PencilGoal 对每个已协调的线性三元关系 $T$ 要求给出 Overlap，或在漏配预算内保留具有 Vertical 模型的子关系。现在 [pencil_goal](PComplete.lean) 直接使用 grid_goal 排除大规模重叠，给出第二支。grid_goal 自身不依赖 pencil_goal。
 
 ~~~lean
 example : IncidenceGoal := incidence
 example : ConicGoal := conic_goal
 example : GridGoal := grid_goal
-example : PencilGoal → Statement := conditional_one
+example : PencilGoal := pencil_goal
+example : Statement := conditional_one pencil_goal
 ~~~
 
-[原始定义](TheoremC.lean) 中的 EventuallyOn 要求对充分大、满足原缺陷预算及排列输入且没有半数三次支撑的点集成立。PencilGoal 对每个已协调且漏配满足 $200000\,u(T)\le n^2$ 的线性三元关系 $T$，要求给出 Overlap，或在规定的漏配预算内保留一个具有 Vertical 模型的子关系。GridGoal 排除 BigGrid，因而也通过 big_grid 排除 Overlap。两个定义均保持原样。局部线束引理没有作为额外参数传给主入口。
-
-**损失接口。** 计数单位为原始有序点对。trimmed 给 $200000\,u(T)\le n^2$，其中 $u$ 计漏配。PencilGoal 的竖直分支要满足 $100000\,u(U)\le100000\,u(T)+n^2$。这给 $50000\,u(U)\le 3n^2/4$，与 vector_gap 矛盾。主入口没有把待证的图形排除或全局步长唯一性写进最终结论的定义。
+**损失接口。** 计数单位为原始有序点对。trimmed 给 $200000\,u(T)\le n^2$，其中 $u$ 计漏配。PencilGoal 的竖直分支要满足 $100000\,u(U)\le100000\,u(T)+n^2$。这给 $50000\,u(U)\le 3n^2/4$，与 vector_gap 矛盾。第 8 节给出线束支的完整预算。
 
 ## 4. 已完成的关联界
 
@@ -168,4 +204,66 @@ $$
 - [PCrossing](PCrossing.lean) 中 APcover 允许同族等差段重叠，两族可使用各自的坐标图。对避开两束心连线的公共点集 $U$，assign 为每点任选行列各一段。unique_site 证明不同点不能选到同一对，边数恰为 $|U|$。Crossing.common 用两束心和任一条边的原点构造共同图，再由 [PSegments](PSegments.lean) 对每条边的邻居独立缩放两轴，得到真实 Lattice。
 - APcover.overlap 在两侧段数至多 $P$、$U$ 非空、段长至多 $K$、$K^{5000}\le n^{2502}$、$n^{9745}P^{60000}\le |U|^{40000}$ 时给出原定义 Overlap。crossing_limit 则在 EventuallyOn 的范围内对任何合格的正边数交叠图给出严格反向界。
 
-**仍未解决。** 局部证明不能把依赖三元组的坐标图直接当作公共图。仍需从 Coordinated 见证控制非并发情形和小线束，提取具有上述段数与长度界的两族覆盖并计入束心连线损失，或者在一个主线束中同时得到正反内列见证，证明舍弃的有序点对不超出第 3 节预算。上述任一局部引理都没有证明 PencilGoal。最终验收仍要求无未决参数的 Statement 证明。
+## 8. 线束义务的闭合
+
+### 8.1 四点窗与固定点覆盖总量
+
+[PMarks](PMarks.lean) 用规范齐次代表处理两轴交点，允许平行线。对一个以 $p$ 为中心、偏移中心为 $u$、源轴为 $B$、目标轴为 $C$ 的条带，记 $A$ 为 $p,u$ 所在轴，以 $C(X)$ 表示目标轴的线性方程。省略仿射点的齐次提升。[PFixed](PFixed.lean) 使用双线性关系
+$$
+F(X,Y)=C(p)\det(u,Y,X)-C(X)\det(u,Y,p).
+$$
+真实连续两列满足 $F(q_i,q_{i+1})=0$。在源轴上，$F(X,X)=0$ 恰表示 $X$ 在 $C$ 或 $A$ 上。因此固定点集为 $B\cap C$ 与 $B\cap A$，并发时两点合一。内列原点不在另两轴上，故对角值非零。这里只需比较固定点集。
+
+对连续窗 $x,y,z,w$，第一变量用 $x,y$ 作基，第二变量用 $y,z$ 作基。$F(x,y)=F(y,z)=0$ 后只剩两个系数。$F(z,w)=0$ 确定它们的比例，因为 $F(y,y)\ne0$ 且各相邻三点互异。Window.unique 证明满足这些条件的任意两个双线性关系在该轴上的对角零点相同。
+
+[PArc](PArc.lean) 将三角室相邻关系移至整条轴。若某点有三个不同邻点，三条分离不等式相乘会得到一个非零实数的平方小于等于零，矛盾。故从一点出发至多两种选择，选定方向后无回头的后继唯一。[PTickets](PTickets.lean) 由此给每个窗口起点至多四个固定点标记。[PWalk](PWalk.lean) 对真实长带使用前 $t$ 个四点窗，条件为 $t+3\le d.m$。
+
+给定全部富轴交点的有限集 $M$。若轴 $A$ 上至少有 $t$ 个不同起点为 $O$ 提供标记，就把该轴上的**所有**原点计入 $F_O$，代码中记为 reach。设 $s_A=|S\cap A|$，求和只涉及 $s_A\ge5$ 的轴。由每轴的标记预算和高重线缺陷，
+$$
+t\sum_{O\in M}|F_O|\le4\sum_A s_A^2
+\le 8\sum_A s_A(s_A-1)\le16D.
+$$
+同一原点可以属于多个 $F_O$，估计允许这些重复。轴的长度没有统一上限假设。
+
+### 8.2 从小集合、两束交叠到并发
+
+令 $H=\{O\in M:|F_O|\ge L\}$。对小集合，将同属一个 $F_O$ 的有序点对标成例外，它们的并集大小至多 $L\sum_O |F_O|$。另有 $|H|L\le\sum_O |F_O|$。这是 [PCharge](PCharge.lean) 的两项计数。
+
+[PPole](PPole.lean) 为每个规范点 $O$ 构造一个以它为竖直无穷远点的图 $G_O$，同时避开 $S$ 内除 $O$ 以外的全部点。[PLive](PLive.lean) 从同步并发三轴得到同一图中正反两个 Upright 见证。active 记录曾经作为第二个点出现在这类内列中的原点。
+
+[PPack](PPack.lean) 对每个有效点取同轴、同全局步长、沿步长至多相距 $t$ 个位置的邻域。内列和步长定理保证其至少含 $t$ 个原点。取极大不交子族。每个有效点的邻域都与选中的某个邻域相交，共同原点保证步长相同。因此每个有效点在某个所选中心左右 $2t$ 个位置内。[PCover](PCover.lean) 得到至多 $n/t$ 段、每段长度至多 $4t+1$ 的 APcover。段中未实际出现的位置不要求是原点。不同局部见证、不同步长和重叠端点都已计入。
+
+[PCut](PCut.lean) 对每对不同大束心 $O,P$ 删去连线 $OP$ 上的全部原点和同时在两图中有效的原点。若 $J\ge4,\ 4D\le J^2$，连线上至多 $J$ 点。余下交叠超过 $J$ 时，由 APcover.overlap 与 grid_goal 得矛盾，其中两侧各至多 $K$ 段，要求
+$$
+(4t+1)^{5000}\le n^{2502},\qquad n^{9745} K^{60000}\le J^{40000}.
+$$
+对所有有序束心对取并得到删点集 $X$，满足 $|X|\le 2J|H|^2$。
+
+[关键归约 resolve](PResolve.lean) 只取三元组对应的两个交点 $O=A\cap B,\ P=B\cap C$。由四点窗，$x,y\in F_O$ 且 $y,z\in F_P$。如果没有小集合例外，这两个交点都大。如果 $O\ne P$，则中间原点 $y$ 在它们的连线上，已被删除。因此 $O=P$，三轴并发。这样直接按原点和有序点对收费，旧稿中固定点图的三角形数及其承载重数均未用到。
+
+### 8.3 主束集中与精确损失
+
+定义有向例外关系 $E(x,y)$ 为同属某个小集合或 $x\in X$。删除含任一方向例外对的三元组，得 $T'$。[PConcentrate](PConcentrate.lean) 的 keep_loss 用第三点唯一性把三种位置、两个方向的损失控制在 $6|E|$。保留下来的每个三元组在同一束中，且不同束的有效点集去掉 $X$ 后两两不交。
+
+抽象引理 concentrate 取 $T'$ 中漏配数最少的原点 $p$。当 $n\ge3$ 且 $4u(T')\le n^2$ 时，它至少有一个伙伴。取其所属束，所有束外点必在该行漏配。束外点数乘以 $n$ 至多 $u(T')$。保留该束的关系 $U$ 于是满足 $u(U)\le2u(T')$。这里无需对束的数量作常数上界。先取定该束的图，再用每一组的局部见证和 disjoint_core 证明统一的 Vertical。
+
+[PScale](PScale.lean) 对充分大的 $n$ 选 $q\ge\max(2^{10000},2000000000)$，使 $q^{10000}\le n\le q^{10001}$。令
+$$
+t=q^{4997},\qquad L=q^{9990},\qquad K=q^{5004},\qquad J=q^{9950}.
+$$
+Long 给 $d.m\ge q^{4998}\ge t+3$，缺陷上界给 $D\le q^{15003}$。于是
+$$
+\sum |F_O|\le16q^{10006},\qquad |H|\le16q^{16},\qquad
+|X|\le512q^{9982}.
+$$
+段数满足 $K\le n^{0.5004}$，小于临界指数 $0.50425$ 所允许的规模。跨束的整数幂比较为 $10001\cdot9745+5004\cdot60000=397699745<398000000=9950\cdot40000$。
+例外关系满足
+$$
+|E|\le16q^{19996}+512q^{19983}\le528q^{19996},
+\qquad 2400000|E|\le n^2.
+$$
+结合 $200000u(T)\le n^2$，
+$$
+100000u(U)\le200000u(T)+1200000|E|\le100000u(T)+n^2.
+$$
+这正是原 PencilConclusion 的第二支。[PComplete](PComplete.lean) 把所有量词合并，给出 pencil_goal 和 theorem_C。所有尺度只用于存在某个统一起点，未给出实用的小规模阈值。

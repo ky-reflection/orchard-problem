@@ -1,6 +1,6 @@
 # 定量稳定性、低缺陷谱与纯删除极值的 Lean 证明
 
-**当前验收状态。** [候选 C 的 Lean 记录](C_LEAN.md)列出已验证模块和唯一未决前提 PencilGoal。C 暂无无条件 Lean 证明。所有纸面材料均按候选论证处理。
+**当前验收状态。** [定理 C 的 Lean 记录](C_LEAN.md)给出无额外前提的证明和复核步骤。旧稿中不同的中间论证仍按候选处理。
 
 从仓库根目录运行 `lake build OrchardSpectrum`。该目标由 [lakefile.toml](../../lakefile.toml) 单独注册，默认的 `Orchard` 目标保持原样。构建入口为 [research/translation.lean](../translation.lean)。下游 Lean 文件可用
 

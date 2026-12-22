@@ -1,6 +1,6 @@
 # 候选 C 的历史纸面审计
 
-**当前验收状态。** [候选 C 的 Lean 记录](C_LEAN.md)列出已验证模块和唯一未决前提 PencilGoal。C 暂无无条件 Lean 证明。所有纸面材料均按候选论证处理。
+**当前验收状态。** [定理 C 的 Lean 记录](C_LEAN.md)给出无额外前提的证明和复核步骤。旧稿中不同的中间论证仍按候选处理。
 
 [原稿](SQRT_BARRIER.md) · [几何引理及证明](C_GEOMETRY.md) · [有限加法引理及证明](C_ADDITIVE.md) · [论文清单](PAPER_MAP.md)
 
