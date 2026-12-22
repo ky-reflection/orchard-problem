@@ -1,5 +1,7 @@
 # 主论文的定理清单与证明依赖
 
+**当前验收状态。** [候选 C 的 Lean 记录](C_LEAN.md)列出已验证模块和四项未决前提。C 暂无无条件 Lean 证明。所有纸面材料均按候选论证处理。
+
 建议题目：**Quantitative stability and defect quantization for the real orchard problem**。
 
 本清单以低于临界尺度的量子化为主线。写 $D=\binom n2-3t_3$。完整模型 $B$ 是实不可约三次曲线光滑点群上的闭陪集。空位 $r=|B\setminus S|$，外点 $e=|S\setminus B|$，权重 $w=r+2e$，偏移 $J=(w+2)n-2D$。这里的“纸面”表示本轮给出推导供审查，尚无独立外部复核。“候选”表示有重大新接口需要先反查。只有带 Lean 来源的声明已由内核验证。
@@ -35,7 +37,7 @@ S、Q、T、L 适合列为主结果。A、B 各自承担一个独立引理。Q �
 | R | 对称差严格小于观测规模 $1/3$ 时的模型唯一性及边界例 | [原稿第 5 节](QUANTIZATION.md)，交数与子群整除。显式割线恢复用 $K=o(M)$，固定低于 $1/3$ 的误差比例 |
 | E | 当 $J/w^2\to0$ 时出现嵌套子陪集 | [原稿第 5 节](QUANTIZATION.md)，要求 $w\to\infty,\ w=o(n),\ K=o(w)$。A 可处理临界尺度 |
 | F | $D=O(n)$ 时常数宽度的双侧谱带 | 要求 $K=O(1)$ 或别的全局补偿，保留 [一致 Mordell–Lang 路线](SPECTRUM.md)，不作为固定次数证明的推论 |
-| C | $D\le n^{3/2+1/10000}$ 时的几何恢复 | [候选证明](SQRT_BARRIER.md)及[独立审计](C_AUDIT.md)。纸面重推通过，使用外部关联定理，独立于 A，尚未外部审稿或整体形式化 |
+| C | $D\le n^{3/2+1/10000}$ 时的几何恢复 | [候选证明](SQRT_BARRIER.md)及[独立审计](C_AUDIT.md)。[条件性 Lean 归约](C_LEAN.md)，独立于 A，仍有四项前提 |
 
 C 的依赖顺序为：
 
