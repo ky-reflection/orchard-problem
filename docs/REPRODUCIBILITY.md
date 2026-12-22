@@ -2,6 +2,24 @@
 
 Run the verification commands below from the repository root. The historical research log records the individual searches and their intermediate inputs. Run its commands from `research/`. [Historical research log](REPRODUCE.txt)
 
+## Lean research targets
+
+The default target is `Orchard`. To include the [defect spectrum](../research/translation/SPECTRUM_LEAN.md)
+and [additional geometry and group action results](../OrchardExtensions.lean), use the pinned toolchain and run
+
+```sh
+lake build Orchard OrchardSpectrum OrchardExtensions
+python -B scripts/audit_formalization.py
+python -B scripts/projective_separation.py
+python -B research/triples/audit_four62.py
+```
+
+The source audit checks links, reachability of the real-geometry files from
+these three entry points and the independent Std proof graph. The separation
+script compares the generated certificate with the checked-in Lean data.
+The extra local price table is independent of the main threshold proof.
+For a first build, see the Mathlib cache setup below.
+
 ## Real point sets and the cyclic lower bound
 
 Use the pinned `lean-toolchain`, Lake and Python 3.12 or newer. The

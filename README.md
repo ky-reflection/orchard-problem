@@ -1,6 +1,35 @@
-# Finite Cases of the Real Orchard Problem
+# The Real Orchard Problem
 
-Write `t3(n)` for the maximum number of lines containing exactly three of `n` distinct points in the real plane. This repository contains a quantitative threshold for the orchard formula, working proofs for small values of `n`, and archived computations.
+For a finite set of distinct real points, count the lines containing **exactly three** of them. Write `t3(n)` for the largest such count among all sets of size `n`. The orchard formula is `floor(n(n-3)/6) + 1`.
+
+## Results and verification
+
+| Question | Scope | Start here |
+| --- | --- | --- |
+| When does the formula hold? | Lean theorem for every `n ≥ 875`. The least continuous threshold lies in `[20, 875]`. | [Proof](docs/formalization/REVERSE.md) · [Lean entry](Orchard.lean) |
+| Which configurations have small defect? | Lean classification for `D ≤ n` from 1,800 points and exact spectrum for `2D ≤ 3n` from 50,000 points. | [Theorem index (中文)](research/translation/SPECTRUM_LEAN.md) · [Lean statements](research/translation/SpectrumResults.lean) |
+| What is the maximum outside complete cosets? | Lean upper bound, attainment and equality cases for `n ≥ 50000`. Pure deletions have a separate theorem. | [Second extremum](research/translation/SecondExamples.lean) · [Multiple deletions](research/translation/DeletionMaximum.lean) |
+| What happens at smaller sizes? | Conditional calculations at 60 and from 62, plus individual small-case proofs and searches. | [Geometric assumptions](research/triples/README.md) · [Small cases](docs/formalization/SMALL_CASES.md) |
+
+With the pinned Lean toolchain and Mathlib cache, run the following from the repository root.
+
+```sh
+lake build Orchard OrchardSpectrum OrchardExtensions
+python -B scripts/audit_formalization.py
+python -B scripts/verify_real.py
+```
+
+The [reproduction guide](docs/REPRODUCIBILITY.md) covers dependency setup, the independent research targets and archived calculations.
+
+## Defect spectrum and stability
+
+For a set of size $n$ with $T$ exact triples, put $D=\binom n2-3T$. A complete configuration is a finite coset in the smooth real point group of a cubic, closed under third intersection. For $n\ge 50000$, the largest $T$ among configurations that are not complete is
+
+$$
+M_{\rm nc}(n)=\frac{n^2-4n+1+2\gcd(n+1,3)+3\gcd(n+1,4)}{6}.
+$$
+
+Every maximizer in this class comes from deleting one point from a complete coset. The [equality conditions](research/translation/SecondUpper.lean) specify the flexes and tangent fibre of the deleted point. The [reconstruction theorem](research/translation/HoleUnique.lean) also applies to sparse multiple deletions. See the [research notes](research/translation/README.md) for the development from local translations and [higher bands](research/translation/SPECTRUM.md) for work still under review.
 
 ## Formalization
 
@@ -60,7 +89,7 @@ and [rebuild instructions](docs/formalization/AUDIT.md) distinguish
 the numerical theorem, the real-plane reduction and the independent
 [small-case evidence](docs/formalization/SMALL_CASES.md).
 
-## Proposed threshold and Lean verification
+## Conditional calculations below the proved range
 
 The [current research draft](research/triples/README.md) proposes
 `t3(n) = floor(n(n-3)/6) + 1` for **n = 60 and every integer n ≥ 62**.
@@ -173,6 +202,9 @@ At 19 points the formula gives 51. The [Lean witness of 52](Orchard/NineteenResu
 
 | Path | Role |
 | --- | --- |
+| [Orchard/](Orchard/) | Real geometry, cubic groups, incidence bounds and the unconditional maximum |
+| [research/translation/](research/translation/) | Local translations, stability, the second extremum and the defect spectrum |
+| [OrchardExtensions.lean](OrchardExtensions.lean) | Additional bounds, projective separation and the group action |
 | [docs/derivations.tex](docs/derivations.tex) | Mathematical working proof and exploratory reductions |
 | [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md) | Verification commands, replay scope, and build steps |
 | [docs/REPRODUCE.txt](docs/REPRODUCE.txt) | Historical research log with commands run from `research/` |
@@ -188,7 +220,7 @@ At 19 points the formula gives 51. The [Lean witness of 52](Orchard/NineteenResu
 
 ## Quick Verification
 
-For the current threshold use the [separate verification suite](research/triples/README.md#reproduce).
+For the conditional calculations use the [separate verification suite](research/triples/README.md#reproduce).
 The following commands run the earlier manuscript and archived small-case checks.
 
 Set up Python 3.12 with `uv` and run the default verifier from the repository root.

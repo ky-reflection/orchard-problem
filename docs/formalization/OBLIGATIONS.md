@@ -42,8 +42,8 @@ conjecture by implication.
 | D4-CROSS | [Geometric intersection proved](../../Orchard/CrossWidth.lean) | Use the tenth common point and the bound on return lengths to price each pivot in the same system. |
 | D4-LOCAL | Draft | Prove every case split, cost and compensation in [the geometry review](../../research/triples/geometry-audit.md). Establish nonzero denominators, signs, ordering and disjoint charges on actual objects. |
 | D5-COST | Replay | Refer to [the finite ledger](FINITE.md) for each interval. Certify potentials, allocation and optimization bounds for all legal inputs. Connect each universal inequality to its consumer. |
-| D6-UPPER | [Connected from 986](../../Orchard/RimUpper.lean) | Cover the remaining 75–985 using stronger support and incidence bounds. |
-| D6-MAX | [Connected from 986](RIMS.md) | `maximum_from_986` combines D1-CYCLE and D6-UPPER as an `IsGreatest` assertion. Extend the covered range. |
+| D6-UPPER | [Connected from 875](../../Orchard/ReverseUpper.lean) | Cover the remaining 75–874 using stronger support and incidence bounds. |
+| D6-MAX | [Connected from 875](REVERSE.md) | `maximum_from_875` combines D1-CYCLE and D6-UPPER as an `IsGreatest` assertion. Extend the covered range. |
 | S-CONSTR | [Connected](REAL.md) | The cyclic lower bound holds at positive sizes. At 19 the separate example gives 52 and implies the threshold lower bound. |
 | S-ORDINARY | [Connected](DEFECTS.md#the-kellymoser-bound) | `kelly_moser` and the exact pair count give the preliminary 17–23 upper bounds. The 17–20 top cases have no high lines. [The moment argument](../../Orchard/OddHalf.lean) excludes 54 at size 19. |
 | S-GRID | [Necessary conditions](DEFECTS.md#paired-grids) | Obtain the real doubled rows and columns and the odd-size third direction. The [matching obstruction](../../Orchard/KMGraphBound.lean) excludes 48 at 18 and 60 at 20. Use [the three directions](../../Orchard/SmallDirections.lean) at the remaining candidates 47 and 59. [Bounded schedules](../../Orchard/WiringBudget.lean) are necessary. Verify the exclusions. |

@@ -2,6 +2,7 @@
 
 [Roadmap](ROADMAP.md) · [Ledger](OBLIGATIONS.md) · [Checks](AUDIT.md)
 
+[Reverse strip counting](REVERSE.md) proves the upper bound from 875.
 [The two missing sides and the degree count](RIMS.md) close both branches from 986.
 They strengthen [the quadrilateral count](QUADRILATERALS.md).
 That count refines [joint credits](WHOLE.md), [ordinary crossings](CROSSINGS.md)
@@ -24,9 +25,10 @@ Greatest value F(n) for real S of size n, n ≥ 75
 │  └─ six orderings per line + repeated-index correction + cyclic_count
 └─ upper bound for arbitrary S
    ├─ equalities on point pairs and defects, including all high lines
+   ├─ n ≥ 875 → paired forward and reverse counts (proved)
    ├─ n ≥ 986 → two missing sides + mandatory defects + rounded population (proved)
    │  └─ n ≥ 1,107 → quadrilateral charges + rounded exterior price (proved)
-   ├─ open for 75–985, real violation → an alternative at that size
+   ├─ open for 75–874, real violation → an alternative at that size
    │  ├─ smooth or small complement → real group, translations, restoration (proved)
    │  ├─ angular bands at 90–323 and small complements from 282 (proved)
    │  ├─ deep cut for one cubic → real loss and six directions per inner line (proved)

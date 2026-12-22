@@ -7,8 +7,8 @@ Let $S$ be a finite subset of $\mathbb R^2$. The statistic is the number of
 contributes zero. The target value for $n\ge3$ is
 $F(n)=\lfloor n(n-3)/6\rfloor+1$.
 
-[The continuous real theorem](RIMS.md) has a complete proof for
-$n\ge986$. The former tail beginning at 1,400 is covered.
+[The continuous real theorem](REVERSE.md) has a complete proof for
+$n\ge875$. The former tail beginning at 1,400 is covered.
 The sharper target at 75 remains under review.
 
 ## Acceptance criteria
