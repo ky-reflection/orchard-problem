@@ -16,3 +16,13 @@ globs = ["triples.*"]
 name = "Orchard"
 # The proof adapters import the pre-existing non-module Std files as well as Mathlib.
 allowNonModules = true
+
+# Optional research target. Keep the published Orchard build independent.
+[[lean_lib]]
+name = "OrchardSpectrum"
+roots = ["research.translation"]
+allowNonModules = true
+
+[[lean_lib]]
+name = "OrchardExtensions"
+allowNonModules = true

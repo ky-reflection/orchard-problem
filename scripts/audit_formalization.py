@@ -59,9 +59,32 @@ def code(path):
     return re.sub(r"--[^\n]*", "", text)
 
 
+def lake_entries():
+    """Ensure every real-geometry source belongs to a public build target."""
+    files = [ROOT / "Orchard.lean", ROOT / "OrchardExtensions.lean",
+             RESEARCH / "translation.lean", *(ROOT / "Orchard").rglob("*.lean"),
+             *(RESEARCH / "translation").rglob("*.lean")]
+    modules = {p.relative_to(ROOT).with_suffix("").as_posix().replace("/", "."): p
+               for p in files}
+    pending = ["Orchard", "OrchardExtensions", "research.translation"]
+    seen = set()
+    while pending:
+        name = pending.pop()
+        if name in seen:
+            continue
+        check(name in modules, "missing Lean source", name)
+        seen.add(name)
+        for dep in re.findall(r"^(?:public )?import\s+(\S+)", code(modules[name]), re.M):
+            if dep.startswith(("Orchard.", "research.translation.")):
+                pending.append(dep)
+    check(seen == modules.keys(), "unreachable Lean sources", modules.keys() - seen)
+    print("PASS Lake entry coverage", len(seen), "real-geometry sources")
+
+
 def std_graph():
     files = {p.relative_to(RESEARCH).with_suffix("").as_posix().replace("/", "."): p
-             for directory in [RESEARCH, TRIPLES] for p in directory.glob("*.lean")}
+             for directory in [RESEARCH, TRIPLES] for p in directory.glob("*.lean")
+             if p != RESEARCH / "translation.lean"}
     graph = {}
     for name, path in files.items():
         body = code(path)
@@ -144,6 +167,7 @@ if __name__ == "__main__":
     parser.add_argument("--std-log", type=Path, help="output from a successful verify_lean.py run")
     args = parser.parse_args()
     links()
+    lake_entries()
     index = std_graph()
     if args.std_log:
         axiom_log(args.std_log, *index)
