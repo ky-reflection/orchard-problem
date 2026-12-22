@@ -1,4 +1,5 @@
-import research.translation.CBranches
+import research.translation.CConic
+import research.translation.CLattice
 
 /-! A second specification: only the count of exact three-point lines,
 positive integer ceilings by their universal property, and chord/tangent
@@ -72,4 +73,6 @@ theorem statement_iff_direct : Statement ↔ Direct := by
 #print axioms statement_iff_direct
 #check conditional_C
 #check conditional_via_branches
+#check conditional_three
+#check conditional_two
 end Orchard.RealRows.TheoremC

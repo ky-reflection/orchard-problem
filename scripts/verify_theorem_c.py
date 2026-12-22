@@ -23,6 +23,12 @@ NAMES = [
     "Support.nine", "blocks_count", "incidence_of_blocks", "Schedule.blocks",
     "Sweep.schedule", "Ranking.sweep", "Orders.ranking", "Branches.orders",
     "conditional_C", "conditional_via_branches",
+    "Fibre.stable", "Fibre.compare_interval", "Graph.exceptions", "common",
+    "comparison", "change_bound", "samples", "branch_goal", "incidence", "conditional_three",
+    "Chords.chart", "Chords.neighbour", "Chords.factor_line", "Chords.windows",
+    "Chords.live_bound", "Chords.Setting.mass", "Chords.intersections", "Chords.upper",
+    "Chords.internal", "Chords.outside", "Chords.exclude", "conic_goal", "conditional_two",
+    "Graph.cells", "Shape.shift_nine", "Graph.lattice", "Support.lattice",
 )]
 
 
@@ -52,7 +58,12 @@ def main():
                 "example : Statement ↔ Direct := statement_iff_direct",
                 "example : ConicGoal → IncidenceGoal → PencilGoal → GridGoal → Statement := conditional_C",
                 "example : ConicGoal → BranchGoal → PencilGoal → GridGoal → Statement := conditional_via_branches",
-                "#check conditional_C", "#check conditional_via_branches"]
+                "example : BranchGoal := branch_goal",
+                "example : IncidenceGoal := incidence",
+                "example : ConicGoal → PencilGoal → GridGoal → Statement := conditional_three",
+                "example : ConicGoal := conic_goal",
+                "example : PencilGoal → GridGoal → Statement := conditional_two",
+                "#check branch_goal", "#check incidence", "#check conic_goal", "#check conditional_two"]
     commands.extend("#print axioms " + name for name in NAMES)
     result = subprocess.run(["lake", "env", "lean", "--stdin"], cwd=ROOT,
                             input="\n".join(commands) + "\n", encoding="utf-8",
