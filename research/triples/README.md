@@ -69,6 +69,10 @@ The single-cover argument derives the existing tail input from
 price-eight pivot counts, classifications and local payments.
 Those counts and payments still need a real geometric derivation.
 
+The [supplementary ear table](four62.csv) has two additional local price columns.
+Run `python -B triples/audit_four62.py` from `research/` to check their
+inequalities. The table alone makes no claim about the maximum at 62.
+
 ## Alternative comparison from 75
 
 [Two local prices](orchard-two-prices.md) gives a conditional argument

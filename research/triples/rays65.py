@@ -136,19 +136,23 @@ def shortfall():
 
 def verify():
     shortfall()
-    den, table = side.read(TABLE, COLUMNS)
+    return verify_table(TABLE, COLUMNS)
+
+
+def verify_table(path, columns):
+    den, table = side.read(path, columns)
     check(not any(table["+support"]))
     tests = 0
     for name, row, base, slope in rows():
         terms = [(n, table[k]) for k, n in row.items() if n]
-        for i, (p, r) in enumerate(COLUMNS):
+        for i, (p, r) in enumerate(columns):
             paid = sum(n * t[i] for n, t in terms)
             check(16 * paid >= den[i] * (base + slope * (p - 48)), name, p, r)
             tests += 1
     print("PASS independent ear prices", tests, "integer inequalities")
     return {
         col: (F(table["X"][i], den[i]), F(table["E"][i], den[i]))
-        for i, col in enumerate(COLUMNS)
+        for i, col in enumerate(columns)
     }
 
 
