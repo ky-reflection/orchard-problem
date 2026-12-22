@@ -138,7 +138,7 @@ private theorem block_absurd (hq : 11 ≤ q) (hf : F.card = q^990)
   have := Nat.pow_le_pow_right hpos (show 1303 ≤ 1485 by decide)
   omega
 
-private theorem window {n t : ℕ} (hn : t^1000 ≤ n) (ht : 2^1000 ≤ t) :
+theorem scale_window {n t : ℕ} (hn : t^1000 ≤ n) (ht : 2^1000 ≤ t) :
     ∃ q : ℕ, t ≤ q ∧ q^1000 ≤ n ∧ n ≤ q^1001 := by
   let I := (range (n+1)).filter fun j => j^1000 ≤ n
   have lt : t ≤ n := (Nat.le_self_pow (by decide : 1000 ≠ 0) t).trans hn
@@ -209,7 +209,7 @@ theorem incidence_of_blocks (goal : BlockGoal) : IncidenceGoal := by
   let t := max (max q₀ 2000000) (2^1000)
   refine ⟨t^1000,?_⟩
   intro S _ hn hd _ _
-  obtain ⟨q,hq,lo,hi⟩ := window hn (le_max_right _ _)
+  obtain ⟨q,hq,lo,hi⟩ := scale_window hn (le_max_right _ _)
   have hq' := (le_max_left _ _).trans hq
   have ha : 2000000 ≤ q := (le_max_right _ _).trans hq'
   have h (X) (hx : X ∈ traces S) : Support S X ∧ q^499 ≤ X.card ∧ X.card ≤ q^503 := by

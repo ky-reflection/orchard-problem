@@ -1,6 +1,6 @@
 # 候选 C 的几何审计
 
-**当前验收状态。** [候选 C 的 Lean 记录](C_LEAN.md)列出已验证模块和两项未决前提。C 暂无无条件 Lean 证明。所有纸面材料均按候选论证处理。
+**当前验收状态。** [候选 C 的 Lean 记录](C_LEAN.md)列出已验证模块和唯一未决前提 PencilGoal。C 暂无无条件 Lean 证明。所有纸面材料均按候选论证处理。
 
 [审计报告与总账](C_AUDIT.md) · [原稿](SQRT_BARRIER.md) · [有限加法障碍](C_ADDITIVE.md)
 

@@ -1,9 +1,9 @@
-import research.translation.CConic
-import research.translation.CLattice
+import research.translation.PCrossing
+import research.translation.GPartition
 
 /-! A second specification: only the count of exact three-point lines,
 positive integer ceilings by their universal property, and chord/tangent
-closure. This file does not prove the geometric inputs. -/
+closure. The remaining pencil input is explicit. -/
 noncomputable section
 open scoped Classical
 open Finset
@@ -75,4 +75,6 @@ theorem statement_iff_direct : Statement ↔ Direct := by
 #check conditional_via_branches
 #check conditional_three
 #check conditional_two
+#check grid_goal
+#check conditional_one
 end Orchard.RealRows.TheoremC

@@ -1,6 +1,6 @@
 # 定量稳定性、缺陷谱与局部平移
 
-**当前验收状态。** [候选 C 的 Lean 记录](C_LEAN.md)列出已验证模块和两项未决前提。C 暂无无条件 Lean 证明。所有纸面材料均按候选论证处理。
+**当前验收状态。** [候选 C 的 Lean 记录](C_LEAN.md)列出已验证模块和唯一未决前提 PencilGoal。C 暂无无条件 Lean 证明。所有纸面材料均按候选论证处理。
 
 **纸面资料。** 先看 [论文定理与依赖清单](PAPER_MAP.md)。[固定次数投影稿](PROJECTION_FIXED.md) 与 [量子化复算](QUANTIZATION_AUDIT.md) 组成纸面主线。[平方根障碍](SQRT_BARRIER.md) 的候选 C 已有[分步审计](C_AUDIT.md)、[几何证明](C_GEOMETRY.md)和[有限加法引理](C_ADDITIVE.md)。新稿尚未外部审稿。
 

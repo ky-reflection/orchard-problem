@@ -1,6 +1,6 @@
 """Build and audit the conditional Lean reduction for Theorem C.
 
-No successful run of this script certifies the outstanding geometric inputs.
+The pencil goal is an explicit premise of the current shortest entry point.
 """
 import re
 import subprocess
@@ -29,6 +29,20 @@ NAMES = [
     "Chords.live_bound", "Chords.Setting.mass", "Chords.intersections", "Chords.upper",
     "Chords.internal", "Chords.outside", "Chords.exclude", "conic_goal", "conditional_two",
     "Graph.cells", "Shape.shift_nine", "Graph.lattice", "Support.lattice",
+    "Direction.adjacent", "Direction.interval", "Rechart.cyclic", "Rechart.sign_iff",
+    "Rechart.image_inj", "Rechart.pullback", "Rechart.support", "FrameGrid.pieces",
+    "FrameGrid.strip_order", "FrameGrid.mixed_unique", "FrameGrid.crowded_strip",
+    "FrameGrid.partition",
+    "FrameGrid.near_count", "FrameGrid.bin_area", "FrameGrid.line_cap",
+    "FrameGrid.support_cap", "FrameGrid.strip_bound", "FrameGrid.total_bound",
+    "FrameGrid.parameters", "FrameGrid.scales", "FrameGrid.cheapest",
+    "FrameGrid.insufficient", "grid_goal", "conditional_one",
+    "Rechart.Upright.projection", "Rechart.Upright.increment",
+    "Rechart.Upright.consecutive", "Rechart.Upright.canonical", "Rechart.shift",
+    "Segments.lattice", "Segments.overlap",
+    "Rechart.extend", "Rechart.vertical", "Rechart.transport", "Crossing.common",
+    "Crossing.forbidden", "crossing_limit",
+    "APcover.unique_site", "APcover.assign", "APcover.overlap",
 )]
 
 
@@ -63,7 +77,11 @@ def main():
                 "example : ConicGoal → PencilGoal → GridGoal → Statement := conditional_three",
                 "example : ConicGoal := conic_goal",
                 "example : PencilGoal → GridGoal → Statement := conditional_two",
-                "#check branch_goal", "#check incidence", "#check conic_goal", "#check conditional_two"]
+                "example : GridGoal := grid_goal",
+                "example : PencilGoal → Statement := conditional_one",
+                "#print PencilGoal", "#print PencilConclusion", "#print GridGoal",
+                "#check branch_goal", "#check incidence", "#check conic_goal",
+                "#check grid_goal", "#check conditional_one"]
     commands.extend("#print axioms " + name for name in NAMES)
     result = subprocess.run(["lake", "env", "lean", "--stdin"], cwd=ROOT,
                             input="\n".join(commands) + "\n", encoding="utf-8",

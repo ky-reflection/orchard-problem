@@ -1,6 +1,6 @@
 # 候选 C 的 Lean 验收记录
 
-**C 尚未无条件通过。** 当前最短入口 [conditional_two](CConic.lean) 只需 PencilGoal 和 GridGoal。Lean 已证明 [incidence](CRealBranches.lean) 和 [conic_goal](CConic.lean)，两者都没有未决参数。 如果没有一个无额外前提、类型直接是 Statement 的证明项，就不能把 C 列为已证明。所有纸面推导，包括此前的 AI 复核，均按候选论证处理。下列进度只认 Lean 实际验证的声明。
+**C 尚未无条件通过。** 当前最短入口 [conditional_one](GExclude.lean) 只需原有的 PencilGoal。Lean 已给出 [incidence](CRealBranches.lean)、[conic_goal](CConic.lean) 和 [grid_goal](GExclude.lean) 三个无未决参数的证明。如果没有一个无额外前提、类型直接是 Statement 的证明项，就不能把 C 列为已证明。所有纸面推导，包括此前的 AI 复核，均按候选论证处理。下列进度只认 Lean 实际验证的声明。
 
 [精确目标](TheoremCTail.lean) · [第二种表述及等价证明](CStatementAudit.lean) · [条件性主定理](TheoremC.lean) · [分支次序路线](CBranches.lean) · [验证脚本](../../scripts/verify_theorem_c.py)
 
@@ -16,7 +16,7 @@ python -B scripts/audit_formalization.py
 
 第二条命令单独构建 C 的依赖树，检查本仓库源码闭包，再启动新的 Lean 进程打印目标、检查条件性入口的类型、查询关键声明的公理依赖。脚本会拒绝缺失的报告或白名单外的公理。最后一项通过也只说明条件性证明可信。普通命题参数不会出现在公理列表中，必须同时读类型。
 
-**本轮实测。** 以 965bfc0 为起点，主工作区的 OrchardSpectrum 构建通过。另建无本仓库构建产物的源码目录，复用锁定的外部包及 Mathlib 缓存，从头构建 C 入口。两边的 342 个本地依赖源码逐字节一致。两边独立导入检查均通过 57 项声明，公理依赖只见 propext、Classical.choice、Quot.sound。大指数触发 Lean 的常量求值阈值警告，幂次关系仍由内核检查。没有在干净目录重新编译整个 Mathlib。
+**本轮实测。** 以 5ee42c4 为起点，主工作区的 OrchardSpectrum 构建通过。另建无本仓库构建产物的源码目录，复用锁定的外部包及 Mathlib 缓存，从头构建 C 入口。两边的 354 个本地依赖源码逐字节一致。两边独立导入检查均通过 97 项声明，公理依赖只见 propext、Classical.choice、Quot.sound。大指数触发 Lean 的常量求值阈值警告，幂次关系仍由内核检查。没有在干净目录重新编译整个 Mathlib。
 
 ~~~lean
 import research.translation.CStatementAudit
@@ -28,8 +28,10 @@ open Orchard.RealRows.TheoremC
 #check branch_goal
 #check incidence
 #check conic_goal
-#check conditional_two
-#print axioms conditional_two
+#check grid_goal
+#check conditional_one
+#print axioms grid_goal
+#print axioms conditional_one
 #print axioms Support.lattice
 ~~~
 
@@ -67,24 +69,22 @@ $$
 | [CPrune](CPrune.lean) | small、Interior.reduce、clean_loss、short_cost、scale 计入曲线分类、重叠、全组删除、短带、端列和整数幂。对同一覆盖对不重复乘中心数 |
 | [VerticalSteps](VerticalSteps.lean) | 在同一坐标图中给定每点一个正步长，邻列共线推出归一化向量的带符号关系 |
 | [VectorGap](VectorGap.lean) | 利用 exists_chart 同时避开向量及两向量和差的零点，转为互异正实标签。label_gap 将原点集上的恰三点组送进加法引理，保持漏配上界 |
-| [TheoremC](TheoremC.lean) | coordinate、trimmed、big_grid 和 conditional_C 串起上述结果，为带四个参数的底层接口。见下文的两参数入口 |
+| [TheoremC](TheoremC.lean) | coordinate、trimmed、big_grid 和 conditional_C 串起上述结果，为带四个参数的底层接口。见下文的单参数入口 |
 
 **有限加法证明的区别。** Lean 直接保留最大值 $v$，用 $5x<2v$、$5x>3v$ 分段。清除漏配过多的行后，将对角线也计入每行的损失。取低段中最大的 $\lfloor |H|/2\rfloor$ 个标签组成上段差值集，用该集的秩和统一限制高段实际匹配容量。最小高段点对应的差恰等于当前标签时另加一个名额。这个证明不依赖旧文中的弱极限分析。
 
-## 3. 当前的两项证明义务
+## 3. 当前唯一的证明义务
 
-[Conditional_two 的声明](CConic.lean)在命名空间 Orchard.RealRows.TheoremC 下。依赖关系可在新 Lean 进程独立检查。
+[单参数入口](GExclude.lean) 直接将 grid_goal 传给上一阶段的 conditional_two。在命名空间 Orchard.RealRows.TheoremC 下可独立检查以下类型。
 
 ~~~lean
 example : IncidenceGoal := incidence
 example : ConicGoal := conic_goal
-example : PencilGoal → GridGoal → Statement := conditional_two
+example : GridGoal := grid_goal
+example : PencilGoal → Statement := conditional_one
 ~~~
 
-两个目标的具体量词见 [EventuallyOn](TheoremC.lean)。它们使用原始点集的排列见证和缺陷预算，并且只须在不存在半数三次支撑的反设下成立。两个输入都是普通命题，不能通过只看公理列表判断它们是否已经消除。
-
-1. **PencilGoal** 从几乎满配且已同步的系统得到跨束重叠证书或一个全局竖直模型。尚需从真实三角室推出方向连续、用固定点控制非并发与小线束、在同束内统一邻点，再构造跨束交点图或全局步长。Overlap 要求给出由一行一列的邻居得到的实际格点表示。仅有一张大二分图无法自动给出射影换图。
-2. **GridGoal** 排除实际可逆射影换图下，$K^{5000}\le n^{2502}$ 的格框内出现 $M^{10000}\ge n^{9745}$ 个原点。非线性格点界已在指定坐标图里证明，仍需接入换图后的支撑分类、覆盖角块及直线远近分离。这里允许格框略大、点数略少以吸收原稿隐常数。原稿本身的严格幂节省仍须在新窗口下复核。
+[原始定义](TheoremC.lean) 中的 EventuallyOn 要求对充分大、满足原缺陷预算及排列输入且没有半数三次支撑的点集成立。PencilGoal 对每个已协调且漏配满足 $200000\,u(T)\le n^2$ 的线性三元关系 $T$，要求给出 Overlap，或在规定的漏配预算内保留一个具有 Vertical 模型的子关系。GridGoal 排除 BigGrid，因而也通过 big_grid 排除 Overlap。两个定义均保持原样。局部线束引理没有作为额外参数传给主入口。
 
 **损失接口。** 计数单位为原始有序点对。trimmed 给 $200000\,u(T)\le n^2$，其中 $u$ 计漏配。PencilGoal 的竖直分支要满足 $100000\,u(U)\le100000\,u(T)+n^2$。这给 $50000\,u(U)\le 3n^2/4$，与 vector_gap 矛盾。主入口没有把待证的图形排除或全局步长唯一性写进最终结论的定义。
 
@@ -128,7 +128,7 @@ $$
 - [CChordEdges](CChordEdges.lean) 记 $T$ 为去掉基点的二次支撑，$L$ 为最长线点数，$I$ 为窗口图边数。两个不同的源窗口至多有 $2L$ 个共同目标窗口，两种方向各对应一条直线。二次平均给 $I^2\le |T|^3(2L+1)$。
 - [CConic](CConic.lean) 用内部点对得到足够多的外部中心。若原支撑超过 $n/4$，外部漏配预算给 $n|T|\le8I$，最长线预算给 $1000(2L+1)\le n$，与前一上界矛盾。
 
-## 6. 网格排除的已证中间结果
+## 6. 已完成的网格排除
 
 [Graph.cells](CCells.lean) 对任意有限实数切值集 $D_0$ 同时切分横纵坐标，使用弱不等号固定边界归属。合格曲线上的任意有限点集至多占 $75+24|D_0|$ 个格块。该估计复用了第 4 节的截面根数与排序。
 
@@ -142,17 +142,30 @@ $$
 $$
 |A|^3\le257259456\,K^2.
 $$
-这解决指定坐标图中的非线性成分，不控制直线成分，也尚未证明换图后所有支撑都满足相应分类。
+### 从真实排列到有限斜率区间
 
-## 7. 验收边界与后续工作量
+1. [GOrder](GOrder.lean) 从 IsBase 的真实三角室证明相邻方向的四因子符号，再用 Valid、Traced 和三点线的完整成员关系，得到整条带与外点不交替。比较对象包括原排列中的所有其他点。固定中心 $p$ 后，在斜率有定义的方向上，循环次序的符号因子为 $(\det(g)\,c(p))^3$，其中 $c$ 是换图分母。符号可整体反转，四方向的分离关系保持。这里不声称度量角度保持。
+2. [GTransform](GTransform.lean) 用伴随矩阵把支撑方程改写到新图，验证其非零，允许降次。每个支撑分解为至多三个直线或合格非线性成分。
+3. [GPartition](GPartition.lean) 给有限条带族 $F$ 构造单调的整数编号，值在 $0,\ldots,2|F|$ 中。任意同编号的两个方向对每条带的归属相同。这给出可复用的不交区间分解。
+4. 主估计直接用 [GBins](GBins.lean) 的等宽分箱。交换坐标得到两张斜率绝对值至多一的方向图。每图用 $\lfloor B(s+1)\rfloor$ 编号，至多 $2B+1$ 箱。同一条带至多有两个同时含内外点的箱，每种进出次序至多一个。每箱至少四点时称为拥挤。若条带删去集合 $E$ 后每箱至多三点，则它在所有拥挤箱内合计至多 $4|E|+6$ 点。这个估计不要求不同条带不交，也不需要对角度积分。
 
-以下估计按需要独立构建的引理组划分，不是完成日期。
+### 远近分离与总预算
 
-| 剩余项 | 预估工作量 | 可以单独验收的里程碑 |
-| --- | --- | --- |
-| PencilGoal | 最大，约 6–9 组 | 相邻性、轴上射影变换、固定点图、并发化、等差段、重叠提取、单束步长及损失 |
-| GridGoal | 大，约 4–5 组 | 支撑换图及分解、方向分块、近远直线、参数合并 |
+下文用 $H$ 表示行列式容差，与 BigGrid 中的格点数下界 $M$ 区分。
 
-格框窗口调整后的指数复算仅作后续形式化提示。用 $K\le n^{0.5004}$ 和 $M\ge n^{0.9745}$，便宜中心代价至多 $90n^{0.5256}$。原候选格点估计的三项指数为 $0.92592,0.90072,0.80064$，均小于 $0.9745$。Overlap 所需的子图规模下界留有从 $0.9746$ 到 $0.9745$ 的吸收空间。这些比较不证明格点引理或线束引理。
+- [GNear](GNear.lean) 将存在非零整数向量 $v$ 满足 $\|v\|_\infty\le L$、$|\det(x-p,v)|\le H$ 的格点 $x$ 归为近点。固定向量和整数行列式值给出一条至多含 $K$ 个格点的直线，故总量至多 $(2L+1)^2(2H+1)K$。若 $K^2\le BH$，同箱远点对满足 $|\det(x-p,y-p)|\le H$。
+- [GLine](GLine.lean) 在同一直线上若有两个同箱远点，任何两个不同远点的位移都不能是短向量，否则由平行性及整数格距得到近点。沿主坐标分段，$K\le RL$ 时该线至多含 $R$ 个远点。因此超过 $R$ 点的直线每箱至多一点。非线性成分用上述格点界及 $257259456 K^2\le R^3$。每支撑删至多 $3R$ 点后每箱至多三点。
+- [GTotal](GTotal.lean) 对格点原像集 $U$ 及中心 $p\in U$，只对拥挤箱内的远点调用排列计费。令 $C_p$ 为该中心的代价，两个方向图合计给出
+$$
+|U|\le1+2\big[(12R+6)C_p+3(2B+1)+(2L+1)^2(2H+1)K\big].
+$$
+- [GExclude](GExclude.lean) 取 $q^{1000}\le n\le q^{1001}$，其中 $q\ge\max(2^{1000},257259456)$。BigGrid 和原缺陷预算给 $K\le q^{502}$、$|U|\ge q^{974}$、$D\le q^{1502}$，并存在 $C_p\le90q^{528}$ 的中心。取 $(L,H,B,R)=(q^{100},q^{94},q^{910},q^{402})$，得到 $|U|\le3313q^{930}<q^{974}$。这些幂次比较均由 Lean 验证。
 
-最终通过的条件是得到一个没有未决参数的 Statement 证明，并从干净源码导入该证明检查公理。当前入口没有这样的声明。
+## 7. 线束部分的已证结论与边界
+
+- [PTranslation](PTranslation.lean) 在给定 Upright 见证时，三轴平行且互异，中心和偏移中心横坐标同为 $a$，另两轴为 $b,c$。两次投影满足 $(c-a)(y'-y)=(c-b)(Y_u-Y_p)$。用前两列互异证明步长非零。由真实相邻性和额外一列排除相邻纵坐标间的所有有限原点。内列的步长绝对值因而等于同轴最近不同纵坐标的距离。
+- [PCommon](PCommon.lean) 中的 vertical 要求**先**固定一张图，再给每个保留三元组提供正反两个方向的 Upright 内列见证。步长函数只依赖点、原集合及这张图。图外未使用的点可单射补入。transport 证明保持旧轴无穷远方向且轴上有有限锚点时，轴坐标按非零比例仿射变化，比例可随轴改变。
+- [PCrossing](PCrossing.lean) 中 APcover 允许同族等差段重叠，两族可使用各自的坐标图。对避开两束心连线的公共点集 $U$，assign 为每点任选行列各一段。unique_site 证明不同点不能选到同一对，边数恰为 $|U|$。Crossing.common 用两束心和任一条边的原点构造共同图，再由 [PSegments](PSegments.lean) 对每条边的邻居独立缩放两轴，得到真实 Lattice。
+- APcover.overlap 在两侧段数至多 $P$、$U$ 非空、段长至多 $K$、$K^{5000}\le n^{2502}$、$n^{9745}P^{60000}\le |U|^{40000}$ 时给出原定义 Overlap。crossing_limit 则在 EventuallyOn 的范围内对任何合格的正边数交叠图给出严格反向界。
+
+**仍未解决。** 局部证明不能把依赖三元组的坐标图直接当作公共图。仍需从 Coordinated 见证控制非并发情形和小线束，提取具有上述段数与长度界的两族覆盖并计入束心连线损失，或者在一个主线束中同时得到正反内列见证，证明舍弃的有序点对不超出第 3 节预算。上述任一局部引理都没有证明 PencilGoal。最终验收仍要求无未决参数的 Statement 证明。
