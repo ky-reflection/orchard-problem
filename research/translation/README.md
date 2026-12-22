@@ -1,6 +1,6 @@
 # 定量稳定性、缺陷谱与局部平移
 
-**本轮审计。** 先看 [论文定理与依赖清单](PAPER_MAP.md)。[固定次数投影稿](PROJECTION_FIXED.md) 与 [量子化复算](QUANTIZATION_AUDIT.md) 组成纸面主线。[平方根障碍](SQRT_BARRIER.md) 另列尝试突破临界指数的候选论证。新稿均待独立复核。
+**本轮审计。** 先看 [论文定理与依赖清单](PAPER_MAP.md)。[固定次数投影稿](PROJECTION_FIXED.md) 与 [量子化复算](QUANTIZATION_AUDIT.md) 组成纸面主线。[平方根障碍](SQRT_BARRIER.md) 的候选 C 已有[分步审计](C_AUDIT.md)、[几何证明](C_GEOMETRY.md)和[有限加法引理](C_ADDITIVE.md)。新稿尚未外部审稿。
 
 **研究主线。** [定量稳定性与量子化](QUANTIZATION.md) 的第 1 至 3 节已完成 [Lean 证明](QuantitativeStability.lean)，包括二次曲线配偶对计数、大三次支撑与加权删补界。[实变量投影估计](PROJECTION_BOUND.md) 为弱量子化和临界谱带提供一条不依赖一致 Mordell–Lang 的纸面证明。[单外点与第三段谱](OUTSIDE.md) 的极值推导仍待复审。
 
