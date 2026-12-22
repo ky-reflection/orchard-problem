@@ -242,6 +242,29 @@ THEOREMS = (
     "Wiring.strict_three_sectors",
     "RealRows.Run.Valid.sum_transverse",
     "RealRows.Run.Valid.sum_centered",
+    "maximum_from_875",
+    "upper_from_875",
+    "least_le_875",
+    "reverse_gap",
+    "RealRows.quote875_checks",
+    "RealRows.ArrangementRuns.reverse_price",
+    "RealRows.ArrangementRuns.account_at",
+    "RealRows.ArrangementRuns.population101",
+    "RealRows.ArrangementRuns.smooth101",
+    "RealRows.ArrangementRuns.reverse_bill",
+    "RealRows.ArrangementRuns.entry_bound",
+    "RealRows.Run.Valid.sum_clipped_one",
+    "RealRows.mutual_bound_open",
+    "angular_pivot_upper",
+    "angular_tail_upper",
+    "Violates.parity_bill",
+    "Small.short_17_42",
+    "Small.short_19_53",
+    "Small.short_21_66",
+    "Small.short_23_80",
+    "Small.degree_19_53",
+    "Wiring.ArcGrid.aligned_budget",
+    "Wiring.pencil_bound",
 )
 DEFINITIONS = ("Point", "Collinear", "IsLine", "lines", "pointsOn", "linesOfSize",
                "tripleLines", "triples", "formula", "attainable", "Upper", "Lower", "Maximum")
@@ -257,6 +280,7 @@ DEFINITIONS += ("Dual.flanked", "Dual.guarded", "Dual.pending", "Dual.sideDemand
 DEFINITIONS += ("Dual.PayingSide", "Dual.RimAt", "Dual.hotSide", "Dual.bankRate", "Dual.wideBank", "ProjectiveCubic.CubicArc", "Small.ArcSet", "Small.Blocking", "Wiring.Directed", "Wiring.Fan",)
 DEFINITIONS += ("RealRows.ArrangementRuns.Witnessed", "RealRows.Run.Traced", "RealRows.Run.OneSided", "RealRows.Interior", "RealRows.pairedOff", "Dual.hotRegular", "Dual.multiple", "Dual.rimRate", "ArcRange.check", "Wiring.Orbit.state",)
 DEFINITIONS += ("RealRows.CrossScore", "RealRows.Labelled",)
+DEFINITIONS += ("RealRows.Quote", "RealRows.Quote.Checks", "RealRows.quote875", "RealRows.ArrangementRuns.entry", "RealRows.ArrangementRuns.height", "RealRows.Run.Deep", "RealRows.clipTrim", "RealRows.Run.NoTwin", "RealRows.Reciprocal", "ArcRange.parityBill", "Wiring.Aligned", "Small.ShortAxis",)
 
 
 def dependencies(entry):
