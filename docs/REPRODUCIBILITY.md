@@ -23,7 +23,7 @@ For a first build, see the Mathlib cache setup below.
 
 ### Theorem C
 
-[Theorem C](../research/translation/PComplete.lean) belongs to OrchardSpectrum.
+[Theorem C](formalization/STABILITY.md) belongs to OrchardSpectrum. Its [Lean entry](../research/translation/PComplete.lean) has no extra premises.
 The dedicated verifier builds the [semantic audit](../research/translation/CSemantics.lean),
 then starts a new Lean process that imports it. It checks the fully explicit
 terms @pencil_goal, @theorem_C, @direct_C and @real_C against their stated

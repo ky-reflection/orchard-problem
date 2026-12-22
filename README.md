@@ -4,6 +4,8 @@ For a finite set of distinct real points, count the lines containing **exactly t
 
 ## Results and verification
 
+For the stability results, the defect $D$ counts the unordered pairs whose line contains a number of points other than three. The [proof map for Theorem C](docs/formalization/STABILITY.md) gives the precise projective conclusion and a short verification command.
+
 | Question | Scope | Start here |
 | --- | --- | --- |
 | When does the formula hold? | Lean theorem for every `n ≥ 875`. The least continuous threshold lies in `[20, 875]`. | [Proof](docs/formalization/REVERSE.md) · [Lean entry](Orchard.lean) |
@@ -205,11 +207,13 @@ At 19 points the formula gives 51. The [Lean witness of 52](Orchard/NineteenResu
 | Path | Role |
 | --- | --- |
 | [Orchard/](Orchard/) | Real geometry, cubic groups, incidence bounds and the unconditional maximum |
+| [research/translation.lean](research/translation.lean) | Public Lean entry for the OrchardSpectrum target, including Theorem C |
 | [research/translation/](research/translation/) | Local translations, stability, the second extremum and the defect spectrum |
 | [OrchardExtensions.lean](OrchardExtensions.lean) | Additional bounds, projective separation and the group action |
 | [docs/derivations.tex](docs/derivations.tex) | Mathematical working proof and exploratory reductions |
 | [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md) | Verification commands, replay scope, and build steps |
 | [docs/REPRODUCE.txt](docs/REPRODUCE.txt) | Historical research log with commands run from `research/` |
+| [scripts/verify_theorem_c.py](scripts/verify_theorem_c.py) | Theorem C, downstream statement checks and axiom audit |
 | [scripts/verify.py](scripts/verify.py) | Release verification script run from the repository root |
 | [research/triples/](research/triples/) | Conditional threshold 62, geometric derivations, Lean proofs and exact verification scripts |
 | [research/triples/verify.py](research/triples/verify.py) | Finite checks, table reconstruction and reverse allocations |
