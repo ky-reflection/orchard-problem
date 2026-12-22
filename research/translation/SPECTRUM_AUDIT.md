@@ -24,6 +24,8 @@
 
 ## 2. 一条直接的参数化几何归约
 
+下文保留原来的 $b^7$ 推导。[后续证明](QUANTIZATION.md) 在外部中心统计二次曲线上的有序配偶对，用 $n\ge10^7 b^2$ 得到同一权重结论，见 [Lean 证明](QuantitativeStability.lean)。
+
 以下是纸面推导，尚未加入 Lean。为了使依赖透明，取整数 $b\ge1$，假设
 $$
 D\le bn,\qquad n\ge 2\cdot10^8 b^7 .

@@ -1,4 +1,6 @@
-# 十点链上的共同平移
+# 定量稳定性、缺陷谱与局部平移
+
+**研究主线。** [定量稳定性与量子化](QUANTIZATION.md) 的第 1 至 3 节已完成 [Lean 证明](QuantitativeStability.lean)，包括二次曲线配偶对计数、大三次支撑与加权删补界。[实变量投影估计](PROJECTION_BOUND.md) 为弱量子化和临界谱带提供一条不依赖一致 Mordell–Lang 的纸面证明。[单外点与第三段谱](OUTSIDE.md) 的极值推导仍待复审。
 
 用 `lake build OrchardSpectrum` 复核 [非完整陪集第二极值、两段缺陷谱和纯删除极值](SECOND.md)。[Lean 入口与定理索引](SPECTRUM_LEAN.md) 列出适用范围和实构型的构造。更一般的 [缺陷谱和外点构造](SPECTRUM.md) 及 [参数化归约](SPECTRUM_AUDIT.md) 仍有纸面部分。
 
