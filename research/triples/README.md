@@ -69,6 +69,15 @@ The single-cover argument derives the existing tail input from
 price-eight pivot counts, classifications and local payments.
 Those counts and payments still need a real geometric derivation.
 
+## Alternative comparison from 75
+
+[Two local prices](orchard-two-prices.md) gives a conditional argument
+using a common weighted incidence bound. It checks sizes 75–113 with
+integer and rational arithmetic and treats every size from 114 by
+two analytic endpoint comparisons. The [main check](orchard_two_prices.py)
+and [independent audit](audit_orchard_two_prices.py) are separate from
+the Lean development below.
+
 ## Separate regional results
 
 The real Lean proof now supplies [the angular tests](../../docs/formalization/SMOOTH.md#additional-angular-ranges)
