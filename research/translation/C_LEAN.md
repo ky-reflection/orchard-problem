@@ -4,6 +4,8 @@
 
 [精确目标](TheoremCTail.lean) · [弦切表述](CStatementAudit.lean) · [实数幂与有限子群表述](CSemantics.lean) · [底层组合](TheoremC.lean) · [验证脚本](../../scripts/verify_theorem_c.py)
 
+[规范稳定性加强版](CANONICAL.md)进一步给出母陪集唯一性和双向编辑距离估计，保留以下原始声明。
+
 ## 如何复核
 
 在仓库根目录使用锁定的 Lean 和 Mathlib 依赖运行
@@ -16,9 +18,9 @@ python -B scripts/audit_formalization.py
 
 第二条命令单独构建 C 的依赖树，检查本仓库源码闭包，再启动新的 Lean 进程打印目标、检查无参数入口及中间归约的类型、查询关键声明的公理依赖。脚本会拒绝缺失的报告或白名单外的公理。普通命题参数不会出现在公理列表中，因此脚本用 @theorem_C 等显式项核对类型，防止未提供的隐式前提被自动补入。脚本还在导入模块之外重新写出实数版的完整目标，让 Lean 直接检查 @real_C。
 
-**本轮实测。** 以 3eeac7c 为起点，主工作区的 OrchardSpectrum 构建通过。另建无本仓库构建产物的源码目录，复用锁定的外部包及 Mathlib 缓存，从头构建 C 入口。两边的 370 个本地依赖源码逐字节一致。两边独立导入检查均通过 149 项声明，公理依赖只见 propext、Classical.choice、Quot.sound。大指数触发 Lean 的常量求值阈值警告，幂次关系仍由内核检查。没有在干净目录重新编译整个 Mathlib。
+**原定理 C 的历史验证记录。** 以 3eeac7c 为起点，主工作区的 OrchardSpectrum 构建通过。另建无本仓库构建产物的源码目录，复用锁定的外部包及 Mathlib 缓存，从头构建 C 入口。两边的 370 个本地依赖源码逐字节一致。两边独立导入检查均通过 149 项声明，公理依赖只见 propext、Classical.choice、Quot.sound。大指数触发 Lean 的常量求值阈值警告，幂次关系仍由内核检查。没有在干净目录重新编译整个 Mathlib。
 
-**额外内核重验。** [重验工具](../../scripts/replay_theorem_c.lean) 使用同一工具链的 Lean.Replay。它读取 C 依赖树的本地模块数据，只将外部依赖导入初始环境，再重放本地声明。370 个模块给出 9531 个常量，剔除编译器产生的 7 个 _unsafe_rec 和 1 个 ctorIdx._impl 后，9523 个常量进入重验。重验后检查 pencil_goal、theorem_C、direct_C、real_C 均存在且为定理。此项检查复用 Lean 内核。在 Windows 上另行尝试的多模块 leanchecker 进程异常退出，不计为通过的检查。
+**原定理 C 的历史内核重验。** [重验工具](../../scripts/replay_theorem_c.lean) 使用同一工具链的 Lean.Replay。它读取 C 依赖树的本地模块数据，只将外部依赖导入初始环境，再重放本地声明。370 个模块给出 9531 个常量，剔除编译器产生的 7 个 _unsafe_rec 和 1 个 ctorIdx._impl 后，9523 个常量进入重验。重验后检查 pencil_goal、theorem_C、direct_C、real_C 均存在且为定理。此项检查复用 Lean 内核。在 Windows 上另行尝试的多模块 leanchecker 进程异常退出，不计为通过的检查。
 
 ~~~sh
 lake env lean --run scripts/replay_theorem_c.lean

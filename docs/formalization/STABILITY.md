@@ -35,6 +35,64 @@ has a different range and a uniqueness conclusion. The [875 threshold](REVERSE.m
 concerns the exact maximum. The [drafts on quantization](../../research/translation/PAPER_MAP.md)
 include further claims whose proof status is tracked separately.
 
+## Canonical quantitative stability
+
+[Canonical theorem](../../research/translation/CanonicalStability.lean) · [Real statement](../../research/translation/CanonicalSemantics.lean) · [Chinese proof guide](../../research/translation/CANONICAL.md)
+
+In the same range as Theorem C, **exactly one normalized projective point
+set** $H$ is a complete coset within the stated radius. Uniqueness ranges
+over all curves and choices of origin. Different presentations of the
+same set count once.
+
+For every finite $S$ and every complete coset $K$, including sets outside
+that radius, the [reverse bound](../../research/translation/EditDefect.lean)
+is
+
+$$
+D(S)\le n+2n|S\triangle K|.
+$$
+
+Let $\delta(S)$ be the minimum number of edits to a complete coset, with
+one edit adding or removing one projective point. For sufficiently large
+$n$ and $D\le n^{1.5001}$, the minimum is attained uniquely by $H$ and
+
+$$
+\delta(S)\le1254\max(1,\lceil D/n\rceil),\qquad
+\frac{1+D/n}{2}\le 1+\delta(S)\le1255(1+D/n).
+$$
+
+The additive unit accommodates a complete coset's own defect. The upper
+bound on the number of edits retains the original constant.
+
+### Why the parent is unique
+
+Put $b=\max(1,\lceil D/n\rceil)$ and $R=1254b$. With $r$ missing points
+and $e$ exterior originals, a set within radius $R$ satisfies
+$r+2e+2\le2(R+1)$. The [exact bridge](../../research/translation/CanonicalModel.lean)
+identifies these counts with the existing weighted model, including holes
+at infinity. The size bound $30000b\le n$ gives $10(R+1)+10\le n$.
+This is sufficient for the older [Model.unique](../../research/translation/QuantitativeStability.lean)
+lemma. The stronger quadratic size assumption on the older existence
+theorem is never invoked. In fact every distinct complete coset $K$
+satisfies $n<10|S\triangle K|+20$.
+
+### Why the reverse estimate holds at every size
+
+Write $A=S\cap K$ in the shared projective coordinates, with $a=|A|$,
+$r=|K\setminus A|$ and $e=n-a$. At most $ar$ ordered pairs fail to
+complete within $A$, by the [complementary missing-pair identity](../../Orchard/SmallHoles.lean).
+The [tangent count](../../Orchard/SmoothCount.lean) and exact real triple
+count give $2D(A)\le2a+ar$. Adding a point to $m$ originals costs at most
+$2m$ in defect. The new pairs cost $m$, and any destroyed triple lines
+through the new point use disjoint groups of three old points.
+Summing before rounding up to the final size gives
+
+$$
+2D(S)+2e(e+2)\le2n+ar+4ne.
+$$
+
+This implies the reverse bound without a size or defect hypothesis.
+
 ## How to check the statement
 
 Run the [dedicated verifier](../../scripts/verify_theorem_c.py) from the repository root
@@ -48,14 +106,20 @@ It starts a fresh Lean process and also checks a separately written consumer
 statement. The following checks can be used in a downstream Lean file.
 
 ~~~lean
-import research.translation.CSemantics
+import research.translation.CanonicalSemantics
 open Orchard.RealRows.TheoremC
 
 example : Statement := @theorem_C
 example : Statement ↔ Direct := @statement_iff_direct
 example : Statement ↔ RealStatement := @statement_iff_real
 example : RealStatement := @real_C
+example : StatementPlus := @theorem_C_plus
+example : StatementPlus ↔ RealStatementPlus := @statement_plus_iff_real
+example : RealStatementPlus := @real_C_plus
 #print RealStatement
+#print RealStatementPlus
+#check @canonical_distance
+#print axioms real_C_plus
 #print axioms theorem_C
 #print axioms real_C
 ~~~

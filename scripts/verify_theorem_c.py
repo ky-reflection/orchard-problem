@@ -1,11 +1,11 @@
-"""Build Theorem C and check unconditional entry points in a fresh Lean process."""
+"""Build Theorem C and its canonical strengthening, then check their entry points in a fresh Lean process."""
 import re
 import subprocess
 import sys
 
 from audit_formalization import ALLOWED, ROOT, TRIPLES, check, code
 
-ENTRY = "research.translation.CSemantics"
+ENTRY = "research.translation.CanonicalSemantics"
 NS = "Orchard.RealRows.TheoremC."
 NAMES = [
     "Orchard.Additive.obstruction",
@@ -17,6 +17,9 @@ NAMES = [
     "Orchard.ProjectiveCubic.medial",
     "Orchard.ProjectiveCubic.completion",
     "Orchard.CompletionClosed.recenter",
+    "Orchard.CompletionClosed.complementary", "Orchard.card_missingPairs_identity",
+    "Orchard.GroupModel.count", "Orchard.triples_insert", "Orchard.card_partners",
+    "Orchard.RealRows.Quantization.Model.unique",
 ] + [NS + name for name in (
     "statement_iff_direct", "defect_exact", "parent_iff", "ceiling",
     "size", "input", "recover", "short_cost", "Interior.reduce", "clean_loss",
@@ -55,6 +58,15 @@ NAMES = [
     "Pencil.resolve", "Pencil.finish", "Pencil.window", "Pencil.long_enough",
     "Pencil.d_bound", "Pencil.limits", "Pencil.expenses", "pencil_goal", "theorem_C",
     "direct_C", "real_exponent", "real_ceiling", "translate", "statement_iff_real", "real_C",
+    "edits_eq", "retained_image", "outside_count", "retained_smooth", "retained_labels",
+    "intersection_count", "hole_count", "weight_identity", "model_weight", "model_nonempty_iff",
+    "model_iff", "parent_model",
+    "unique_in_ball", "canonical_size", "pair_balance", "subset_defect", "retained_defect",
+    "insertion_cost", "extension_cost", "weighted_edit_bound", "edit_bound",
+    "canonical", "statement_iff_plus", "theorem_C_plus", "NearParent.separation",
+    "NearParent.nearest", "NearParent.distance", "NearParent.is_unique_nearest",
+    "parent_iff_real", "real_parent_normal", "exact_lines", "raw_defect", "real_edit_bound",
+    "statement_plus_iff_real", "real_C_plus", "NearParent.ratio", "canonical_distance",
 )]
 
 
@@ -76,6 +88,55 @@ example :
         (S.image Homogeneous.lift \ B.image Pt.rep).card +
           (B.image Pt.rep \ S.image Homogeneous.lift).card ≤
           1254 * max 1 ⌈(D : ℝ) / S.card⌉₊ := @real_C
+
+-- These consumer definitions use no TheoremC predicates or distances.
+noncomputable section
+def AuditParent (K : Finset Homogeneous) : Prop :=
+  ∃ (C : Curve) (B : Finset (Pt C)), B.Nonempty ∧
+    (∃ o : Pt C, letI := asGroup o (medial C)
+      ∃ (H : AddSubgroup (Pt C)) (_ : Fintype H) (a : Pt C),
+        B = Finset.univ.image (fun h : H => (h : Pt C) + a)) ∧
+    (∀ p ∈ B, ∀ q ∈ B, star p q ∈ B) ∧ K = B.image Pt.rep
+
+def auditEdits (S : Finset (ℝ × ℝ)) (H : Finset Homogeneous) :=
+  (S.image Homogeneous.lift \ H).card + (H \ S.image Homogeneous.lift).card
+
+example : ∀ (S : Finset (ℝ × ℝ)) (l : Set (ℝ × ℝ)),
+    l ∈ linesOfSize S 3 ↔ IsLine l ∧ (S.filter (· ∈ l)).card = 3 := @exact_lines
+
+example : ∀ S : Finset (ℝ × ℝ),
+    let t := (linesOfSize S 3).card
+    3*t ≤ S.card.choose 2 ∧ S.card.choose 2 - 3*t = defects S ∧
+      (S.offDiag.filter fun xy => (S.filter fun z => Collinear xy.1 xy.2 z).card ≠ 3).card =
+        2*(S.card.choose 2 - 3*t) := @raw_defect
+
+-- The reverse estimate has no threshold and no range or radius hypothesis.
+example : ∀ {H : Finset Homogeneous} (S : Finset (ℝ × ℝ)), AuditParent H →
+    S.card.choose 2 - 3 * (linesOfSize S 3).card ≤
+      S.card + 2*S.card*auditEdits S H := @real_edit_bound
+
+-- The unique object is H. Curve, origin, subgroup and translate are existential.
+example : ∃ N : ℕ, ∀ S : Finset (ℝ × ℝ), N ≤ S.card →
+    let D := S.card.choose 2 - 3 * (linesOfSize S 3).card
+    (D : ℝ) ≤ (S.card : ℝ) ^ (1.5001 : ℝ) →
+    (∃! H : Finset Homogeneous, AuditParent H ∧
+      auditEdits S H ≤ 1254 * max 1 ⌈(D : ℝ) / S.card⌉₊) ∧
+    ∀ K : Finset Homogeneous, AuditParent K →
+      D ≤ S.card + 2*S.card*auditEdits S K := @real_C_plus
+
+def auditDistance (S : Finset (ℝ × ℝ)) : ℕ :=
+  sInf {d : ℕ | ∃ H, AuditParent H ∧ auditEdits S H = d}
+
+example : ∃ N : ℕ, ∀ S : Finset (ℝ × ℝ), N ≤ S.card →
+    let D := S.card.choose 2 - 3 * (linesOfSize S 3).card
+    (D : ℝ) ≤ (S.card : ℝ) ^ (1.5001 : ℝ) →
+    (∃! H, AuditParent H ∧ auditEdits S H = auditDistance S) ∧
+    auditDistance S ≤ 1254 * max 1 ⌈(D : ℝ) / S.card⌉₊ ∧
+    (1 + (D : ℝ) / S.card) / 2 ≤ 1 + (auditDistance S : ℝ) ∧
+    1 + (auditDistance S : ℝ) ≤ 1255 * (1 + (D : ℝ) / S.card) := by
+  simpa only [editDistance, auditDistance, edits_eq, parent_iff_real,
+    RealParent, Translate, AuditParent, auditEdits] using @canonical_distance
+end
 """
 
 
@@ -111,6 +172,14 @@ def main():
                 "#print Orchard.ProjectiveCubic.Triple", "#print Orchard.CompletionClosed",
                 "#print budget", "#print InRange", "#print Parent", "#print Conclusion",
                 "#print Statement", "#print Direct", "#print Translate", "#print RealStatement",
+                "#print Orchard.defectPairs", "#print Orchard.RealRows.Quantization.Model",
+                "#print retained", "#print edits", "#print NearParent", "#print editDistance",
+                "#print StatementPlus", "#print RealParent", "#print RealStatementPlus",
+                "example : StatementPlus := @theorem_C_plus",
+                "example : RealStatementPlus := @real_C_plus",
+                "example : Statement ↔ StatementPlus := @statement_iff_plus",
+                "example : StatementPlus ↔ RealStatementPlus := @statement_plus_iff_real",
+                "#check @theorem_C_plus", "#check @real_C_plus", "#check @canonical_distance",
                 "example : PencilGoal := @pencil_goal",
                 "example : Statement := @theorem_C",
                 "example : Direct := @direct_C",
@@ -147,7 +216,7 @@ def main():
     for name, axioms in reports:
         used = {s.strip() for s in axioms.split(",") if s.strip()}
         check(used <= ALLOWED, name, used)
-    print("PASS", len(reports), "declarations. Theorem C has no remaining premises.")
+    print("PASS", len(reports), "declarations. Theorem C and canonical stability have no remaining premises.")
 
 
 if __name__ == "__main__":

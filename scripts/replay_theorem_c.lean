@@ -2,7 +2,7 @@ import Lean.Replay
 import Lean.CoreM
 
 /-!
-Optional second pass for Theorem C. Read local module data without
+Optional second pass for Theorem C and canonical stability. Read local module data without
 importing the project into the base kernel environment. Replay over the
 union of external imports. The checker is the toolchain's Lean kernel.
 Run after building the semantic audit, with
@@ -15,7 +15,7 @@ def localModule (n : Name) : Bool :=
 
 def main : IO Unit := do
   initSearchPath (← findSysroot)
-  let mut pending := [`research.translation.CSemantics]
+  let mut pending := [`research.translation.CanonicalSemantics]
   let mut visited : NameSet := {}
   let mut deps : NameSet := {}
   let mut constants : Std.HashMap Name ConstantInfo := {}
@@ -54,6 +54,8 @@ def main : IO Unit := do
     if kernel.find? n |>.isSome then throw (IO.userError s!"Duplicate base declaration {n}")
   kernel ← kernel.replay constants
   for n in [`Orchard.RealRows.TheoremC.pencil_goal, `Orchard.RealRows.TheoremC.theorem_C,
-            `Orchard.RealRows.TheoremC.direct_C, `Orchard.RealRows.TheoremC.real_C] do
+            `Orchard.RealRows.TheoremC.direct_C, `Orchard.RealRows.TheoremC.real_C,
+            `Orchard.RealRows.TheoremC.theorem_C_plus, `Orchard.RealRows.TheoremC.real_C_plus,
+            `Orchard.RealRows.TheoremC.real_edit_bound, `Orchard.RealRows.TheoremC.canonical_distance] do
     let some (.thmInfo _) := kernel.find? n | throw (IO.userError s!"Missing theorem {n}")
     IO.println s!"Replayed {n}"

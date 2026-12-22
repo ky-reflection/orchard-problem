@@ -2,6 +2,7 @@
 
 | 阅读目标 | 入口 |
 | --- | --- |
+| 复核母陪集唯一性、最近距离和反向缺陷界 | [规范稳定性](CANONICAL.md) · [实数形式](CanonicalSemantics.lean) |
 | 复核超线性稳定性定理 C | [英文导读](../../docs/formalization/STABILITY.md) · [中文依赖图](C_LEAN.md) · [实数形式](CSemantics.lean) |
 | 查看低缺陷分类、第二极值和纯删除结果 | [已验证定理索引](SPECTRUM_LEAN.md) · [Lean 入口](SpectrumResults.lean) |
 | 区分已验证和待审查的量子化结论 | [研究清单](PAPER_MAP.md) |

@@ -9,7 +9,7 @@ For the stability results, the defect $D$ counts the unordered pairs whose line 
 | Question | Scope | Start here |
 | --- | --- | --- |
 | When does the formula hold? | Lean theorem for every `n ≥ 875`. The least continuous threshold lies in `[20, 875]`. | [Proof](docs/formalization/REVERSE.md) · [Lean entry](Orchard.lean) |
-| How far does quantitative stability extend? | For every sufficiently large real point set with $D\le n^{1.5001}$, a complete projective coset differs in at most $1254\max(1,\lceil D/n\rceil)$ points. | [Lean theorem](research/translation/PComplete.lean) · [Real exponent and subgroup](research/translation/CSemantics.lean) · [Verification (中文)](research/translation/C_LEAN.md) |
+| How far does quantitative stability extend? | For every sufficiently large real point set with $D\le n^{1.5001}$, a unique complete projective coset lies within $1254\max(1,\lceil D/n\rceil)$ edits. | [Theorem C](research/translation/PComplete.lean) · [Uniqueness and two-sided bounds](research/translation/CanonicalSemantics.lean) · [Verification (中文)](research/translation/CANONICAL.md) |
 | Which configurations have small defect? | Lean classification for `D ≤ n` from 1,800 points and exact spectrum for `2D ≤ 3n` from 50,000 points. | [Theorem index (中文)](research/translation/SPECTRUM_LEAN.md) · [Lean statements](research/translation/SpectrumResults.lean) |
 | What is the maximum outside complete cosets? | Lean upper bound, attainment and equality cases for `n ≥ 50000`. Pure deletions have a separate theorem. | [Second extremum](research/translation/SecondExamples.lean) · [Multiple deletions](research/translation/DeletionMaximum.lean) |
 | What happens at smaller sizes? | Conditional calculations at 60 and from 62, plus individual small-case proofs and searches. | [Geometric assumptions](research/triples/README.md) · [Small cases](docs/formalization/SMALL_CASES.md) |
@@ -27,7 +27,11 @@ The [reproduction guide](docs/REPRODUCIBILITY.md) covers dependency setup, the i
 
 ## Defect spectrum and stability
 
-For a set of size $n$ with $T$ exact triples, put $D=\binom n2-3T$. A complete configuration is a finite coset in the smooth real point group of a cubic, closed under third intersection. For $n\ge 50000$, the largest $T$ among configurations that are not complete is
+For a set of size $n$ with $T$ exact triples, put $D=\binom n2-3T$. A complete configuration is a finite coset in the smooth real point group of a cubic, closed under third intersection.
+
+In the [stability range](docs/formalization/STABILITY.md#canonical-quantitative-stability), the complete coset within the edit bound is also the unique nearest one. The reverse estimate $D\le n+2n\delta$ holds at every size for the edit count $\delta$ to any complete coset.
+
+For $n\ge 50000$, the largest $T$ among configurations that are not complete is
 
 $$
 M_{\rm nc}(n)=\frac{n^2-4n+1+2\gcd(n+1,3)+3\gcd(n+1,4)}{6}.
