@@ -1,4 +1,4 @@
-# 低缺陷谱与纯删除极值的 Lean 证明
+# 定量稳定性、低缺陷谱与纯删除极值的 Lean 证明
 
 从仓库根目录运行 `lake build OrchardSpectrum`。该目标由 [lakefile.toml](../../lakefile.toml) 单独注册，默认的 `Orchard` 目标保持原样。构建入口为 [research/translation.lean](../translation.lean)。下游 Lean 文件可用
 
@@ -11,7 +11,31 @@ open Orchard.RealRows.Second
 #check unique_hole
 #check deletion_maximum
 #print axioms defect_spectrum
+
+open Orchard.RealRows.Quantization
+#check real_conic_product
+#check conic_bound
+#check quadratic_support
+#print Model
+#check quantitative_stability
+#print axioms quantitative_stability
 ~~~
+
+## 定量稳定性
+
+[QuantitativeStability](QuantitativeStability.lean) 的命名空间是 `Orchard.RealRows.Quantization`。设 $S$ 为任意实平面有限点集，$n=|S|$，整数 $b\ge1$。若 $D\le bn$ 且 $n\ge10^7b^2$，则存在唯一的标准化射影点集 $B$，它是某条无直线分量实三次曲线光滑群中的完整封闭陪集，且
+$$
+|B\setminus S|+2|S\setminus B|+2\le 2b.
+$$
+代码以 $A$ 表示该曲线上全部光滑原点的标签，空位数用 $|B\setminus A|$，外点数用 $n-|A\cap B|$。唯一性针对母点集，允许使用不同方程与群原点。
+
+| 模块 | 结论 |
+| --- | --- |
+| [ConicPairs](ConicPairs.lean) | 记 $q$ 为二次曲线上的原点数，仅由排列前提即可推出 $q(n-2q+1)\le90D$。 |
+| [QuadraticSupport](QuadraticSupport.lean) | 在上述规模和缺陷假设下，$q\le180b$，存在至多漏掉 $200b$ 个原点的光滑三次支撑。 |
+| [QuantitativeStability](QuantitativeStability.lean) | 有限标签的平移损失恢复闭陪集，再由真实外点代价得到加权误差界，并证明唯一性。 |
+
+[研究稿](QUANTIZATION.md) 第 4 节以后的外点并发界、双侧谱带、取整及临界尺度构造尚未形式化。
 
 ## 对实平面点集的结论
 
@@ -66,4 +90,4 @@ $$
 $$
 \frac{n^2-(r+3)n+r^2+2\gcd(3,N)+3ru}{6}.
 $$
-其中 `deletion_upper` 无需规模条件，`deletion_attain` 给出未作除法的取等式。这里 $u\mid N$。含外点的构型、一般 $D\le bn$ 的参数化归约与更高谱段仍见 [研究稿](SPECTRUM.md)，本目标未涵盖这些命题。
+其中 `deletion_upper` 无需规模条件，`deletion_attain` 给出未作除法的取等式。这里 $u\mid N$。外点构型的精确极值与更高谱段仍见 [研究稿](SPECTRUM.md)，本目标未涵盖这些命题。
