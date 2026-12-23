@@ -17,6 +17,12 @@ $$
 n<10d(S,K)+20.
 $$
 
+**精确分离与恢复半径。** [SharpRecovery](SharpRecovery.lean) 进一步证明，对任意 $n\ge27$ 的观测集，只要 $3d(S,H)\le n$，其他完整陪集 $K$ 都满足 $2d(S,K)+d(S,H)\ge n$。于是严格小于 $n/3$ 的恢复半径内至多有一个模型，规范稳定性范围内竞争者距离至少为 $n/2-627b$。
+
+[HalfOverlap](HalfOverlap.lean) 只使用两模型在观测集中共同保留的仿射点。在两个非对称预算 $d_1+2d_2<n$ 和 $2d_1+d_2<n$ 下，共同保留点超过 $n/3$，故至少十个且在每个模型中占严格多数。十个点确定三次方程至比例。对任意模型点 $z$，对合 $x\mapsto z*x$ 将某个共同点送到共同点。两者的补全在两个模型中相同，切线重合时也成立。由此得到双向包含，无需先统一群原点。
+
+[Nested.sharp_examples](NestedCosets.lean) 在真实曲线 $y^2=x^3-x$ 上给出任意大规模的两个仿射嵌套陪集，大小为 $m$ 和 $2m$，其中 $m=6k+2$。观测大陪集本身时竞争距离恰为 $n/2$。观测小陪集加一半差集时到两个模型的距离均为 $n/3$，说明严格不等号不可去掉。后一个例子用于任意观测集，未要求低缺陷。
+
 **反向界。** 对任意有限集 $S$ 和任意完整陪集 $K$，均有
 $$
 D(S)\le n+2n\,d(S,K).
@@ -96,7 +102,7 @@ python -B scripts/audit_formalization.py
 ~~~
 
 ~~~lean
-import research.translation.CanonicalSemantics
+import research.translation.NestedCosets
 open Orchard.RealRows.TheoremC
 example : Statement ↔ StatementPlus := @statement_iff_plus
 example : StatementPlus ↔ RealStatementPlus := @statement_plus_iff_real
@@ -111,7 +117,7 @@ example : RealStatementPlus := @real_C_plus
 
 [独立入口](../../scripts/verify_theorem_c.py) 在新进程重写原始点对计数、恰三点线、子群平移、编辑费用和下确界。raw_defect 同时核对自然数减法与有序缺陷点对数。real_exponent 和 real_ceiling 把自然数幂与预算转换到实数版本。statement_iff_plus 与 statement_plus_iff_real 均逐方向归约，不通过把两个已证命题直接拼成等价来完成审计。重验脚本使用 Lean 自身内核。
 
-### 本轮验收记录
+### 4.5 阶段验收记录
 
 基于 df5848c，主工作区构建 Orchard、OrchardSpectrum 和 OrchardExtensions 通过。另建独立源码目录，只复用锁定的外部包与 Mathlib 缓存，先重建原定理 C，再构建规范稳定性入口。两边 374 个本地 Lean 依赖文件逐字节一致。两个新 Lean 进程的声明与公理报告一致，192 项声明的公理均在 propext、Classical.choice、Quot.sound 白名单内。大指数触发求值阈值警告，未取消内核检查。
 

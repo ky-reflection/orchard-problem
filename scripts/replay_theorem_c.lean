@@ -15,7 +15,7 @@ def localModule (n : Name) : Bool :=
 
 def main : IO Unit := do
   initSearchPath (← findSysroot)
-  let mut pending := [`research.translation.CanonicalSemantics]
+  let mut pending := [`research.translation.NestedCosets]
   let mut visited : NameSet := {}
   let mut deps : NameSet := {}
   let mut constants : Std.HashMap Name ConstantInfo := {}
@@ -56,6 +56,8 @@ def main : IO Unit := do
   for n in [`Orchard.RealRows.TheoremC.pencil_goal, `Orchard.RealRows.TheoremC.theorem_C,
             `Orchard.RealRows.TheoremC.direct_C, `Orchard.RealRows.TheoremC.real_C,
             `Orchard.RealRows.TheoremC.theorem_C_plus, `Orchard.RealRows.TheoremC.real_C_plus,
-            `Orchard.RealRows.TheoremC.real_edit_bound, `Orchard.RealRows.TheoremC.canonical_distance] do
+            `Orchard.RealRows.TheoremC.real_edit_bound, `Orchard.RealRows.TheoremC.canonical_distance,
+            `Orchard.RealRows.TheoremC.sharp_canonical, `Orchard.RealRows.TheoremC.third_radius,
+            `Orchard.RealRows.TheoremC.Nested.sharp_examples] do
     let some (.thmInfo _) := kernel.find? n | throw (IO.userError s!"Missing theorem {n}")
     IO.println s!"Replayed {n}"

@@ -5,7 +5,7 @@ import sys
 
 from audit_formalization import ALLOWED, ROOT, TRIPLES, check, code
 
-ENTRY = "research.translation.CanonicalSemantics"
+ENTRY = "research.translation.NestedCosets"
 NS = "Orchard.RealRows.TheoremC."
 NAMES = [
     "Orchard.Additive.obstruction",
@@ -67,6 +67,9 @@ NAMES = [
     "NearParent.nearest", "NearParent.distance", "NearParent.is_unique_nearest",
     "parent_iff_real", "real_parent_normal", "exact_lines", "raw_defect", "real_edit_bound",
     "statement_plus_iff_real", "real_C_plus", "NearParent.ratio", "canonical_distance",
+    "tangent_same", "completion_same", "majority_completion", "majority_subset",
+    "joint_recovery", "third_radius", "half_separation", "NearParent.half",
+    "sharp_canonical", "Nested.shifted", "Nested.nested", "Nested.sharp_examples",
 )]
 
 
@@ -136,6 +139,18 @@ example : ∃ N : ℕ, ∀ S : Finset (ℝ × ℝ), N ≤ S.card →
     1 + (auditDistance S : ℝ) ≤ 1255 * (1 + (D : ℝ) / S.card) := by
   simpa only [editDistance, auditDistance, edits_eq, parent_iff_real,
     RealParent, Translate, AuditParent, auditEdits] using @canonical_distance
+example {S : Finset (ℝ × ℝ)} {H K : Finset Homogeneous} (n : 27 ≤ S.card)
+    (p : AuditParent H) (q : AuditParent K)
+    (a : 3*auditEdits S H < S.card) (b : 3*auditEdits S K < S.card) : H = K := by
+  apply third_radius n ((parent_iff_real _).mpr p) ((parent_iff_real _).mpr q)
+  · rw [edits_eq]; exact a
+  · rw [edits_eq]; exact b
+example {S : Finset (ℝ × ℝ)} {H K : Finset Homogeneous} (n : 27 ≤ S.card)
+    (p : AuditParent H) (q : AuditParent K) (a : 3*auditEdits S H ≤ S.card) (ne : K ≠ H) :
+    S.card ≤ auditEdits S H + 2*auditEdits S K := by
+  simpa only [edits_eq,auditEdits] using half_separation n ((parent_iff_real _).mpr p)
+    ((parent_iff_real _).mpr q) (by rw [edits_eq]; exact a) ne
+#check @Nested.sharp_examples
 end
 """
 

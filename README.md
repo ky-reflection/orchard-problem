@@ -29,7 +29,7 @@ The [reproduction guide](docs/REPRODUCIBILITY.md) covers dependency setup, the i
 
 For a set of size $n$ with $T$ exact triples, put $D=\binom n2-3T$. A complete configuration is a finite coset in the smooth real point group of a cubic, closed under third intersection.
 
-In the [stability range](docs/formalization/STABILITY.md#canonical-quantitative-stability), the complete coset within the edit bound is also the unique nearest one. The reverse estimate $D\le n+2n\delta$ holds at every size for the edit count $\delta$ to any complete coset.
+In the [stability range](docs/formalization/STABILITY.md#canonical-quantitative-stability), the complete coset within the edit bound is also the unique nearest one. The [sharp recovery radius](docs/formalization/STABILITY.md#sharp-recovery-radius-and-separation) is strictly below $n/3$ for arbitrary observations with $n\ge27$. The reverse estimate $D\le n+2n\delta$ holds at every size for the edit count $\delta$ to any complete coset.
 
 For $n\ge 50000$, the largest $T$ among configurations that are not complete is
 

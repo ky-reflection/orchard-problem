@@ -93,6 +93,38 @@ $$
 
 This implies the reverse bound without a size or defect hypothesis.
 
+## Sharp recovery radius and separation
+
+For **any** observation of $n\ge27$ real points, at most one complete
+coset lies at edit distance strictly less than $n/3$. If a complete coset
+$H$ has distance $d\le n/3$, every other complete coset $K$ satisfies
+
+$$
+2d(S,K)+d\ge n.
+$$
+
+Thus the canonical coset in Theorem C has competitors at distance at
+least $n/2-627\max(1,\lceil D/n\rceil)$. The [separation proof](../../research/translation/SharpRecovery.lean)
+uses no defect assumption until the last substitution.
+
+Indeed, let $d_1,d_2$ be the two distances. If $d_1+2d_2<n$ and
+$2d_1+d_2<n$, the common retained observations number more than
+$n/3$, hence at least ten. They determine the cubic up to scaling and
+form a strict majority in both cosets. For any element $z$ of one coset,
+the involution $x\mapsto z*x$ must take some common point to another
+common point. Those two points complete to $z$ in both models.
+[Compatibility of completion](../../research/translation/HalfOverlap.lean)
+includes the tangent case when the points coincide. The two cosets
+therefore agree, even at infinity.
+
+[Sharpness examples](../../research/translation/NestedCosets.lean)
+use two nested affine cosets of sizes $m$ and $2m$ on $y^2=x^3-x$
+for $m=6k+2$. A shift in a factor of order three avoids the point at
+infinity. Observing the larger coset gives competitor distance exactly
+$n/2$ and defect at most $n$. Observing the smaller coset and half
+the remaining points gives distance exactly $n/3$ to both. The latter
+example concerns arbitrary observations.
+
 ## How to check the statement
 
 Run the [dedicated verifier](../../scripts/verify_theorem_c.py) from the repository root
@@ -106,7 +138,7 @@ It starts a fresh Lean process and also checks a separately written consumer
 statement. The following checks can be used in a downstream Lean file.
 
 ~~~lean
-import research.translation.CanonicalSemantics
+import research.translation.NestedCosets
 open Orchard.RealRows.TheoremC
 
 example : Statement := @theorem_C
@@ -119,6 +151,9 @@ example : RealStatementPlus := @real_C_plus
 #print RealStatement
 #print RealStatementPlus
 #check @canonical_distance
+#check @third_radius
+#check @half_separation
+#check @Nested.sharp_examples
 #print axioms real_C_plus
 #print axioms theorem_C
 #print axioms real_C

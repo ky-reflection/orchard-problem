@@ -24,7 +24,7 @@ For a first build, see the Mathlib cache setup below.
 ### Theorem C and canonical stability
 
 [Theorem C](formalization/STABILITY.md) belongs to OrchardSpectrum. Its [Lean entry](../research/translation/PComplete.lean) has no extra premises.
-The dedicated verifier builds the [semantic audit](../research/translation/CanonicalSemantics.lean),
+The dedicated verifier builds the [sharpness examples and semantic audit](../research/translation/NestedCosets.lean),
 then starts a new Lean process that imports it. It checks the fully explicit
 entries for the original and canonical theorems against their stated
 types and checks the axiom lists. The consumer restates the pair count,
@@ -43,7 +43,7 @@ lake env lean --run scripts/replay_theorem_c.lean
 The [replay utility](../scripts/replay_theorem_c.lean) reads the local module
 data, builds a base environment from the external imports only, rejects
 local axiom declarations and passes the safe, non-partial declarations to
-Lean.Replay. It lists excluded compiler auxiliaries and checks that all eight
+Lean.Replay. It lists excluded compiler auxiliaries and checks that the selected
 entry points are theorem declarations in the resulting environment.
 This reuses Lean's own kernel. A separate checker implementation is outside
 the scope of this test.
