@@ -5,7 +5,7 @@ These results build with `lake build OrchardSpectrum`. The published Theorem C r
 For a focused check independent of later spectrum modules, run
 
 ```sh
-lake build research.translation.GridOverlap research.translation.Phase7Recovery
+lake build research.translation.GridOverlap research.translation.Phase7Recovery research.translation.Phase7PencilBridge
 lake env lean scripts/check_phase7.lean
 ```
 
@@ -86,3 +86,32 @@ $$
 Then $\Delta=o(n^{8/15})$ and $D/(n\Delta)=o(1)$, including $D=0$. Both relative costs tend to zero, as do $t(D+n)/n^2$ and $LD/(tn^2)$. Applying this calculation to a family of pencils requires control of the discarded points and pairs, together with local supply for any restricted pools used in the budgets. The scale calculation alone yields no new exponent for Theorem C.
 
 Gemini Neon supplied independent calculations and drafted Lean proofs for primitive directions, fibre counting and the projective chart. Codex revised and integrated those proofs, developed the remaining bounds and ran the Lean checks.
+
+## Phase 7.1B: good-point filtering, non-concurrent triangles and dominant pencil bridge
+
+Phase 7.1B closes the remaining combinatorial-geometry steps inside the pencil branch at the $23/15$ endpoint, leaving only the Phase 7.2 nonlinear short-arc incidence and small-conics hypotheses. All published Theorem C statements and Phase 5 modules remain untouched.
+
+### Good-point filtering and self-supplying filtered active sets
+
+* [Phase7BadDegree.lean](Phase7BadDegree.lean) proves `sum_defectDegree` ($\sum_{p\in S} d_S(p)=2D$), `badSet_card_bound` ($(\Delta+1)|\mathrm{Bad}_\Delta|\le 2D$), and `badPoint_pair_budget`.
+* [Phase7WindowCount.lean](Phase7WindowCount.lean) proves pure finite window double-counting on intervals via contiguous $t$-blocks plus one end-aligned tail block (`blockStarts_cover`, `blockStarts_mult_le` with multiplicity $\le 2$, and `badIndices_card_le` with exact cancellation of $t$), together with `family_inter_sum_le`, `bad_window_count`, and symmetric triple-pruning (`pruneTriple_linear`, `pruneTriple_uncovered`).
+* [Phase7Supply.lean](Phase7Supply.lean) defines `GoodWindow`, `GoodLive` and `goodActive S t Δ g`. Because every low-defect point in a good $t$-window inherits the same `GoodLive` witness, `goodActive` is **self-supplying** with no two-tier pool mismatch: `goodActive_neighbours_two` gives $t\le 2|(\mathrm{goodActive}\cap\mathrm{close})|$. Moreover, `upright_reaches` and `goodActive_subset_reach` prove $\mathrm{goodActive}(O)\subseteq\mathrm{reach}(O)$ unconditionally (without requiring a 5-point pivot axis), yielding `goodActive_sum_bound`: $t\sum_{O\in M}|\mathrm{goodActive}(O)|\le 16D$.
+* [Phase7FilteredCover.lean](Phase7FilteredCover.lean) proves `ap_goodActive`: $mt\le 2|\mathrm{goodActive}(O)|$ with an `APcover` of length $4t+1$.
+* [Phase7FilteredOverlap.lean](Phase7FilteredOverlap.lean) proves `goodActive_overlap` with constant $38400\cdot 2^8=9830400$, its pure-$\mathbb{N}$ separation corollary `goodActive_sep` (showing $3n|F_O\cap F_P|\le|F_O||F_P|$), and the real corollary `goodActive_overlap_real` with constant $15$.
+* [Phase7Filter.lean](Phase7Filter.lean) resolves the fact that `Input S c` does not expose disjointness of `c.system.strips p` without editing `Orchard/`: using max-degree-2 adjacency from `hc.spans` and `hc.witnessed`, `minimal_path_subcover` extracts a covering subfamily of pointwise multiplicity $\le 2$. Combining this with `badIndices_card_le` and `badSet_card_bound` yields `goodMiss_bound` and `goodClean_loss`:
+  $$(\Delta+1)\,\mathrm{uncovered}(S,\mathrm{GoodClean})\le 540t(\Delta+1)D+108nD+6(\Delta+1)\,\mathrm{mass}(S,S,\mathrm{RichPairAt}(t+3,B)).$$
+
+### Non-concurrent weighted triangles
+
+* [TriangleWeights.lean](TriangleWeights.lean) proves in pure $\mathbb{N}$ (without $\mathbb{R}$ or square roots) `weighted_triangle_sq`, `weighted_triangle_threshold` ($t^2(\sum N_{ijk})^2\le(\sum w_{ij}^2)^3$), and bounded-multiplicity line-square bounds (`bounded_mult_sq_sum`).
+* [TriangleCharge.lean](TriangleCharge.lean) proves `pair_map_triangle_bound`, `pair_map_triangle_bound_of_sq_sum`, and the bonus $8/5$ global join-line Cauchy–Schwarz lemma `join_line_global_cs`.
+* [TriangleGeometry.lean](TriangleGeometry.lean) handles collinear centers and ideal points uniformly via `pairPool S O P` (points on the unique axis through $O\ne P$ starting an arc with `Ticket` for both $O$ and $P$). By `arc_bound` and `tickets`, each point on an axis pays at most $4$ ordered pairs $(O,P)$, giving `pairPool_sq_sum`: $\sum_{O,P}|\mathrm{pairPool}(O,P)|^2\le 10D$. Backward tickets (`Walk.ticket_rev`, `Walk.marks_both`) cover all run indices for $t\ge 3$ ($d.m\ge 6$) with zero endpoint loss. Parameterizing run length by `CoordinatedAt S (t+3)` decouples Phase 7.1B from the old `Long` threshold. As a bonus for future exponents, `active_join_sum_sq_le` establishes the $8/5$-grade global $OP$-line bound with constant $180$.
+* [TriangleLoss.lean](TriangleLoss.lean) combines these to prove `nonconcurrent_mass_bound_at` ($t^2 N_{\mathrm{nc}}^2\le 1000 D^3$) and `concurrent_pruning_at` (with factor-1 uncovered loss, avoiding any vertex deletion).
+
+### Dominant pencil bridge and $23/15$ conditional closure
+
+* [Phase7Dominant.lean](Phase7Dominant.lean) strengthens `Grid.strong_member_excess` to `Grid.strong_member_rest`:
+  $$n\sum_{j\ne i_{\max}} m_j\le 3d+2E,\qquad \sum_{j\ne i_{\max}} m_j^2\le 3d+2E.$$
+  Without requiring disjoint colour sets, `Pencil.dominant_pencil_extract` and `Pencil.dominant_pencil_contradiction` pass directly through `Live.vertical`, `vertical_vectors`, and `vector_gap` to give $n^2 < 50000(4\,\mathrm{uncovered}(S,T)+3n+2E)$.
+* [Phase7Budgets.lean](Phase7Budgets.lean) proves `overlap_zero_excess`, the parametric `phase7_finite_budget`, and the concrete endpoint theorem `phase7_endpoint_actual` instantiated with the verified Lean constants ($N_{\mathrm{actual}}=300^{15}$, $C_{\varepsilon,\mathrm{actual}}=10\cdot 1200000000^{15}$, $t=3s^7$, $L=225s^{14}$, $\Delta=s^8$, $J=s^{12}$ for $s=\lfloor n^{1/15}\rfloor$).
+* [Phase7PencilBridge.lean](Phase7PencilBridge.lean) assembles the entire Phase 7.1B chain into `phase7_goodCoordinated_obstruction`, `phase7_goodClean_obstruction`, `phase7_endpoint_pencil_closure`, and `phase7_endpoint_conditional_recovery`: for $n\ge N_{\mathrm{actual}}$ and $C_{\varepsilon,\mathrm{actual}} D^{15}\le n^{23}$, there exists $t\ge 3$ with $n^7\le t^{15}\le 3^{15}n^7$ such that `SmallConics S` together with $6000000\,\mathrm{mass}(S,S,\mathrm{RichPairAt}(t+3,203b))\le n^2$ implies full parent-coset recovery `Conclusion S`. Proving those two nonlinear hypotheses at $t\asymp n^{7/15}$ is the remaining Phase 7.2 target.

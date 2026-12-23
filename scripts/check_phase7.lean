@@ -1,5 +1,6 @@
 import research.translation.GridOverlap
 import research.translation.Phase7Recovery
+import research.translation.Phase7PencilBridge
 
 /-! Downstream checks for the Phase 7 reduction and grid lemmas.
 The consumer counts neighbours by the number of original points on their line. -/
@@ -66,4 +67,58 @@ theorem direct_grid (sub : U ⊆ S) (nz : Homogeneous.det a b c ≠ 0)
 #print axioms Grid.strong_member_excess
 #check @Pencil.active_overlap
 #check @Grid.strong_member_excess
+
+-- Phase 7.1B downstream checks: good-point filtering, non-concurrent weighted triangles,
+-- dominant pencil bridge to Vertical, and 23/15 endpoint conditional recovery.
+#print axioms sum_defectDegree
+#print axioms badSet_card_bound
+#print axioms badPoint_pair_budget
+#print axioms Grid.blockStarts_cover
+#print axioms Grid.blockStarts_mult_le
+#print axioms Grid.badIndices_card_le
+#print axioms Grid.bad_window_count
+#print axioms pruneTriple_linear
+#print axioms pruneTriple_uncovered
+#print axioms Pencil.goodActive_neighbours
+#print axioms Pencil.goodActive_subset_reach
+#print axioms Pencil.goodActive_sum_bound
+#print axioms Pencil.ap_goodActive
+#print axioms Pencil.goodActive_overlap
+#print axioms Pencil.goodActive_sep
+#print axioms Pencil.goodActive_overlap_real
+#print axioms minimal_path_subcover
+#print axioms goodClean_linear
+#print axioms goodCoordinate
+#print axioms goodMiss_bound
+#print axioms goodClean_loss
+#print axioms goodCoordinated_of_concurrent
+#print axioms Grid.weighted_triangle_sq
+#print axioms Grid.weighted_triangle_threshold
+#print axioms Grid.bounded_mult_sq_sum
+#print axioms Grid.pair_map_triangle_bound
+#print axioms Grid.pair_map_triangle_bound_of_sq_sum
+#print axioms Grid.join_line_global_cs
+#print axioms Pencil.pairPool_sq_sum
+#print axioms Pencil.Walk.marks_both
+#print axioms Pencil.coordinated_dichotomy_at
+#print axioms Pencil.active_join_sum_sq_le
+#print axioms Pencil.nonconcurrent_mass_bound_at
+#print axioms Pencil.concurrent_pruning_at
+#print axioms Grid.strong_member_rest
+#print axioms Pencil.dominant_pencil_extract
+#print axioms Pencil.dominant_pencil_contradiction
+#print axioms Grid.overlap_zero_excess
+#print axioms Grid.phase7_finite_budget
+#print axioms Grid.phase7_endpoint_budget
+#print axioms Grid.phase7_endpoint_actual
+#print axioms phase7_goodCoordinated_obstruction
+#print axioms phase7_goodClean_obstruction
+#print axioms phase7_endpoint_pencil_closure
+#print axioms phase7_endpoint_conditional_recovery
+
+#check @Pencil.goodActive_overlap
+#check @goodClean_loss
+#check @Pencil.concurrent_pruning_at
+#check @Pencil.dominant_pencil_contradiction
+#check @phase7_endpoint_conditional_recovery
 end CheckPhase7
