@@ -38,6 +38,8 @@ The verifier also imports [the loss criterion](../research/translation/Quantizat
 and [critical examples](../research/translation/CriticalScale.lean).
 It checks the [sparse incidence criteria](../research/translation/SparseIncidence.lean)
 and restates the unconditional theorem for $D^3=o(n^4)$ using the raw line count.
+The verifier also checks [projection arc rigidity](../research/translation/ARC_RIGIDITY.md)
+using actual secants, explicit branch rates and a polynomial relation on the entire interval.
 The full subcritical result still needs a geometric bound on the high tail.
 
 For an additional kernel replay, run this after the dedicated verifier.

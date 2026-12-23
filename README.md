@@ -52,6 +52,13 @@ for the number of parent triple lines through exterior centres. Proving this
 estimate remains open here. See the [finite incidence reduction](research/translation/SPARSE_INCIDENCE.md)
 and [real counterexamples at the critical scale](research/translation/CriticalScale.lean).
 
+For a regular projection interval, [arc rigidity](research/translation/ARC_RIGIDITY.md)
+bounds the number of marked directions by 770 if the two signed extreme-root
+primitives satisfy a nonzero cubic relation on the entire interval.
+The [finite determinant theorem](research/translation/AuxiliaryCubic.lean) produces
+a relation at sampled points under explicit mesh and derivative bounds.
+A uniform zero estimate is still needed to connect the two statements.
+
 ## Formalization
 
 **Lean proves the exact real-plane maximum for every integer `n ≥ 875`.**

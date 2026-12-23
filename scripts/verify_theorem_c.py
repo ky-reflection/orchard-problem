@@ -7,8 +7,117 @@ from audit_formalization import ALLOWED, ROOT, TRIPLES, check, code
 
 ENTRY = "research.translation.SparseIncidence"
 EXTRA = "research.translation.CriticalScale"
+ARC = "research.translation.ArcResults"
 NS = "Orchard.RealRows.TheoremC."
 NAMES = [
+    "Orchard.PencilProfile.poly_free",
+    "Orchard.PencilProfile.rat_free",
+    "Orchard.PencilProfile.irreducible_cubic",
+    "Orchard.ProjectiveCubic.PencilAxes.few",
+    "Orchard.ProjectiveCubic.PencilAxes.generic_den",
+    "Orchard.ProjectiveCubic.PencilAxes.generic_param",
+    "Orchard.ProjectiveCubic.PencilAxes.unit_poly",
+    "Orchard.ProjectiveCubic.PencilAxes.rat_poly",
+    "Orchard.ProjectiveCubic.PencilAxes.germ_zero",
+    "Orchard.ProjectiveCubic.PencilAxes.realize_injective",
+    "Orchard.ProjectiveCubic.PencilAxes.Reg.congr",
+    "Orchard.ProjectiveCubic.PencilAxes.Reg.add",
+    "Orchard.ProjectiveCubic.PencilAxes.Reg.sub",
+    "Orchard.ProjectiveCubic.PencilAxes.Reg.mul",
+    "Orchard.ProjectiveCubic.PencilAxes.Reg.neg",
+    "Orchard.ProjectiveCubic.PencilAxes.Reg.div",
+    "Orchard.ProjectiveCubic.PencilAxes.Reg.poly",
+    "Orchard.ProjectiveCubic.PencilAxes.Reg.const",
+    "Orchard.ProjectiveCubic.PencilAxes.Reg.arg",
+    "Orchard.ProjectiveCubic.PencilAxes.Reg.ord",
+    "Orchard.ProjectiveCubic.PencilAxes.Reg.pow",
+    "Orchard.ProjectiveCubic.PencilAxes.Reg.eval",
+    "Orchard.ProjectiveCubic.PencilAxes.closed_pull",
+    "Orchard.ProjectiveCubic.PencilAxes.VecReg.sec",
+    "Orchard.ProjectiveCubic.PencilAxes.VecReg.param",
+    "Orchard.ProjectiveCubic.PencilAxes.VecReg.slot",
+    "Orchard.ProjectiveCubic.PencilAxes.generic_reg",
+    "Orchard.ProjectiveCubic.PencilAxes.scaled_coords",
+    "Orchard.ProjectiveCubic.PencilAxes.reflect_closed",
+    "Orchard.ProjectiveCubic.PencilAxes.reflect_twice",
+    "Orchard.ProjectiveCubic.PencilAxes.reflect_spec",
+    "Orchard.ProjectiveCubic.PencilAxes.move_spec",
+    "Orchard.ProjectiveCubic.PencilAxes.move_zero",
+    "Orchard.ProjectiveCubic.PencilAxes.move_add",
+    "Orchard.ProjectiveCubic.PencilAxes.scalar_spec",
+    "Orchard.ProjectiveCubic.PencilAxes.move_scalar",
+    "Orchard.ProjectiveCubic.PencilAxes.periodic_move",
+    "Orchard.ProjectiveCubic.PencilAxes.unit_generic",
+    "Orchard.ProjectiveCubic.PencilAxes.trail_generic",
+    "Orchard.ProjectiveCubic.PencilAxes.trail_translate",
+    "Orchard.ProjectiveCubic.PencilAxes.coeff_shift",
+    "Orchard.ProjectiveCubic.PencilAxes.read_scalar",
+    "Orchard.ProjectiveCubic.PencilAxes.read_coeff",
+    "Orchard.ProjectiveCubic.PencilAxes.read_X",
+    "Orchard.ProjectiveCubic.PencilAxes.shifted_eval",
+    "Orchard.ProjectiveCubic.PencilAxes.algebraic_marks",
+    "Orchard.ProjectiveCubic.PencilAxes.slope_trans",
+    "Orchard.ProjectiveCubic.PencilAxes.slope_realize",
+    "Orchard.ProjectiveCubic.PencilAxes.substitute_inj",
+    "Orchard.ProjectiveCubic.PencilAxes.substitution",
+    "Orchard.RealRows.TheoremC.Spectrum.Elim.idx_inj",
+    "Orchard.RealRows.TheoremC.Spectrum.Elim.fit_zero",
+    "Orchard.RealRows.TheoremC.Spectrum.Elim.depend",
+    "Orchard.RealRows.TheoremC.Spectrum.Elim.vec_fit",
+    "Orchard.RealRows.TheoremC.Spectrum.Elim.eliminate",
+    "Orchard.RealRows.TheoremC.Spectrum.Elim.enc_eval",
+    "Orchard.RealRows.TheoremC.Spectrum.Elim.enc_coeff",
+    "Orchard.RealRows.TheoremC.Spectrum.Elim.enc_degree",
+    "Orchard.RealRows.TheoremC.Spectrum.Elim.test_eq",
+    "Orchard.RealRows.TheoremC.Spectrum.Elim.consequence",
+    "Orchard.RealRows.TheoremC.Spectrum.Elim.drop",
+    "Orchard.RealRows.TheoremC.Spectrum.Elim.some_partial",
+    "Orchard.RealRows.TheoremC.Spectrum.Elim.chain",
+    "Orchard.RealRows.TheoremC.Spectrum.Elim.bounds",
+    "Orchard.RealRows.TheoremC.Spectrum.Elim.derivative_fit",
+    "Orchard.RealRows.TheoremC.Spectrum.Elim.symmetric_ratio",
+    "Orchard.RealRows.TheoremC.Spectrum.Elim.regular",
+    "Orchard.RealRows.TheoremC.Spectrum.Elim.test_cont",
+    "Orchard.RealRows.TheoremC.Spectrum.Elim.tests",
+    "Orchard.ProjectiveCubic.PencilAxes.compile_ne",
+    "Orchard.ProjectiveCubic.PencilAxes.compile_read",
+    "Orchard.ProjectiveCubic.PencilAxes.compiled_marks",
+    "Orchard.RealRows.TheoremC.Spectrum.primitive_descent",
+    "Orchard.RealRows.TheoremC.Spectrum.Primitive.squarefree",
+    "Orchard.RealRows.TheoremC.Spectrum.Primitive.node",
+    "Orchard.RealRows.TheoremC.Spectrum.Primitive.rate_quotient",
+    "Orchard.RealRows.TheoremC.Spectrum.Primitive.cleared",
+    "Orchard.RealRows.TheoremC.Spectrum.Primitive.smooth_obstruction",
+    "Orchard.RealRows.TheoremC.Spectrum.Primitive.node_obstruction",
+    "Orchard.RealRows.TheoremC.Spectrum.Mesh.rolle_step",
+    "Orchard.RealRows.TheoremC.Spectrum.Mesh.nodal",
+    "Orchard.RealRows.TheoremC.Spectrum.Mesh.diff_mvt",
+    "Orchard.RealRows.TheoremC.Spectrum.Mesh.delta_mul",
+    "Orchard.RealRows.TheoremC.Spectrum.Mesh.delta_det",
+    "Orchard.RealRows.TheoremC.Spectrum.Mesh.gap_ne",
+    "Orchard.RealRows.TheoremC.Spectrum.Mesh.det_bound",
+    "Orchard.RealRows.TheoremC.Spectrum.Mesh.determinant_estimate",
+    "Orchard.RealRows.TheoremC.Spectrum.Mesh.twenty",
+    "Orchard.RealRows.TheoremC.Spectrum.Mesh.fortyfive",
+    "Orchard.RealRows.TheoremC.Spectrum.Mesh.grid_det",
+    "Orchard.RealRows.TheoremC.Spectrum.Mesh.grid_lower",
+    "Orchard.RealRows.TheoremC.Spectrum.Mesh.ten_upper",
+    "Orchard.RealRows.TheoremC.Spectrum.Mesh.short_vanish",
+    "Orchard.RealRows.TheoremC.Spectrum.Mesh.strict_exponent",
+    "Orchard.ProjectiveCubic.PencilAxes.increasing_bound",
+    "Orchard.ProjectiveCubic.PencilAxes.oriented_bound",
+    "Orchard.ProjectiveCubic.PencilAxes.Joined.coordinates_exist",
+    "Orchard.ProjectiveCubic.PencilAxes.Joined.law",
+    "Orchard.ProjectiveCubic.PencilAxes.Joined.rigidity",
+    "Orchard.ProjectiveCubic.PencilAxes.projection_rigidity",
+    "Orchard.RealRows.TheoremC.Spectrum.Mesh.ex_inj",
+    "Orchard.RealRows.TheoremC.Spectrum.Mesh.cubic_nonzero",
+    "Orchard.RealRows.TheoremC.Spectrum.Mesh.cubic_degree",
+    "Orchard.RealRows.TheoremC.Spectrum.Mesh.common_cubic",
+    "Orchard.RealRows.TheoremC.Spectrum.Mesh.short_cubic",
+    "Orchard.ProjectiveCubic.PencilAxes.Branch.integer",
+    "Orchard.ProjectiveCubic.PencilAxes.Branch.grid",
+    "Orchard.ProjectiveCubic.PencilAxes.Joined.grid",
     "Orchard.Additive.obstruction",
     "Orchard.RealRows.Sync.split_axes",
     "Orchard.RealRows.Sync.View.row_bases",
@@ -268,12 +377,57 @@ example {P : ℕ → Finset (ℝ × ℝ)}
     simp only [auditRatio,auditD] at small ⊢
     exact Spectrum.cube_quantization sizes small
 
+-- Projection rigidity, with no FunctionField, GridClosed, Fits, Marked
+-- or profileLaw hypothesis in the consumer statement.
+#print Orchard.ProjectiveCubic.PencilAxes
+#print Orchard.ProjectiveCubic.PencilAxes.slotCoord
+#print Orchard.ProjectiveCubic.PencilAxes.param
+#print Orchard.ProjectiveCubic.PencilAxes.den
+#print Orchard.PencilProfile.cubic
+#print Orchard.ProjectiveCubic.PencilAxes.readAt
+#print Spectrum.Primitive.rate
+#print Spectrum.Mesh.powers
+#check @PencilAxes.projection_rigidity
+#check @PencilAxes.Joined.grid
+#check @Spectrum.Mesh.short_cubic
+#check @Spectrum.primitive_descent
+#check @Spectrum.Primitive.smooth_obstruction
+#check @Spectrum.Primitive.node_obstruction
+
+example {K : Curve} (p : PencilAxes K) (B : Finset (Pt K))
+    (closed : ∀ x ∈ B, ∀ y ∈ B, star x y ∈ B)
+    (a b : ℝ) (u v : ℝ → ℝ)
+    (reg : ∀ t ∈ Set.Ioo a b,
+      p.profile.Q.eval t ^ 2 < 4 * p.profile.P.eval t ^ 3)
+    (du : ∀ t ∈ Set.Ioo a b, HasDerivAt u
+      (3*p.polynomial.lead*Homogeneous.det p.U p.V p.E /
+        (p.profile.lower t ^ 2 - p.profile.P.eval t)) t)
+    (dv : ∀ t ∈ Set.Ioo a b, HasDerivAt v
+      (3*p.polynomial.lead*Homogeneous.det p.U p.V p.E /
+        (p.profile.upper t ^ 2 - p.profile.P.eval t)) t)
+    (A : MvPolynomial Bool ℝ) (deg : A.totalDegree ≤ 3) (ne : A ≠ 0)
+    (rel : ∀ t ∈ Set.Ioo a b,
+      MvPolynomial.eval (fun i : Bool => if i then v t else u t) A = 0)
+    (s : Finset ℝ) (sub : ∀ t ∈ s, a < t ∧ t < b)
+    (secant : ∀ t ∈ s, ∃ x ∈ B, ∃ y ∈ B, x ≠ y ∧
+      p.den x.rep ≠ 0 ∧ p.den y.rep ≠ 0 ∧
+      p.param x.rep = t ∧ p.param y.rep = t) :
+    s.card ≤ 770 := by
+  refine p.projection_rigidity (B := B) (a := a) (b := b) (u := u) (v := v)
+    closed ?_ du dv (fun i => Nat.lt_succ_of_le
+      ((MvPolynomial.degreeOf_le_totalDegree A i).trans deg)) ne rel s sub ?_
+  · intro t ht
+    simpa [PencilProfile.discr, sub_pos] using reg t ht
+  intro t ht
+  obtain ⟨x,hx,y,hy,n,m,k,i,j⟩ := secant t ht
+  exact p.marked_pair hx hy n m k i j
+
 end
 """
 
 
 def sources():
-    pending, seen = [ENTRY, EXTRA], set()
+    pending, seen = [ENTRY, EXTRA, ARC], set()
     while pending:
         name = pending.pop()
         if name in seen or name == "Std" or name.startswith("Mathlib."):
@@ -292,8 +446,9 @@ def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
     sources()
-    subprocess.run(["lake", "--log-level=error", "build", ENTRY, EXTRA], cwd=ROOT, check=True)
-    commands = ["import " + ENTRY, "import " + EXTRA, "open Orchard.RealRows.TheoremC",
+    subprocess.run(["lake", "--log-level=error", "build", ENTRY, EXTRA, ARC], cwd=ROOT, check=True)
+    commands = ["import " + ENTRY, "import " + EXTRA, "import " + ARC,
+                "open Orchard.RealRows.TheoremC",
                 "#print Orchard.Point", "#print Orchard.Collinear",
                 "#print Orchard.line", "#print Orchard.lines", "#print Orchard.pointsOn",
                 "#print Orchard.linesOfSize", "#print Orchard.defects", "#print Orchard.richCost",

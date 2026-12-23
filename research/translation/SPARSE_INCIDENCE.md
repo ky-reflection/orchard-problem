@@ -2,6 +2,8 @@
 
 [Lean 总入口](SparseIncidence.lean) · [原量子化恒等式](QUANTIZATION_LEAN.md) · [固定次数备用路线](SPARSE_PROJECTION.md)
 
+[后续的投影弧刚性证明](ARC_RIGIDITY.md) 给出代数弧的统一标记上界。
+
 从 37eb6c3 出发。下文定理名都在 `Orchard.RealRows.TheoremC.Spectrum` 中。结论按 Lean 声明区分。完整次临界量子化尚未闭合。
 
 ## 已经无条件成立的范围
