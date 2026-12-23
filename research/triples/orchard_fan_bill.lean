@@ -1,7 +1,7 @@
 import triples.orchard_fan_pack
 import triples.orchard_fan_scan
 import triples.orchard_deep_cut
-import triples.orchard_reduction
+import triples.orchard_reserve
 
 namespace OrchardFan
 open OrchardIncidence (Family Removal Bill cons_sum sum_scale)

@@ -85,7 +85,7 @@ for the status of each step.
    Raising the column bound preserves a matrix. It does not justify
    replacing $n$ in the failure budget. Prove the reference demand
    separately, keeping the correct residue at 282.
-4. [`paid`](../../research/triples/orchard_reduction.lean) chooses one common
+4. [`paid`](../../research/triples/orchard_reserve.lean) chooses one common
    denominator and weight certificate from a family. [`certificate`](../../research/triples/orchard_incidence.lean)
    uses strict row sizes greater than nine and a column bound.
    [`sums`](../../research/triples/orchard_reserve.lean) then uses a payment

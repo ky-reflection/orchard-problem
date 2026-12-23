@@ -125,5 +125,26 @@ theorem sums (h : Certificate C a w n c T) {ps : List Profile}
     exact Int.le_trans (Int.mul_le_mul_of_nonneg_left (sublist_sum hl hn) hq) hb
   · simpa only [OrchardRange.total, List.map_map, Function.comp_def, row, total] using hneed
 
+/-- Use one incidence matrix for all the required profiles and prices. -/
+structure Family (n : Int) where
+  α : Type
+  β : Type
+  C : List α
+  P : List β
+  a : α → Int
+  m : α → β → Int
+  matrix : Matrix C P a m
+  large : ∀ i ∈ C, 9 < a i
+  size : (P.length:Int) ≤ n
+
+def Bills (n : Int) (rows : List Profile → Band → Prop) : Prop :=
+  ∃ F : Family n, ∀ ps b, rows ps b → Bill F.C F.a ps n b
+
+theorem paid {n : Int} {rows : List Profile → Band → Prop} (h : Bills n rows) :
+    ∃ T c : Int, 0 ≤ T ∧ 0 < c ∧ ∀ ps b, rows ps b → SumsFor ps n T c b := by
+  obtain ⟨F,hF⟩ := h
+  obtain ⟨_,c,T,hc⟩ := certificate F.matrix F.large F.size
+  exact ⟨T,c,hc.nn,hc.scale,fun ps b hb => sums hc (hF ps b hb)⟩
+
 end OrchardIncidence
 #print axioms OrchardIncidence.sums

@@ -1,5 +1,5 @@
 import triples.orchard_267
-import triples.orchard_reserve
+import triples.orchard_late
 
 /- Numerical exclusion starting with an incidence matrix and payments
    at the listed prices. No weights, t, scalar comparison, or common
@@ -8,31 +8,6 @@ namespace OrchardIncidence
 open OrchardRange
 open OrchardChains (Box Piece active key band bucket)
 set_option maxHeartbeats 8000000
-
-structure Family (n : Int) where
-  α : Type
-  β : Type
-  C : List α
-  P : List β
-  a : α → Int
-  m : α → β → Int
-  matrix : Matrix C P a m
-  large : ∀ i ∈ C, 9 < a i
-  size : (P.length:Int) ≤ n
-
-def Bills (n : Int) (rows : List Profile → Band → Prop) : Prop :=
-  ∃ F : Family n, ∀ ps b, rows ps b → Bill F.C F.a ps n b
-
-theorem paid {n : Int} {rows : List Profile → Band → Prop} (h : Bills n rows) :
-    ∃ T c : Int, 0 ≤ T ∧ 0 < c ∧ ∀ ps b, rows ps b → SumsFor ps n T c b := by
-  obtain ⟨F,hF⟩ := h
-  obtain ⟨_,c,T,hc⟩ := certificate F.matrix F.large F.size
-  exact ⟨T,c,hc.nn,hc.scale,fun ps b hb => sums hc (hF ps b hb)⟩
-
-def late (n : Int) : Prop :=
-  ∃ A : Nat, A ≤ (covering n).cap ∧
-    Bills n (fun ps b => ps = profiles ∧ b ∈ bands ∧
-      eligible (covering n) (index (covering n) A) b = true)
 
 def middle (n : Int) : Prop :=
   ∃ A x : Int, 0 ≤ A ∧ A ≤ 160 ∧ 33 ≤ x ∧ x ≤ 160 ∧
@@ -79,9 +54,7 @@ theorem translate (n : Int) (h : FromMatrix n) : OrchardMesh.Input n := by
   rw [ite_eq_right h₂] at h ⊢
   by_cases h₃ : n ≤ 1399
   · rw [ite_eq_left h₃] at h ⊢
-    obtain ⟨A,hA,he⟩ := h
-    obtain ⟨T,c,ht,hc,hf⟩ := paid he
-    exact ⟨A,T,c,hA,ht,hc,fun b hm hb => hf _ _ ⟨rfl,hm,hb⟩⟩
+    exact finite_input h
   rw [ite_eq_right h₃] at h ⊢
   exact h
 

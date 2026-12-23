@@ -47,6 +47,12 @@ closure of `triples.orchard_75`, counting the file itself. The remaining
 six are `orchard_determinant`, `orchard_pencil_bound`, `orchard_pencil_grid`,
 `orchard_pencil_shift`, `orchard_polyfan_sign` and `orchard_ring`. Import
 closure overestimates the dependencies of a particular declaration.
+
+The current main list adds [the finite matrix branch](../../research/triples/orchard_late.lean)
+for 136 modules, 130 in the import closure. The audit also checks that
+the public Lake targets do not transitively import the 267-281 certificates
+in `orchard_near`, `orchard_chain_boxes` or `orchard_chain_rows`.
+
 The independent targets overlap the main suite. Their inputs cannot be
 inferred from the existence of a module.
 

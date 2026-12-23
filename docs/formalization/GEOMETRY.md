@@ -67,7 +67,7 @@ In the Std baseline the affine files are a separate
 `Rows.ordered_matrix` gives
 [Matrix](../../research/triples/orchard_incidence.lean) on exactly
 the given lists and entries. To construct
-[Family](../../research/triples/orchard_reduction.lean) retain those
+[Family](../../research/triples/orchard_reserve.lean) retain those
 four fields $C,P,a,m$, put the ordered matrix in its matrix field,
 and prove $9<a_i$ for every row and $|P|\le N$ for the actual or
 enlarged reference size $N$. An empty row list satisfies the matrix
@@ -90,7 +90,7 @@ extra originals, new curve sizes or extra payments.
 
 ## G-BILLS · simultaneous choices
 
-For [Bills](../../research/triples/orchard_reduction.lean) the order
+For [Bills](../../research/triples/orchard_reserve.lean) the order
 of the quantifiers is $\exists F\,\forall(\mathrm{profiles},b)$.
 The payment witnesses may depend on the comparison. Each
 `Bill` uses a permutation of the family with at most one removal,
@@ -100,7 +100,7 @@ Using a new family for each price would invalidate the scalar scan.
 
 | Actual $n$ | Entry and obligations still to be supplied |
 | --- | --- |
-| 282–1399 | [late](../../research/triples/orchard_reduction.lean) uses $N=\max(n,283)$ and all [eligible bands](../../research/triples/orchard_coverage.lean). The [six-direction argument](../../research/triples/threshold-282.md) needs the same two cuts, size-42 family, component caps, reserves and profile allocations. Retain the floor of **twice** the mean after division by nine. |
+| 282–1399 | [late](../../research/triples/orchard_late.lean) uses $N=\max(n,283)$ and all [eligible bands](../../research/triples/orchard_coverage.lean). The [six-direction argument](../../research/triples/threshold-282.md) needs the same two cuts, size-42 family, component caps, reserves and profile allocations. Retain the floor of **twice** the mean after division by nine. |
 | 261–281 | [Credit](../../research/triples/orchard_264.lean) covers 261–266, then [early and middle](../../research/triples/orchard_reduction.lean) cover 267–269 and 270–281. Fix $A,x$ before taking the active boxes. At 261–269 the corner $A\ge154,\ x\le42$ needs the direct cut account. |
 | 204–260 | [Scale](../../research/triples/orchard_258.lean) distinguishes the large payment, direct tests and bills. [Slice](../../research/triples/orchard_207.lean) and [Tile](../../research/triples/orchard_204.lean) change the direct corner. For 204–206 and $A<76$, [Small](../../research/triples/orchard_occupancy.lean) must hold on the same family used by all bills. |
 | 180–203 | The [five-column](../../research/triples/orchard_five_bill.lean) and [mixed](../../research/triples/orchard_blend_bill.lean) routes keep the size-25 family fixed. For each slice select a system attaining the mean of the whole signed comparison. Do not optimize separately per pivot. The former uses twice the primary term in the pure budget. |

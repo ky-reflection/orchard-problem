@@ -1,5 +1,5 @@
 import Orchard.RealRows
-import triples.orchard_reduction
+import triples.orchard_late
 
 /-!
 # One incidence family across all comparison prices
@@ -179,12 +179,9 @@ theorem late_exclusion (hd : 10 ≤ d) (lo : 282 ≤ S.card) (hi : S.card ≤ 13
       Contributions (remaining S d (covering (max (S.card : ℤ) 283)).cut)
         profiles (max (S.card : ℤ) 283) b) :
     False := by
-  apply OrchardIncidence.exclude_matrix_267 (S.card : ℤ) (by omega)
-  unfold OrchardIncidence.FromMatrix
-  rw [ite_eq_right (by omega : ¬ (S.card : ℤ) ≤ 269),
-    ite_eq_right (by omega : ¬ (S.card : ℤ) ≤ 281),
-    ite_eq_left (by omega : (S.card : ℤ) ≤ 1399)]
-  exact late hd (le_max_left _ _) (le_max_right _ _) (by omega) cap h
+  apply OrchardRange.finite_exclusion (max (S.card : ℤ) 283) (le_max_right _ _) (by omega)
+  exact OrchardIncidence.finite_input
+    (late hd (le_max_left _ _) (le_max_right _ _) (by omega) cap h)
 
 end Orchard.RealRows
 

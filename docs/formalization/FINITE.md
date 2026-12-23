@@ -44,7 +44,7 @@ to a universally quantified inequality.
 
 ## F-BOUNDARY · What is already in Lean
 
-* The [matrix reduction](../../research/triples/orchard_reduction.lean)
+* The [matrix reduction](../../research/triples/orchard_reserve.lean)
   constructs **one** incidence certificate before varying the price.
   [`Bill`](../../research/triples/orchard_reserve.lean) asks for a permissible
   removal, a sublist of remaining rows, admissible profiles with matching
@@ -84,7 +84,7 @@ real possibilities.
 | ID and sizes | Entry after the smaller ranges | Evidence and missing witnesses |
 |---|---|---|
 | F-TAIL, 1400 onward | [`OrchardRange.tail_exclusion`](../../research/triples/orchard_all.lean) | [`OrchardTail.Cover.tail`](../../research/triples/orchard_tail_bridge.lean) supplies the line cap and the two required inequalities $8B+U\le87n-630$ and $n(n-1)\le\max(128,2L)B+U$ from a cover for $n\ge809$. Build the pivot lists, exceptional counts and payments of [one actual cover](GEOMETRY.md#g-tail--the-range-from-1400). The contradiction uses $n\ge1400$. |
-| F-282, 282–1399 | [`OrchardIncidence.late`](../../research/triples/orchard_reduction.lean), [`finite_exclusion`](../../research/triples/orchard_all.lean) | Use $N=\max(n,283)$ and the [seven frames](../../research/triples/orchard_coverage.lean). At 282 pay for the increase in demand using the divisibility bonus of [the base proof](../../research/triples/threshold-282.md). Certify the component caps, [six-direction hulls](../../research/triples/curves282.csv) and reserves in all [76 bands](../../research/triples/bands_all.csv), including zero excess. |
+| F-282, 282–1399 | [`OrchardIncidence.late`](../../research/triples/orchard_late.lean), [`finite_exclusion`](../../research/triples/orchard_all.lean) | Use $N=\max(n,283)$ and the [seven frames](../../research/triples/orchard_coverage.lean). At 282 pay for the increase in demand using the divisibility bonus of [the base proof](../../research/triples/threshold-282.md). Certify the component caps, [six-direction hulls](../../research/triples/curves282.csv) and reserves in all [76 bands](../../research/triples/bands_all.csv), including zero excess. |
 | F-270, 270–281 | [`OrchardIncidence.middle`](../../research/triples/orchard_reduction.lean) | Give $0\le A\le160$, $33\le x\le160$ and joined-path bills with [buckets](../../research/triples/orchard_chain_boxes.lean) $(271,272),(274,275),(277,281)$. Verify the shift to the larger of $n$ and the first bucket endpoint, [hulls](../../research/triples/curves_chains.csv) and [bands](../../research/triples/bands_chains.csv). |
 | F-267, 267–269 | [`OrchardIncidence.early`](../../research/triples/orchard_reduction.lean) | Same ranges of $A,x$. At $A\ge154,x\le42$ supply [`DirectInput`](../../research/triples/orchard_mixed.lean) for the mixed counts. Else certify [adjusted hulls](../../research/triples/curves_mesh.csv) and [mesh bills](../../research/triples/bands_mesh.csv) at $\max(n,268)$. |
 | F-261, 261–266 | [`OrchardCredit.First`](../../research/triples/orchard_264.lean) | The same direct corner uses [`OrchardCredit.Direct`](../../research/triples/orchard_credit.lean). Prove complementary cuts and the ordinary-center credit for the [net rows](../../research/triples/bands_credit.csv) with references 262 or 265. |

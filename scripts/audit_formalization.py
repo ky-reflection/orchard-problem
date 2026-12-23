@@ -71,7 +71,7 @@ def lake_entries():
     modules = {p.relative_to(ROOT).with_suffix("").as_posix().replace("/", "."): p
                for p in files}
     pending = ["Orchard", "OrchardExtensions", "research.translation"]
-    seen = set()
+    seen, std_imports = set(), set()
     while pending:
         name = pending.pop()
         if name in seen:
@@ -81,11 +81,14 @@ def lake_entries():
         for dep in re.findall(r"^(?:public )?import\s+(\S+)", code(modules[name]), re.M):
             if dep.startswith(("Orchard.", "research.translation.")):
                 pending.append(dep)
+            elif dep.startswith("triples."):
+                std_imports.add(dep)
     check(seen == modules.keys(), "unreachable Lean sources", modules.keys() - seen)
     print("PASS Lake entry coverage", len(seen), "real-geometry sources")
+    return std_imports
 
 
-def std_graph():
+def std_graph(std_imports):
     files = {p.relative_to(RESEARCH).with_suffix("").as_posix().replace("/", "."): p
              for directory in [RESEARCH, TRIPLES] for p in directory.glob("*.lean")
              if p != RESEARCH / "translation.lean"}
@@ -110,6 +113,13 @@ def std_graph():
     active = set()
     for name in graph:
         closure(name)
+    # Keep the expensive 267–281 certificates out of all public Lake builds.
+    heavy = {"triples.orchard_near", "triples.orchard_chain_boxes", "triples.orchard_chain_rows"}
+    for dep in sorted(std_imports):
+        check(dep in graph, "missing Std dependency", dep)
+        leaked = closure(dep) & heavy
+        check(not leaked, "public Lake target imports expensive certificates via", dep, leaked)
+
     main = re.search(r"^main=\(([^)]+)\)", read(TRIPLES / "verify_lean.sh"), re.M)
     ordered = ["triples.orchard_" + x for x in main.group(1).split()]
     covered = set()
@@ -171,7 +181,7 @@ if __name__ == "__main__":
     parser.add_argument("--std-log", type=Path, help="output from a successful verify_lean.py run")
     args = parser.parse_args()
     links()
-    lake_entries()
-    index = std_graph()
+    std_imports = lake_entries()
+    index = std_graph(std_imports)
     if args.std_log:
         axiom_log(args.std_log, *index)
