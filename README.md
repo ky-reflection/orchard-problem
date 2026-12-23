@@ -39,16 +39,18 @@ $$
 
 Every maximizer in this class comes from deleting one point from a complete coset. The [equality conditions](research/translation/SecondUpper.lean) specify the flexes and tangent fibre of the deleted point. The [reconstruction theorem](research/translation/HoleUnique.lean) also applies to sparse multiple deletions. See the [research notes](research/translation/README.md) for the development from local translations and [higher bands](research/translation/SPECTRUM.md) for work still under review.
 
-### What remains for quantization
+### Defect quantization
 
-For the unique parent let $w$ count missing points plus twice the number of
-outsiders. Let $L$ count the distinct triple lines of the retained set that
-cease to be triple lines of the observation. For $D=o(n^{3/2})$, Lean proves
-that $2D/n-w-2\to0$ **if and only if** $L=o(n)$. A square-root bound per
-outsider suffices. Proving the required loss bound for all configurations
-remains open in this development. There are [real counterexamples](research/translation/CriticalScale.lean)
-to uniform rounding at the critical scale. See the [equivalence and conditional
-theorem](research/translation/QuantizationLimit.lean) and the [proof guide in Chinese](research/translation/QUANTIZATION_LEAN.md).
+Write $w$ for missing parent points plus twice the number of outsiders.
+For $n\to\infty$ and $D=o(n^{4/3})$, [Lean proves](research/translation/CubeQuantization.lean)
+that $2D/n-w-2\to0$ and eventually $w=\operatorname{round}(2D/n)-2$.
+
+For the larger range $D=o(n^{3/2})$, [the universal scalar and canonical
+versions are equivalent](research/translation/ScalarRecovery.lean). Both are
+equivalent to a [uniform tail estimate](research/translation/PencilTail.lean)
+for the number of parent triple lines through exterior centres. Proving this
+estimate remains open here. See the [finite incidence reduction](research/translation/SPARSE_INCIDENCE.md)
+and [real counterexamples at the critical scale](research/translation/CriticalScale.lean).
 
 ## Formalization
 

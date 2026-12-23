@@ -5,7 +5,7 @@ import sys
 
 from audit_formalization import ALLOWED, ROOT, TRIPLES, check, code
 
-ENTRY = "research.translation.QuantizationLimit"
+ENTRY = "research.translation.SparseIncidence"
 EXTRA = "research.translation.CriticalScale"
 NS = "Orchard.RealRows.TheoremC."
 NAMES = [
@@ -80,6 +80,25 @@ NAMES = [
     "Spectrum.relative_limit", "Spectrum.loss_limit", "Spectrum.quantization_iff",
     "Spectrum.readout", "Spectrum.loss_ratio_le", "Spectrum.quantization_of_cap",
     "Spectrum.pure_window", "Spectrum.choose_holes", "Spectrum.deletion_family",
+    "Spectrum.ray_iff", "Spectrum.lift_one", "Spectrum.affine_rays",
+    "Spectrum.site_pair", "Spectrum.site_cap", "Spectrum.rays_marks",
+    "Spectrum.ext_card", "Spectrum.ext_not", "Spectrum.deletion",
+    "Spectrum.loss_union", "Spectrum.overlap", "Spectrum.incidence_loss",
+    "Spectrum.pencil_count", "Spectrum.incidence_grid", "Spectrum.incidence_cube",
+    "Spectrum.parent_count", "Spectrum.counts", "Spectrum.incidence_bound",
+    "Spectrum.ratio_bound", "Spectrum.incidence_limit", "Spectrum.incidence_iff",
+    "Spectrum.clip", "Spectrum.visible_iff", "Spectrum.infinity_count",
+    "Spectrum.sample", "Spectrum.distanceZ_min", "Spectrum.Weighted.scalar",
+    "Spectrum.large_half", "Spectrum.compare_div", "Spectrum.sqrt_half",
+    "Spectrum.canonical_sparse", "Spectrum.SparseSum.weighted", "Spectrum.Sparse.samples",
+    "Spectrum.sample_small", "Spectrum.Scalar.local_readout", "Spectrum.Scalar.sparse",
+    "Spectrum.scalar_iff_weighted", "Spectrum.weighted_iff_sparse", "Spectrum.squeeze_power",
+    "Spectrum.cube_outside", "Spectrum.subcritical_of_cube", "Spectrum.outside_cube_bound",
+    "Spectrum.cube_quantization", "Spectrum.UniformTail.sparse", "Spectrum.high_size",
+    "Spectrum.SparseSum.tail", "Spectrum.sparse_iff_tail", "Spectrum.Shift.no_period",
+    "Spectrum.Shift.ideal_bound", "Spectrum.Shift.no_shift", "Spectrum.Shift.packing", "Spectrum.Shift.translated_factors",
+    "Spectrum.grid_barrier", "Spectrum.many_grid_barrier", "Spectrum.PowerBound.sparse",
+    "Spectrum.quantization_criteria",
     "Spectrum.error_fraction", "Spectrum.spaced", "Spectrum.critical",
 )]
 
@@ -190,6 +209,64 @@ example {P : ℕ → Finset (ℝ × ℝ)}
     Tendsto (fun i => ((tripleLines (Orchard.RealRows.TheoremC.retained (P i) (Spectrum.model (P i))) \
       tripleLines (P i)).card : ℝ) / (P i).card) atTop (𝓝 0) :=
   Spectrum.quantization_iff sizes small
+
+#print Spectrum.sites
+#print Spectrum.rays
+#print Spectrum.incidence
+#print Spectrum.Sparse
+#print Spectrum.UniformTail
+#print Spectrum.PowerBound
+#check @Spectrum.incidence_cube
+#check @Spectrum.grid_barrier
+#check @Spectrum.Shift.translated_factors
+#check @Spectrum.Shift.ideal_bound
+#check @Spectrum.quantization_criteria
+
+-- Count the affine traces of all three-site projective directions.
+-- The third coordinate is used even for points not in the affine chart.
+def auditPencil (H : Finset Homogeneous) (p : Point) :=
+  let f := fun X : Homogeneous =>
+    line p (p.1 + (X.x - X.z*p.1),p.2 + (X.y - X.z*p.2))
+  ((H.image f).filter fun l => (H.filter fun X => f X = l).card = 3).card
+
+example (S : Finset Point) {H : Finset Homogeneous} (h : AuditParent H) :
+    let A := S.filter fun p => Homogeneous.lift p ∈ H
+    let E := S \ A
+    let L := (linesOfSize A 3 \ linesOfSize S 3).card
+    let I := ∑ p ∈ E, auditPencil H p
+    L ≤ I ∧ I ≤ L + E.card * (H \ S.image Homogeneous.lift).card + E.card.choose 2 := by
+  dsimp only
+  have a := Spectrum.incidence_loss S ((parent_iff_real H).mpr h)
+  rw [← Spectrum.ext_card] at a
+  exact a
+
+def auditRatio (S : Finset Point) : ℝ :=
+  2*((S.card.choose 2 - 3*(linesOfSize S 3).card : ℕ):ℝ)/S.card
+def auditAll (f : Finset Point → ℝ) : Prop :=
+  ∀ P : ℕ → Finset (ℝ × ℝ), Tendsto (fun i => (P i).card) atTop atTop →
+    Tendsto (fun i => (((P i).card.choose 2 - 3*(linesOfSize (P i) 3).card : ℕ):ℝ) /
+      ((P i).card * Real.sqrt (P i).card)) atTop (𝓝 0) →
+    Tendsto (fun i => f (P i)) atTop (𝓝 0)
+
+theorem auditD (S : Finset Point) : S.card.choose 2 - 3*(linesOfSize S 3).card =
+    defects S := (raw_defect S).2.1
+
+example : auditAll (fun S => |auditRatio S - round (auditRatio S)|) ↔
+    auditAll (fun S => auditRatio S - (Spectrum.weight S + 2 : ℝ)) :=
+  by
+    simp only [auditAll,auditRatio,auditD]
+    exact Spectrum.scalar_iff_weighted
+
+example {P : ℕ → Finset (ℝ × ℝ)}
+    (sizes : Tendsto (fun i => (P i).card) atTop atTop)
+    (small : Tendsto (fun i =>
+      (((P i).card.choose 2 - 3*(linesOfSize (P i) 3).card : ℕ):ℝ)^3 /
+      ((P i).card:ℝ)^4) atTop (𝓝 0)) :
+    Tendsto (fun i => auditRatio (P i) - (Spectrum.weight (P i)+2 : ℝ)) atTop (𝓝 0) ∧
+    ∀ᶠ i in atTop, (Spectrum.weight (P i):ℤ) = round (auditRatio (P i))-2 :=
+  by
+    simp only [auditRatio,auditD] at small ⊢
+    exact Spectrum.cube_quantization sizes small
 
 end
 """

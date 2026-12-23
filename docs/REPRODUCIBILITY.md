@@ -36,8 +36,9 @@ repeat the project build. See the [dependency map](../research/translation/C_LEA
 
 The verifier also imports [the loss criterion](../research/translation/QuantizationLimit.lean)
 and [critical examples](../research/translation/CriticalScale.lean).
-The canonical quantization statement for general sets is conditional on
-controlling destroyed lines. Its printed type shows the hypothesis.
+It checks the [sparse incidence criteria](../research/translation/SparseIncidence.lean)
+and restates the unconditional theorem for $D^3=o(n^4)$ using the raw line count.
+The full subcritical result still needs a geometric bound on the high tail.
 
 For an additional kernel replay, run this after the dedicated verifier.
 

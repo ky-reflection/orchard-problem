@@ -15,7 +15,7 @@ def localModule (n : Name) : Bool :=
 
 def main : IO Unit := do
   initSearchPath (← findSysroot)
-  let mut pending := [`research.translation.QuantizationLimit, `research.translation.CriticalScale]
+  let mut pending := [`research.translation.SparseIncidence, `research.translation.CriticalScale]
   let mut visited : NameSet := {}
   let mut deps : NameSet := {}
   let mut constants : Std.HashMap Name ConstantInfo := {}
@@ -62,6 +62,13 @@ def main : IO Unit := do
             `Orchard.RealRows.TheoremC.Spectrum.retained_identity,
             `Orchard.RealRows.TheoremC.Spectrum.quantization_iff,
             `Orchard.RealRows.TheoremC.Spectrum.quantization_of_cap,
+            `Orchard.RealRows.TheoremC.Spectrum.incidence_loss,
+            `Orchard.RealRows.TheoremC.Spectrum.incidence_cube,
+            `Orchard.RealRows.TheoremC.Spectrum.incidence_iff,
+            `Orchard.RealRows.TheoremC.Spectrum.quantization_criteria,
+            `Orchard.RealRows.TheoremC.Spectrum.cube_quantization,
+            `Orchard.RealRows.TheoremC.Spectrum.Shift.ideal_bound,
+            `Orchard.RealRows.TheoremC.Spectrum.many_grid_barrier,
             `Orchard.RealRows.TheoremC.Spectrum.critical] do
     let some (.thmInfo _) := kernel.find? n | throw (IO.userError s!"Missing theorem {n}")
     IO.println s!"Replayed {n}"
