@@ -77,12 +77,28 @@ theorem extract_cubic (hz : 0 < mass A B E) :
 
 private def belongs (F : X → Finset Y) (i : X) (y : Y) : Prop := y ∈ F i
 
-theorem second_moment (F : X → Finset Y) (K : ℕ)
-    (sub : ∀ i ∈ A, F i ⊆ B)
+/-- Positive excess is charged on ordered pairs of distinct indices.
+Natural subtraction implements the positive part. -/
+def excess (F : X → Finset Y) (K : ℕ) (i j : X) : ℕ :=
+  if j = i then 0 else K * B.card * (F i ∩ F j).card - (F i).card * (F j).card
+
+def totalExcess (F : X → Finset Y) (K : ℕ) :=
+  ∑ i ∈ A, ∑ j ∈ A, excess B F K i j
+
+theorem no_excess (F : X → Finset Y) (K : ℕ)
     (sep : ∀ i ∈ A, ∀ j ∈ A, i ≠ j →
       K * B.card * (F i ∩ F j).card ≤ (F i).card * (F j).card) :
+    totalExcess A B F K = 0 := by
+  refine sum_eq_zero fun i hi => sum_eq_zero fun j hj => ?_
+  by_cases e : j = i
+  · simp [excess,e]
+  simp [excess,e,Nat.sub_eq_zero_of_le (sep i hi j hj (Ne.symm e))]
+
+theorem second_moment_excess (F : X → Finset Y) (K : ℕ)
+    (sub : ∀ i ∈ A, F i ⊆ B) :
     K * (∑ i ∈ A, (F i).card)^2 + (∑ i ∈ A, (F i).card^2) ≤
-      K * B.card * (∑ i ∈ A, (F i).card) + (∑ i ∈ A, (F i).card) * (∑ i ∈ A, (F i).card) := by
+      K * B.card * (∑ i ∈ A, (F i).card) + (∑ i ∈ A, (F i).card) * (∑ i ∈ A, (F i).card) +
+      totalExcess A B F K := by
   let R := belongs F
   let m := fun i => (F i).card
   let Q := ∑ i ∈ A, m i
@@ -99,10 +115,11 @@ theorem second_moment (F : X → Finset Y) (K : ℕ)
     rw [e,transpose]
     exact h
   have row (i : X) (hi : i ∈ A) :
-      K * B.card * (∑ j ∈ A, common B R i j) + m i ^ 2 ≤ K * B.card * m i + m i * Q := by
+      K * B.card * (∑ j ∈ A, common B R i j) + m i ^ 2 ≤ K * B.card * m i + m i * Q +
+        (∑ j ∈ A, excess B F K i j) := by
     have cell (j : X) (hj : j ∈ A) : K * B.card * common B R i j +
         (if j = i then m i ^ 2 else 0) ≤
-        (if j = i then K * B.card * m i else 0) + m i * m j := by
+        (if j = i then K * B.card * m i else 0) + m i * m j + excess B F K i j := by
       have eq : common B R i j = (F i ∩ F j).card := by
         have eq' : B.filter (R i) = F i := by
           ext y
@@ -113,18 +130,26 @@ theorem second_moment (F : X → Finset Y) (K : ℕ)
       rw [eq]
       by_cases hij : j = i
       · subst j
-        simp [m,sq]
-      · simp only [ite_eq_right hij,zero_add,add_zero]
-        exact sep i hi j hj (Ne.symm hij)
+        simp [m,sq,excess]
+      · simp only [excess,ite_eq_right hij,zero_add,add_zero,m]
+        omega
     simpa only [← mul_sum,sum_add_distrib,sum_ite_eq',ite_eq_left hi,Q] using sum_le_sum cell
   have upper : K * B.card * (∑ p ∈ A ×ˢ A, common B R p.1 p.2) + (∑ i ∈ A, m i ^ 2) ≤
-      K * B.card * Q + Q * Q := by
+      K * B.card * Q + Q * Q + totalExcess A B F K := by
     rw [sum_product,mul_sum,← sum_add_distrib]
     refine (sum_le_sum row).trans_eq ?_
-    rw [sum_add_distrib,← mul_sum,← sum_mul]
+    rw [sum_add_distrib,sum_add_distrib,← mul_sum,← sum_mul,totalExcess]
   have hK := Nat.mul_le_mul_left K lower
   rw [← mul_assoc] at hK
   exact (Nat.add_le_add_right hK _).trans upper
+
+theorem second_moment (F : X → Finset Y) (K : ℕ)
+    (sub : ∀ i ∈ A, F i ⊆ B)
+    (sep : ∀ i ∈ A, ∀ j ∈ A, i ≠ j →
+      K * B.card * (F i ∩ F j).card ≤ (F i).card * (F j).card) :
+    K * (∑ i ∈ A, (F i).card)^2 + (∑ i ∈ A, (F i).card^2) ≤
+      K * B.card * (∑ i ∈ A, (F i).card) + (∑ i ∈ A, (F i).card) * (∑ i ∈ A, (F i).card) := by
+  simpa only [no_excess A B F K sep,add_zero] using second_moment_excess A B F K sub
 
 /-- Total membership of a family whose distinct members have small intersections.
 The scale K clears denominators in the pairwise hypothesis. -/
@@ -167,12 +192,10 @@ theorem large_member (F : X → Finset Y) (K : ℕ) (ha : A.Nonempty)
     exact Nat.mul_le_mul_right _ (membership_bound A B F K sub sep))
 
 /-- Keeping the diagonal correction makes a fixed overlap fraction sufficient. -/
-theorem strong_member (F : X → Finset Y) (ha : A.Nonempty)
+theorem strong_member_excess (F : X → Finset Y) (ha : A.Nonempty)
     (sub : ∀ i ∈ A, F i ⊆ B)
-    (sep : ∀ i ∈ A, ∀ j ∈ A, i ≠ j →
-      3 * B.card * (F i ∩ F j).card ≤ (F i).card * (F j).card)
     {d : ℕ} (cover : B.card^2 ≤ (∑ i ∈ A, (F i).card^2) + d) :
-    ∃ i ∈ A, B.card * (B.card - (F i).card) ≤ 2*d := by
+    ∃ i ∈ A, B.card * (B.card - (F i).card) ≤ 2*d + totalExcess A B F 3 := by
   obtain ⟨i,hi,top⟩ := exists_max_image A (fun j => (F j).card) ha
   refine ⟨i,hi,?_⟩
   let M := ∑ j ∈ A, (F j).card
@@ -182,18 +205,28 @@ theorem strong_member (F : X → Finset Y) (ha : A.Nonempty)
     refine sum_le_sum fun j hj => ?_
     rw [sq]
     exact Nat.mul_le_mul_left _ (top j hj)
-  have h := second_moment A B F 3 sub sep
-  have t : B.card * M ≤ B.card^2 + d := by
-    change 3 * M^2 + _ ≤ 3 * B.card * M + M*M at h
+  have h := second_moment_excess A B F 3 sub
+  have t : B.card * M ≤ B.card^2 + (d + totalExcess A B F 3) := by
+    change 3 * M^2 + _ ≤ 3 * B.card * M + M*M + totalExcess A B F 3 at h
     nlinarith only [h,cover,sq_nonneg ((M:ℤ)-B.card)]
   have l := card_le_card (sub i hi)
   by_cases z : B.card = 0
   · simp [z]
   apply Nat.le_of_mul_le_mul_left _ (Nat.pos_of_ne_zero z)
   rw [Nat.mul_sub, Nat.mul_sub, Nat.sub_le_iff_le_add]
-  nlinarith only [Nat.mul_le_mul_right (F i).card t, Nat.mul_le_mul_right d l,
+  nlinarith only [Nat.mul_le_mul_right (F i).card t, Nat.mul_le_mul_right (d + totalExcess A B F 3) l,
     Nat.mul_le_mul_left B.card (cover.trans (Nat.add_le_add_right u d))]
 
+theorem strong_member (F : X → Finset Y) (ha : A.Nonempty)
+    (sub : ∀ i ∈ A, F i ⊆ B)
+    (sep : ∀ i ∈ A, ∀ j ∈ A, i ≠ j →
+      3 * B.card * (F i ∩ F j).card ≤ (F i).card * (F j).card)
+    {d : ℕ} (cover : B.card^2 ≤ (∑ i ∈ A, (F i).card^2) + d) :
+    ∃ i ∈ A, B.card * (B.card - (F i).card) ≤ 2*d := by
+  simpa only [no_excess A B F 3 sep,add_zero] using strong_member_excess A B F ha sub cover
+
+#print axioms second_moment_excess
+#print axioms strong_member_excess
 #print axioms second_moment
 #print axioms strong_member
 #print axioms large_member

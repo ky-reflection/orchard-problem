@@ -20,9 +20,10 @@ theorem offset {d : Run} {s : ℝ} (h : ∀ i, i+1 < d.m →
   | zero => simp
   | succ i ih => rw [h i hi,ih (by omega),Nat.cast_succ]; ring
 
-theorem neighbours (hx : x ∈ active S t g) :
-    t ≤ (S.filter (close S t g x)).card := by
-  obtain ⟨_,p,z,d,i,b,c,u,_,hi,hj,rfl,_e,ht⟩ := mem_filter.mp hx
+/-- Every interior witness used by the packing is itself active in the same chart. -/
+theorem active_neighbours (hx : x ∈ active S t g) :
+    t ≤ ((active S t g).filter (close S t g x)).card := by
+  obtain ⟨_,p,z,d,i,b,c,u,flip,hi,hj,rfl,_e,ht⟩ := mem_filter.mp hx
   obtain ⟨s,ns,_,inc⟩ := u.increment
   let j := fun a => (min i (d.m-1-t)) + a
   have bounds (a) (ha : a ∈ range t) :
@@ -38,7 +39,9 @@ theorem neighbours (hx : x ∈ active S t g) :
     obtain ⟨f,e,l,r⟩ := bounds a ha
     have k := u.first (j a) (by omega)
     have v := u.first i (by omega)
-    refine mem_filter.mpr ⟨(u.valid.central _ (by omega)).q_mem,v.1,k.1,k.2.trans v.2.symm,
+    have act : Live S t g p (d.q (j a)) (d.r (j a)) :=
+      ⟨d,j a,b,c,u,flip,f,e,rfl,rfl,ht⟩
+    refine mem_filter.mpr ⟨act.mem,v.1,k.1,k.2.trans v.2.symm,
       (canon _ f e).trans (canon i hi hj).symm,?_⟩
     rw [canon i hi hj,offset inc i (by omega),offset inc (j a) (by omega)]
     rcases le_total 0 s with pos|neg
@@ -51,6 +54,11 @@ theorem neighbours (hx : x ∈ active S t g) :
   have := bounds b hb
   have he : j a = j b := by_contra fun n => u.valid.q_ne (by omega) (by omega) n eq
   exact Nat.add_left_cancel he
+
+theorem neighbours (hx : x ∈ active S t g) :
+    t ≤ (S.filter (close S t g x)).card := by
+  exact (active_neighbours hx).trans (card_le_card (filter_subset_filter _
+    (show active S t g ⊆ S from filter_subset _ _)))
 
 theorem pack (ht : 0 < t) (U S : Finset Point) (f : Point → Finset Point)
     (h : ∀ p ∈ U, f p ⊆ S) (k : ∀ p ∈ U, t ≤ (f p).card) :
