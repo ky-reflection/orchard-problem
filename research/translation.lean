@@ -3,6 +3,8 @@ import research.translation.QuantitativeStability
 import research.translation.CriticalScale
 import research.translation.MultiplicityCollision
 import research.translation.ArcResults
+import research.translation.Phase7Recovery
+import research.translation.Phase7Grid
 
 /-! Public entry for the low-defect spectrum, quantitative stability and pure deletion theorems.
 Includes Theorem C, canonical recovery, subcritical quantization,
