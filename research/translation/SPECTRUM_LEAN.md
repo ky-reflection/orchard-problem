@@ -37,7 +37,7 @@ $$
 | [QuadraticSupport](QuadraticSupport.lean) | 在上述规模和缺陷假设下，$q\le180b$，存在至多漏掉 $200b$ 个原点的光滑三次支撑。 |
 | [QuantitativeStability](QuantitativeStability.lean) | 有限标签的平移损失恢复闭陪集，再由真实外点代价得到加权误差界，并证明唯一性。 |
 
-[研究稿](QUANTIZATION.md) 第 4 节以后的外点并发界、双侧谱带、取整及临界尺度构造尚未形式化。
+[次临界量子化](SUBCRITICAL.md) 已给出外点并发界、最终舍入和临界反例的 Lean 入口。[研究稿](QUANTIZATION.md) 的完整临界谱带仍待形式化。
 
 ## 对实平面点集的结论
 

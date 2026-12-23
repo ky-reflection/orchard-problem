@@ -4,7 +4,7 @@
 
 [后续的投影弧刚性证明](ARC_RIGIDITY.md) 给出代数弧的统一标记上界。
 
-从 37eb6c3 出发。下文定理名都在 `Orchard.RealRows.TheoremC.Spectrum` 中。结论按 Lean 声明区分。完整次临界量子化尚未闭合。
+从 37eb6c3 出发。下文定理名都在 `Orchard.RealRows.TheoremC.Spectrum` 中。结论按 Lean 声明区分。[后续证明](SUBCRITICAL.md)以一致的单外点界证明了下文四个等价命题。
 
 ## 已经无条件成立的范围
 
@@ -49,7 +49,7 @@ $$
 
 ## 2. 四个等价的全称命题
 
-[quantization_criteria](SparseIncidence.lean) 无额外输入。下面每项均是待证命题，它们之间的等价关系已在 Lean 验证。
+[quantization_criteria](SparseIncidence.lean) 无额外输入。这一步证明下列命题等价。各命题的无条件入口见 [Subcritical](Subcritical.lean)。
 
 | 命题 | 量词与结论 |
 | --- | --- |

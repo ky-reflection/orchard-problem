@@ -1,15 +1,103 @@
-"""Build Theorem C and its canonical strengthening, then check their entry points in a fresh Lean process."""
+"""Build Theorem C, canonical stability and subcritical quantization, then check their entry points in a fresh Lean process."""
 import re
 import subprocess
 import sys
 
 from audit_formalization import ALLOWED, ROOT, TRIPLES, check, code
 
-ENTRY = "research.translation.SparseIncidence"
+ENTRY = "research.translation.Subcritical"
 EXTRA = "research.translation.CriticalScale"
 ARC = "research.translation.ArcResults"
 NS = "Orchard.RealRows.TheoremC."
 NAMES = [
+    "Orchard.ZeroCount.Edge.tenth",
+    "Orchard.ZeroCount.invariant",
+    "Orchard.ZeroCount.descend",
+    "Orchard.ZeroCount.vieta",
+    "Orchard.ZeroCount.Family.encoded",
+    "Orchard.ZeroCount.Family.elem",
+    "Orchard.ZeroCount.Family.orbit_coeff",
+    "Orchard.ZeroCount.Family.characteristic",
+    "Orchard.ZeroCount.split_zero",
+    "Orchard.ZeroCount.least_cut",
+    "Orchard.ZeroCount.Family.split_value",
+    "Orchard.ZeroCount.Family.roots_simple",
+    "Orchard.ZeroCount.Family.Rat.P",
+    "Orchard.ZeroCount.Family.Rat.zero",
+    "Orchard.ZeroCount.Family.Rat.pow",
+    "Orchard.ZeroCount.Family.root_diff",
+    "Orchard.ZeroCount.Family.Rat.diff",
+    "Orchard.ZeroCount.Family.cont_read",
+    "Orchard.ZeroCount.Family.Rat.fraction",
+    "Orchard.ZeroCount.Family.Rat.split",
+    "Orchard.ZeroCount.clear_between",
+    "Orchard.ZeroCount.open_gap",
+    "Orchard.ZeroCount.Clear.mono",
+    "Orchard.ZeroCount.Clear.bin_eq",
+    "Orchard.ZeroCount.partition_bound",
+    "Orchard.ZeroCount.refine_cuts",
+    "Orchard.ZeroCount.quotient_rigid",
+    "Orchard.ZeroCount.Family.weighted",
+    "Orchard.ZeroCount.Family.good_rat",
+    "Orchard.ZeroCount.Family.Good.zero",
+    "Orchard.ZeroCount.Family.Good.one",
+    "Orchard.ZeroCount.Family.Good.up",
+    "Orchard.ZeroCount.Family.Good.raise",
+    "Orchard.ZeroCount.Family.Good.plus",
+    "Orchard.ZeroCount.Family.Good.times",
+    "Orchard.ZeroCount.Family.Good.minus",
+    "Orchard.ZeroCount.Family.Good.mono",
+    "Orchard.ZeroCount.Family.Good.grow",
+    "Orchard.ZeroCount.Family.Good.product",
+    "Orchard.ZeroCount.Family.Good.descend",
+    "Orchard.ZeroCount.Family.Good.adjoin",
+    "Orchard.ZeroCount.coef_build",
+    "Orchard.ZeroCount.fit_build",
+    "Orchard.ZeroCount.reconstruct",
+    "Orchard.ZeroCount.sample_eq",
+    "Orchard.ZeroCount.rescale",
+    "Orchard.ZeroCount.Family.Good.pow",
+    "Orchard.ZeroCount.Family.Good.self",
+    "Orchard.ZeroCount.Family.Good.samples",
+    "Orchard.ZeroCount.sign",
+    "Orchard.ZeroCount.monotone",
+    "Orchard.ZeroCount.middle_step",
+    "Orchard.ZeroCount.budget",
+    "Orchard.ZeroCount.short_scale",
+    "Orchard.ZeroCount.side_dist",
+    "Orchard.ZeroCount.levels",
+    "Orchard.ZeroCount.bin_floor",
+    "Orchard.ZeroCount.factor_pos",
+    "Orchard.ZeroCount.layer_exists",
+    "Orchard.ZeroCount.boxes_bound",
+    "Orchard.ZeroCount.scale_cover",
+    "Orchard.ZeroCount.Patch.rat_velocity",
+    "Orchard.ZeroCount.Patch.x_good",
+    "Orchard.ZeroCount.Patch.xy_good",
+    "Orchard.ZeroCount.Patch.u_mem",
+    "Orchard.ZeroCount.Patch.v_mem",
+    "Orchard.ZeroCount.Patch.split_all",
+    "Orchard.ZeroCount.Patch.marked_bound",
+    "Orchard.ZeroCount.Patch.good",
+    "Orchard.ZeroCount.Patch.init_mem",
+    "Orchard.ZeroCount.Patch.step",
+    "Orchard.ZeroCount.Patch.jet_der",
+    "Orchard.ZeroCount.Patch.jet_cuts",
+    "Orchard.ZeroCount.Patch.local_motion",
+    "Orchard.ZeroCount.Patch.graph_der",
+    "Orchard.ZeroCount.Patch.graph_bound",
+    "Orchard.ZeroCount.Patch.spacing",
+    "Orchard.ZeroCount.Patch.short_patch",
+    "Orchard.ZeroCount.Patch.count",
+    "Orchard.ZeroCount.normalize",
+    "Orchard.ZeroCount.rate_pos",
+    "Orchard.ZeroCount.signed_grid",
+    "Orchard.ZeroCount.mesh_box",
+    "Orchard.ZeroCount.physical_bound",
+    "Orchard.ZeroCount.pencil_budget",
+    "Orchard.ZeroCount.grid_budget",
+    "Orchard.ZeroCount.choose_scale",
+    "Orchard.ZeroCount.grid_power",
     "Orchard.PencilProfile.poly_free",
     "Orchard.PencilProfile.rat_free",
     "Orchard.PencilProfile.irreducible_cubic",
@@ -208,6 +296,17 @@ NAMES = [
     "Spectrum.Shift.ideal_bound", "Spectrum.Shift.no_shift", "Spectrum.Shift.packing", "Spectrum.Shift.translated_factors",
     "Spectrum.grid_barrier", "Spectrum.many_grid_barrier", "Spectrum.PowerBound.sparse",
     "Spectrum.quantization_criteria",
+    "Spectrum.ray_power",
+    "Spectrum.ray_saving",
+    "Spectrum.incidence_saving",
+    "Spectrum.linear_power_bound",
+    "Spectrum.critical_incidence",
+    "Spectrum.canonical_cap",
+    "Spectrum.subcritical",
+    "Spectrum.weighted",
+    "Spectrum.scalar",
+    "Spectrum.sparse_sum",
+    "Spectrum.uniform_tail",
     "Spectrum.error_fraction", "Spectrum.spaced", "Spectrum.critical",
 )]
 
@@ -377,6 +476,69 @@ example {P : ℕ → Finset (ℝ × ℝ)}
     simp only [auditRatio,auditD] at small ⊢
     exact Spectrum.cube_quantization sizes small
 
+-- Uniform finite result including projective sites, with no chart hypothesis.
+example : ∃ C : ℕ, ∀ H : Finset Homogeneous, AuditParent H →
+    ∀ p : ℝ × ℝ, Homogeneous.lift p ∉ H → (auditPencil H p)^36 ≤ C * H.card^17 := by
+  obtain ⟨C,h⟩ := Spectrum.ray_power
+  exact ⟨C,fun H par => h H ((parent_iff_real _).mpr par)⟩
+
+example {B : ℕ → Finset Homogeneous} {X : ℕ → Finset (ℝ × ℝ)} {L : ℝ}
+    (sizes : Tendsto (fun i => (B i).card) atTop atTop)
+    (ok : ∀ᶠ i in atTop, AuditParent (B i) ∧ ∀ p ∈ X i, Homogeneous.lift p ∉ B i)
+    (bound : ∀ᶠ i in atTop, ((X i).card:ℝ) ≤ L * Real.sqrt (B i).card) :
+    Tendsto (fun i => ((∑ p ∈ X i, auditPencil (B i) p : ℕ):ℝ)/(B i).card) atTop (𝓝 0) :=
+  Spectrum.critical_incidence sizes (ok.mono fun _ h =>
+    ⟨(parent_iff_real _).mpr h.1,h.2⟩) bound
+
+#print Spectrum.normalized
+#print Spectrum.error
+#print Spectrum.Weighted
+#print Spectrum.Scalar
+#print Spectrum.SparseSum
+#check @Spectrum.ray_power
+#check @Spectrum.subcritical
+example : auditAll (fun S => |auditRatio S - round (auditRatio S)|) := by
+  simp only [auditAll,auditRatio,auditD]
+  exact Spectrum.scalar
+
+-- Uniqueness is imposed on the edit ball alone, independently of rounding.
+def auditClose (S : Finset Point) (H : Finset Homogeneous) :=
+  AuditParent H ∧ 3*auditEdits S H < S.card
+def auditWeight (S : Finset Point) (H : Finset Homogeneous) :=
+  (H \ S.image Homogeneous.lift).card + 2*(S.image Homogeneous.lift \ H).card
+
+example {P : ℕ → Finset (ℝ × ℝ)}
+    (sizes : Tendsto (fun i => (P i).card) atTop atTop)
+    (small : Tendsto (fun i =>
+      (((P i).card.choose 2 - 3*(linesOfSize (P i) 3).card : ℕ):ℝ) /
+      ((P i).card * Real.sqrt (P i).card)) atTop (𝓝 0)) :
+    ∃ B : ℕ → Finset Homogeneous,
+      (∀ᶠ i in atTop, auditClose (P i) (B i) ∧
+        (∀ H, auditClose (P i) H → H = B i) ∧
+        (auditWeight (P i) (B i):ℤ) = round (auditRatio (P i))-2) ∧
+      Tendsto (fun i => auditRatio (P i) - (auditWeight (P i) (B i)+2 : ℝ)) atTop (𝓝 0) := by
+  simp only [auditRatio,auditD] at small ⊢
+  obtain ⟨a,b⟩ := Spectrum.subcritical sizes small
+  obtain ⟨N,u⟩ := Spectrum.model_control
+  have h : ∀ᶠ i in atTop, 27 ≤ (P i).card ∧ auditClose (P i) (Spectrum.model (P i)) ∧
+      Spectrum.weight (P i) = auditWeight (P i) (Spectrum.model (P i)) := by
+    filter_upwards [sizes.eventually (eventually_ge_atTop 27),
+      sizes.eventually (eventually_ge_atTop N),
+      small.eventually (gt_mem_nhds (show (0:ℝ) < 1 by norm_num))] with i n l m
+    obtain ⟨_,⟨par,e⟩,w,_⟩ := u _ l (le_of_lt m)
+    rw [edits_eq] at e
+    exact ⟨n,⟨(parent_iff_real _).mp par,e⟩,w⟩
+  refine ⟨fun i => Spectrum.model (P i),?_,a.congr' ?_⟩
+  · filter_upwards [h,b] with i d r
+    rw [d.2.2] at r
+    refine ⟨d.2.1,fun H e => ?_,r⟩
+    apply third_radius d.1 ((parent_iff_real _).mpr e.1) ((parent_iff_real _).mpr d.2.1.1)
+    · rw [edits_eq]; exact e.2
+    · rw [edits_eq]; exact d.2.1.2
+  filter_upwards [h] with i d
+  unfold Spectrum.error
+  rw [d.2.2]
+
 -- Projection rigidity, with no FunctionField, GridClosed, Fits, Marked
 -- or profileLaw hypothesis in the consumer statement.
 #print Orchard.ProjectiveCubic.PencilAxes
@@ -503,7 +665,7 @@ def main():
     for name, axioms in reports:
         used = {s.strip() for s in axioms.split(",") if s.strip()}
         check(used <= ALLOWED, name, used)
-    print("PASS", len(reports), "declarations. Theorem C and canonical stability have no remaining premises.")
+    print("PASS", len(reports), "declarations. Verified Theorem C, canonical stability and subcritical quantization.")
 
 
 if __name__ == "__main__":

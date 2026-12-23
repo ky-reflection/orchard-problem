@@ -32,8 +32,20 @@ $O_c(\sqrt n)$ edits for sufficiently large $n$, since eventually
 $c\le n^{1/10000}$. The theorem gives no practical starting size.
 The [explicit stability theorem](../../research/translation/QuantitativeStability.lean)
 has a different range and a uniqueness conclusion. The [875 threshold](REVERSE.md)
-concerns the exact maximum. The [drafts on quantization](../../research/translation/PAPER_MAP.md)
-include further claims whose proof status is tracked separately.
+concerns the exact maximum.
+
+## Subcritical quantization
+
+Along any sequence with $n\to\infty$ and $D/(n\sqrt n)\to0$, the unique
+closest complete coset $B$ eventually has weight
+$w=|B\setminus S|+2|S\setminus B|=\operatorname{round}(2D/n)-2$.
+In fact $2D/n-w-2\to0$. The [Lean entry](../../research/translation/Subcritical.lean)
+uses a uniform estimate for the number of three-site lines through one
+exterior point. See the [proof map](../../research/translation/SUBCRITICAL.md).
+The [critical deletion examples](../../research/translation/CriticalScale.lean)
+show that for any fixed positive constant $c$, the bound $D\le c n^{3/2}$
+alone cannot force the distance of $2D/n$ to the integers to tend to zero.
+Geometric recovery still holds at that scale.
 
 ## Canonical quantitative stability
 

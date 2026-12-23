@@ -10,6 +10,7 @@ For the stability results, the defect $D$ counts the unordered pairs whose line 
 | --- | --- | --- |
 | When does the formula hold? | Lean theorem for every `n ≥ 875`. The least continuous threshold lies in `[20, 875]`. | [Proof](docs/formalization/REVERSE.md) · [Lean entry](Orchard.lean) |
 | How far does quantitative stability extend? | For every sufficiently large real point set with $D\le n^{1.5001}$, a unique complete projective coset lies within $1254\max(1,\lceil D/n\rceil)$ edits. | [Theorem C](research/translation/PComplete.lean) · [Uniqueness and two-sided bounds](research/translation/CanonicalSemantics.lean) · [Verification (中文)](research/translation/CANONICAL.md) |
+| When is the canonical weight recoverable from counts? | For $D=o(n^{3/2})$ the weight is eventually $\operatorname{round}(2D/n)-2$. Quantization can fail at order $n^{3/2}$. | [Lean theorem](research/translation/Subcritical.lean) · [Critical examples](research/translation/CriticalScale.lean) |
 | Which configurations have small defect? | Lean classification for `D ≤ n` from 1,800 points and exact spectrum for `2D ≤ 3n` from 50,000 points. | [Theorem index (中文)](research/translation/SPECTRUM_LEAN.md) · [Lean statements](research/translation/SpectrumResults.lean) |
 | What is the maximum outside complete cosets? | Lean upper bound, attainment and equality cases for `n ≥ 50000`. Pure deletions have a separate theorem. | [Second extremum](research/translation/SecondExamples.lean) · [Multiple deletions](research/translation/DeletionMaximum.lean) |
 | What happens at smaller sizes? | Conditional calculations at 60 and from 62, plus individual small-case proofs and searches. | [Geometric assumptions](research/triples/README.md) · [Small cases](docs/formalization/SMALL_CASES.md) |
@@ -41,23 +42,21 @@ Every maximizer in this class comes from deleting one point from a complete cose
 
 ### Defect quantization
 
-Write $w$ for missing parent points plus twice the number of outsiders.
-For $n\to\infty$ and $D=o(n^{4/3})$, [Lean proves](research/translation/CubeQuantization.lean)
-that $2D/n-w-2\to0$ and eventually $w=\operatorname{round}(2D/n)-2$.
+Let $n\to\infty$ and $D=o(n^{3/2})$. For the unique complete coset $B$ within
+$n/3$ edits, write $w=|B\setminus S|+2|S\setminus B|$, counting points at infinity.
+The [Lean theorem](research/translation/Subcritical.lean) gives
 
-For the larger range $D=o(n^{3/2})$, [the universal scalar and canonical
-versions are equivalent](research/translation/ScalarRecovery.lean). Both are
-equivalent to a [uniform tail estimate](research/translation/PencilTail.lean)
-for the number of parent triple lines through exterior centres. Proving this
-estimate remains open here. See the [finite incidence reduction](research/translation/SPARSE_INCIDENCE.md)
-and [real counterexamples at the critical scale](research/translation/CriticalScale.lean).
+$$
+\frac{2D}{n}-(w+2)\longrightarrow0,\qquad
+w=\operatorname{round}(2D/n)-2\quad\text{eventually}.
+$$
 
-For a regular projection interval, [arc rigidity](research/translation/ARC_RIGIDITY.md)
-bounds the number of marked directions by 770 if the two signed extreme-root
-primitives satisfy a nonzero cubic relation on the entire interval.
-The [finite determinant theorem](research/translation/AuxiliaryCubic.lean) produces
-a relation at sampled points under explicit mesh and derivative bounds.
-A uniform zero estimate is still needed to connect the two statements.
+Thus the point count and the number of exact triple lines recover this geometric
+integer. The [projection estimate](research/translation/SUBCRITICAL.md) bounds
+the number of parent triple lines through any exterior centre by $O(|B|^{17/36})$,
+uniformly over parents. The [critical examples](research/translation/CriticalScale.lean)
+are pure deletions with $D$ of order $n^{3/2}$. They still have a unique nearby parent,
+but $2D/n$ can stay a positive distance from every integer.
 
 ## Formalization
 

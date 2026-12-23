@@ -2,7 +2,7 @@ import Lean.Replay
 import Lean.CoreM
 
 /-!
-Optional second pass for Theorem C and canonical stability. Read local module data without
+Optional second pass for Theorem C, canonical stability and quantization. Read local module data without
 importing the project into the base kernel environment. Replay over the
 union of external imports. The checker is the toolchain's Lean kernel.
 Run after building the semantic audit, with
@@ -15,7 +15,7 @@ def localModule (n : Name) : Bool :=
 
 def main : IO Unit := do
   initSearchPath (← findSysroot)
-  let mut pending := [`research.translation.SparseIncidence, `research.translation.CriticalScale,
+  let mut pending := [`research.translation.Subcritical, `research.translation.CriticalScale,
     `research.translation.ArcResults]
   let mut visited : NameSet := {}
   let mut deps : NameSet := {}
@@ -78,6 +78,26 @@ def main : IO Unit := do
             `Orchard.ProjectiveCubic.PencilAxes.projection_rigidity,
             `Orchard.RealRows.TheoremC.Spectrum.Mesh.short_cubic,
             `Orchard.ProjectiveCubic.PencilAxes.Joined.grid,
+            `Orchard.ZeroCount.Family.characteristic,
+            `Orchard.ZeroCount.Family.Rat.split,
+            `Orchard.ZeroCount.Family.Good.adjoin,
+            `Orchard.ZeroCount.Patch.marked_bound,
+            `Orchard.ZeroCount.budget,
+            `Orchard.ZeroCount.Edge.tenth,
+            `Orchard.ZeroCount.scale_cover,
+            `Orchard.ZeroCount.Patch.count,
+            `Orchard.ZeroCount.grid_power,
+            `Orchard.RealRows.TheoremC.Spectrum.ray_power,
+            `Orchard.RealRows.TheoremC.Spectrum.ray_saving,
+            `Orchard.RealRows.TheoremC.Spectrum.incidence_saving,
+            `Orchard.RealRows.TheoremC.Spectrum.linear_power_bound,
+            `Orchard.RealRows.TheoremC.Spectrum.critical_incidence,
+            `Orchard.RealRows.TheoremC.Spectrum.canonical_cap,
+            `Orchard.RealRows.TheoremC.Spectrum.subcritical,
+            `Orchard.RealRows.TheoremC.Spectrum.weighted,
+            `Orchard.RealRows.TheoremC.Spectrum.scalar,
+            `Orchard.RealRows.TheoremC.Spectrum.sparse_sum,
+            `Orchard.RealRows.TheoremC.Spectrum.uniform_tail,
             `Orchard.RealRows.TheoremC.Spectrum.critical] do
     let some (.thmInfo _) := kernel.find? n | throw (IO.userError s!"Missing theorem {n}")
     IO.println s!"Replayed {n}"

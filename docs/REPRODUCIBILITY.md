@@ -40,7 +40,11 @@ It checks the [sparse incidence criteria](../research/translation/SparseIncidenc
 and restates the unconditional theorem for $D^3=o(n^4)$ using the raw line count.
 The verifier also checks [projection arc rigidity](../research/translation/ARC_RIGIDITY.md)
 using actual secants, explicit branch rates and a polynomial relation on the entire interval.
-The full subcritical result still needs a geometric bound on the high tail.
+The consumer independently restates the [subcritical theorem](../research/translation/Subcritical.lean)
+for $D/(n\sqrt n)\to0$. It uses the original triple count, quantifies the parent
+as a projective point set, checks uniqueness before rounding and recomputes
+the weight using both set differences. It checks the finite bound
+$k(p,B)^{36}\le C\,|B|^{17}$ with a constant chosen before the parent and centre.
 
 For an additional kernel replay, run this after the dedicated verifier.
 
