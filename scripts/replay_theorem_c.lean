@@ -15,7 +15,7 @@ def localModule (n : Name) : Bool :=
 
 def main : IO Unit := do
   initSearchPath (← findSysroot)
-  let mut pending := [`research.translation.Subcritical, `research.translation.CriticalScale,
+  let mut pending := [`research.translation.BandReadout, `research.translation.CriticalScale,
     `research.translation.ArcResults]
   let mut visited : NameSet := {}
   let mut deps : NameSet := {}
@@ -98,6 +98,24 @@ def main : IO Unit := do
             `Orchard.RealRows.TheoremC.Spectrum.scalar,
             `Orchard.RealRows.TheoremC.Spectrum.sparse_sum,
             `Orchard.RealRows.TheoremC.Spectrum.uniform_tail,
+            `Orchard.RealRows.TheoremC.Spectrum.Band.two_marks,
+            `Orchard.RealRows.TheoremC.Spectrum.Band.layers,
+            `Orchard.RealRows.TheoremC.Spectrum.Band.outer,
+            `Orchard.RealRows.TheoremC.Spectrum.Band.inner,
+            `Orchard.RealRows.TheoremC.Spectrum.Band.crossing,
+            `Orchard.RealRows.TheoremC.Spectrum.Band.Regime.products,
+            `Orchard.RealRows.TheoremC.Spectrum.Band.critical_band,
+            `Orchard.RealRows.TheoremC.Spectrum.Band.model_band,
+            `Orchard.RealRows.TheoremC.Spectrum.Band.track,
+            `Orchard.RealRows.TheoremC.Spectrum.Band.weight_limit,
+            `Orchard.RealRows.TheoremC.Spectrum.Band.bounds,
+            `Orchard.RealRows.TheoremC.Spectrum.Band.attained,
+            `Orchard.RealRows.TheoremC.Spectrum.Band.offset_spectrum,
+            `Orchard.RealRows.TheoremC.Spectrum.Band.adjacent_iff,
+            `Orchard.RealRows.TheoremC.Spectrum.Band.reads_iff,
+            `Orchard.RealRows.TheoremC.Spectrum.Band.ordinary_readout,
+            `Orchard.RealRows.TheoremC.Spectrum.Band.centered_readout,
+            `Orchard.RealRows.TheoremC.Spectrum.Band.continuous_readout,
             `Orchard.RealRows.TheoremC.Spectrum.critical] do
     let some (.thmInfo _) := kernel.find? n | throw (IO.userError s!"Missing theorem {n}")
     IO.println s!"Replayed {n}"

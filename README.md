@@ -11,6 +11,7 @@ For the stability results, the defect $D$ counts the unordered pairs whose line 
 | When does the formula hold? | Lean theorem for every `n ≥ 875`. The least continuous threshold lies in `[20, 875]`. | [Proof](docs/formalization/REVERSE.md) · [Lean entry](Orchard.lean) |
 | How far does quantitative stability extend? | For every sufficiently large real point set with $D\le n^{1.5001}$, a unique complete projective coset lies within $1254\max(1,\lceil D/n\rceil)$ edits. | [Theorem C](research/translation/PComplete.lean) · [Uniqueness and two-sided bounds](research/translation/CanonicalSemantics.lean) · [Verification (中文)](research/translation/CANONICAL.md) |
 | When is the canonical weight recoverable from counts? | For $D=o(n^{3/2})$ the weight is eventually $\operatorname{round}(2D/n)-2$. Quantization can fail at order $n^{3/2}$. | [Lean theorem](research/translation/Subcritical.lean) · [Critical examples](research/translation/CriticalScale.lean) |
+| What happens at the critical scale? | The normalized spectrum tends to $[0,1]$. A quadratic correction extends exact weight recovery to $2D/n^{3/2}\to\lambda<1$. | [Critical band](research/translation/CriticalBand.lean) · [Readout](research/translation/BandReadout.lean) |
 | Which configurations have small defect? | Lean classification for `D ≤ n` from 1,800 points and exact spectrum for `2D ≤ 3n` from 50,000 points. | [Theorem index (中文)](research/translation/SPECTRUM_LEAN.md) · [Lean statements](research/translation/SpectrumResults.lean) |
 | What is the maximum outside complete cosets? | Lean upper bound, attainment and equality cases for `n ≥ 50000`. Pure deletions have a separate theorem. | [Second extremum](research/translation/SecondExamples.lean) · [Multiple deletions](research/translation/DeletionMaximum.lean) |
 | What happens at smaller sizes? | Conditional calculations at 60 and from 62, plus individual small-case proofs and searches. | [Geometric assumptions](research/triples/README.md) · [Small cases](docs/formalization/SMALL_CASES.md) |
@@ -57,6 +58,27 @@ the number of parent triple lines through any exterior centre by $O(|B|^{17/36})
 uniformly over parents. The [critical examples](research/translation/CriticalScale.lean)
 are pure deletions with $D$ of order $n^{3/2}$. They still have a unique nearby parent,
 but $2D/n$ can stay a positive distance from every integer.
+
+### The critical band and exact recovery
+
+For any sequences $n\to\infty$ and $w/\sqrt n\to\lambda>0$, form the set of
+$((w+2)n-2D)/w^2$ over all configurations with exactly $n$ points and canonical
+weight $w$. These finite sets are eventually nonempty and
+[converge in Hausdorff distance](research/translation/CriticalBand.lean) to $[0,1]$.
+
+When $D/n^{3/2}\to\lambda/2$,
+the [possible limits](research/translation/CriticalSpectrum.lean) of
+$2D/n-w-2$ fill $[-\lambda^2,0]$. The following correction centres this interval.
+
+$$
+w=\operatorname{round}\left(\frac{2D}{n}+\frac{2D^2}{n^3}\right)-2.
+$$
+
+This rule works eventually on **every** such sequence exactly when $\lambda<1$.
+Uncorrected rounding has the stricter threshold $\lambda^2<1/2$.
+See the [sharpness theorem for continuous corrections](research/translation/BandReadout.lean)
+and [proof guide in Chinese](research/translation/CRITICAL_BAND.md). Neither result
+asserts exact equality of integer defects for adjacent weights at a fixed size.
 
 ## Formalization
 

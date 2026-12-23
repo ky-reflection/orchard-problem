@@ -46,6 +46,13 @@ as a projective point set, checks uniqueness before rounding and recomputes
 the weight using both set differences. It checks the finite bound
 $k(p,B)^{36}\le C\,|B|^{17}$ with a constant chosen before the parent and centre.
 
+For the [critical band](../research/translation/CRITICAL_BAND.md) the consumer
+defines an independent spectrum using all complete projective parents and
+the raw line count. It checks nonemptiness, the Hausdorff limit and the
+set of attainable offsets at prescribed point counts. It reconstructs
+the open-ball weight and checks the success thresholds for plain rounding,
+quadratic correction and the existence of any continuous additive correction.
+
 For an additional kernel replay, run this after the dedicated verifier.
 
 ~~~sh

@@ -2,7 +2,7 @@
 
 [原参数化归约](SPECTRUM_AUDIT.md) · [缺陷谱恒等式与投影对应](SPECTRUM.md) · [单外点与第三段](OUTSIDE.md) · [已有 Lean 结果](SPECTRUM_LEAN.md)
 
-**状态。** 第 1 至 3 节的定量稳定性已由 [Lean 主定理](QuantitativeStability.lean) 验证。第 4 至 7 节仍为纸面研究。固定权重的常数宽度双侧估计使用外部算术几何定理。[实变量投影估计](PROJECTION_BOUND.md) 给出另一条路线，可独立推出弱量子化、渐近恢复半径和临界谱带极限。以下不主张文献优先权。
+**状态。** 第 1 至 3 节的定量稳定性已由 [Lean 主定理](QuantitativeStability.lean) 验证。第 4 至 7 节为早期纸面研究。后续 Lean 已用不同路线证明[次临界量子化](SUBCRITICAL.md)和[临界谱带极限](CRITICAL_BAND.md)，不含本稿的统一速率。固定权重的常数宽度双侧估计使用外部算术几何定理。[实变量投影估计](PROJECTION_BOUND.md) 给出另一条路线，可独立推出弱量子化、渐近恢复半径和临界谱带极限。以下不主张文献优先权。
 
 **本轮补充。** [组合误差审计](QUANTIZATION_AUDIT.md) 将 $K=O(\sqrt M)$ 与 $K=o(\sqrt M)$ 的后果分开。以下第 7 节的双侧 $O_\lambda(w^{-1/4})$ 速率使用原来的强输入；若仅用 [固定三次投影](PROJECTION_FIXED.md)，结论为相同极限和较弱的总速率。[平方根障碍候选](SQRT_BARRIER.md) 不作为本稿前提。
 

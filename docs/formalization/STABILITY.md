@@ -47,6 +47,28 @@ show that for any fixed positive constant $c$, the bound $D\le c n^{3/2}$
 alone cannot force the distance of $2D/n$ to the integers to tend to zero.
 Geometric recovery still holds at that scale.
 
+## Critical spectrum
+
+Fix $\lambda>0$. For every sequence of sizes $n\to\infty$ and integer weights
+$w/\sqrt n\to\lambda$, the [critical band](../../research/translation/CriticalBand.lean)
+contains values tending to every prescribed point of $[0,1]$ in the coordinate
+$J/w^2=((w+2)n-2D)/w^2$. The distance of all its values to that interval tends
+uniformly to zero. The proof also allows a different target at each size.
+
+Conversely, if the observations satisfy $D/(n\sqrt n)\to\lambda/2$, the
+[weight limit](../../research/translation/BandInverse.lean) gives $w/\sqrt n\to\lambda$.
+The possible limits of $2D/n-w-2$ then form $[-\lambda^2,0]$. The
+[adjacent-weight theorem](../../research/translation/CriticalSpectrum.lean)
+gives two sequences of configurations with the same prescribed sizes and
+eventual weights $w,w+1$ whose normalized defects differ by $o(1)$ exactly
+when $\lambda\ge1$. This leaves open whether the actual integer counts can agree.
+
+The [centred formula](../../research/translation/BandReadout.lean) rounds
+$2D/n+2D^2/n^3$ and subtracts two. It is eventually correct on every sequence at
+a given positive $\lambda$ exactly when $\lambda<1$. For $\lambda\ge1$ no fixed
+continuous additive correction depending only on $D/(n\sqrt n)$ can guarantee
+such recovery. Arbitrary discrete algorithms lie outside this statement.
+
 ## Canonical quantitative stability
 
 [Canonical theorem](../../research/translation/CanonicalStability.lean) · [Real statement](../../research/translation/CanonicalSemantics.lean) · [Chinese proof guide](../../research/translation/CANONICAL.md)

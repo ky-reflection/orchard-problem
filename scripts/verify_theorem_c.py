@@ -1,11 +1,11 @@
-"""Build Theorem C, canonical stability and subcritical quantization, then check their entry points in a fresh Lean process."""
+"""Build Theorem C, canonical stability and the defect spectrum, then check their entry points in a fresh Lean process."""
 import re
 import subprocess
 import sys
 
 from audit_formalization import ALLOWED, ROOT, TRIPLES, check, code
 
-ENTRY = "research.translation.Subcritical"
+ENTRY = "research.translation.BandReadout"
 EXTRA = "research.translation.CriticalScale"
 ARC = "research.translation.ArcResults"
 NS = "Orchard.RealRows.TheoremC."
@@ -303,6 +303,59 @@ NAMES = [
     "Spectrum.critical_incidence",
     "Spectrum.canonical_cap",
     "Spectrum.subcritical",
+    "Spectrum.Band.two_marks",
+    "Spectrum.Band.correction_le",
+    "Spectrum.Band.arithmetic",
+    "Spectrum.Band.window",
+    "Spectrum.Band.uniform",
+    "Spectrum.Band.fibre",
+    "Spectrum.Band.layers",
+    "Spectrum.Band.canonical",
+    "Spectrum.Band.outer",
+    "Spectrum.Band.place",
+    "Spectrum.Band.inner",
+    "Spectrum.Band.expand",
+    "Spectrum.Band.approx",
+    "Spectrum.Band.crossing",
+    "Spectrum.Band.regime",
+    "Spectrum.Band.Regime.large",
+    "Spectrum.Band.Regime.small_marks",
+    "Spectrum.Band.Regime.sizes",
+    "Spectrum.Band.Regime.products",
+    "Spectrum.Band.Regime.noise",
+    "Spectrum.Band.Regime.upper",
+    "Spectrum.Band.Regime.sample",
+    "Spectrum.Band.slopes",
+    "Spectrum.Band.Regime.pointwise",
+    "Spectrum.Band.Regime.cover",
+    "Spectrum.Band.Regime.both",
+    "Spectrum.Band.limit_of_covers",
+    "Spectrum.Band.finite",
+    "Spectrum.Band.Regime.same",
+    "Spectrum.Band.critical_band",
+    "Spectrum.Band.model_band",
+    "Spectrum.Band.track",
+    "Spectrum.Band.bounded_range",
+    "Spectrum.Band.error_bound",
+    "Spectrum.Band.controlled",
+    "Spectrum.Band.weight_limit",
+    "Spectrum.Band.error_eq",
+    "Spectrum.Band.bounds_of_weight",
+    "Spectrum.Band.bounds",
+    "Spectrum.Band.limit_mem",
+    "Spectrum.Band.attained",
+    "Spectrum.Band.floor_scale",
+    "Spectrum.Band.offset_spectrum",
+    "Spectrum.Band.adjacent_scale",
+    "Spectrum.Band.adjacent_iff",
+    "Spectrum.Band.decoder",
+    "Spectrum.Band.read_inside",
+    "Spectrum.Band.bad_point",
+    "Spectrum.Band.right_constraint",
+    "Spectrum.Band.reads_iff",
+    "Spectrum.Band.ordinary_readout",
+    "Spectrum.Band.centered_readout",
+    "Spectrum.Band.continuous_readout",
     "Spectrum.weighted",
     "Spectrum.scalar",
     "Spectrum.sparse_sum",
@@ -584,6 +637,99 @@ example {K : Curve} (p : PencilAxes K) (B : Finset (Pt K))
   obtain ⟨x,hx,y,hy,n,m,k,i,j⟩ := secant t ht
   exact p.marked_pair hx hy n m k i j
 
+-- Critical bands. Count every complete projective parent with the
+-- prescribed cost, without requiring that decoding has already succeeded.
+open Orchard.RealRows.TheoremC.Spectrum.Band
+#print Band.Realized
+#print Band.value
+#print Band.values
+#print Band.Covers
+#print Band.Adjacent
+#print Band.Adjusted
+#check @Band.critical_band
+#check @Band.track
+#check @Band.bounds
+#check @Band.offset_spectrum
+#check @Band.adjacent_iff
+#check @Band.continuous_readout
+
+def auditSet (n w : ℕ) : Set ℝ :=
+  {x | ∃ S : Finset (ℝ × ℝ), S.card = n ∧
+    (∃ B, AuditParent B ∧ auditWeight S B = w) ∧
+    x = (((w:ℝ)+2)*n-2*((n.choose 2-3*(linesOfSize S 3).card:ℕ):ℝ))/(w:ℝ)^2}
+
+theorem auditSet_eq (n w : ℕ) : auditSet n w = Band.spectrum n w := by
+  ext x
+  simp only [auditSet,Band.spectrum,Band.Realized,Band.value,Band.shift,
+    parent_iff_real,RealParent,Translate,AuditParent,auditWeight,cost,holes,outside,
+    Set.mem_ofPred_eq]
+  constructor
+  · rintro ⟨S,rfl,b,h⟩
+    rw [auditD] at h
+    exact ⟨S,⟨rfl,b⟩,h⟩
+  rintro ⟨S,⟨rfl,b⟩,h⟩
+  exact ⟨S,rfl,b,by rw [auditD];exact h⟩
+
+example {n w : ℕ → ℕ} {L : ℝ} (lp : 0 < L) (hn : Tendsto n atTop atTop)
+    (hw : Tendsto (fun i => (w i:ℝ)/Real.sqrt (n i)) atTop (𝓝 L)) :
+    (∀ᶠ i in atTop, (auditSet (n i) (w i)).Nonempty) ∧
+    Tendsto (fun i => Metric.hausdorffDist (auditSet (n i) (w i)) (Set.Icc 0 1))
+      atTop (𝓝 0) := by
+  simp only [auditSet_eq]
+  exact Band.model_band lp hn hw
+
+def auditW (S : Finset Point) : ℕ :=
+  if h : ∃! H, auditClose S H then auditWeight S (Classical.choose h) else 0
+
+theorem auditW_eq (S : Finset Point) : auditW S = weight S := by
+  have b : auditClose S = decodes S := by
+    funext H
+    simp only [auditClose,decodes,edits_eq,parent_iff_real,RealParent,Translate,AuditParent,auditEdits]
+  unfold auditW weight
+  simp only [b,auditWeight,cost,holes,outside]
+
+def auditNormal (S : Finset Point) : ℝ :=
+  ((S.card.choose 2-3*(linesOfSize S 3).card:ℕ):ℝ)/(S.card*Real.sqrt S.card)
+
+example {L : ℝ} {n : ℕ → ℕ} (lp : 0 < L) (hn : Tendsto n atTop atTop) (x : ℝ) :
+    (∃ P : ℕ → Finset (ℝ × ℝ), (∀ i, (P i).card = n i) ∧
+      Tendsto (fun i => auditNormal (P i)) atTop (𝓝 (L/2)) ∧
+      Tendsto (fun i => auditRatio (P i) - (auditW (P i)+2:ℝ)) atTop (𝓝 x)) ↔
+        -(L^2) ≤ x ∧ x ≤ 0 := by
+  simp only [auditNormal,auditRatio,auditD,auditW_eq]
+  exact Band.offset_spectrum lp hn x
+
+def auditReads (L : ℝ) (f : ℝ → ℝ) : Prop :=
+  ∀ P : ℕ → Finset (ℝ × ℝ), Tendsto (fun i => (P i).card) atTop atTop →
+    Tendsto (fun i => auditNormal (P i)) atTop (𝓝 (L/2)) →
+    ∀ᶠ i in atTop, (auditW (P i):ℤ) = round (auditRatio (P i)+f (auditNormal (P i)))-2
+
+example {L : ℝ} (lp : 0 < L) : auditReads L (fun _ => 0) ↔ L^2 < 1/2 := by
+  simpa only [auditReads,auditNormal,auditRatio,auditD,auditW_eq,Band.Reads,Band.Adjusted,
+    Band.decode,normalized,Spectrum.scale,zero_mul] using Band.ordinary_readout lp
+
+example {L : ℝ} (lp : 0 < L) : auditReads L (fun t => 2*t^2) ↔ L < 1 := by
+  simp only [auditReads,auditNormal,auditRatio,auditD,auditW_eq]
+  exact Band.centered_readout lp
+
+example {L : ℝ} (lp : 0 < L) :
+    (∃ f : ℝ → ℝ, Continuous f ∧ auditReads L f) ↔ L < 1 := by
+  simp only [auditReads,auditNormal,auditRatio,auditD,auditW_eq]
+  exact Band.continuous_readout lp
+
+example {n w : ℕ → ℕ} {L : ℝ} (lp : 0 < L) (hn : Tendsto n atTop atTop)
+    (hw : Tendsto (fun i => (w i:ℝ)/Real.sqrt (n i)) atTop (𝓝 L)) :
+    (∃ P Q : ℕ → Finset (ℝ × ℝ), (∀ i, (P i).card = n i ∧ (Q i).card = n i) ∧
+      (∀ᶠ i in atTop, auditW (P i) = w i ∧ auditW (Q i) = w i + 1) ∧
+      Tendsto (fun i => auditRatio (Q i) - auditRatio (P i)) atTop (𝓝 0)) ↔ 1 ≤ L := by
+  rw [← Band.adjacent_iff lp hn hw]
+  simp only [Band.Adjacent,auditRatio,auditD,auditW_eq]
+  constructor <;> rintro ⟨P,Q,a,b,t⟩ <;> refine ⟨P,Q,a,b,?_⟩
+  · simp only [fun i => (a i).1,fun i => (a i).2] at t
+    exact t
+  simp only [fun i => (a i).1,fun i => (a i).2]
+  exact t
+
 end
 """
 
@@ -665,7 +811,7 @@ def main():
     for name, axioms in reports:
         used = {s.strip() for s in axioms.split(",") if s.strip()}
         check(used <= ALLOWED, name, used)
-    print("PASS", len(reports), "declarations. Verified Theorem C, canonical stability and subcritical quantization.")
+    print("PASS", len(reports), "declarations. Verified Theorem C, canonical stability and the defect spectrum.")
 
 
 if __name__ == "__main__":

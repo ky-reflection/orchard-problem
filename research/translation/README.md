@@ -5,6 +5,7 @@
 | 复核母陪集唯一性、最近距离和反向缺陷界 | [规范稳定性](CANONICAL.md) · [实数形式](CanonicalSemantics.lean) |
 | 复核超线性稳定性定理 C | [英文导读](../../docs/formalization/STABILITY.md) · [中文依赖图](C_LEAN.md) · [实数形式](CSemantics.lean) |
 | 查看低缺陷分类、第二极值和纯删除结果 | [已验证定理索引](SPECTRUM_LEAN.md) · [Lean 入口](SpectrumResults.lean) |
+| 复核临界谱带与舍入阈值 | [证明导读](CRITICAL_BAND.md) · [固定权重](CriticalBand.lean) · [观测缺陷](CriticalSpectrum.lean) · [连续修正](BandReadout.lean) |
 | 复核次临界量子化及一致投影界 | [Lean 入口](Subcritical.lean) · [零点计数和导数预算](SUBCRITICAL.md) |
 | 区分已验证和待审查的量子化结论 | [规范权重、损失判据与临界反例](QUANTIZATION_LEAN.md) · [研究清单](PAPER_MAP.md) |
 | 追溯局部平移的起点 | 本页下方的共同平移判据 |
