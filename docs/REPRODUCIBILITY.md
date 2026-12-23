@@ -34,6 +34,11 @@ exponent 1.5001, the real ceiling and a translate of a finite subgroup.
 A fresh checkout needs only the locked packages and Mathlib cache to
 repeat the project build. See the [dependency map](../research/translation/C_LEAN.md).
 
+The verifier also imports [the loss criterion](../research/translation/QuantizationLimit.lean)
+and [critical examples](../research/translation/CriticalScale.lean).
+The canonical quantization statement for general sets is conditional on
+controlling destroyed lines. Its printed type shows the hypothesis.
+
 For an additional kernel replay, run this after the dedicated verifier.
 
 ~~~sh

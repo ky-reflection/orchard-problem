@@ -16,13 +16,15 @@
 
 ## 1. 量子化主线
 
+[规范权重与量子化验收记录](QUANTIZATION_LEAN.md) 区分实际形式化结论和下表中更强的纸面目标。对 $D=o(n^{3/2})$，规范权重读出误差趋零等价于被外点破坏的不同旧三点线总数 $L=o(n)$。这里的 $L$ 是线数，与表中谱带命题 L 的编号无关。
+
 | 编号 | 拟陈述 | 范围和证据 | 必要输入 |
 | --- | --- | --- | --- |
 | S | 若 $D\le bn,\ n\ge10^7b^2$，则存在唯一 $w\le2b-2$ 的母点集 | 所有实点集，正整数 $b$。[Lean](QuantitativeStability.lean) | 排列预算、[配偶对](ConicPairs.lean)、[大支撑](QuadraticSupport.lean)、平移损失、删补代价、[恢复唯一性](HoleUnique.lean) |
 | A | $k(p,B)\ll M^{4/9}(1+\log M)$ | 任意 $M$ 点完整模型和外点。[固定次数纸面证明](PROJECTION_FIXED.md) | 弦对合、圆周期、三次根、十列行列式 |
-| B | $-5r-6eK\le J\le w^2-3er+6e\min(r,K)+6+12r+36e$ | 任意已给模型。[组合复算](QUANTIZATION_AUDIT.md) | [纯删除 Lean 恒等式](ManyCount.lean)或容斥、六切线界、抽象外点上界 $K$ |
-| Q | $D=o(n^{3/2})$ 时，$2D/n=w+2+o(1)$，最终 $w=\operatorname{round}(2D/n)-2$ | 所有实点集，纸面 | S + B + $K=O(\sqrt M)$，A 足够 |
-| T | 对任意 $0<c<1$，存在 $D\sim cn^{3/2}/2$ 且 $2D/n=r+2-c^2+o(1)$ 的实构型 | 确定性纯删除构造，纸面 | 实循环子群、纯删除式。不依赖 A 或 C |
+| B | $-5r-6eK\le J\le w^2-3er+6e\min(r,K)+6+12r+36e$ | 已验证[一般恒等式](QuantizedEdits.lean)与[充分误差界](QuantizationBound.lean)。更细常数见[组合复算](QUANTIZATION_AUDIT.md) | [纯删除 Lean 恒等式](ManyCount.lean)或容斥、六切线界、抽象外点上界 $K$ |
+| Q | $D=o(n^{3/2})$ 时，$2D/n=w+2+o(1)$，最终 $w=\operatorname{round}(2D/n)-2$ | 已证明[等价判据和有条件定理](QuantizationLimit.lean)，全体构型的总损失界未闭合 | S + B + $K=O(\sqrt M)$，A 足够 |
+| T | 对任意 $0<c<1$，存在 $D\sim cn^{3/2}/2$ 且 $2D/n=r+2-c^2+o(1)$ 的实构型 | 已验证[临界反例族](CriticalScale.lean)，任意连续参数版本仍属纸面 | 实循环子群、纯删除式。不依赖 A 或 C |
 | L | $w/\sqrt n\to\lambda>0$ 时，$J/w^2$ 的可达集合按 Hausdorff 距离趋于 $[0,1]$ | **有该权重模型**的全部构型，纸面 | 内侧由近乘积引理与空位交换；外侧由 B + $K=o(\sqrt M)$，A 足够 |
 
 S、Q、T、L 适合列为主结果。A、B 各自承担一个独立引理。Q 与 T 确定的是**半整数逼近**的临界量级，不能据此推断几何稳定性也在该量级失效。L 不保证每个有限 $n$ 上所有整点可达。

@@ -5,7 +5,8 @@ import sys
 
 from audit_formalization import ALLOWED, ROOT, TRIPLES, check, code
 
-ENTRY = "research.translation.NestedCosets"
+ENTRY = "research.translation.QuantizationLimit"
+EXTRA = "research.translation.CriticalScale"
 NS = "Orchard.RealRows.TheoremC."
 NAMES = [
     "Orchard.Additive.obstruction",
@@ -70,6 +71,16 @@ NAMES = [
     "tangent_same", "completion_same", "majority_completion", "majority_subset",
     "joint_recovery", "third_radius", "half_separation", "NearParent.half",
     "sharp_canonical", "Nested.shifted", "Nested.nested", "Nested.sharp_examples",
+    "Spectrum.read_model", "Spectrum.decode_near", "Spectrum.balance", "Spectrum.lost_le",
+    "Spectrum.pure_identity", "Spectrum.edit_identity", "Spectrum.retained_identity",
+    "Spectrum.loss_side", "Spectrum.gain_side", "Spectrum.discrepancy", "Spectrum.rounding",
+    "Spectrum.finite_readout", "Spectrum.gained_bound", "Spectrum.gained_real",
+    "Spectrum.destruction_bound", "Spectrum.model_eq", "Spectrum.normalized_range",
+    "Spectrum.relative_bound", "Spectrum.model_control", "Spectrum.remainder_bound",
+    "Spectrum.relative_limit", "Spectrum.loss_limit", "Spectrum.quantization_iff",
+    "Spectrum.readout", "Spectrum.loss_ratio_le", "Spectrum.quantization_of_cap",
+    "Spectrum.pure_window", "Spectrum.choose_holes", "Spectrum.deletion_family",
+    "Spectrum.error_fraction", "Spectrum.spaced", "Spectrum.critical",
 )]
 
 
@@ -151,12 +162,41 @@ example {S : Finset (ℝ × ℝ)} {H K : Finset Homogeneous} (n : 27 ≤ S.card)
   simpa only [edits_eq,auditEdits] using half_separation n ((parent_iff_real _).mpr p)
     ((parent_iff_real _).mpr q) (by rw [edits_eq]; exact a) ne
 #check @Nested.sharp_examples
+open Filter Topology Orchard.RealRows.TheoremC.Spectrum
+#print Spectrum.decodes
+#print Spectrum.model
+#print Spectrum.weight
+#print Spectrum.cost
+#print Spectrum.holes
+#print Spectrum.outside
+#print Spectrum.lost
+#print Spectrum.gained
+#print Spectrum.correction
+#print Spectrum.Cap
+#print Spectrum.destruction
+#check @Spectrum.retained_identity
+#check @Spectrum.finite_readout
+#check @Spectrum.quantization_of_cap
+#check @Spectrum.critical
+
+-- No projection bound occurs in the equivalence. The union of destroyed
+-- lines is a set difference. In particular, two outsiders never pay twice.
+example {P : ℕ → Finset (ℝ × ℝ)}
+    (sizes : Tendsto (fun i => (P i).card) atTop atTop)
+    (small : Tendsto (fun i => (defects (P i) : ℝ) /
+      ((P i).card * Real.sqrt (P i).card)) atTop (𝓝 0)) :
+    Tendsto (fun i => 2*(defects (P i):ℝ)/(P i).card -
+      (Spectrum.weight (P i)+2 : ℝ)) atTop (𝓝 0) ↔
+    Tendsto (fun i => ((tripleLines (Orchard.RealRows.TheoremC.retained (P i) (Spectrum.model (P i))) \
+      tripleLines (P i)).card : ℝ) / (P i).card) atTop (𝓝 0) :=
+  Spectrum.quantization_iff sizes small
+
 end
 """
 
 
 def sources():
-    pending, seen = [ENTRY], set()
+    pending, seen = [ENTRY, EXTRA], set()
     while pending:
         name = pending.pop()
         if name in seen or name == "Std" or name.startswith("Mathlib."):
@@ -175,8 +215,8 @@ def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
     sources()
-    subprocess.run(["lake", "--log-level=error", "build", ENTRY], cwd=ROOT, check=True)
-    commands = ["import " + ENTRY, "open Orchard.RealRows.TheoremC",
+    subprocess.run(["lake", "--log-level=error", "build", ENTRY, EXTRA], cwd=ROOT, check=True)
+    commands = ["import " + ENTRY, "import " + EXTRA, "open Orchard.RealRows.TheoremC",
                 "#print Orchard.Point", "#print Orchard.Collinear",
                 "#print Orchard.line", "#print Orchard.lines", "#print Orchard.pointsOn",
                 "#print Orchard.linesOfSize", "#print Orchard.defects", "#print Orchard.richCost",
