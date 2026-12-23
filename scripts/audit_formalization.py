@@ -43,6 +43,10 @@ def links():
                 continue
             target = (file.parent / unquote(url.path)).resolve() if url.path else file
             check(target.is_relative_to(ROOT) and target.exists(), file, link)
+            if target.suffix == ".lean" and url.fragment:
+                loc = re.fullmatch(r"L(\d+)(?:-L(\d+))?", url.fragment)
+                check(loc and 1 <= int(loc[1]) <= int(loc[2] or loc[1]) <= len(read(target).splitlines()),
+                      "invalid Lean line anchor", file, link)
             if target.suffix == ".md" and url.fragment:
                 heads = re.findall(r"^#+ (.+)$", read(target), re.M)
                 anchors = {re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-")

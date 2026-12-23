@@ -2,7 +2,7 @@ import Lean.Replay
 import Lean.CoreM
 
 /-!
-Optional second pass for Theorem C, canonical stability and quantization. Read local module data without
+Kernel replay for all three public roots. Read local module data without
 importing the project into the base kernel environment. Replay over the
 union of external imports. The checker is the toolchain's Lean kernel.
 Run after building the semantic audit, with
@@ -11,11 +11,12 @@ Run after building the semantic audit, with
 open Lean
 
 def localModule (n : Name) : Bool :=
-  [`Orchard, `research, `triples].any (·.isPrefixOf n)
+  [`Orchard, `OrchardExtensions, `research, `triples].any (·.isPrefixOf n)
 
 def main : IO Unit := do
   initSearchPath (← findSysroot)
-  let mut pending := [`research.translation.ExactCollision, `research.translation.CriticalScale,
+  let mut pending := [`Orchard, `OrchardExtensions, `research.translation,
+    `research.translation.MultiplicityCollision, `research.translation.CriticalScale,
     `research.translation.ArcResults]
   let mut visited : NameSet := {}
   let mut deps : NameSet := {}
@@ -140,6 +141,42 @@ def main : IO Unit := do
             `Orchard.RealRows.TheoremC.Spectrum.Collision.fail_above,
             `Orchard.RealRows.TheoremC.Spectrum.Collision.below,
             `Orchard.RealRows.TheoremC.Spectrum.Collision.decoder_threshold,
+            `Orchard.upper_from_875,
+            `Orchard.maximum_from_875,
+            `Orchard.least_le_875,
+            `Orchard.Nineteen.threshold_lower,
+            `Orchard.RealRows.Rigidity.classification,
+            `Orchard.RealRows.Rigidity.complete_coset,
+            `Orchard.RealRows.Second.complete_spectrum,
+            `Orchard.RealRows.Second.second_upper,
+            `Orchard.RealRows.Second.noncomplete_maximum,
+            `Orchard.RealRows.Second.above_second,
+            `Orchard.RealRows.Second.defect_spectrum,
+            `Orchard.RealRows.Second.unique_hole,
+            `Orchard.RealRows.TheoremC.Spectrum.Collision.fresh_preserving,
+            `Orchard.RealRows.TheoremC.Spectrum.Collision.extend_preserving,
+            `Orchard.RealRows.TheoremC.Spectrum.Collision.pure_simple,
+            `Orchard.RealRows.TheoremC.Spectrum.Collision.padded_simple,
+            `Orchard.RealRows.TheoremC.Spectrum.Collision.all_scales_simple,
+            `Orchard.RealRows.TheoremC.Spectrum.Collision.at_most_three,
+            `Orchard.RealRows.TheoremC.Spectrum.Collision.no_large,
+            `Orchard.RealRows.TheoremC.Spectrum.Collision.ordinary_count,
+            `Orchard.RealRows.TheoremC.Spectrum.Collision.same_profile,
+            `Orchard.RealRows.TheoremC.Spectrum.Collision.profile_pairs,
+            `Orchard.RealRows.TheoremC.Spectrum.Collision.profile_failure,
+            `Orchard.RealRows.TheoremC.Spectrum.Collision.profile_threshold,
+            `Orchard.RealRows.TheoremC.Spectrum.Collision.example_342,
+            `Orchard.RealRows.TheoremC.half_separation,
+            `Orchard.RealRows.TheoremC.NearParent.half,
+            `Orchard.RealRows.TheoremC.real_exponent,
+            `Orchard.RealRows.TheoremC.real_ceiling,
+            `Orchard.RealRows.TheoremC.raw_defect,
+            `Orchard.RealRows.TheoremC.exact_lines,
+            `Orchard.RealRows.TheoremC.Spectrum.edit_identity,
+            `Orchard.RealRows.TheoremC.Spectrum.pure_identity,
+            `Orchard.RealRows.TheoremC.Spectrum.scalar_iff_weighted,
+            `Orchard.RealRows.TheoremC.Spectrum.weighted_iff_sparse,
+            `Orchard.RealRows.TheoremC.Spectrum.sparse_iff_tail,
             `Orchard.RealRows.TheoremC.Spectrum.critical] do
     let some (.thmInfo _) := kernel.find? n | throw (IO.userError s!"Missing theorem {n}")
     IO.println s!"Replayed {n}"

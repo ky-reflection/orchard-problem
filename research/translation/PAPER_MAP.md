@@ -27,6 +27,7 @@
 | T | 对任意 $0<c<1$，存在 $D\sim cn^{3/2}/2$ 且 $2D/n=r+2-c^2+o(1)$ 的实构型 | 已验证[临界反例族](CriticalScale.lean)，任意连续参数的纯删除版本仍属纸面。规范权重版见 L | 实循环子群、纯删除式。不依赖 A 或 C |
 | L | $w/\sqrt n\to\lambda>0$ 时，$J/w^2$ 的可达集合按 Hausdorff 距离趋于 $[0,1]$ | [固定权重](CriticalBand.lean)与[观测极限](CriticalSpectrum.lean)均通过 Lean | 有限窗口、模 4 空位构造、固定有理斜率、紧致性 |
 | 整数碰撞 | 对每个 $k\ge3$，令 $w=6k,n=w(w+1)$，有同点数、同三点线数、规范权重相差一的纯删除构型 | [有限构造](CollisionPair.lean) | 临界循环母群、删补恒等式、唯一恢复半径 |
+| 完整重数分布 | 即使给出所有 $t_k$，$k\ge2$，普遍恢复的固定正尺度阈值仍是 $\lambda<1$ | [Lean](MultiplicityCollision.lean#L111) | 无四点线、普通线恒等式、精确碰撞 |
 | 任意计数解码 | 对固定 $\lambda>0$，存在仅用 $(n,t_3)$ 的普遍最终正确解码器当且仅当 $\lambda<1$ | [Lean](ExactCollision.lean) | 二次修正、精确整数碰撞、外点扩张 |
 | 连续修正 | 当 $D/n^{3/2}\to\lambda/2>0$，存在普遍有效的连续加性舍入修正当且仅当 $\lambda<1$ | [Lean](BandReadout.lean) | L 的两端、从右逼近的对角序列 |
 

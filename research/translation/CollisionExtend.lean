@@ -9,8 +9,9 @@ namespace Spectrum.Collision
 
 /-- Choose a vertical fibre avoiding existing sites and parent sites.
 Only finitely many heights on it are forbidden by secants. -/
-theorem fresh (S : Finset Point) (H : Finset Homogeneous) :
-    ∃ x : Point, x ∉ S ∧ lift x ∉ H ∧ triples (insert x S) = triples S := by
+theorem fresh_preserving (S : Finset Point) (H : Finset Homogeneous) :
+    ∃ x : Point, x ∉ S ∧ lift x ∉ H ∧ triples (insert x S) = triples S ∧
+      highLines (insert x S) = highLines S := by
   obtain ⟨u,hu⟩ := ((S.image Prod.fst) ∪ (H.image Homogeneous.x)).exists_notMem
   let height (z : Point × Point) :=
     z.1.2 + (z.2.2-z.1.2)*(u-z.1.1)/(z.2.1-z.1.1)
@@ -36,17 +37,23 @@ theorem fresh (S : Finset Point) (H : Finset Homogeneous) :
     change p.2 + (q.2-p.2)*(u-p.1)/(q.1-p.1) = v
     rw [← mem,mul_div_cancel_left₀ _ ne]
     ring
-  refine ⟨x,b,fun h => hu (mem_union_right _ (mem_image.mpr ⟨lift x,h,rfl⟩)),?_⟩
-  simpa only [avoid,card_empty,add_zero] using triples_insert b
+  refine ⟨x,b,fun h => hu (mem_union_right _ (mem_image.mpr ⟨lift x,h,rfl⟩)),?_,?_⟩
+  · simpa only [avoid,card_empty,add_zero] using triples_insert b
+  rw [highLines_insert b,avoid,union_empty]
 
-theorem extend (S : Finset Point) (H : Finset Homogeneous) (m : ℕ) :
+theorem fresh (S : Finset Point) (H : Finset Homogeneous) :
+    ∃ x : Point, x ∉ S ∧ lift x ∉ H ∧ triples (insert x S) = triples S := by
+  obtain ⟨x,a,b,c,_⟩ := fresh_preserving S H
+  exact ⟨x,a,b,c⟩
+
+theorem extend_preserving (S : Finset Point) (H : Finset Homogeneous) (m : ℕ) :
     ∃ T : Finset Point, T.card = S.card+m ∧ triples T = triples S ∧
-      cost T H = cost S H + 2*m := by
+      cost T H = cost S H + 2*m ∧ highLines T = highLines S := by
   induction m with
   | zero => exact ⟨S,by simp⟩
   | succ m ih =>
-    obtain ⟨T,n,b,c⟩ := ih
-    obtain ⟨x,a,e,k⟩ := fresh T H
+    obtain ⟨T,n,b,c,g⟩ := ih
+    obtain ⟨x,a,e,k,f⟩ := fresh_preserving T H
     have u : retained (insert x T) H = retained T H := by
       simp [retained,filter_insert,e]
     have t := card_insert_of_notMem a
@@ -55,38 +62,76 @@ theorem extend (S : Finset Point) (H : Finset Homogeneous) (m : ℕ) :
     rw [u] at p
     have j := counts (insert x T) H
     have y := counts T H
-    refine ⟨insert x T,by omega,k.trans b,?_⟩
+    refine ⟨insert x T,by omega,k.trans b,?_,f.trans g⟩
     unfold cost at c ⊢
     omega
 
+theorem extend (S : Finset Point) (H : Finset Homogeneous) (m : ℕ) :
+    ∃ T : Finset Point, T.card = S.card+m ∧ triples T = triples S ∧
+      cost T H = cost S H + 2*m := by
+  obtain ⟨T,n,b,c,_⟩ := extend_preserving S H m
+  exact ⟨T,n,b,c⟩
+
+theorem pure_simple {S : Finset Point} (pos : 0 < weight S) (sub : S.image lift ⊆ model S) :
+    highLines S = ∅ := by
+  have par : Parent (model S) := by
+    unfold weight at pos
+    split at pos
+    · rename_i u
+      rw [model,dite_eq_left u]
+      exact (Classical.choose_spec u).1.1
+    omega
+  obtain ⟨K,o,B,_,_,e⟩ := par
+  rw [e] at sub
+  have inc : S ⊆ zeroSet S K.F := by
+    intro x h
+    have t := retained_smooth S B (mem_filter.mpr ⟨h,sub (mem_image_of_mem lift h)⟩)
+    exact mem_zeroSet.mpr ⟨h,(mem_smoothSet.mp t).2.1⟩
+  apply eq_empty_of_forall_notMem
+  intro l hl
+  obtain ⟨line,c⟩ := mem_highLines.mp hl
+  have b := (card_le_card (filter_subset_filter (· ∈ l) inc)).trans (line_bound K.noLine line)
+  exact (by decide : ¬ 4 ≤ 3) (c.trans b)
+
 /-- Extra sites can be chosen independently. Both observations gain the
 same number of sites and neither acquires or loses an exact triple. -/
-theorem padded (k : ℕ) (hk : 3 ≤ k) (m : ℕ) :
+theorem padded_simple (k : ℕ) (hk : 3 ≤ k) (m : ℕ) :
     let w := 6*k
     let n := w*(w+1)
     ∃ S T : Finset Point, S.card = n+m ∧ T.card = n+m ∧
       (linesOfSize S 3).card = (linesOfSize T 3).card ∧
+      highLines S = ∅ ∧ highLines T = ∅ ∧
       (3*(w+1+2*m)<n+m → weight S = w+2*m ∧ weight T = w+1+2*m) := by
   let w := 6*k
   let n := w*(w+1)
   have big : 18 ≤ w := by unfold w;omega
   have l : 27 ≤ n := by unfold n; nlinarith
   have a : 3*(w+1) < n := by unfold n; nlinarith
-  obtain ⟨A,B,s,t,eq,u,v,_⟩ := exact_pair k hk
+  obtain ⟨A,B,s,t,eq,u,v,_,_,sa,sb⟩ := exact_pair k hk
   obtain ⟨_,H,p,c⟩ := (Band.canonical l (show 0 < w by omega) (by omega) A).mpr ⟨s,u⟩
   obtain ⟨_,K,q,d⟩ := (Band.canonical l (Nat.succ_pos w) a B).mpr ⟨t,v⟩
-  obtain ⟨S,h,y,b⟩ := extend A H m
-  obtain ⟨T,j,z,f⟩ := extend B K m
+  obtain ⟨S,h,y,b,hs⟩ := extend_preserving A H m
+  obtain ⟨T,j,z,f,ht⟩ := extend_preserving B K m
   rw [s] at h
   rw [t] at j
   rw [c] at b
   rw [d] at f
-  refine ⟨S,T,h,j,y.trans (Eq.trans eq z.symm),?_⟩
+  refine ⟨S,T,h,j,y.trans (Eq.trans eq z.symm),
+    hs.trans (pure_simple (by omega) sa),ht.trans (pure_simple (by omega) sb),?_⟩
   change 3*(w+1+2*m)<n+m → _
   intro r
   exact ⟨((Band.canonical (n := n+m) (w := w+2*m) (by omega) (by omega)
     (by omega) S).mp ⟨h,H,p,b⟩).2,((Band.canonical (n := n+m) (w := w+1+2*m)
     (by omega) (by omega) r T).mp ⟨j,K,q,f⟩).2⟩
+
+theorem padded (k : ℕ) (hk : 3 ≤ k) (m : ℕ) :
+    let w := 6*k
+    let n := w*(w+1)
+    ∃ S T : Finset Point, S.card = n+m ∧ T.card = n+m ∧
+      (linesOfSize S 3).card = (linesOfSize T 3).card ∧
+      (3*(w+1+2*m)<n+m → weight S = w+2*m ∧ weight T = w+1+2*m) := by
+  obtain ⟨S,T,h,j,e,_,_,r⟩ := padded_simple k hk m
+  exact ⟨S,T,h,j,e,r⟩
 
 end Spectrum.Collision
 end Orchard.RealRows.TheoremC

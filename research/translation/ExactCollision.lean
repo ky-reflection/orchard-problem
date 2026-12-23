@@ -61,13 +61,14 @@ theorem extra_scale (hl : 1 ≤ L) :
 /-- Adding ordinary exterior sites scales the exact collision to every
 fixed L ≥ 1. Only the equality of the two observations is used to transfer
 the limit to the second sequence. -/
-theorem all_scales (hl : 1 ≤ L) :
+theorem all_scales_simple (hl : 1 ≤ L) :
     ∃ P Q : ℕ → Finset Point,
       Tendsto (fun i => (P i).card) atTop atTop ∧
       Tendsto (fun i => normalized (P i)) atTop (𝓝 (L/2)) ∧
       Tendsto (fun i => normalized (Q i)) atTop (𝓝 (L/2)) ∧
       (∀ i, (P i).card = (Q i).card ∧
         (linesOfSize (P i) 3).card = (linesOfSize (Q i) 3).card) ∧
+      (∀ i, highLines (P i) = ∅ ∧ highLines (Q i) = ∅) ∧
       ∀ᶠ i in atTop, weight (P i)+1 = weight (Q i) := by
   have lp : 0 < L := by linarith
   obtain ⟨m,h⟩ := extra_scale hl
@@ -76,7 +77,7 @@ theorem all_scales (hl : 1 ≤ L) :
   have big : Tendsto n atTop atTop :=
     tendsto_atTop_mono (fun _ => Nat.le_add_right _ _) grow.2
   have l := (Band.regime (w := w) lp big h).large
-  choose P Q a b eq t using fun i : ℕ => padded (i+3) (by omega) (m i)
+  choose P Q a b eq c d t using fun i : ℕ => padded_simple (i+3) (by omega) (m i)
   have p (i) : (P i).card = n i := a i
   have q (i) : (Q i).card = n i := b i
   have v : ∀ᶠ i in atTop, weight (P i) = w i ∧ weight (Q i) = w i+1 := by
@@ -90,11 +91,22 @@ theorem all_scales (hl : 1 ≤ L) :
     filter_upwards [v] with i u
     rw [scale,p,u.1]
   have hd := weight_to_observation lp hn hw
-  refine ⟨P,Q,hn,hd,hd.congr ?_,fun i => ⟨(p i).trans (q i).symm,eq i⟩,?_⟩
+  refine ⟨P,Q,hn,hd,hd.congr ?_,fun i => ⟨(p i).trans (q i).symm,eq i⟩,fun i => ⟨c i,d i⟩,?_⟩
   · intro i
     unfold normalized scale
     rw [← (raw_defect (P i)).2.1,← (raw_defect (Q i)).2.1,p,q,eq]
   exact v.mono fun i u => by rw [u.1,u.2]
+
+theorem all_scales (hl : 1 ≤ L) :
+    ∃ P Q : ℕ → Finset Point,
+      Tendsto (fun i => (P i).card) atTop atTop ∧
+      Tendsto (fun i => normalized (P i)) atTop (𝓝 (L/2)) ∧
+      Tendsto (fun i => normalized (Q i)) atTop (𝓝 (L/2)) ∧
+      (∀ i, (P i).card = (Q i).card ∧
+        (linesOfSize (P i) 3).card = (linesOfSize (Q i) 3).card) ∧
+      ∀ᶠ i in atTop, weight (P i)+1 = weight (Q i) := by
+  obtain ⟨P,Q,n,d,e,f,_,g⟩ := all_scales_simple hl
+  exact ⟨P,Q,n,d,e,f,g⟩
 
 theorem fail_above (hl : 1 ≤ L) (F : ℕ → ℕ → ℤ) :
     ∃ P : ℕ → Finset Point, Tendsto (fun i => (P i).card) atTop atTop ∧

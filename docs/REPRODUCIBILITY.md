@@ -2,6 +2,85 @@
 
 Run the verification commands below from the repository root. The historical research log records the individual searches and their intermediate inputs. Run its commands from `research/`. [Historical research log](REPRODUCE.txt)
 
+## Clean checkout for v1.0.0
+
+Use Git, [elan](https://github.com/leanprover/elan), and Python 3.12 or newer.
+The Lean entry points and their Python auditors do not need the packages
+for the historical searches. The checkout selects Lean **4.36.0** through
+[lean-toolchain](../lean-toolchain) and Mathlib
+`fc4f59e577feb1a4956671bc04ac18aaaf8cd842` through
+[lake-manifest.json](../lake-manifest.json). Keep both files unchanged.
+Use a new directory, especially if an earlier local checkout cached the
+pre-release tag. Check the commit against the published release metadata.
+
+~~~sh
+git clone --branch v1.0.0 --single-branch https://github.com/ky-reflection/orchard-problem.git orchard-v1.0.0
+cd orchard-v1.0.0
+git rev-parse HEAD
+lean --version
+lake exe cache get
+lake build Orchard
+lake build OrchardExtensions
+lake build OrchardSpectrum
+python -B scripts/audit_formalization.py
+python -B scripts/verify_real.py
+python -B scripts/verify_theorem_c.py
+lake env lean --run scripts/replay_theorem_c.lean
+~~~
+
+The first cache command downloads external dependencies. A clean local
+verification can reuse those exact dependency revisions and their compiled
+libraries. Start without this project's `.lake/build`. A failure in any
+command invalidates the run. The release reports come from local builds.
+They are independent of any GitHub Actions status.
+
+### Machine-readable verification
+
+[The index](formalization/INDEX.md) maps the main mathematical statements
+to declarations, source lines and their transitive axiom set. To export the
+full dependency graph alone, run
+
+~~~sh
+python -B scripts/release_audit.py --output .lake/imports.json
+~~~
+
+To reproduce the combined JSON summary, capture each successful verifier's
+standard output in UTF-8 as below. Check every command's exit status before
+continuing. Use a shell that writes UTF-8 text, such as Bash or PowerShell 7.
+
+~~~sh
+python -B scripts/verify_real.py > .lake/realFinal.log
+python -B scripts/verify_theorem_c.py > .lake/checkFinal.log
+lake env lean --run scripts/replay_theorem_c.lean > .lake/replayFinal.log
+python -B scripts/release_audit.py --logs .lake --output .lake/verification.json
+~~~
+
+The [exporter](../scripts/release_audit.py) reconciles source closure size,
+selected theorem names, the formalization index and both axiom reports.
+It records normalized source hashes, direct imports and replay exclusions.
+The two verifiers overlap. Count distinct declaration names for a combined
+total. The JSON is a summary of local logs, and its generation does not
+recheck proofs. Use the build and kernel commands above for that purpose.
+
+### What was checked
+
+The public import roots are `Orchard`, `OrchardExtensions` and
+`research.translation`. The source scan follows their local imports,
+including `triples` modules, and rejects proof placeholders, local axiom
+declarations and native decision shortcuts on those paths. The transitive
+axiom whitelist is `propext`, `Classical.choice` and `Quot.sound`.
+Declarations using fewer axioms also pass. Some separate historical
+arithmetic files outside these paths use native decisions. The repository
+audit reports them separately.
+
+The [public consumer](../scripts/verify_theorem_c.py) rechecks the
+[full line profile](../research/translation/MultiplicityCollision.lean)
+against counts indexed by natural numbers at least two. It quantifies over
+all real affine lines in the no-four-collinear assertion, verifies both sides
+of the 342-site example, and restates the unrestricted decoder threshold.
+The sharpness claim is about fixed positive limits and universal eventual
+success. It does not depend on choosing a value for an undecodable point set.
+
 ## Lean research targets
 
 The default target is `Orchard`. To include the [defect spectrum](../research/translation/SPECTRUM_LEAN.md)
@@ -209,6 +288,8 @@ Each check in [scripts/verify.py](../scripts/verify.py) either inspects archived
 | `--drat-trim PATH` | Live CNF regeneration and proof check | Regenerates both CNF sets, checks original CNF hashes, and verifies all 70 archived DRAT certificates with `drat-trim` |
 
 ## Running the Release Verifier
+
+This section covers the earlier manuscript and historical computations. The current Lean release uses the clean checkout workflow above.
 
 Run the default archive coverage and exact construction checks from the repository root.
 

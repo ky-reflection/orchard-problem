@@ -1,15 +1,41 @@
-"""Build Theorem C, canonical stability and the defect spectrum, then check their entry points in a fresh Lean process."""
+"""Build all public roots and audit the main statements in a fresh Lean process."""
 import re
 import subprocess
 import sys
 
 from audit_formalization import ALLOWED, ROOT, TRIPLES, check, code
 
-ENTRY = "research.translation.ExactCollision"
+ENTRY = "research.translation.MultiplicityCollision"
 EXTRA = "research.translation.CriticalScale"
 ARC = "research.translation.ArcResults"
+PUBLIC = ["Orchard", "OrchardExtensions", "research.translation"]
 NS = "Orchard.RealRows.TheoremC."
 NAMES = [
+    "Orchard.upper_from_875",
+    "Orchard.maximum_from_875",
+    "Orchard.least_le_875",
+    "Orchard.Nineteen.threshold_lower",
+    "Orchard.RealRows.Rigidity.classification",
+    "Orchard.RealRows.Rigidity.complete_coset",
+    "Orchard.RealRows.Second.complete_spectrum",
+    "Orchard.RealRows.Second.second_upper",
+    "Orchard.RealRows.Second.noncomplete_maximum",
+    "Orchard.RealRows.Second.above_second",
+    "Orchard.RealRows.Second.defect_spectrum",
+    "Orchard.RealRows.Second.unique_hole",
+    "Orchard.RealRows.TheoremC.Spectrum.Collision.fresh_preserving",
+    "Orchard.RealRows.TheoremC.Spectrum.Collision.extend_preserving",
+    "Orchard.RealRows.TheoremC.Spectrum.Collision.pure_simple",
+    "Orchard.RealRows.TheoremC.Spectrum.Collision.padded_simple",
+    "Orchard.RealRows.TheoremC.Spectrum.Collision.all_scales_simple",
+    "Orchard.RealRows.TheoremC.Spectrum.Collision.at_most_three",
+    "Orchard.RealRows.TheoremC.Spectrum.Collision.no_large",
+    "Orchard.RealRows.TheoremC.Spectrum.Collision.ordinary_count",
+    "Orchard.RealRows.TheoremC.Spectrum.Collision.same_profile",
+    "Orchard.RealRows.TheoremC.Spectrum.Collision.profile_pairs",
+    "Orchard.RealRows.TheoremC.Spectrum.Collision.profile_failure",
+    "Orchard.RealRows.TheoremC.Spectrum.Collision.profile_threshold",
+    "Orchard.RealRows.TheoremC.Spectrum.Collision.example_342",
     "Orchard.ZeroCount.Edge.tenth",
     "Orchard.ZeroCount.invariant",
     "Orchard.ZeroCount.descend",
@@ -823,12 +849,69 @@ example {L : ℝ} (p : 0 < L) :
   simp only [auditNormal,auditW_eq,auditD]
   exact Spectrum.Collision.decoder_threshold p
 
+-- The observation uses all multiplicities at least two. The geometry
+-- below quantifies over every real affine line, including undetermined lines.
+#print Orchard.highLines
+#print Spectrum.Collision.Profile
+#print Spectrum.Collision.profile
+#print Spectrum.Collision.ReadsProfile
+#check @Spectrum.Collision.profile_pairs
+#check @Spectrum.Collision.profile_failure
+#check @Spectrum.Collision.profile_threshold
+#check @Orchard.maximum_from_875
+#print Orchard.RealRows.Rigidity.Complete
+#print Orchard.RealRows.Second.Optimal
+#print Orchard.RealRows.Second.target
+#print Orchard.RealRows.Second.bonus
+#check @Orchard.RealRows.Rigidity.classification
+#check @Orchard.RealRows.Second.noncomplete_maximum
+
+def auditStats (S : Finset (ℝ × ℝ)) (k : {k : ℕ // 2 ≤ k}) :=
+  (linesOfSize S k.val).card
+
+def auditSimple (S : Finset (ℝ × ℝ)) :=
+  ∀ l : Set (ℝ × ℝ), IsLine l → (S.filter (· ∈ l)).card ≤ 3
+
+example {L : ℝ} (h : 1 ≤ L) :
+    ∃ P Q : ℕ → Finset (ℝ × ℝ),
+      Tendsto (fun i => (P i).card) atTop atTop ∧
+      Tendsto (fun i => (Q i).card) atTop atTop ∧
+      Tendsto (fun i => auditNormal (P i)) atTop (𝓝 (L/2)) ∧
+      Tendsto (fun i => auditNormal (Q i)) atTop (𝓝 (L/2)) ∧
+      ∀ i, (P i).card = (Q i).card ∧
+        (∀ k : ℕ, 2 ≤ k → (linesOfSize (P i) k).card = (linesOfSize (Q i) k).card) ∧
+        auditSimple (P i) ∧ auditSimple (Q i) ∧ auditW (P i)+1 = auditW (Q i) := by
+  simp only [auditNormal,auditD,auditW_eq]
+  obtain ⟨P,Q,p,q,d,e,a⟩ := Spectrum.Collision.profile_pairs h
+  refine ⟨P,Q,p,q,d,e,fun i => ?_⟩
+  obtain ⟨s,t,u,v,g⟩ := a i
+  exact ⟨s,fun k hk => congrFun t ⟨k,hk⟩,Spectrum.Collision.at_most_three u,
+    Spectrum.Collision.at_most_three v,g⟩
+
+example : ∃ S T : Finset (ℝ × ℝ),
+    S.card = 342 ∧ T.card = 342 ∧ auditSimple S ∧ auditSimple T ∧
+    (linesOfSize S 2).card = 3393 ∧ (linesOfSize T 2).card = 3393 ∧
+    (linesOfSize S 3).card = 18306 ∧ (linesOfSize T 3).card = 18306 ∧
+    auditW S = 18 ∧ auditW T = 19 := by
+  obtain ⟨S,T,s,t,a,b,f,u,v,x,y,_⟩ := Spectrum.Collision.example_342
+  simp only [auditW_eq]
+  exact ⟨S,T,s,t,Spectrum.Collision.at_most_three u,Spectrum.Collision.at_most_three v,
+    a,(congrFun f ⟨2,by decide⟩).symm.trans a,b,(congrFun f ⟨3,by decide⟩).symm.trans b,x,y⟩
+
+example {L : ℝ} (p : 0 < L) :
+    (∃ F : ℕ → ({k : ℕ // 2 ≤ k} → ℕ) → ℤ,
+      ∀ P : ℕ → Finset (ℝ × ℝ), Tendsto (fun i => (P i).card) atTop atTop →
+      Tendsto (fun i => auditNormal (P i)) atTop (𝓝 (L/2)) →
+      ∀ᶠ i in atTop, F (P i).card (auditStats (P i)) = (auditW (P i):ℤ)) ↔ L < 1 := by
+  simp only [auditNormal,auditW_eq,auditD]
+  exact Spectrum.Collision.profile_threshold p
+
 end
 """
 
 
 def sources():
-    pending, seen = [ENTRY, EXTRA, ARC], set()
+    pending, seen = [ENTRY, EXTRA, ARC, *PUBLIC], set()
     while pending:
         name = pending.pop()
         if name in seen or name == "Std" or name.startswith("Mathlib."):
@@ -847,8 +930,9 @@ def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
     sources()
-    subprocess.run(["lake", "--log-level=error", "build", ENTRY, EXTRA, ARC], cwd=ROOT, check=True)
-    commands = ["import " + ENTRY, "import " + EXTRA, "import " + ARC,
+    subprocess.run(["lake", "--log-level=error", "build", ENTRY, EXTRA, ARC, *PUBLIC], cwd=ROOT, check=True)
+    commands = ["import " + name for name in PUBLIC] + [
+                "import " + ENTRY, "import " + EXTRA, "import " + ARC,
                 "open Orchard.RealRows.TheoremC",
                 "#print Orchard.Point", "#print Orchard.Collinear",
                 "#print Orchard.line", "#print Orchard.lines", "#print Orchard.pointsOn",
@@ -904,7 +988,7 @@ def main():
     for name, axioms in reports:
         used = {s.strip() for s in axioms.split(",") if s.strip()}
         check(used <= ALLOWED, name, used)
-    print("PASS", len(reports), "declarations. Verified Theorem C, the defect spectrum and exact collisions.")
+    print("PASS", len(reports), "declarations. Verified Theorem C, public targets, the spectrum and full line profiles.")
 
 
 if __name__ == "__main__":

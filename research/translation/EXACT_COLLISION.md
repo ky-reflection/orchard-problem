@@ -93,6 +93,14 @@ $$
 
 [all_scales](ExactCollision.lean) 证明新权重除以 $\sqrt{n+m}$ 趋于 $\lambda$，再由[临界带外侧界](BandOffsets.lean)得到 $2D'/(n+m)^{3/2}\to\lambda$。两个输入整数在每一项都仍然相同。结论只要求存在这些碰撞序列，没有断言任意指定的点数序列都存在精确碰撞。
 
+## 完整直线重数分布
+
+[profile_pairs](MultiplicityCollision.lean#L61) 证明，对每个固定 $\lambda\ge1$，存在两列真实构型，点数逐项相同并趋于无穷，$2D/n^{3/2}\to\lambda$。每一项中两组都无四点共线，所有 $k\ge2$ 的 $t_k$ 相同，权重相差一。有限前缀在构造两列时已经移去。
+
+纯删除构型的母曲线没有直线分量，每条直线至多含三个保留点。安全插入避开已有点对连线，因而不会产生四点线。此时 $t_2+3t_3=\binom n2$，所以两组的普通线数量也相同。首例的完整分布见 [example_342](MultiplicityCollision.lean#L123)。
+
+[profile_failure](MultiplicityCollision.lean#L86) 允许任意函数读取 $n$ 和定义域为 $\{k\in\mathbb N:k\ge2\}$ 的整个重数分布函数。对每个这样的解码器，都能逐项选出使其每次答错的构型。[profile_threshold](MultiplicityCollision.lean#L111) 给出的普遍最终正确条件仍是 $\lambda<1$。完整重数分布不包含标号点线关联数据。
+
 ## 复核
 
 ~~~lean

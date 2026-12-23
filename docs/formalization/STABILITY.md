@@ -1,4 +1,6 @@
-# Quantitative stability for the real orchard problem
+# Quantitative Stability and Defect Quantization for the Real Orchard Problem
+
+[Theorem and verification index](INDEX.md) · [Build guide](../REPRODUCIBILITY.md)
 
 [Lean statement](../../research/translation/TheoremCTail.lean) · [Proof](../../research/translation/PComplete.lean) · [Real exponent and subgroup](../../research/translation/CSemantics.lean) · [Detailed audit in Chinese](../../research/translation/C_LEAN.md)
 
@@ -90,6 +92,80 @@ that create and destroy no triples. The [sharp threshold](../../research/transla
 for universal eventual recovery by any function of the two counts is
 $\lambda<1$ among fixed positive scales. The counterexamples use particular
 size sequences. They do not imply collisions at every sufficiently large size.
+
+## From triple counts to every line multiplicity
+
+[Exact pair](../../research/translation/CollisionPair.lean#L79) · [All scales](../../research/translation/ExactCollision.lean#L64) · [Full distribution](../../research/translation/MultiplicityCollision.lean#L61)
+
+Let $H_S(k)=t_k(S)$ for every integer $k\ge2$. This is a function of the
+multiplicity, so it does not identify lines or record which points lie on them.
+For fixed $\lambda>0$, a decoder takes $n$ and $H_S$ as input and returns an
+integer. It must give the canonical weight eventually along **every** sequence
+with $n\to\infty$ and $2D/n^{3/2}\to\lambda$. The decoder is chosen before the
+sequence. The index from which it succeeds may depend on the sequence.
+
+The [full-profile threshold](../../research/translation/MultiplicityCollision.lean#L111)
+is $\lambda<1$. Sufficiency uses just $H_S(3)$ in the quadratic correction.
+For necessity, the two sequences can be chosen to have no four collinear
+points and adjacent weights at every index. Three facts make the extension
+from two observations to all multiplicities possible.
+
+1. The retained sets in the original collision are subsets of complete
+   cubic parents. The [line section bound](../../Orchard/CubicLine.lean#L164)
+   limits every real line to three sites.
+2. New exterior sites avoid all previous secants. In particular, none lies
+   on a previous triple line, so the [insertion identity](../../Orchard/EditPoints.lean#L96)
+   preserves the empty set of lines of size at least four.
+3. With no such lines, $t_2+3t_3=\binom n2$. Equal $n,t_3$ force equal $t_2$,
+   and the rest of the distribution vanishes above three.
+
+The [first example](../../research/translation/MultiplicityCollision.lean#L123)
+has $342$ points, $3{,}393$ ordinary lines and $18{,}306$ triple lines
+on each side. Its two weights are 18 and 19. Both arise by deletion alone.
+The full-profile theorem concerns sequences at each fixed positive scale.
+It gives no minimum collision size, and leaves open what can be inferred
+from a labelled incidence structure or from additional geometric data.
+
+## Why the critical band is an interval
+
+[Finite window](../../research/translation/BandFinite.lean#L93) · [Construction](../../research/translation/BandHoles.lean#L36) · [Uniform cover](../../research/translation/BandCover.lean) · [Detailed proof in Chinese](../../research/translation/CRITICAL_BAND.md)
+
+Write $r$ for holes, $e$ for outsiders, $w=r+2e$ and $J=(w+2)n-2D$.
+Among ordered pairs of holes, including repetitions, let $m$ count those
+whose third site lies outside the holes. If $K$ bounds the parent secant
+directions at one exterior point, the finite estimate gives
+
+$$
+m-6wK\le J\le m+4e(w-e)+12w+6+6wK.
+$$
+
+The identity $r^2+4e(w-e)=w^2$ and the bound $m\le r^2$ control the upper
+endpoint. The direction estimate $K^{36}\le C|B|^{17}$ makes $K/w$ tend to
+zero in this regime. This controls the lower endpoint as well.
+
+For the converse, use a cyclic parent of order $4\ell d$. Delete the
+subgroup of order $d$ and then fill the remaining holes from the residue
+class 1 modulo 4. Completion inside the holes is possible exactly for two
+members of the subgroup, so $m=r^2-d^2$. An
+[integer adjustment](../../research/translation/BandProduct.lean#L35)
+arranges $4\ell d+3e=n+w$ with $e=o(w)$ for each fixed rational slope.
+The slopes give a dense set of limits. A finite subcover supplies a single
+threshold for every target in the unit interval, including both endpoints.
+
+## Where the exterior exponent comes from
+
+The projection argument uses ordered roots of a cubic, two local primitives
+and a ten-column determinant of the monomials of degree at most three.
+The grid denominator costs exponent 20. Divided differences give a gain
+of exponent 45. For $|B|+1\le Q^{36}$ the construction uses $O(Q^{16})$
+boxes per scale and $O(Q)$ scales. In each box the determinant gives a
+cubic relation on the marked samples. Symmetric descent and weighted Rolle
+steps turn this into finitely many exceptional points and intervals on
+which a relation holds identically or nowhere. The earlier bound of 770
+marks applies only on the identically vanishing intervals. The resulting
+[uniform bound](../../research/translation/PencilPower.lean#L94) has exponent
+$17/36$. See the [zero counting guide](../../research/translation/SUBCRITICAL.md)
+for the normalization, cut budgets and derivative orders.
 
 ## Canonical quantitative stability
 

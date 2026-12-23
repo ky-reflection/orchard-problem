@@ -2,6 +2,7 @@
 
 | 阅读目标 | 入口 |
 | --- | --- |
+| 查阅正式成果、依赖和验证入口 | [英文数学导读](../../docs/formalization/STABILITY.md) · [Lean 定理索引](../../docs/formalization/INDEX.md) · [完整重数分布](MultiplicityCollision.lean) |
 | 复核母陪集唯一性、最近距离和反向缺陷界 | [规范稳定性](CANONICAL.md) · [实数形式](CanonicalSemantics.lean) |
 | 复核超线性稳定性定理 C | [英文导读](../../docs/formalization/STABILITY.md) · [中文依赖图](C_LEAN.md) · [实数形式](CSemantics.lean) |
 | 查看低缺陷分类、第二极值和纯删除结果 | [已验证定理索引](SPECTRUM_LEAN.md) · [Lean 入口](SpectrumResults.lean) |
@@ -11,7 +12,7 @@
 | 区分已验证和待审查的量子化结论 | [规范权重、损失判据与临界反例](QUANTIZATION_LEAN.md) · [研究清单](PAPER_MAP.md) |
 | 追溯局部平移的起点 | 本页下方的共同平移判据 |
 
-**当前验收状态。** [定理 C 的 Lean 记录](C_LEAN.md)给出无额外前提的证明和复核步骤。旧稿中不同的中间论证仍按候选处理。
+**当前验收状态。** [定理 C](C_LEAN.md)、[次临界量子化](SUBCRITICAL.md)、[临界谱带](CRITICAL_BAND.md)及[精确碰撞](EXACT_COLLISION.md)均有 Lean 证明。完整直线重数分布与仅给点数和三点线数的普遍恢复阈值相同。旧稿中不同的中间论证仍按候选处理。
 
 **纸面资料。** 先看 [论文定理与依赖清单](PAPER_MAP.md)。[固定次数投影稿](PROJECTION_FIXED.md) 与 [量子化复算](QUANTIZATION_AUDIT.md) 组成纸面主线。[平方根障碍](SQRT_BARRIER.md) 的定理 C 已有[分步审计](C_AUDIT.md)、[几何证明](C_GEOMETRY.md)和[有限加法引理](C_ADDITIVE.md)。新稿尚未外部审稿。
 

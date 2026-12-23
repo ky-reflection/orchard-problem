@@ -1,32 +1,73 @@
-# The Real Orchard Problem
+# Quantitative Stability and Defect Quantization for the Real Orchard Problem
 
-For a finite set of distinct real points, count the lines containing **exactly three** of them. Write `t3(n)` for the largest such count among all sets of size `n`. The orchard formula is `floor(n(n-3)/6) + 1`.
+For a finite set $S$ of $n$ distinct real plane points, let $t_k$ count lines
+containing **exactly** $k$ of the points. The defect $D=\binom n2-3t_3$ counts
+pairs whose joining line fails to have size three.
+
+**What can the counts recover?** When $D\le n^{1.5001}$ and $n$ is sufficiently
+large, the geometry determines a unique nearest complete coset $B$ on a real
+projective cubic. Give each missing site weight one and each exterior point
+weight two. At any fixed positive limit $2D/n^{3/2}\to\lambda$, the counts
+$n,t_3$ recover this weight eventually on every sequence exactly when
+$\lambda<1$. Even the entire line multiplicity distribution cannot extend
+that range.
+
+[Mathematical guide](docs/formalization/STABILITY.md) · [Lean theorem index](docs/formalization/INDEX.md) · [Reproduce the proofs](docs/REPRODUCIBILITY.md) · [中文研究导航](research/translation/README.md)
 
 ## Results and verification
 
-For the stability results, the defect $D$ counts the unordered pairs whose line contains a number of points other than three. The [proof map for Theorem C](docs/formalization/STABILITY.md) gives the precise projective conclusion and a short verification command.
-
-| Question | Scope | Start here |
+| Result | Precise scope | Lean entry |
 | --- | --- | --- |
-| When does the formula hold? | Lean theorem for every `n ≥ 875`. The least continuous threshold lies in `[20, 875]`. | [Proof](docs/formalization/REVERSE.md) · [Lean entry](Orchard.lean) |
-| How far does quantitative stability extend? | For every sufficiently large real point set with $D\le n^{1.5001}$, a unique complete projective coset lies within $1254\max(1,\lceil D/n\rceil)$ edits. | [Theorem C](research/translation/PComplete.lean) · [Uniqueness and two-sided bounds](research/translation/CanonicalSemantics.lean) · [Verification (中文)](research/translation/CANONICAL.md) |
-| When is the canonical weight recoverable from counts? | For $D=o(n^{3/2})$ the weight is eventually $\operatorname{round}(2D/n)-2$. Quantization can fail at order $n^{3/2}$. | [Lean theorem](research/translation/Subcritical.lean) · [Critical examples](research/translation/CriticalScale.lean) |
-| What happens at the critical scale? | The normalized spectrum tends to $[0,1]$. A quadratic correction extends exact weight recovery to $2D/n^{3/2}\to\lambda<1$. | [Critical band](research/translation/CriticalBand.lean) · [Readout](research/translation/BandReadout.lean) |
-| Can any decoder of the two counts do better? | At every fixed $\lambda\ge1$ there are sequences with identical integer observations and adjacent weights. | [Exact collision](research/translation/CollisionPair.lean) · [Sharp threshold](research/translation/ExactCollision.lean) |
-| Which configurations have small defect? | Lean classification for `D ≤ n` from 1,800 points and exact spectrum for `2D ≤ 3n` from 50,000 points. | [Theorem index (中文)](research/translation/SPECTRUM_LEAN.md) · [Lean statements](research/translation/SpectrumResults.lean) |
-| What is the maximum outside complete cosets? | Lean upper bound, attainment and equality cases for `n ≥ 50000`. Pure deletions have a separate theorem. | [Second extremum](research/translation/SecondExamples.lean) · [Multiple deletions](research/translation/DeletionMaximum.lean) |
-| What happens at smaller sizes? | Conditional calculations at 60 and from 62, plus individual small-case proofs and searches. | [Geometric assumptions](research/triples/README.md) · [Small cases](docs/formalization/SMALL_CASES.md) |
+| Orchard maximum | $\lfloor n(n-3)/6\rfloor+1$ for $n\ge875$. The least threshold lies in $[20,875]$. | [Maximum](Orchard/ReverseUpper.lean#L49) · [19 points](Orchard/NineteenResult.lean#L64) |
+| Complete configurations | For $n\ge1800$, $D\le n$ exactly characterizes complete closed cosets. | [Classification](research/translation/StrongOrchard.lean#L52) |
+| Second extremum | Maximum and equality cases outside complete cosets for $n\ge50000$. | [Sharp maximum](research/translation/SecondExamples.lean#L143) |
+| Canonical stability | $D\le n^{1.5001}$ for sufficiently large $n$. The edit budget is $1254\max(1,\lceil D/n\rceil)$. | [Theorem C](research/translation/CSemantics.lean#L83) · [Nearest coset](research/translation/CanonicalSemantics.lean#L114) |
+| Sharp separation | Open recovery radius $n/3$ and asymptotic competitor separation $n/2$. | [Bounds](research/translation/SharpRecovery.lean#L38) · [Sharp examples](research/translation/NestedCosets.lean#L103) |
+| Defect quantization | For $D=o(n^{3/2})$, $2D/n-w-2\to0$ and the weight is eventually recovered by rounding. | [Quantization](research/translation/Subcritical.lean#L96) |
+| Critical band | For prescribed $w/\sqrt n\to\lambda>0$, the normalized spectrum converges to $[0,1]$. | [Hausdorff limit](research/translation/CriticalBand.lean#L31) |
+| Sharp reconstruction | Universal eventual recovery exactly for $\lambda<1$, even with all $t_k$ for $k\ge2$. | [Two counts](research/translation/ExactCollision.lean#L132) · [All counts](research/translation/MultiplicityCollision.lean#L111) |
 
-With the pinned Lean toolchain and Mathlib cache, run the following from the repository root.
+### Two configurations with identical counts
 
-```sh
-lake build Orchard OrchardSpectrum OrchardExtensions
+| Observation | Configuration A | Configuration B |
+| --- | ---: | ---: |
+| Points | 342 | 342 |
+| Ordinary lines | 3,393 | 3,393 |
+| Exact triple lines | **18,306** | **18,306** |
+| Lines with four or more sites | 0 | 0 |
+| Canonical weight | **18** | **19** |
+
+Both configurations are pure deletions in a common real affine chart.
+[The finite example](research/translation/MultiplicityCollision.lean#L123) starts
+an infinite family. The obstruction applies to every function of the counts,
+regardless of computability. A decoder given the point coordinates has more information.
+
+### Verify from a fresh checkout
+
+With Git, elan and Python 3.12 or newer installed, run the following commands.
+The checkout pins Lean 4.36.0 and the Mathlib revision. The first build can take
+considerable time and disk space.
+
+~~~sh
+git clone --branch v1.0.0 --single-branch https://github.com/ky-reflection/orchard-problem.git
+cd orchard-problem
+lake exe cache get
+lake build Orchard OrchardExtensions OrchardSpectrum
 python -B scripts/audit_formalization.py
-python -B scripts/verify_theorem_c.py
 python -B scripts/verify_real.py
-```
+python -B scripts/verify_theorem_c.py
+lake env lean --run scripts/replay_theorem_c.lean
+~~~
 
-The [reproduction guide](docs/REPRODUCIBILITY.md) covers dependency setup, the independent research targets and archived calculations.
+The public checks allow only `propext`, `Classical.choice` and `Quot.sound`.
+Replay uses the pinned Lean kernel with the external imports as its base.
+[Verification details](docs/REPRODUCIBILITY.md) explain the independent consumer,
+the replay exclusions and the separate historical computations.
+
+**Research transparency.** OpenAI Codex and other AI systems contributed
+substantially to mathematical exploration, proof design, Lean development,
+checking and documentation. Kernel checks concern the formal statements.
+This release makes no claim of external peer review or priority.
 
 ## Defect spectrum and stability
 
@@ -89,11 +130,11 @@ For example, at $n=342$ both have $18{,}306$ exact triple lines, with weights 18
 
 These [collisions](research/translation/CollisionPair.lean) occur at the limiting
 scale $\lambda=1$. Adding equally many exterior sites to each configuration
-preserves both counts across the pair and yields collisions at any fixed
+preserves the equal counts across the pair and yields collisions at any fixed
 $\lambda>1$. Consequently, for each $\lambda>0$, **some** function of $(n,t_3)$
 recovers the weight eventually on **every** sequence with $2D/n^{3/2}\to\lambda$
 if and only if $\lambda<1$. The [decoder theorem](research/translation/ExactCollision.lean)
-allows arbitrary integer-valued functions. [Proof guide in Chinese](research/translation/EXACT_COLLISION.md)
+allows arbitrary integer-valued functions. The [full profile theorem](research/translation/MultiplicityCollision.lean#L111) supplies the same threshold for all multiplicities, with no four collinear points in the colliding examples. [Proof guide in Chinese](research/translation/EXACT_COLLISION.md)
 
 ## Formalization
 
@@ -274,7 +315,7 @@ At 19 points the formula gives 51. The [Lean witness of 52](Orchard/NineteenResu
 | [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md) | Verification commands, replay scope, and build steps |
 | [docs/REPRODUCE.txt](docs/REPRODUCE.txt) | Historical research log with commands run from `research/` |
 | [scripts/verify_theorem_c.py](scripts/verify_theorem_c.py) | Theorem C, downstream statement checks and axiom audit |
-| [scripts/verify.py](scripts/verify.py) | Release verification script run from the repository root |
+| [scripts/verify.py](scripts/verify.py) | Historical manuscript and archive checks |
 | [research/triples/](research/triples/) | Conditional threshold 62, geometric derivations, Lean proofs and exact verification scripts |
 | [research/triples/verify.py](research/triples/verify.py) | Finite checks, table reconstruction and reverse allocations |
 | [research/orchard_descent.lean](research/orchard_descent.lean) | Lean arithmetic for the proposed 574 threshold |
@@ -285,6 +326,8 @@ At 19 points the formula gives 51. The [Lean witness of 52](Orchard/NineteenResu
 | [research/results/](research/results/) | Archived verdicts, tables, and DRAT certificates |
 
 ## Quick Verification
+
+The following Python workflow concerns the earlier manuscript and archived computations. For the public Lean results use the [fresh checkout procedure](docs/REPRODUCIBILITY.md).
 
 For the conditional calculations use the [separate verification suite](research/triples/README.md#reproduce).
 The following commands run the earlier manuscript and archived small-case checks.
