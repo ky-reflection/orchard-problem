@@ -1,6 +1,7 @@
 import research.translation.GridOverlap
 import research.translation.Phase7Recovery
 import research.translation.Phase7PencilBridge
+import research.translation.Phase7Semantics
 
 /-! Downstream checks for the Phase 7 reduction and grid lemmas.
 The consumer counts neighbours by the number of original points on their line. -/
@@ -121,4 +122,59 @@ theorem direct_grid (sub : U ⊆ S) (nz : Homogeneous.det a b c ≠ 0)
 #check @Pencil.concurrent_pruning_at
 #check @Pencil.dominant_pencil_contradiction
 #check @phase7_endpoint_conditional_recovery
+
+-- Phase 7.2A downstream checks: 9D evaluation vectors, parameterized finite sweep,
+-- unconditional SmallConics, non-circular 23/15 endpoint budgets, and Theorem D0.
+#print axioms evalVec_ne_zero
+#print axioms zeroSet_eq_of_nine_linearIndependent
+#print axioms common_zeros_le_nine
+#print axioms curve_filter_zeroSet_le_nine
+#print axioms exists_nine_evalVec_linearIndependent_starting_at
+#print axioms block_bound_cubic
+#print axioms block_bound_quad
+#print axioms block_bound_nine
+#print axioms block_bound_nine_two
+#print axioms block_bound_nine_two_subset
+#print axioms ParamSchedule.blocks_incidence
+#print axioms exists_paramRanking
+#print axioms exists_paramSweep
+#print axioms sweep_incidence_mul
+#print axioms sweep_incidence_balanced
+#print axioms rich_supports_bound
+#print axioms rich_supports_bound_two
+#print axioms pair_mass_bound
+#print axioms pair_mass_bound_two
+#print axioms phase7_small_conics
+#print axioms phase7_small_conics_unconditional
+#print axioms phase7_small_conics_of_power
+#print axioms pair_union_at
+#print axioms support_large_card_le
+#print axioms dyadic_pair_sum_bound
+#print axioms richPairAt_mass_of_slice_bound
+#print axioms Grid.phase7_endpoint_for_scale
+#print axioms budget_mul_le_of_ratio
+#print axioms rich_mass_le_of_tail
+#print axioms theorem_D0_rich_pair
+#print axioms theorem_D0_explicit
+#print axioms theorem_D0
+#print axioms theorem_D0_little_o_pow
+#print axioms theorem_D0_little_o
+#print axioms theorem_D0_fixed_alpha
+#print axioms theorem_D0_exp_153
+#print axioms theorem_D0_canonical_unique
+#print axioms theorem_D0_unique_nearest
+#print axioms theorem_D0_two_sided_edit
+#print axioms theorem_D0_raw_real_explicit
+#print axioms theorem_D0_raw_real
+#print axioms theorem_D0_raw_little_o
+#print axioms theorem_D0_raw_fixed_alpha
+
+#check @block_bound_nine_two_subset
+#check @pair_mass_bound_two
+#check @theorem_D0
+#check @theorem_D0_little_o
+#check @theorem_D0_fixed_alpha
+#check @theorem_D0_canonical_unique
+#check @theorem_D0_two_sided_edit
+#check @theorem_D0_raw_real
 end CheckPhase7

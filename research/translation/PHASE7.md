@@ -5,7 +5,7 @@ These results build with `lake build OrchardSpectrum`. The published Theorem C r
 For a focused check independent of later spectrum modules, run
 
 ```sh
-lake build research.translation.GridOverlap research.translation.Phase7Recovery research.translation.Phase7PencilBridge
+lake build research.translation.GridOverlap research.translation.Phase7Recovery research.translation.Phase7PencilBridge research.translation.Phase7Semantics
 lake env lean scripts/check_phase7.lean
 ```
 
@@ -114,4 +114,16 @@ Phase 7.1B closes the remaining combinatorial-geometry steps inside the pencil b
   $$n\sum_{j\ne i_{\max}} m_j\le 3d+2E,\qquad \sum_{j\ne i_{\max}} m_j^2\le 3d+2E.$$
   Without requiring disjoint colour sets, `Pencil.dominant_pencil_extract` and `Pencil.dominant_pencil_contradiction` pass directly through `Live.vertical`, `vertical_vectors`, and `vector_gap` to give $n^2 < 50000(4\,\mathrm{uncovered}(S,T)+3n+2E)$.
 * [Phase7Budgets.lean](Phase7Budgets.lean) proves `overlap_zero_excess`, the parametric `phase7_finite_budget`, and the concrete endpoint theorem `phase7_endpoint_actual` instantiated with the verified Lean constants ($N_{\mathrm{actual}}=300^{15}$, $C_{\varepsilon,\mathrm{actual}}=10\cdot 1200000000^{15}$, $t=3s^7$, $L=225s^{14}$, $\Delta=s^8$, $J=s^{12}$ for $s=\lfloor n^{1/15}\rfloor$).
-* [Phase7PencilBridge.lean](Phase7PencilBridge.lean) assembles the entire Phase 7.1B chain into `phase7_goodCoordinated_obstruction`, `phase7_goodClean_obstruction`, `phase7_endpoint_pencil_closure`, and `phase7_endpoint_conditional_recovery`: for $n\ge N_{\mathrm{actual}}$ and $C_{\varepsilon,\mathrm{actual}} D^{15}\le n^{23}$, there exists $t\ge 3$ with $n^7\le t^{15}\le 3^{15}n^7$ such that `SmallConics S` together with $6000000\,\mathrm{mass}(S,S,\mathrm{RichPairAt}(t+3,203b))\le n^2$ implies full parent-coset recovery `Conclusion S`. Proving those two nonlinear hypotheses at $t\asymp n^{7/15}$ is the remaining Phase 7.2 target.
+* [Phase7PencilBridge.lean](Phase7PencilBridge.lean) assembles the entire Phase 7.1B chain into `phase7_goodCoordinated_obstruction`, `phase7_goodClean_obstruction`, `phase7_endpoint_pencil_closure`, and `phase7_endpoint_conditional_recovery`: for $n\ge N_{\mathrm{actual}}$ and $C_{\varepsilon,\mathrm{actual}} D^{15}\le n^{23}$, there exists $t\ge 3$ with $n^7\le t^{15}\le 3^{15}n^7$ such that `SmallConics S` together with $6000000\,\mathrm{mass}(S,S,\mathrm{RichPairAt}(t+3,203b))\le n^2$ implies full parent-coset recovery `Conclusion S`.
+
+## Phase 7.2A: unconditional $23/15$ quantitative stability (Theorem $D_0$)
+
+Phase 7.2A discharges both remaining nonlinear hypotheses unconditionally via nine-dimensional evaluation vectors and a parameterized finite sweep (detailed in [NINE_SWEEP.md](NINE_SWEEP.md)), without modifying the published Theorem C statement or Phase 5 modules.
+
+* **Local nine-tuple incidence** ([EvalCubic.lean](EvalCubic.lean), [EvalCubicBezout.lean](EvalCubicBezout.lean), [EvalNine.lean](EvalNine.lean), [EvalQuad.lean](EvalQuad.lean), [EvalLocalIncidence.lean](EvalLocalIncidence.lean)): proves generalized cubic Bézout (`common_zeros_le_nine`, covering reducible and affine-degree-$<3$ forms), Scheme A per-incidence $9$-tuple injection for cubics, $5$-tuple injection for line-free quads, and the combined local block bound `block_bound_nine_two_subset` ($\sum_{X\in V}|X\cap B|\le 9|V|+2|B|^9$).
+* **Parameterized finite sweep** ([SweepBlocks.lean](SweepBlocks.lean), [SweepMovement.lean](SweepMovement.lean), [SweepIncidence.lean](SweepIncidence.lean), [SweepRichSupports.lean](SweepRichSupports.lean), [SweepPairMass.lean](SweepPairMass.lean)): generalizes the real-branch sweep to free parameters $(h,g)$ with per-track tag budgets and sharp fiber volume, proving $m r^{17}\le 2C_1^{\mathrm{base}} n^9 + 2C_2^{\mathrm{base}} n r^{16}$ and the zero-log dyadic pair-mass bound `pair_mass_bound_two`.
+* **Conics, traces, and non-circular scale budgets** ([Phase7Conics.lean](Phase7Conics.lean), [Phase7Traces.lean](Phase7Traces.lean), [Phase7Scale.lean](Phase7Scale.lean)): decouples `SmallConics S` from `InRange S` via `Chords.exclude`, proves `pair_union_at`, `support_large_card_le`, `dyadic_pair_sum_bound`, and generalizes Phase 7.1B endpoint budgets to arbitrary $t=As^7$ (`phase7_endpoint_for_scale`, `rich_mass_le_of_tail`).
+* **Unconditional Theorem $D_0$ and consumer semantics** ([Phase7Endpoint.lean](Phase7Endpoint.lean), [Phase7Complete.lean](Phase7Complete.lean), [Phase7Semantics.lean](Phase7Semantics.lean)):
+  * `theorem_D0`: $\exists C, N > 0,\;\forall S,\; N\le |S| \to C\,D(S)^{15}\le |S|^{23}\to\mathrm{Conclusion}(S)$ (explicitly at $N_{D_0}=300^{15}$, $C_{D_0}=10 M^{15}$).
+  * `theorem_D0_little_o` ($D=o(n^{23/15})$), `theorem_D0_fixed_alpha` ($\forall\alpha<23/15$), and `theorem_D0_exp_153` ($D^{100}\le n^{153}$), strictly surpassing Theorem C's $1.5001$ threshold.
+  * `theorem_D0_canonical_unique`, `theorem_D0_unique_nearest`, `theorem_D0_two_sided_edit`, and raw `Finset (ℝ × ℝ)` real-number semantics (`theorem_D0_raw_real`, `theorem_D0_raw_little_o`, `theorem_D0_raw_fixed_alpha`).
