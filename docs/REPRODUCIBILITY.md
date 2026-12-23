@@ -2,7 +2,7 @@
 
 Run the verification commands below from the repository root. The historical research log records the individual searches and their intermediate inputs. Run its commands from `research/`. [Historical research log](REPRODUCE.txt)
 
-## Clean checkout for v1.0.0
+## Clean checkout for v1.0.1
 
 Use Git, [elan](https://github.com/leanprover/elan), and Python 3.12 or newer.
 The Lean entry points and their Python auditors do not need the packages
@@ -10,12 +10,11 @@ for the historical searches. The checkout selects Lean **4.36.0** through
 [lean-toolchain](../lean-toolchain) and Mathlib
 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` through
 [lake-manifest.json](../lake-manifest.json). Keep both files unchanged.
-Use a new directory, especially if an earlier local checkout cached the
-pre-release tag. Check the commit against the published release metadata.
+Use a new directory and check the commit against the published release metadata.
 
 ~~~sh
-git clone --branch v1.0.0 --single-branch https://github.com/ky-reflection/orchard-problem.git orchard-v1.0.0
-cd orchard-v1.0.0
+git clone --branch v1.0.1 --single-branch https://github.com/ky-reflection/orchard-problem.git orchard-v1.0.1
+cd orchard-v1.0.1
 git rev-parse HEAD
 lean --version
 lake exe cache get

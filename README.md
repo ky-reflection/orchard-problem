@@ -49,7 +49,7 @@ The checkout pins Lean 4.36.0 and the Mathlib revision. The first build can take
 considerable time and disk space.
 
 ~~~sh
-git clone --branch v1.0.0 --single-branch https://github.com/ky-reflection/orchard-problem.git
+git clone --branch v1.0.1 --single-branch https://github.com/ky-reflection/orchard-problem.git
 cd orchard-problem
 lake exe cache get
 lake build Orchard OrchardExtensions OrchardSpectrum
