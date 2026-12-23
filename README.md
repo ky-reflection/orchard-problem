@@ -12,6 +12,7 @@ For the stability results, the defect $D$ counts the unordered pairs whose line 
 | How far does quantitative stability extend? | For every sufficiently large real point set with $D\le n^{1.5001}$, a unique complete projective coset lies within $1254\max(1,\lceil D/n\rceil)$ edits. | [Theorem C](research/translation/PComplete.lean) · [Uniqueness and two-sided bounds](research/translation/CanonicalSemantics.lean) · [Verification (中文)](research/translation/CANONICAL.md) |
 | When is the canonical weight recoverable from counts? | For $D=o(n^{3/2})$ the weight is eventually $\operatorname{round}(2D/n)-2$. Quantization can fail at order $n^{3/2}$. | [Lean theorem](research/translation/Subcritical.lean) · [Critical examples](research/translation/CriticalScale.lean) |
 | What happens at the critical scale? | The normalized spectrum tends to $[0,1]$. A quadratic correction extends exact weight recovery to $2D/n^{3/2}\to\lambda<1$. | [Critical band](research/translation/CriticalBand.lean) · [Readout](research/translation/BandReadout.lean) |
+| Can any decoder of the two counts do better? | At every fixed $\lambda\ge1$ there are sequences with identical integer observations and adjacent weights. | [Exact collision](research/translation/CollisionPair.lean) · [Sharp threshold](research/translation/ExactCollision.lean) |
 | Which configurations have small defect? | Lean classification for `D ≤ n` from 1,800 points and exact spectrum for `2D ≤ 3n` from 50,000 points. | [Theorem index (中文)](research/translation/SPECTRUM_LEAN.md) · [Lean statements](research/translation/SpectrumResults.lean) |
 | What is the maximum outside complete cosets? | Lean upper bound, attainment and equality cases for `n ≥ 50000`. Pure deletions have a separate theorem. | [Second extremum](research/translation/SecondExamples.lean) · [Multiple deletions](research/translation/DeletionMaximum.lean) |
 | What happens at smaller sizes? | Conditional calculations at 60 and from 62, plus individual small-case proofs and searches. | [Geometric assumptions](research/triples/README.md) · [Small cases](docs/formalization/SMALL_CASES.md) |
@@ -77,8 +78,22 @@ $$
 This rule works eventually on **every** such sequence exactly when $\lambda<1$.
 Uncorrected rounding has the stricter threshold $\lambda^2<1/2$.
 See the [sharpness theorem for continuous corrections](research/translation/BandReadout.lean)
-and [proof guide in Chinese](research/translation/CRITICAL_BAND.md). Neither result
-asserts exact equality of integer defects for adjacent weights at a fixed size.
+and [proof guide in Chinese](research/translation/CRITICAL_BAND.md).
+
+### Exact integer collisions
+
+For each $k\ge3$, take $w=6k$ and $n=w(w+1)$. There are two real configurations
+of size $n$ with **the same integer triple count** and canonical weights $w$ and
+$w+1$. Both are pure deletions and satisfy $2D=(w+2)n-3w$.
+For example, at $n=342$ both have $18{,}306$ exact triple lines, with weights 18 and 19.
+
+These [collisions](research/translation/CollisionPair.lean) occur at the limiting
+scale $\lambda=1$. Adding equally many exterior sites to each configuration
+preserves both counts across the pair and yields collisions at any fixed
+$\lambda>1$. Consequently, for each $\lambda>0$, **some** function of $(n,t_3)$
+recovers the weight eventually on **every** sequence with $2D/n^{3/2}\to\lambda$
+if and only if $\lambda<1$. The [decoder theorem](research/translation/ExactCollision.lean)
+allows arbitrary integer-valued functions. [Proof guide in Chinese](research/translation/EXACT_COLLISION.md)
 
 ## Formalization
 

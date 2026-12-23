@@ -15,7 +15,7 @@ def localModule (n : Name) : Bool :=
 
 def main : IO Unit := do
   initSearchPath (← findSysroot)
-  let mut pending := [`research.translation.BandReadout, `research.translation.CriticalScale,
+  let mut pending := [`research.translation.ExactCollision, `research.translation.CriticalScale,
     `research.translation.ArcResults]
   let mut visited : NameSet := {}
   let mut deps : NameSet := {}
@@ -116,6 +116,30 @@ def main : IO Unit := do
             `Orchard.RealRows.TheoremC.Spectrum.Band.ordinary_readout,
             `Orchard.RealRows.TheoremC.Spectrum.Band.centered_readout,
             `Orchard.RealRows.TheoremC.Spectrum.Band.continuous_readout,
+            `Orchard.RealRows.TheoremC.Spectrum.Collision.subgroup,
+            `Orchard.RealRows.TheoremC.Spectrum.Collision.pattern,
+            `Orchard.RealRows.TheoremC.Spectrum.Collision.successes,
+            `Orchard.RealRows.TheoremC.Spectrum.Collision.tangent_odd,
+            `Orchard.RealRows.TheoremC.Spectrum.Collision.punctured_counts,
+            `Orchard.RealRows.TheoremC.Spectrum.Collision.transport,
+            `Orchard.RealRows.TheoremC.Spectrum.Collision.realize,
+            `Orchard.RealRows.TheoremC.Spectrum.Collision.first,
+            `Orchard.RealRows.TheoremC.Spectrum.Collision.second,
+            `Orchard.RealRows.TheoremC.Spectrum.Collision.exact_pair,
+            `Orchard.RealRows.TheoremC.Spectrum.Collision.half,
+            `Orchard.RealRows.TheoremC.Spectrum.Collision.collisions,
+            `Orchard.RealRows.TheoremC.Spectrum.Collision.arbitrarily_large,
+            `Orchard.RealRows.TheoremC.Spectrum.Collision.always_wrong,
+            `Orchard.RealRows.TheoremC.Spectrum.Collision.no_decoder,
+            `Orchard.RealRows.TheoremC.Spectrum.Collision.fresh,
+            `Orchard.RealRows.TheoremC.Spectrum.Collision.extend,
+            `Orchard.RealRows.TheoremC.Spectrum.Collision.padded,
+            `Orchard.RealRows.TheoremC.Spectrum.Collision.weight_to_observation,
+            `Orchard.RealRows.TheoremC.Spectrum.Collision.extra_scale,
+            `Orchard.RealRows.TheoremC.Spectrum.Collision.all_scales,
+            `Orchard.RealRows.TheoremC.Spectrum.Collision.fail_above,
+            `Orchard.RealRows.TheoremC.Spectrum.Collision.below,
+            `Orchard.RealRows.TheoremC.Spectrum.Collision.decoder_threshold,
             `Orchard.RealRows.TheoremC.Spectrum.critical] do
     let some (.thmInfo _) := kernel.find? n | throw (IO.userError s!"Missing theorem {n}")
     IO.println s!"Replayed {n}"

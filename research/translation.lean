@@ -1,10 +1,10 @@
 import research.translation.SpectrumResults
 import research.translation.QuantitativeStability
 import research.translation.CriticalScale
-import research.translation.BandReadout
+import research.translation.ExactCollision
 import research.translation.ArcResults
 
 /-! Public entry for the low-defect spectrum, quantitative stability and pure deletion theorems.
-Includes Theorem C, canonical recovery and subcritical quantization,
-critical bands and sharp continuous corrections to the readout.
+Includes Theorem C, canonical recovery, subcritical quantization,
+critical bands, exact integer collisions and the sharp decoding threshold.
 Build with `lake build OrchardSpectrum`. -/

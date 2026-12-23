@@ -53,6 +53,12 @@ set of attainable offsets at prescribed point counts. It reconstructs
 the open-ball weight and checks the success thresholds for plain rounding,
 quadratic correction and the existence of any continuous additive correction.
 
+For [exact collisions](../research/translation/EXACT_COLLISION.md) the consumer
+checks the finite formula for every integer $k\ge3$, both raw line counts,
+the exact adjacent weights and containment in the decoded parents.
+It also checks failure at every index of an adversarial sequence and the
+threshold with a completely unrestricted function of two natural numbers.
+
 For an additional kernel replay, run this after the dedicated verifier.
 
 ~~~sh

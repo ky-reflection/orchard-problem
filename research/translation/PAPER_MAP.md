@@ -26,7 +26,9 @@
 | Q | $D=o(n^{3/2})$ 时，$2D/n=w+2+o(1)$，最终 $w=\operatorname{round}(2D/n)-2$ | 全体实点集的[无条件定理](Subcritical.lean) | Lean 使用规范定理 C、删补界及 ray_power |
 | T | 对任意 $0<c<1$，存在 $D\sim cn^{3/2}/2$ 且 $2D/n=r+2-c^2+o(1)$ 的实构型 | 已验证[临界反例族](CriticalScale.lean)，任意连续参数的纯删除版本仍属纸面。规范权重版见 L | 实循环子群、纯删除式。不依赖 A 或 C |
 | L | $w/\sqrt n\to\lambda>0$ 时，$J/w^2$ 的可达集合按 Hausdorff 距离趋于 $[0,1]$ | [固定权重](CriticalBand.lean)与[观测极限](CriticalSpectrum.lean)均通过 Lean | 有限窗口、模 4 空位构造、固定有理斜率、紧致性 |
-| 读出 | 当 $D/n^{3/2}\to\lambda/2>0$，存在普遍有效的连续加性舍入修正当且仅当 $\lambda<1$ | [Lean](BandReadout.lean) | L 的两端、从右逼近的对角序列 |
+| 整数碰撞 | 对每个 $k\ge3$，令 $w=6k,n=w(w+1)$，有同点数、同三点线数、规范权重相差一的纯删除构型 | [有限构造](CollisionPair.lean) | 临界循环母群、删补恒等式、唯一恢复半径 |
+| 任意计数解码 | 对固定 $\lambda>0$，存在仅用 $(n,t_3)$ 的普遍最终正确解码器当且仅当 $\lambda<1$ | [Lean](ExactCollision.lean) | 二次修正、精确整数碰撞、外点扩张 |
+| 连续修正 | 当 $D/n^{3/2}\to\lambda/2>0$，存在普遍有效的连续加性舍入修正当且仅当 $\lambda<1$ | [Lean](BandReadout.lean) | L 的两端、从右逼近的对角序列 |
 
 S、Q、T、L 适合列为主结果。A、B 各自承担一个独立引理。Q 与 T 确定的是**半整数逼近**的临界量级，不能据此推断几何稳定性也在该量级失效。L 不保证每个有限 $n$ 上所有整点可达。
 

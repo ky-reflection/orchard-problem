@@ -61,13 +61,35 @@ The possible limits of $2D/n-w-2$ then form $[-\lambda^2,0]$. The
 [adjacent-weight theorem](../../research/translation/CriticalSpectrum.lean)
 gives two sequences of configurations with the same prescribed sizes and
 eventual weights $w,w+1$ whose normalized defects differ by $o(1)$ exactly
-when $\lambda\ge1$. This leaves open whether the actual integer counts can agree.
+when $\lambda\ge1$. This statement concerns limits for prescribed sizes.
 
 The [centred formula](../../research/translation/BandReadout.lean) rounds
 $2D/n+2D^2/n^3$ and subtracts two. It is eventually correct on every sequence at
 a given positive $\lambda$ exactly when $\lambda<1$. For $\lambda\ge1$ no fixed
 continuous additive correction depending only on $D/(n\sqrt n)$ can guarantee
-such recovery. Arbitrary discrete algorithms lie outside this statement.
+such recovery.
+
+## Exact collisions and unrestricted decoding
+
+For each integer $k\ge3$, set $w=6k$ and $n=w(w+1)$. The
+[finite collision theorem](../../research/translation/CollisionPair.lean)
+gives a pair of pure deletions with canonical weights $w,w+1$ and the same
+defect $2D=(w+2)n-3w$, hence the same integer value of $t_3$.
+Both retained sets lie in a common affine chart of one fixed real cubic.
+The first construction deletes a subgroup. The second removes an interval
+of labels with one site replaced by a negative label. See the
+[exact count](../../research/translation/EXACT_COLLISION.md) for the tangent
+and flex terms.
+
+These pairs satisfy $2D/n^{3/2}\to1$. For any function
+$F:\mathbb N^2\to\mathbb Z$, select a member of each pair on which the
+output is wrong. This gives a [sequence of pure deletions](../../research/translation/CollisionDecoder.lean)
+on which the decoder fails at every index. For $\lambda>1$ the same
+obstruction follows by [adding exterior sites](../../research/translation/CollisionExtend.lean)
+that create and destroy no triples. The [sharp threshold](../../research/translation/ExactCollision.lean)
+for universal eventual recovery by any function of the two counts is
+$\lambda<1$ among fixed positive scales. The counterexamples use particular
+size sequences. They do not imply collisions at every sufficiently large size.
 
 ## Canonical quantitative stability
 

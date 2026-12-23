@@ -5,7 +5,7 @@ import sys
 
 from audit_formalization import ALLOWED, ROOT, TRIPLES, check, code
 
-ENTRY = "research.translation.BandReadout"
+ENTRY = "research.translation.ExactCollision"
 EXTRA = "research.translation.CriticalScale"
 ARC = "research.translation.ArcResults"
 NS = "Orchard.RealRows.TheoremC."
@@ -356,6 +356,39 @@ NAMES = [
     "Spectrum.Band.ordinary_readout",
     "Spectrum.Band.centered_readout",
     "Spectrum.Band.continuous_readout",
+    "Spectrum.Collision.unit",
+    "Spectrum.Collision.no_flex",
+    "Spectrum.Collision.arrow",
+    "Spectrum.Collision.subgroup",
+    "Spectrum.Collision.positive",
+    "Spectrum.Collision.positive_sizes",
+    "Spectrum.Collision.pattern",
+    "Spectrum.Collision.rows",
+    "Spectrum.Collision.successes",
+    "Spectrum.Collision.tangent_odd",
+    "Spectrum.Collision.punctured_counts",
+    "Spectrum.Collision.transport",
+    "Spectrum.Collision.realize",
+    "Spectrum.Collision.first",
+    "Spectrum.Collision.second",
+    "Spectrum.Collision.exact_pair",
+    "Spectrum.Collision.grow",
+    "Spectrum.Collision.ratio",
+    "Spectrum.Collision.half",
+    "Spectrum.Collision.collisions",
+    "Spectrum.Collision.arbitrarily_large",
+    "Spectrum.Collision.select_failure",
+    "Spectrum.Collision.always_wrong",
+    "Spectrum.Collision.no_decoder",
+    "Spectrum.Collision.fresh",
+    "Spectrum.Collision.extend",
+    "Spectrum.Collision.padded",
+    "Spectrum.Collision.weight_to_observation",
+    "Spectrum.Collision.extra_scale",
+    "Spectrum.Collision.all_scales",
+    "Spectrum.Collision.fail_above",
+    "Spectrum.Collision.below",
+    "Spectrum.Collision.decoder_threshold",
     "Spectrum.weighted",
     "Spectrum.scalar",
     "Spectrum.sparse_sum",
@@ -730,6 +763,66 @@ example {n w : ℕ → ℕ} {L : ℝ} (lp : 0 < L) (hn : Tendsto n atTop atTop)
   simp only [fun i => (a i).1,fun i => (a i).2]
   exact t
 
+-- Exact equality of integer observations. No asymptotic equivalence
+-- or continuity assumption enters the negative result.
+#print Spectrum.Collision.Counts
+#print Spectrum.Collision.posPart
+#print Spectrum.Collision.punctured
+#print Spectrum.Collision.Placed
+#print Spectrum.Collision.Reads
+#print Spectrum.Collision.centered
+#check @Spectrum.Collision.first
+#check @Spectrum.Collision.second
+#check @Spectrum.Collision.exact_pair
+#check @Spectrum.Collision.always_wrong
+#check @Spectrum.Collision.decoder_threshold
+
+example (k : ℕ) (hk : 3 ≤ k) :
+    let w := 6*k
+    let n := w*(w+1)
+    ∃ S T : Finset (ℝ × ℝ), S.card = n ∧ T.card = n ∧
+      (linesOfSize S 3).card = (linesOfSize T 3).card ∧
+      auditW S = w ∧ auditW T = w+1 ∧
+      2*(n.choose 2-3*(linesOfSize S 3).card)+3*w = (w+2)*n ∧
+      (∃ H, auditClose S H ∧ S.image Homogeneous.lift ⊆ H) ∧
+      (∃ K, auditClose T K ∧ T.image Homogeneous.lift ⊆ K) := by
+  have real {A : Finset Point} (h : 0 < weight A)
+      (sub : A.image Homogeneous.lift ⊆ Spectrum.model A) :
+      ∃ H, auditClose A H ∧ A.image Homogeneous.lift ⊆ H := by
+    have d : decodes A (Spectrum.model A) := by
+      unfold weight at h
+      split at h
+      · rename_i u
+        rw [Spectrum.model,dite_eq_left u]
+        exact (Classical.choose_spec u).1
+      omega
+    refine ⟨_,?_,sub⟩
+    simpa only [decodes,edits_eq,parent_iff_real,RealParent,Translate,AuditParent,
+      auditClose,auditEdits] using d
+  obtain ⟨S,T,s,t,u,v,b,c,_,p,q⟩ := Spectrum.Collision.exact_pair k hk
+  dsimp only
+  simp only [auditW_eq]
+  exact ⟨S,T,s,t,u,v,b,by rw [← s,auditD,s]; exact c,
+    real (by omega) p,real (by omega) q⟩
+
+example (F : ℕ → ℕ → ℤ) :
+    ∃ P : ℕ → Finset (ℝ × ℝ),
+      Tendsto (fun i => (P i).card) atTop atTop ∧
+      Tendsto (fun i => auditNormal (P i)) atTop (𝓝 (1/2)) ∧
+      ∀ i, F (P i).card (linesOfSize (P i) 3).card ≠ (auditW (P i):ℤ) := by
+  simp only [auditNormal,auditW_eq,auditD]
+  obtain ⟨P,n,d,g⟩ := Spectrum.Collision.always_wrong F
+  exact ⟨P,n,d,fun i => (g i).2⟩
+
+example {L : ℝ} (p : 0 < L) :
+    (∃ F : ℕ → ℕ → ℤ, ∀ P : ℕ → Finset (ℝ × ℝ),
+      Tendsto (fun i => (P i).card) atTop atTop →
+      Tendsto (fun i => auditNormal (P i)) atTop (𝓝 (L/2)) →
+      ∀ᶠ i in atTop, F (P i).card (linesOfSize (P i) 3).card = (auditW (P i):ℤ)) ↔
+        L < 1 := by
+  simp only [auditNormal,auditW_eq,auditD]
+  exact Spectrum.Collision.decoder_threshold p
+
 end
 """
 
@@ -811,7 +904,7 @@ def main():
     for name, axioms in reports:
         used = {s.strip() for s in axioms.split(",") if s.strip()}
         check(used <= ALLOWED, name, used)
-    print("PASS", len(reports), "declarations. Verified Theorem C, canonical stability and the defect spectrum.")
+    print("PASS", len(reports), "declarations. Verified Theorem C, the defect spectrum and exact collisions.")
 
 
 if __name__ == "__main__":
