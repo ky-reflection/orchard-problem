@@ -4,6 +4,12 @@ The proposed formula for the maximum number of lines containing
 exactly three points of an $n$-point real set is
 $$t_3(n)=\lfloor n(n-3)/6\rfloor+1.$$
 
+**For review.** [A separate calculation at 61](seven61/README.md) treats
+the seven sizes left in the frontier table. It would extend the conditional
+range to 60 under [additional geometric inputs](seven61/README.md#6-what-to-audit-in-the-geometry).
+The existing frontier table keeps its original hypotheses. See also the independent
+[large-cubic bound](seven61/quarter.md) and [partial results at 57–59](seven61/small.md).
+
 **Status.** The [calculation at 60–71](frontier60.md) covers 60 and 62 through 71
 under the stated geometric assumptions. Together with the
 [conditional calculation at 72–74](threshold-72.md), this gives a
