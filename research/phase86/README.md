@@ -29,7 +29,15 @@ The affine input type is `Finset (ℝ × ℝ)`. The projective version takes a f
 
 ## Reproduction
 
-Use the pinned [Lean toolchain](../../lean-toolchain) and [Lake manifest](../../lake-manifest.json), with the corresponding mathlib cache available. From the repository root run
+Use the pinned [Lean toolchain](../../lean-toolchain) and [Lake manifest](../../lake-manifest.json) with the corresponding mathlib cache. From the repository root, build the optional target and check its statements.
+
+```sh
+lake build OrchardStability
+lake env lean scripts/check_phase86.lean
+lake env lean scripts/audit_phase86.lean
+```
+
+For an isolated build with kernel replay, run
 
 ```sh
 python scripts/verify_phase86.py --jobs 3

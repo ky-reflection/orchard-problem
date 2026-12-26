@@ -39,7 +39,7 @@ def axioms(log, expected):
     check(text.splitlines()[-1].startswith("PASS "), "incomplete verifier output", log)
     text = text[text.index("def Orchard.Point"):]
     reports = re.findall(
-        r"^'(Orchard\.[^\n]+?)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)",
+        r"^'((?:Orchard|OrchardAudit86)\.[^\n]+?)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)",
         text, re.M)
     check([n for n, _ in reports] == expected, "missing or reordered reports", log)
     result = {}
@@ -71,6 +71,14 @@ def main_index(checked, replayed, modules):
 
 def summarize(folder, modules):
     public = axioms(folder / "checkFinal.log", verify_theorem_c.NAMES)
+    phase = re.findall(
+        r"^PASS (\d+) Phase 8\.6 modules, (\d+) safe declarations, (\d+) kernel theorems$",
+        read(folder / "checkFinal.log"), re.M)
+    check(len(phase) == 1, "missing or duplicate Phase 8.6 audit")
+    phase_modules, declarations, theorems = map(int, phase[0])
+    check(phase_modules == sum(n.startswith("research.phase86.") for n in modules),
+          "Phase 8.6 module inventory mismatch")
+    check(0 < theorems <= declarations, "empty Phase 8.6 declaration inventory")
     _, marked = verify_real.dependencies("Orchard")
     real = axioms(folder / "realFinal.log", ["Orchard." + s for s in (*verify_real.THEOREMS, *marked)])
     for name in public.keys() & real.keys():
@@ -83,12 +91,14 @@ def summarize(folder, modules):
     excluded = re.findall(r"^Excluded from replay: (.+)$", replay, re.M)
     check(len(excluded) == skipped, "missing replay exclusions")
     selected = re.findall(r"^Replayed (\S+)$", replay, re.M)
-    expected = re.findall(r"`(Orchard\.[\w.']+)", read(ROOT / "scripts/replay_theorem_c.lean"))
+    expected = re.findall(r"`((?:Orchard|OrchardAudit86)\.[\w.']+)", read(ROOT / "scripts/replay_theorem_c.lean"))
     check(selected == expected and len(selected) == len(set(selected)), "replay names")
     key = main_index(public, selected, modules)
     print(f"PASS {len(key)} indexed theorems, {len(public.keys() | real.keys())} distinct axiom reports,"
           f" {files} modules, {constants} replayed constants, {len(selected)} replay entries")
     return {"indexed_theorems": key, "public_axioms": public, "classical_axioms": real,
+            "phase86": {"modules": phase_modules, "safe_declarations": declarations,
+                        "kernel_theorems": theorems, "allowed_axioms": sorted(ALLOWED)},
             "replay": {"constants": constants, "selected_theorems": selected, "excluded": excluded}}
 
 

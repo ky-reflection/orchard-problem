@@ -14,6 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 RESEARCH = ROOT / "research"
 TRIPLES = RESEARCH / "triples"
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
+PHASE86 = ["research.phase86.Projective", "research.phase86.Coset", "research.phase86.GPSwitch"]
+PUBLIC = ["Orchard", "OrchardExtensions", "research.translation", *PHASE86]
 ENTRY = "triples.orchard_75"
 REPORTS = {
     "OrchardScale.exclude_from_75",
@@ -67,10 +69,11 @@ def lake_entries():
     """Ensure every real-geometry source belongs to a public build target."""
     files = [ROOT / "Orchard.lean", ROOT / "OrchardExtensions.lean",
              RESEARCH / "translation.lean", *(ROOT / "Orchard").rglob("*.lean"),
-             *(RESEARCH / "translation").rglob("*.lean")]
+             *(RESEARCH / "translation").rglob("*.lean"),
+             *(p for folder in ("phase8", "phase81", "phase86") for p in (RESEARCH / folder).rglob("*.lean"))]
     modules = {p.relative_to(ROOT).with_suffix("").as_posix().replace("/", "."): p
                for p in files}
-    pending = ["Orchard", "OrchardExtensions", "research.translation"]
+    pending = PUBLIC.copy()
     seen, std_imports = set(), set()
     while pending:
         name = pending.pop()
@@ -79,7 +82,7 @@ def lake_entries():
         check(name in modules, "missing Lean source", name)
         seen.add(name)
         for dep in re.findall(r"^(?:public )?import\s+(\S+)", code(modules[name]), re.M):
-            if dep.startswith(("Orchard.", "research.translation.")):
+            if dep.startswith(("Orchard.", "research.translation.", "research.phase")):
                 pending.append(dep)
             elif dep.startswith("triples."):
                 std_imports.add(dep)

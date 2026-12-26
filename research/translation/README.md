@@ -1,7 +1,31 @@
 # 定量稳定性、缺陷谱与局部平移
 
+## v1.1.0 全次二次稳定性
+
+设 $S$ 是由 $n$ 个不同实射影点组成的集合，$t_3$ 只计恰过三个原点的直线，令 $D=\binom n2-3t_3$。当 $n\to\infty$ 且 $D=o(n^2)$ 时，最终恰有一个规范化射影点集 $H$ 满足母陪集定义且
+
+$$
+|S\triangle H|\le 1254\max(1,\lceil D/n\rceil).
+$$
+
+这里的母陪集是无直线分量实三次曲线光滑点群中有限子群的非空平移，并对第三交点运算封闭。两输入相同时用切线。唯一性针对点集 $H$。原点和恢复点都可以位于无穷远处，定理对单线含点数没有额外限制。
+
+[有限版本](../phase86/Projective.lean#L12)先固定与点集无关的正阈值，再对每个足够大的点集使用 $KD\le n^2$。[序列版本](../phase86/Projective.lean#L36)由此推出。证明中的常数很大，不提供实用起始规模。这个结果涉及给定点集的几何恢复，仅从计数解码权重的结论仍有各自的尺度条件。
+
+在仓库根目录运行以下命令可单独核验本次新增的公开目标。
+
+~~~sh
+lake build OrchardStability
+lake env lean scripts/check_phase86.lean
+lake env lean scripts/audit_phase86.lean
+lake env lean --run scripts/replay_phase86.lean
+~~~
+
+## 研究导航
+
 | 阅读目标 | 入口 |
 | --- | --- |
+| 核验全次二次稳定性及母点集唯一性 | [射影主定理](../phase86/Projective.lean#L36) · [仿射版](../phase86/Raw.lean#L34) · [证明导读](../phase86/README.md) · [独立陈述检查](../../scripts/check_phase86.lean) |
 | 查阅正式成果、依赖和验证入口 | [英文数学导读](../../docs/formalization/STABILITY.md) · [Lean 定理索引](../../docs/formalization/INDEX.md) · [完整重数分布](MultiplicityCollision.lean) |
 | 复核母陪集唯一性、最近距离和反向缺陷界 | [规范稳定性](CANONICAL.md) · [实数形式](CanonicalSemantics.lean) |
 | 复核超线性稳定性定理 C | [英文导读](../../docs/formalization/STABILITY.md) · [中文依赖图](C_LEAN.md) · [实数形式](CSemantics.lean) |

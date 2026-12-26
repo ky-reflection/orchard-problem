@@ -9,6 +9,7 @@ Each link below goes to a Lean declaration. The notation shortens namespace pref
 | Prefix | Lean namespace |
 | --- | --- |
 | O | `Orchard` |
+| U | `OrchardAudit86` |
 | R | `Orchard.RealRows.Rigidity` |
 | S | `Orchard.RealRows.Second` |
 | C | `Orchard.RealRows.TheoremC` |
@@ -29,6 +30,17 @@ open Orchard.RealRows.TheoremC.Spectrum.Collision
 #check @profile_threshold
 #print axioms profile_threshold
 ~~~
+
+## Subquadratic stability
+
+| Lean declaration | Verified statement |
+| --- | --- |
+| [U.stability](../../research/phase86/Stability.lean#L45) | Absolute $N,K$ with $K>0$ suffice for recovery whenever $n\ge N$ and $KD\le n^2$. |
+| [U.subquadratic](../../research/phase86/Stability.lean#L85) | The established recovery conclusion holds eventually if $n\to\infty$ and $D=o(n^2)$. |
+| [U.canonical](../../research/phase86/Raw.lean#L16) | Finite affine theorem with exact triple count, real ceiling and uniqueness of the normalized parent. |
+| [U.raw_subquadratic](../../research/phase86/Raw.lean#L34) | Affine sequence theorem with a unique parent within $1254\max(1,\lceil D/n\rceil)$ edits. |
+| [U.projective_stability](../../research/phase86/Projective.lean#L12) | Uniform recovery and uniqueness for normalized projective input. |
+| [U.projective_subquadratic](../../research/phase86/Projective.lean#L36) | Projective sequence theorem using the determinant definition of exact triple lines. |
 
 ## Classical orchard problem
 
@@ -101,7 +113,7 @@ open Orchard.RealRows.TheoremC.Spectrum.Collision
 
 ## Proof dependencies
 
-The [entry modules](../../lakefile.toml) are `Orchard`, `OrchardExtensions` and `research.translation` (Lake target `OrchardSpectrum`). Use [the import graph exporter](../../scripts/release_audit.py) to obtain the full module graph, including shared dependencies. An import edge records availability of a module. It need not indicate that a particular theorem uses every declaration in that module.
+The [Lake targets](../../lakefile.toml) include `Orchard`, `OrchardExtensions`, `OrchardSpectrum` and `OrchardStability`. The [stability guide](../../research/phase86/README.md) traces the proof from real strips to projective transport. Use [the import graph exporter](../../scripts/release_audit.py) to obtain the full module graph, including shared dependencies. An import edge records availability of a module. It need not indicate that a particular theorem uses every declaration in that module.
 
 | Conclusion | Inputs and main proof steps |
 | --- | --- |

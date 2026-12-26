@@ -1,5 +1,5 @@
 name = "orchard"
-version = "1.0.1"
+version = "1.1.0"
 defaultTargets = ["Orchard"]
 
 [[require]]
@@ -25,4 +25,11 @@ allowNonModules = true
 
 [[lean_lib]]
 name = "OrchardExtensions"
+allowNonModules = true
+
+# Full subquadratic recovery, including the original projective point set.
+[[lean_lib]]
+name = "OrchardStability"
+roots = ["research.phase86", "research.phase81", "research.phase8"]
+globs = ["research.phase86.+", "research.phase81.+", "research.phase8.+"]
 allowNonModules = true

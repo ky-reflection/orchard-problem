@@ -2,7 +2,7 @@
 
 Run the verification commands below from the repository root. The historical research log records the individual searches and their intermediate inputs. Run its commands from `research/`. [Historical research log](REPRODUCE.txt)
 
-## Clean checkout for v1.0.1
+## Clean checkout for v1.1.0
 
 Use Git, [elan](https://github.com/leanprover/elan), and Python 3.12 or newer.
 The Lean entry points and their Python auditors do not need the packages
@@ -13,14 +13,15 @@ for the historical searches. The checkout selects Lean **4.36.0** through
 Use a new directory and check the commit against the published release metadata.
 
 ~~~sh
-git clone --branch v1.0.1 --single-branch https://github.com/ky-reflection/orchard-problem.git orchard-v1.0.1
-cd orchard-v1.0.1
+git clone --branch v1.1.0 --single-branch https://github.com/ky-reflection/orchard-problem.git orchard-v1.1.0
+cd orchard-v1.1.0
 git rev-parse HEAD
 lean --version
 lake exe cache get
 lake build Orchard
 lake build OrchardExtensions
 lake build OrchardSpectrum
+lake build OrchardStability
 python -B scripts/audit_formalization.py
 python -B scripts/verify_real.py
 python -B scripts/verify_theorem_c.py
@@ -58,13 +59,15 @@ The [exporter](../scripts/release_audit.py) reconciles source closure size,
 selected theorem names, the formalization index and both axiom reports.
 It records normalized source hashes, direct imports and replay exclusions.
 The two verifiers overlap. Count distinct declaration names for a combined
-total. The JSON is a summary of local logs, and its generation does not
+total. The Phase 8.6 inventory includes Lean-generated constants and overlaps
+with the named reports. Its counts are listed separately. The JSON is a summary of local logs, and its generation does not
 recheck proofs. Use the build and kernel commands above for that purpose.
 
 ### What was checked
 
-The public import roots are `Orchard`, `OrchardExtensions` and
-`research.translation`. The source scan follows their local imports,
+The public import roots are `Orchard`, `OrchardExtensions`, `research.translation`,
+`research.phase86.Projective`, `research.phase86.Coset` and `research.phase86.GPSwitch`.
+The last two are supplementary modules. The source scan follows their local imports,
 including `triples` modules, and rejects proof placeholders, local axiom
 declarations and native decision shortcuts on those paths. The transitive
 axiom whitelist is `propext`, `Classical.choice` and `Quot.sound`.
@@ -86,7 +89,7 @@ The default target is `Orchard`. To include the [defect spectrum](../research/tr
 and [additional geometry and group action results](../OrchardExtensions.lean), use the pinned toolchain and run
 
 ```sh
-lake build Orchard OrchardSpectrum OrchardExtensions
+lake build Orchard OrchardSpectrum OrchardExtensions OrchardStability
 python -B scripts/audit_formalization.py
 python -B scripts/verify_theorem_c.py
 python -B scripts/projective_separation.py
@@ -94,10 +97,27 @@ python -B research/triples/audit_four62.py
 ```
 
 The source audit checks links, reachability of the real-geometry files from
-these three entry points and the independent Std proof graph. The separation
+these entry points and the independent Std proof graph. The separation
 script compares the generated certificate with the checked-in Lean data.
 The extra local price table is independent of the main threshold proof.
 For a first build, see the Mathlib cache setup below.
+
+### Subquadratic stability
+
+The optional `OrchardStability` target builds the [projective theorem](../research/phase86/Projective.lean)
+and the earlier research modules it needs. The public verifier runs the
+[expanded statement checks](../scripts/check_phase86.lean) and
+[collects the axioms of all safe declarations](../scripts/audit_phase86.lean)
+in the Phase 8.6 modules. For a separate rebuild of just the research proof
+over the pinned dependencies, including a focused kernel replay, run
+
+~~~sh
+python -B scripts/verify_phase86.py --jobs 3
+~~~
+
+See the [proof guide](../research/phase86/README.md) for the meaning of each result.
+The projective version normalizes homogeneous representatives before comparing
+point sets. No line-size hypothesis is needed.
 
 ### Theorem C and canonical stability
 

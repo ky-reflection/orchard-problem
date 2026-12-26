@@ -3,14 +3,19 @@ import re
 import subprocess
 import sys
 
-from audit_formalization import ALLOWED, ROOT, TRIPLES, check, code
+from audit_formalization import ALLOWED, PUBLIC, ROOT, TRIPLES, check, code
 
 ENTRY = "research.translation.MultiplicityCollision"
 EXTRA = "research.translation.CriticalScale"
 ARC = "research.translation.ArcResults"
-PUBLIC = ["Orchard", "OrchardExtensions", "research.translation"]
 NS = "Orchard.RealRows.TheoremC."
 NAMES = [
+    "OrchardAudit86.stability",
+    "OrchardAudit86.subquadratic",
+    "OrchardAudit86.canonical",
+    "OrchardAudit86.raw_subquadratic",
+    "OrchardAudit86.projective_stability",
+    "OrchardAudit86.projective_subquadratic",
     "Orchard.upper_from_875",
     "Orchard.maximum_from_875",
     "Orchard.least_le_875",
@@ -931,6 +936,8 @@ def main():
         sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
     sources()
     subprocess.run(["lake", "--log-level=error", "build", ENTRY, EXTRA, ARC, *PUBLIC], cwd=ROOT, check=True)
+    subprocess.run(["lake", "env", "lean", "scripts/check_phase86.lean"], cwd=ROOT, check=True)
+    subprocess.run(["lake", "env", "lean", "scripts/audit_phase86.lean"], cwd=ROOT, check=True)
     commands = ["import " + name for name in PUBLIC] + [
                 "import " + ENTRY, "import " + EXTRA, "import " + ARC,
                 "open Orchard.RealRows.TheoremC",
@@ -982,13 +989,13 @@ def main():
     print(result.stdout, end="")
     result.check_returncode()
     reports = re.findall(
-        r"^'(Orchard\.[^\n]+?)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)",
+        r"^'((?:Orchard|OrchardAudit86)\.[^\n]+?)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)",
         result.stdout, re.M)
     check([name for name, _ in reports] == NAMES, "unexpected or missing axiom reports")
     for name, axioms in reports:
         used = {s.strip() for s in axioms.split(",") if s.strip()}
         check(used <= ALLOWED, name, used)
-    print("PASS", len(reports), "declarations. Verified Theorem C, public targets, the spectrum and full line profiles.")
+    print("PASS", len(reports), "declarations. Verified subquadratic stability, Theorem C, public targets, the spectrum and full line profiles.")
 
 
 if __name__ == "__main__":

@@ -4,6 +4,21 @@
 
 [Lean statement](../../research/translation/TheoremCTail.lean) · [Proof](../../research/translation/PComplete.lean) · [Real exponent and subgroup](../../research/translation/CSemantics.lean) · [Detailed audit in Chinese](../../research/translation/C_LEAN.md)
 
+## Subquadratic stability
+
+For $n$ distinct real projective points let $D=\binom n2-3t_3$, where each line
+counted by $t_3$ contains exactly three of the points. For some absolute
+$N,K>0$, if $n\ge N$ and $KD\le n^2$, there is exactly one normalized
+complete coset within $1254\max(1,\lceil D/n\rceil)$ edits of the point set.
+In particular this applies eventually when $n\to\infty$ and $D=o(n^2)$.
+Uniqueness concerns the point set. The curve, origin and subgroup presentation
+are existential. There is no fixed maximum line size in either hypothesis.
+
+[Projective proof](../../research/phase86/Projective.lean) · [Proof map](../../research/phase86/README.md) · [Expanded statements](../../scripts/check_phase86.lean)
+
+The sections below retain the earlier fixed-exponent theorem and its proof.
+The reconstruction thresholds for weights from counts have their own hypotheses.
+
 ## Theorem C
 
 Let $S$ be a finite set of $n$ distinct real affine points. Write $t_3$ for the

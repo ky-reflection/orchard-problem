@@ -1,13 +1,27 @@
-# Quantitative Stability and Defect Quantization for the Real Orchard Problem
+# Subquadratic Stability and Defect Quantization for the Real Orchard Problem
 
 For a finite set $S$ of $n$ distinct real plane points, let $t_k$ count lines
 containing **exactly** $k$ of the points. The defect $D=\binom n2-3t_3$ counts
 pairs whose joining line fails to have size three.
 
-**What can the counts recover?** When $D\le n^{1.5001}$ and $n$ is sufficiently
-large, the geometry determines a unique nearest complete coset $B$ on a real
-projective cubic. Give each missing site weight one and each exterior point
-weight two. At any fixed positive limit $2D/n^{3/2}\to\lambda$, the counts
+**Subquadratic stability.** If $n\to\infty$ and $D=o(n^2)$, eventually there is
+exactly one complete coset $B$ on a real projective cubic satisfying
+
+$$
+|S\triangle B|\le 1254\max(1,\lceil D/n\rceil).
+$$
+
+Here a complete coset is a translate of a finite subgroup of the smooth
+points, closed under third intersection. The cubic has no line component.
+The result covers real affine and projective configurations, including
+points at infinity. No bound on the number of points on any one line is
+required. The finite theorem gives absolute $N,K>0$ for which $n\ge N$
+and $KD\le n^2$ suffice.
+
+[Proof guide](research/phase86/README.md) · [Projective theorem](research/phase86/Projective.lean#L36) · [Independent statement checks](scripts/check_phase86.lean)
+
+**What can the counts recover?** Give each missing site weight one and each
+exterior point weight two. At any fixed positive limit $2D/n^{3/2}\to\lambda$, the counts
 $n,t_3$ recover this weight eventually on every sequence exactly when
 $\lambda<1$. Even the entire line multiplicity distribution cannot extend
 that range.
@@ -21,7 +35,8 @@ that range.
 | Orchard maximum | $\lfloor n(n-3)/6\rfloor+1$ for $n\ge875$. The least threshold lies in $[20,875]$. | [Maximum](Orchard/ReverseUpper.lean#L49) · [19 points](Orchard/NineteenResult.lean#L64) |
 | Complete configurations | For $n\ge1800$, $D\le n$ exactly characterizes complete closed cosets. | [Classification](research/translation/StrongOrchard.lean#L52) |
 | Second extremum | Maximum and equality cases outside complete cosets for $n\ge50000$. | [Sharp maximum](research/translation/SecondExamples.lean#L143) |
-| Canonical stability | $D\le n^{1.5001}$ for sufficiently large $n$. The edit budget is $1254\max(1,\lceil D/n\rceil)$. | [Theorem C](research/translation/CSemantics.lean#L83) · [Nearest coset](research/translation/CanonicalSemantics.lean#L114) |
+| Subquadratic stability | $D=o(n^2)$, with a unique normalized parent within the edit bound. | [Affine](research/phase86/Raw.lean#L34) · [Projective](research/phase86/Projective.lean#L36) |
+| Earlier canonical bound | $D\le n^{1.5001}$ for sufficiently large $n$. The edit budget is $1254\max(1,\lceil D/n\rceil)$. | [Theorem C](research/translation/CSemantics.lean#L83) · [Nearest coset](research/translation/CanonicalSemantics.lean#L114) |
 | Sharp separation | Open recovery radius $n/3$ and asymptotic competitor separation $n/2$. | [Bounds](research/translation/SharpRecovery.lean#L38) · [Sharp examples](research/translation/NestedCosets.lean#L103) |
 | Defect quantization | For $D=o(n^{3/2})$, $2D/n-w-2\to0$ and the weight is eventually recovered by rounding. | [Quantization](research/translation/Subcritical.lean#L96) |
 | Critical band | For prescribed $w/\sqrt n\to\lambda>0$, the normalized spectrum converges to $[0,1]$. | [Hausdorff limit](research/translation/CriticalBand.lean#L31) |
@@ -49,10 +64,10 @@ The checkout pins Lean 4.36.0 and the Mathlib revision. The first build can take
 considerable time and disk space.
 
 ~~~sh
-git clone --branch v1.0.1 --single-branch https://github.com/ky-reflection/orchard-problem.git
+git clone --branch v1.1.0 --single-branch https://github.com/ky-reflection/orchard-problem.git
 cd orchard-problem
 lake exe cache get
-lake build Orchard OrchardExtensions OrchardSpectrum
+lake build Orchard OrchardExtensions OrchardSpectrum OrchardStability
 python -B scripts/audit_formalization.py
 python -B scripts/verify_real.py
 python -B scripts/verify_theorem_c.py
@@ -308,13 +323,14 @@ At 19 points the formula gives 51. The [Lean witness of 52](Orchard/NineteenResu
 | Path | Role |
 | --- | --- |
 | [Orchard/](Orchard/) | Real geometry, cubic groups, incidence bounds and the unconditional maximum |
+| [research/phase86/Projective.lean](research/phase86/Projective.lean) | Subquadratic stability and uniqueness for normalized real projective input |
 | [research/translation.lean](research/translation.lean) | Public Lean entry for the OrchardSpectrum target, including Theorem C |
 | [research/translation/](research/translation/) | Local translations, stability, the second extremum and the defect spectrum |
 | [OrchardExtensions.lean](OrchardExtensions.lean) | Additional bounds, projective separation and the group action |
 | [docs/derivations.tex](docs/derivations.tex) | Mathematical working proof and exploratory reductions |
 | [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md) | Verification commands, replay scope, and build steps |
 | [docs/REPRODUCE.txt](docs/REPRODUCE.txt) | Historical research log with commands run from `research/` |
-| [scripts/verify_theorem_c.py](scripts/verify_theorem_c.py) | Theorem C, downstream statement checks and axiom audit |
+| [scripts/verify_theorem_c.py](scripts/verify_theorem_c.py) | Public statements, including subquadratic stability, and transitive axiom audit |
 | [scripts/verify.py](scripts/verify.py) | Historical manuscript and archive checks |
 | [research/triples/](research/triples/) | Conditional threshold 62, geometric derivations, Lean proofs and exact verification scripts |
 | [research/triples/verify.py](research/triples/verify.py) | Finite checks, table reconstruction and reverse allocations |

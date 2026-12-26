@@ -2,7 +2,7 @@ import Lean.Replay
 import Lean.CoreM
 
 /-!
-Kernel replay for all three public roots. Read local module data without
+Kernel replay for all public roots. Read local module data without
 importing the project into the base kernel environment. Replay over the
 union of external imports. The checker is the toolchain's Lean kernel.
 Run after building the semantic audit, with
@@ -15,7 +15,8 @@ def localModule (n : Name) : Bool :=
 
 def main : IO Unit := do
   initSearchPath (← findSysroot)
-  let mut pending := [`Orchard, `OrchardExtensions, `research.translation,
+  let mut pending := [`research.phase86.Projective, `research.phase86.Coset, `research.phase86.GPSwitch,
+    `Orchard, `OrchardExtensions, `research.translation,
     `research.translation.MultiplicityCollision, `research.translation.CriticalScale,
     `research.translation.ArcResults]
   let mut visited : NameSet := {}
@@ -55,7 +56,13 @@ def main : IO Unit := do
   for n in constants.keys do
     if kernel.find? n |>.isSome then throw (IO.userError s!"Duplicate base declaration {n}")
   kernel ← kernel.replay constants
-  for n in [`Orchard.RealRows.TheoremC.pencil_goal, `Orchard.RealRows.TheoremC.theorem_C,
+  for n in [`OrchardAudit86.stability,
+            `OrchardAudit86.subquadratic,
+            `OrchardAudit86.canonical,
+            `OrchardAudit86.raw_subquadratic,
+            `OrchardAudit86.projective_stability,
+            `OrchardAudit86.projective_subquadratic,
+            `Orchard.RealRows.TheoremC.pencil_goal, `Orchard.RealRows.TheoremC.theorem_C,
             `Orchard.RealRows.TheoremC.direct_C, `Orchard.RealRows.TheoremC.real_C,
             `Orchard.RealRows.TheoremC.theorem_C_plus, `Orchard.RealRows.TheoremC.real_C_plus,
             `Orchard.RealRows.TheoremC.real_edit_bound, `Orchard.RealRows.TheoremC.canonical_distance,
